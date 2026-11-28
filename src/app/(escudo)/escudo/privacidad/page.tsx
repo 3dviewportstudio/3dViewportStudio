@@ -15,13 +15,15 @@ export default function Page() {
 
       <h2 className={s}>2. Qué datos tratamos</h2>
       <ul className="list-disc pl-5">
-        <li>Fecha de tu consentimiento, inicio de la prueba y plan contratado.</li>
+        <li>Tu email (para entrar con un enlace, sin contraseña), la fecha de tu consentimiento, el inicio de la prueba y tu plan.</li>
+        <li>Si pagas: los identificadores de cliente y suscripción de Stripe, el estado del pago y la fecha de renovación.</li>
+        <li>Una huella cifrada e irreversible de tu email (no el email) para que la prueba gratis solo se use una vez. Se conserva aunque borres tu cuenta, con base en nuestro interés legítimo en evitar abusos.</li>
         <li>Las revisiones del dispositivo se hacen en tu propio navegador y no se envían.</li>
         <li>Al comprobar una contraseña, se calcula su huella (SHA-1) en tu dispositivo y solo se envían sus 5 primeros caracteres a Have I Been Pwned, que verá tu dirección IP. La contraseña nunca se envía ni se guarda.</li>
       </ul>
 
       <h2 className={s}>3. Pagos</h2>
-      <p>Los pagos los gestiona Stripe. Murallo no ve ni guarda los datos de tu tarjeta.</p>
+      <p>Los pagos los gestiona Stripe. Murallo no ve ni guarda los datos de tu tarjeta. Al borrar tu cuenta cancelamos tu suscripción y eliminamos tu cliente en Stripe, aunque Stripe y nosotros debemos conservar las facturas el tiempo que exige la ley fiscal.</p>
 
       <h2 className={s}>4. Tus derechos (RGPD)</h2>
       <p>Puedes acceder, corregir, borrar u oponerte al tratamiento de tus datos, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>

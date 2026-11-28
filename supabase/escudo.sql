@@ -41,3 +41,12 @@ end $$;
 drop trigger if exists escudo_touch on public.escudo_users;
 create trigger escudo_touch before update on public.escudo_users
   for each row execute function public.escudo_touch();
+
+-- Una sola prueba gratis por email: solo se guarda una huella (HMAC) del email,
+-- nunca el email. Se conserva aunque el usuario borre su cuenta. Sin acceso desde el navegador.
+create table if not exists public.escudo_trials (
+  email_hash  text primary key,
+  trial_start timestamptz not null default now()
+);
+alter table public.escudo_trials enable row level security;
+revoke all on public.escudo_trials from anon, authenticated;

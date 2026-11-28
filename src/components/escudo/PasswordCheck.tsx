@@ -52,7 +52,7 @@ export function PasswordCheck() {
           aria-label="Contraseña a comprobar"
           value={pw}
           onChange={(e) => setPw(e.target.value)}
-          placeholder="Escribe una contraseña"
+          placeholder="Contraseña"
           className="min-w-0 flex-1 rounded-xl border border-[var(--color-line-strong)] bg-[var(--color-bg)] px-4 py-3"
         />
         <button disabled={!pw || busy} onClick={check} className="rounded-xl bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent-ink)] disabled:opacity-40">

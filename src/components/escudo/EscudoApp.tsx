@@ -11,6 +11,8 @@ type Me = {
   plan?: 'trial' | 'basic' | 'pro';
   status?: string;
   allowed?: boolean;
+  // Modo abierto: aún no hay cuentas (Supabase sin configurar). Funciona todo lo local, sin registro ni pagos.
+  local?: boolean;
 };
 type Check = { id: string; label: string; ok: boolean; tip: string };
 
@@ -25,7 +27,9 @@ const errors: Record<string, string> = {
 
 const getMe = async (): Promise<Me | null> => {
   const r = await fetch('/api/escudo/me', { cache: 'no-store' }).catch(() => null);
-  return r?.ok ? ((await r.json()) as Me) : null;
+  if (r?.ok) return (await r.json()) as Me;
+  const d = (await r?.json().catch(() => null)) as { error?: string } | null;
+  return d?.error === 'Cuentas no configuradas' ? { user: null, local: true } : null;
 };
 
 // Revisiones 100 % locales: no se envía nada fuera del dispositivo.
@@ -105,7 +109,36 @@ export function EscudoApp() {
     );
   }
 
-  // 1) Sin consentimiento (ni cuenta) no se hace nada.
+  // 1a) Modo abierto: consentimiento sin cuenta. Sin aceptar, no se hace nada.
+  if (!me.user && me.local) {
+    return (
+      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-16 pt-10">
+        {banner}
+        <div className={card}>
+          <h1 className="text-2xl font-semibold">Antes de empezar</h1>
+          <p className="mt-3 text-[var(--color-fg-2)]">Murallo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
+          <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--color-fg-2)]">
+            <li>Revisiones de seguridad que se ejecutan en tu dispositivo.</li>
+            <li>No enviamos tus archivos, contraseñas ni historial a ningún servidor, y en esta versión no guardamos ningún dato tuyo.</li>
+            <li>Al comprobar una contraseña, solo se envía un trocito cifrado de ella a Have I Been Pwned (que verá tu IP).</li>
+          </ul>
+          <label className="mt-6 flex items-start gap-3">
+            <input type="checkbox" className="mt-1 size-5" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+            <span>He leído la <Link className="underline" href="/escudo/privacidad">política de privacidad</Link> y acepto estas revisiones.</span>
+          </label>
+          <button
+            disabled={!agree}
+            onClick={() => setMe({ user: { email: null }, local: true, consentAt: new Date().toISOString(), plan: 'trial', allowed: true })}
+            className={`mt-6 ${btn}`}
+          >
+            Aceptar y empezar
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // 1b) Sin consentimiento (ni cuenta) no se hace nada.
   if (!me.user) {
     const send = async () => {
       setBusy(true);
@@ -182,7 +215,7 @@ export function EscudoApp() {
           {me.user.email && <p className="text-sm text-[var(--color-fg-3)]">{me.user.email}</p>}
         </div>
         <span className="rounded-full border border-[var(--color-line-strong)] px-4 py-1 text-sm">
-          {plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${plan === 'basic' ? 'Esencial' : 'Pro'}${me.status === 'past_due' ? ' · pago pendiente' : ''}`}
+          {me.local ? 'Versión abierta · gratis' : plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${plan === 'basic' ? 'Esencial' : 'Pro'}${me.status === 'past_due' ? ' · pago pendiente' : ''}`}
         </span>
       </header>
 
@@ -235,6 +268,10 @@ export function EscudoApp() {
             {p.id !== 'trial' && plan === 'trial' && (
               <button
                 onClick={async () => {
+                  if (me.local) {
+                    setNotice('Los planes de pago llegan muy pronto. Por ahora Murallo es gratis.');
+                    return window.scrollTo({ top: 0, behavior: 'smooth' });
+                  }
                   try {
                     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: p.id, yearly }) });
                     const d = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
@@ -254,18 +291,27 @@ export function EscudoApp() {
       </section>
 
       <div className="flex flex-wrap gap-6">
+        {!me.local && (
+          <button
+            onClick={async () => {
+              await fetch('/api/escudo/logout', { method: 'POST' }).catch(() => null);
+              setMe({ user: null });
+              setChecks([]);
+            }}
+            className="text-sm text-[var(--color-fg-3)] underline"
+          >
+            Cerrar sesión
+          </button>
+        )}
         <button
           onClick={async () => {
-            await fetch('/api/escudo/logout', { method: 'POST' }).catch(() => null);
-            setMe({ user: null });
-            setChecks([]);
-          }}
-          className="text-sm text-[var(--color-fg-3)] underline"
-        >
-          Cerrar sesión
-        </button>
-        <button
-          onClick={async () => {
+            if (me.local) {
+              setMe({ user: null, local: true });
+              setChecks([]);
+              setAgree(false);
+              setNotice('Consentimiento retirado. No guardábamos ningún dato tuyo.');
+              return;
+            }
             const paid = plan !== 'trial';
             if (!confirm(paid ? 'Se cancelará tu suscripción y se borrarán tu cuenta y tus datos. ¿Seguro?' : 'Se borrarán tu cuenta y tus datos. ¿Seguro?')) return;
             const r = await fetch('/api/escudo/me', { method: 'DELETE' }).catch(() => null);

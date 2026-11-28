@@ -15,7 +15,7 @@ export async function GET(req: Request) {
   if (!user) return back('?error=enlace');
 
   try {
-    await saveConsent(user.id, new Date(pkce.consentAt));
+    await saveConsent(user.id, new Date(pkce.consentAt), user.email);
   } catch {
     return back('?error=servidor');
   }
