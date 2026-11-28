@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
+import { PasswordCheck } from './PasswordCheck';
 
 const KEY = 'escudo.v1';
 const TRIAL_DAYS = 15;
@@ -54,6 +55,7 @@ export function EscudoApp() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setS(load());
     setReady(true);
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/escudo-sw.js', { scope: '/escudo' }).catch(() => {});
   }, []);
 
   const save = (next: State) => {
@@ -72,7 +74,7 @@ export function EscudoApp() {
   // 1) Sin consentimiento no se hace nada.
   if (!s.consentAt) {
     return (
-      <main className="mx-auto max-w-2xl px-4 py-16">
+      <div className="mx-auto max-w-2xl px-4 py-16">
         <div className={card}>
           <h1 className="text-2xl font-semibold">Antes de empezar</h1>
           <p className="mt-3 text-[var(--color-fg-2)]">Escudo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
@@ -93,14 +95,14 @@ export function EscudoApp() {
             Aceptar y empezar prueba de {TRIAL_DAYS} días
           </button>
         </div>
-      </main>
+      </div>
     );
   }
 
   const score = checks.length ? Math.round((checks.filter((c) => c.ok).length / checks.length) * 100) : null;
 
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-4 py-12">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 py-12">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-3xl font-semibold">Escudo</h1>
         <span className="rounded-full border border-[var(--color-line-strong)] px-4 py-1 text-sm">
@@ -128,6 +130,11 @@ export function EscudoApp() {
             </ul>
           </>
         )}
+      </section>
+
+      <section className={card}>
+        <h2 className="text-xl font-semibold">¿Te han robado la contraseña?</h2>
+        {expired ? <p className="mt-3 text-[var(--color-danger)]">Disponible con un plan activo.</p> : <div className="mt-3"><PasswordCheck /></div>}
       </section>
 
       <div className="flex items-center justify-center gap-2">
@@ -171,6 +178,6 @@ export function EscudoApp() {
       >
         Retirar consentimiento y borrar mis datos
       </button>
-    </main>
+    </div>
   );
 }
