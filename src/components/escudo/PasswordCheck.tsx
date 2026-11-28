@@ -48,7 +48,8 @@ export function PasswordCheck() {
       <div className="mt-4 flex flex-wrap gap-3">
         <input
           type="password"
-          autoComplete="off"
+          autoComplete="new-password"
+          aria-label="Contraseña a comprobar"
           value={pw}
           onChange={(e) => setPw(e.target.value)}
           placeholder="Escribe una contraseña"
@@ -59,7 +60,7 @@ export function PasswordCheck() {
         </button>
       </div>
       {pw && <p className="mt-2 text-sm">Fuerza: {strength(pw)}</p>}
-      {msg && <p className={`mt-3 ${msg.ok ? '' : 'text-[var(--color-danger)]'}`}>{msg.ok ? '✅' : '⚠️'} {msg.text}</p>}
+      {msg && <p aria-live="polite" className={`mt-3 ${msg.ok ? '' : 'text-[var(--color-danger)]'}`}>{msg.ok ? '✅' : '⚠️'} {msg.text}</p>}
     </div>
   );
 }

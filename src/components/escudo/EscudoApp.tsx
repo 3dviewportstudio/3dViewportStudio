@@ -13,6 +13,12 @@ type Check = { id: string; label: string; ok: boolean; tip: string };
 
 const empty: State = { consentAt: null, trialStart: null, plan: 'trial' };
 
+const persist = (next: State) => {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(next));
+  } catch {}
+};
+
 const load = (): State => {
   try {
     return { ...empty, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
@@ -28,7 +34,6 @@ function runChecks(): Check[] {
     { id: 'https', label: 'Conexión cifrada (HTTPS)', ok: location.protocol === 'https:' || location.hostname === 'localhost', tip: 'Usa solo webs con candado.' },
     { id: 'secure', label: 'Contexto seguro del navegador', ok: window.isSecureContext, tip: 'Actualiza el navegador.' },
     { id: 'dnt', label: 'Privacidad (no rastrear)', ok: n.doNotTrack === '1' || !!n.globalPrivacyControl, tip: 'Activa "No rastrear" en el navegador.' },
-    { id: 'cookies', label: 'Cookies controladas', ok: n.cookieEnabled === false ? true : document.cookie.length < 400, tip: 'Borra cookies de sitios que no conoces.' },
     { id: 'online', label: 'Dispositivo conectado a la red', ok: n.onLine, tip: 'Comprueba tu Wi-Fi.' },
   ];
 }
@@ -55,7 +60,29 @@ export function EscudoApp() {
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setS(load());
     setReady(true);
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/escudo-sw.js', { scope: '/escudo' }).catch(() => {});
+  }, []);
+
+  // Solo tras el consentimiento: registra la app instalable.
+  useEffect(() => {
+    if (s.consentAt && 'serviceWorker' in navigator) navigator.serviceWorker.register('/escudo-sw.js', { scope: '/escudo' }).catch(() => {});
+  }, [s.consentAt]);
+
+  // Vuelta de Stripe: el servidor confirma el pago y el plan reales.
+  useEffect(() => {
+    const id = new URLSearchParams(location.search).get('session_id');
+    if (!id) return;
+    history.replaceState(null, '', '/escudo');
+    fetch(`/api/checkout?session_id=${encodeURIComponent(id)}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d: { plan?: 'basic' | 'pro' } | null) => {
+        if (d?.plan) {
+          const next = { ...load(), plan: d.plan };
+          persist(next);
+          setS(next);
+        }
+        else alert('No pudimos confirmar el pago. Si te han cobrado, escríbenos.');
+      })
+      .catch(() => alert('No pudimos confirmar el pago. Inténtalo de nuevo.'));
   }, []);
 
   const save = (next: State) => {
@@ -81,6 +108,7 @@ export function EscudoApp() {
           <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--color-fg-2)]">
             <li>Revisiones de seguridad que se ejecutan en tu dispositivo.</li>
             <li>No enviamos tus archivos, contraseñas ni historial a ningún servidor.</li>
+            <li>Al comprobar una contraseña, solo se envía un trocito cifrado de ella a Have I Been Pwned (que verá tu IP).</li>
             <li>Puedes retirar el consentimiento y borrar tus datos cuando quieras.</li>
           </ul>
           <label className="mt-6 flex items-start gap-3">
@@ -142,6 +170,7 @@ export function EscudoApp() {
           <button
             key={String(y)}
             onClick={() => setYearly(y)}
+            aria-pressed={yearly === y}
             className={`rounded-full px-4 py-2 text-sm font-semibold ${yearly === y ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'border border-[var(--color-line-strong)]'}`}
           >
             {y ? 'Anual · 2 meses gratis' : 'Mensual'}
@@ -158,10 +187,14 @@ export function EscudoApp() {
             {p.id !== 'trial' && (
               <button
                 onClick={async () => {
-                  const r = await fetch('/api/checkout', { method: 'POST', body: JSON.stringify({ plan: p.id, yearly }) });
-                  const d = (await r.json()) as { url?: string };
-                  if (d.url) location.href = d.url;
-                  else alert('Los pagos aún no están activados.');
+                  try {
+                    const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: p.id, yearly }) });
+                    const d = (await r.json().catch(() => ({}))) as { url?: string };
+                    if (d.url) location.href = d.url;
+                    else alert('Los pagos aún no están activados.');
+                  } catch {
+                    alert('Sin conexión. Inténtalo de nuevo.');
+                  }
                 }}
                 className="mt-5 w-full rounded-xl border border-[var(--color-line-strong)] px-4 py-2 font-semibold hover:bg-[var(--color-bg-3)]"
               >
