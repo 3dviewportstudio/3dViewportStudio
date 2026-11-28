@@ -101,7 +101,7 @@ export function EscudoApp() {
   // 1) Sin consentimiento no se hace nada.
   if (!s.consentAt) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16">
+      <div className="mx-auto max-w-2xl px-4 pb-16 pt-28">
         <div className={card}>
           <h1 className="text-2xl font-semibold">Antes de empezar</h1>
           <p className="mt-3 text-[var(--color-fg-2)]">Escudo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
@@ -130,7 +130,7 @@ export function EscudoApp() {
   const score = checks.length ? Math.round((checks.filter((c) => c.ok).length / checks.length) * 100) : null;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-12">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 pb-12 pt-28">
       <header className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="text-3xl font-semibold">Escudo</h1>
         <span className="rounded-full border border-[var(--color-line-strong)] px-4 py-1 text-sm">
