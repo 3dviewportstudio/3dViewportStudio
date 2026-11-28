@@ -38,12 +38,15 @@ const plans = [
   { id: 'pro', name: 'Pro', price: '100 €', note: 'por mes', feats: ['Todo lo de Esencial', 'Hasta 10 dispositivos', 'Informes para equipos', 'Soporte prioritario'] },
 ] as const;
 
+const shown = (p: (typeof plans)[number], yearly: boolean) => (p.id === 'basic' && yearly ? '200 €' : p.id === 'pro' && yearly ? '1.000 €' : p.price);
+
 const card = 'rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-2)] p-6 shadow-[0_8px_30px_rgb(0_0_0/0.25)]';
 
 export function EscudoApp() {
   const [s, setS] = useState<State>(empty);
   const [ready, setReady] = useState(false);
   const [agree, setAgree] = useState(false);
+  const [yearly, setYearly] = useState(false);
   const [checks, setChecks] = useState<Check[]>([]);
 
   useEffect(() => {
@@ -127,16 +130,28 @@ export function EscudoApp() {
         )}
       </section>
 
+      <div className="flex items-center justify-center gap-2">
+        {[false, true].map((y) => (
+          <button
+            key={String(y)}
+            onClick={() => setYearly(y)}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${yearly === y ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'border border-[var(--color-line-strong)]'}`}
+          >
+            {y ? 'Anual · 2 meses gratis' : 'Mensual'}
+          </button>
+        ))}
+      </div>
+
       <section className="grid gap-4 md:grid-cols-3">
         {plans.map((p) => (
           <div key={p.id} className={`${card} ${s.plan === p.id ? 'ring-2 ring-[var(--color-accent)]' : ''}`}>
             <h3 className="text-lg font-semibold">{p.name}</h3>
-            <p className="mt-2 text-3xl font-semibold">{p.price} <span className="text-sm font-normal text-[var(--color-fg-2)]">{p.note}</span></p>
+            <p className="mt-2 text-3xl font-semibold">{shown(p, yearly)} <span className="text-sm font-normal text-[var(--color-fg-2)]">{p.id === 'trial' ? p.note : yearly ? 'al año' : 'por mes'}</span></p>
             <ul className="mt-4 space-y-1 text-sm text-[var(--color-fg-2)]">{p.feats.map((f) => <li key={f}>✓ {f}</li>)}</ul>
             {p.id !== 'trial' && (
               <button
                 onClick={async () => {
-                  const r = await fetch('/api/checkout', { method: 'POST', body: JSON.stringify({ plan: p.id }) });
+                  const r = await fetch('/api/checkout', { method: 'POST', body: JSON.stringify({ plan: p.id, yearly }) });
                   const d = (await r.json()) as { url?: string };
                   if (d.url) location.href = d.url;
                   else alert('Los pagos aún no están activados.');

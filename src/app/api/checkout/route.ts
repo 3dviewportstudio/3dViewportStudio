@@ -4,12 +4,15 @@ import { NextResponse } from 'next/server';
 const prices: Record<string, string | undefined> = {
   basic: process.env.STRIPE_PRICE_BASIC,
   pro: process.env.STRIPE_PRICE_PRO,
+  basic_year: process.env.STRIPE_PRICE_BASIC_YEAR,
+  pro_year: process.env.STRIPE_PRICE_PRO_YEAR,
 };
 
 export async function POST(req: Request) {
   const key = process.env.STRIPE_SECRET_KEY;
-  const { plan } = (await req.json().catch(() => ({}))) as { plan?: string };
-  const price = plan ? prices[plan] : undefined;
+  const { plan, yearly } = (await req.json().catch(() => ({}))) as { plan?: string; yearly?: boolean };
+  if (plan !== 'basic' && plan !== 'pro') return NextResponse.json({ error: 'Plan no válido' }, { status: 400 });
+  const price = prices[yearly ? `${plan}_year` : plan];
   if (!key || !price) return NextResponse.json({ error: 'Pagos no configurados' }, { status: 503 });
 
   const origin = new URL(req.url).origin;
