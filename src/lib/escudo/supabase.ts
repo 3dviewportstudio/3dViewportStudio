@@ -1,3 +1,5 @@
+import { createHmac } from 'node:crypto';
+
 // Acceso a Supabase por REST con la service role. Solo servidor: nunca importar desde un componente cliente.
 
 export type Plan = 'trial' | 'basic' | 'pro';
@@ -15,7 +17,7 @@ export type Row = {
 const TABLE = 'escudo_users';
 export const TRIAL_DAYS = 15;
 
-export const configured = () => !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+export const configured = () => !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY && process.env.ESCUDO_EMAIL_PEPPER);
 
 const url = (path: string) => `${process.env.SUPABASE_URL!.replace(/\/$/, '')}${path}`;
 const headers = (extra: Record<string, string> = {}) => ({
@@ -45,14 +47,31 @@ export async function findRow(by: 'stripe_subscription_id' | 'stripe_customer_id
   return rows[0] ?? null;
 }
 
+/** Huella del email con pepper secreto del servidor: permite reconocerlo sin guardarlo. */
+const emailHash = (email: string) => createHmac('sha256', process.env.ESCUDO_EMAIL_PEPPER!).update(email.trim().toLowerCase()).digest('hex');
+
+/** Fecha de inicio de prueba de este email: la que ya tuvo (si borró su cuenta) o ahora, que queda registrada. */
+async function trialStartFor(email: string): Promise<string> {
+  const hash = emailHash(email);
+  const rows = (await call(`/rest/v1/escudo_trials?email_hash=${eq(hash)}&select=trial_start`)) as { trial_start: string }[];
+  if (rows[0]) return rows[0].trial_start;
+  const now = new Date().toISOString();
+  await call('/rest/v1/escudo_trials', {
+    method: 'POST',
+    headers: { Prefer: 'resolution=ignore-duplicates' },
+    body: JSON.stringify({ email_hash: hash, trial_start: now }),
+  });
+  return now;
+}
+
 /** Guarda el consentimiento la primera vez. Si ya existe, se conserva la fecha original (prueba RGPD) y la prueba no se reinicia. */
-export async function saveConsent(userId: string, consentAt: Date): Promise<Row> {
+export async function saveConsent(userId: string, email: string, consentAt: Date): Promise<Row> {
   const current = await getRow(userId);
   if (current) return current;
   const rows = (await call(`/rest/v1/${TABLE}`, {
     method: 'POST',
     headers: { Prefer: 'return=representation' },
-    body: JSON.stringify({ user_id: userId, consent_at: consentAt.toISOString(), trial_start: new Date().toISOString() }),
+    body: JSON.stringify({ user_id: userId, consent_at: consentAt.toISOString(), trial_start: await trialStartFor(email) }),
   })) as Row[];
   if (!rows[0]) throw new Error('Supabase no devolvió la fila');
   return rows[0];
