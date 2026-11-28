@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { currentUser, endSession, sameOrigin } from '@/lib/escudo/session';
 import { access, configured, deleteUser, getEmail, getRow } from '@/lib/escudo/supabase';
-import { stripe } from '@/lib/escudo/stripe';
+import { stripeDelete } from '@/lib/escudo/stripe';
 
 export const dynamic = 'force-dynamic';
 
@@ -55,7 +55,7 @@ export async function DELETE(req: Request) {
   const customer = row?.stripe_customer_id;
   if (customer) {
     if (!process.env.STRIPE_SECRET_KEY) return NextResponse.json({ error: 'Pagos no configurados' }, { status: 503 });
-    const gone = await stripe(`/customers/${encodeURIComponent(customer)}`, { method: 'DELETE' });
+    const gone = await stripeDelete(`/customers/${encodeURIComponent(customer)}`);
     if (!gone) return NextResponse.json({ error: 'No se pudo cancelar la suscripción. Inténtalo de nuevo.' }, { status: 502 });
   }
   try {

@@ -12,10 +12,10 @@ export async function GET(req: Request) {
   if (!code || !pkce) return back('?error=enlace');
 
   const user = await exchangeCode(code, pkce.verifier);
-  if (!user) return back('?error=enlace');
+  if (!user?.email) return back('?error=enlace');
 
   try {
-    await saveConsent(user.id, new Date(pkce.consentAt), user.email);
+    await saveConsent(user.id, user.email, new Date(pkce.consentAt));
   } catch {
     return back('?error=servidor');
   }

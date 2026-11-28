@@ -42,11 +42,13 @@ drop trigger if exists escudo_touch on public.escudo_users;
 create trigger escudo_touch before update on public.escudo_users
   for each row execute function public.escudo_touch();
 
--- Una sola prueba gratis por email: solo se guarda una huella (HMAC) del email,
--- nunca el email. Se conserva aunque el usuario borre su cuenta. Sin acceso desde el navegador.
+-- Huellas de email que ya usaron la prueba gratis (impide repetirla tras borrar la cuenta).
+-- Solo se guarda HMAC-SHA256(email, ESCUDO_EMAIL_PEPPER): sin el pepper del servidor no se puede
+-- saber a qué email corresponde. No está ligada al usuario, así que sobrevive al borrado RGPD.
 create table if not exists public.escudo_trials (
   email_hash  text primary key,
   trial_start timestamptz not null default now()
 );
 alter table public.escudo_trials enable row level security;
+-- Sin políticas: nadie salvo la service role puede leerla ni escribirla.
 revoke all on public.escudo_trials from anon, authenticated;

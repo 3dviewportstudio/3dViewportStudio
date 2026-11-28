@@ -29,6 +29,16 @@ export async function stripe<T>(path: string, init: { method?: string; body?: UR
   return res?.ok ? ((await res.json()) as T) : null;
 }
 
+/** Borra un recurso en Stripe. Un 404 cuenta como éxito (ya no existía), así un reintento no se queda bloqueado. */
+export async function stripeDelete(path: string): Promise<boolean> {
+  const res = await fetch(`${API}${path}`, {
+    method: 'DELETE',
+    headers: { Authorization: `Bearer ${process.env.STRIPE_SECRET_KEY}` },
+    cache: 'no-store',
+  }).catch(() => null);
+  return !!res && (res.ok || res.status === 404);
+}
+
 export type Subscription = {
   id: string;
   customer: string;
