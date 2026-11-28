@@ -7,11 +7,11 @@ const s = 'mt-8 text-xl font-semibold';
 export default function Page() {
   return (
     <article className="mx-auto max-w-2xl px-4 py-12 leading-relaxed text-[var(--color-fg-2)]">
-      <h1 className="text-3xl font-semibold text-[var(--color-fg)]">Política de privacidad de Escudo</h1>
+      <h1 className="text-3xl font-semibold text-[var(--color-fg)]">Política de privacidad de Murallo</h1>
       <p className="mt-2 text-sm">Borrador pendiente de revisión legal antes de publicar con usuarios reales.</p>
 
       <h2 className={s}>1. Consentimiento</h2>
-      <p>Escudo no hace ninguna revisión hasta que aceptas de forma expresa. Puedes retirar el consentimiento en cualquier momento con el botón «Retirar consentimiento y borrar mis datos».</p>
+      <p>Murallo no hace ninguna revisión hasta que aceptas de forma expresa. Puedes retirar el consentimiento en cualquier momento con el botón «Retirar consentimiento y borrar mis datos».</p>
 
       <h2 className={s}>2. Qué datos tratamos</h2>
       <ul className="list-disc pl-5">
@@ -21,7 +21,7 @@ export default function Page() {
       </ul>
 
       <h2 className={s}>3. Pagos</h2>
-      <p>Los pagos los gestiona Stripe. Escudo no ve ni guarda los datos de tu tarjeta.</p>
+      <p>Los pagos los gestiona Stripe. Murallo no ve ni guarda los datos de tu tarjeta.</p>
 
       <h2 className={s}>4. Tus derechos (RGPD)</h2>
       <p>Puedes acceder, corregir, borrar u oponerte al tratamiento de tus datos, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
