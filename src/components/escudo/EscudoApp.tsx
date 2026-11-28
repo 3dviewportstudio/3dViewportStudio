@@ -4,27 +4,28 @@ import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { PasswordCheck } from './PasswordCheck';
 
-const KEY = 'escudo.v1';
+type Me = {
+  user: { email: string | null } | null;
+  consentAt?: string;
+  trialEndsAt?: string | null;
+  plan?: 'trial' | 'basic' | 'pro';
+  status?: string;
+  allowed?: boolean;
+};
+type Check = { id: string; label: string; ok: boolean; tip: string };
+
 const TRIAL_DAYS = 15;
 const DAY = 86_400_000;
 
-type State = { consentAt: number | null; trialStart: number | null; plan: 'trial' | 'basic' | 'pro' };
-type Check = { id: string; label: string; ok: boolean; tip: string };
-
-const empty: State = { consentAt: null, trialStart: null, plan: 'trial' };
-
-const persist = (next: State) => {
-  try {
-    localStorage.setItem(KEY, JSON.stringify(next));
-  } catch {}
+const errors: Record<string, string> = {
+  enlace: 'El enlace no es válido o ha caducado. Pide otro desde este mismo navegador.',
+  servidor: 'No pudimos guardar tu consentimiento. Inténtalo de nuevo.',
+  config: 'Las cuentas aún no están activadas.',
 };
 
-const load = (): State => {
-  try {
-    return { ...empty, ...JSON.parse(localStorage.getItem(KEY) ?? '{}') };
-  } catch {
-    return empty;
-  }
+const getMe = async (): Promise<Me | null> => {
+  const r = await fetch('/api/escudo/me', { cache: 'no-store' }).catch(() => null);
+  return r?.ok ? ((await r.json()) as Me) : null;
 };
 
 // Revisiones 100 % locales: no se envía nada fuera del dispositivo.
@@ -49,99 +50,146 @@ const shown = (p: (typeof plans)[number], yearly: boolean) => (p.id === 'basic' 
 const card = 'rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-2)] p-6 shadow-[0_8px_30px_rgb(0_0_0/0.25)]';
 
 export function EscudoApp() {
-  const [s, setS] = useState<State>(empty);
+  const [me, setMe] = useState<Me | null>(null);
   const [ready, setReady] = useState(false);
   const [agree, setAgree] = useState(false);
+  const [email, setEmail] = useState('');
+  const [sent, setSent] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [notice, setNotice] = useState('');
   const [yearly, setYearly] = useState(false);
   const [checks, setChecks] = useState<Check[]>([]);
 
+  // El estado (consentimiento, prueba y plan) lo decide el servidor.
   useEffect(() => {
-    // Lectura de localStorage solo posible en cliente.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setS(load());
-    setReady(true);
+    const q = new URLSearchParams(location.search);
+    const err = q.get('error');
+    const paid = q.get('pago') === 'ok';
+    if (err || paid) history.replaceState(null, '', '/escudo');
+    try {
+      localStorage.removeItem('escudo.v1'); // Restos de la versión anterior.
+    } catch {}
+
+    let tries = paid ? 8 : 1;
+    const poll = async () => {
+      const d = await getMe();
+      setMe(d);
+      setReady(true);
+      if (err) setNotice(errors[err] ?? 'Algo salió mal.');
+      else if (paid) setNotice(d?.plan && d.plan !== 'trial' ? '¡Pago confirmado! Gracias.' : 'Confirmando el pago…');
+      // El webhook de Stripe puede tardar unos segundos: se reintenta.
+      if (paid && (!d?.plan || d.plan === 'trial') && --tries > 0) setTimeout(poll, 2000);
+      else if (paid && d?.plan === 'trial') setNotice('El pago aún no aparece. Si te han cobrado, recarga en un minuto o escríbenos.');
+    };
+    poll();
   }, []);
 
   // Solo tras el consentimiento: registra la app instalable.
   useEffect(() => {
-    if (s.consentAt && 'serviceWorker' in navigator) navigator.serviceWorker.register('/escudo-sw.js', { scope: '/escudo' }).catch(() => {});
-  }, [s.consentAt]);
-
-  // Vuelta de Stripe: el servidor confirma el pago y el plan reales.
-  useEffect(() => {
-    const id = new URLSearchParams(location.search).get('session_id');
-    if (!id) return;
-    history.replaceState(null, '', '/escudo');
-    fetch(`/api/checkout?session_id=${encodeURIComponent(id)}`)
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: { plan?: 'basic' | 'pro' } | null) => {
-        if (d?.plan) {
-          const next = { ...load(), plan: d.plan };
-          persist(next);
-          setS(next);
-        }
-        else alert('No pudimos confirmar el pago. Si te han cobrado, escríbenos.');
-      })
-      .catch(() => alert('No pudimos confirmar el pago. Inténtalo de nuevo.'));
-  }, []);
-
-  const save = (next: State) => {
-    setS(next);
-    try {
-      localStorage.setItem(KEY, JSON.stringify(next));
-    } catch {}
-  };
+    if (me?.consentAt && 'serviceWorker' in navigator) navigator.serviceWorker.register('/escudo-sw.js', { scope: '/escudo' }).catch(() => {});
+  }, [me?.consentAt]);
 
   if (!ready) return null;
 
-  // eslint-disable-next-line react-hooks/purity
-  const left = s.trialStart ? Math.max(0, Math.ceil((s.trialStart + TRIAL_DAYS * DAY - Date.now()) / DAY)) : TRIAL_DAYS;
-  const expired = s.plan === 'trial' && s.trialStart !== null && left === 0;
+  const btn = 'rounded-xl bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent-ink)] disabled:cursor-not-allowed disabled:opacity-40';
+  const banner = notice && <p role="status" className="rounded-xl border border-[var(--color-line-strong)] px-4 py-3 text-sm">{notice}</p>;
 
-  // 1) Sin consentimiento no se hace nada.
-  if (!s.consentAt) {
+  if (!me) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16">
+        <div className={card}>
+          <h1 className="text-2xl font-semibold">Escudo no está disponible ahora</h1>
+          <p className="mt-3 text-[var(--color-fg-2)]">No pudimos conectar con el servidor. Inténtalo de nuevo en unos minutos.</p>
+        </div>
+      </div>
+    );
+  }
+
+  // 1) Sin consentimiento (ni cuenta) no se hace nada.
+  if (!me.user) {
+    const send = async () => {
+      setBusy(true);
+      setNotice('');
+      try {
+        const r = await fetch('/api/escudo/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ email, consent: agree }) });
+        const d = (await r.json().catch(() => ({}))) as { error?: string };
+        if (r.ok) setSent(true);
+        else setNotice(d.error ?? 'No se pudo enviar el enlace.');
+      } catch {
+        setNotice('Sin conexión. Inténtalo de nuevo.');
+      }
+      setBusy(false);
+    };
+    return (
+      <div className="mx-auto max-w-2xl space-y-4 px-4 py-16">
+        {banner}
         <div className={card}>
           <h1 className="text-2xl font-semibold">Antes de empezar</h1>
           <p className="mt-3 text-[var(--color-fg-2)]">Escudo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--color-fg-2)]">
             <li>Revisiones de seguridad que se ejecutan en tu dispositivo.</li>
             <li>No enviamos tus archivos, contraseñas ni historial a ningún servidor.</li>
+            <li>Guardamos tu email, la fecha de este consentimiento y tu plan para gestionar la prueba y el pago.</li>
             <li>Al comprobar una contraseña, solo se envía un trocito cifrado de ella a Have I Been Pwned (que verá tu IP).</li>
             <li>Puedes retirar el consentimiento y borrar tus datos cuando quieras.</li>
           </ul>
-          <label className="mt-6 flex items-start gap-3">
-            <input type="checkbox" className="mt-1 size-5" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-            <span>He leído la <Link className="underline" href="/privacidad">política de privacidad</Link> y acepto estas revisiones.</span>
-          </label>
-          <button
-            disabled={!agree}
-            onClick={() => save({ ...s, consentAt: Date.now(), trialStart: s.trialStart ?? Date.now() })}
-            className="mt-6 rounded-xl bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent-ink)] disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            Aceptar y empezar prueba de {TRIAL_DAYS} días
-          </button>
+          {sent ? (
+            <p className="mt-6 font-semibold">Te hemos enviado un enlace a {email}. Ábrelo en este mismo navegador para empezar.</p>
+          ) : (
+            <form
+              className="mt-6 space-y-4"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (agree && !busy) send();
+              }}
+            >
+              <label className="flex items-start gap-3">
+                <input type="checkbox" className="mt-1 size-5" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
+                <span>He leído la <Link className="underline" href="/privacidad">política de privacidad</Link> y acepto estas revisiones.</span>
+              </label>
+              <input
+                type="email"
+                required
+                autoComplete="email"
+                placeholder="tu@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="w-full rounded-xl border border-[var(--color-line-strong)] bg-transparent px-4 py-3"
+              />
+              <button type="submit" disabled={!agree || busy} className={btn}>
+                Aceptar y recibir enlace · {TRIAL_DAYS} días gratis
+              </button>
+            </form>
+          )}
         </div>
       </div>
     );
   }
 
+  // eslint-disable-next-line react-hooks/purity
+  const left = me.trialEndsAt ? Math.max(0, Math.ceil((new Date(me.trialEndsAt).getTime() - Date.now()) / DAY)) : 0;
+  const plan = me.plan ?? 'trial';
+  const expired = !me.allowed;
+
   const score = checks.length ? Math.round((checks.filter((c) => c.ok).length / checks.length) * 100) : null;
 
   return (
     <div className="mx-auto max-w-5xl space-y-8 px-4 py-12">
+      {banner}
       <header className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-3xl font-semibold">Escudo</h1>
+        <div>
+          <h1 className="text-3xl font-semibold">Escudo</h1>
+          {me.user.email && <p className="text-sm text-[var(--color-fg-3)]">{me.user.email}</p>}
+        </div>
         <span className="rounded-full border border-[var(--color-line-strong)] px-4 py-1 text-sm">
-          {s.plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${s.plan === 'basic' ? 'Esencial' : 'Pro'}`}
+          {plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${plan === 'basic' ? 'Esencial' : 'Pro'}${me.status === 'past_due' ? ' · pago pendiente' : ''}`}
         </span>
       </header>
 
       <section className={card}>
         <h2 className="text-xl font-semibold">Revisión del dispositivo</h2>
         {expired ? (
-          <p className="mt-3 text-[var(--color-danger)]">Tu prueba terminó. Elige un plan para seguir.</p>
+          <p className="mt-3 text-[var(--color-danger)]">{plan === 'trial' ? 'Tu prueba terminó. Elige un plan para seguir.' : 'Tu suscripción no está activa. Revisa el pago para seguir.'}</p>
         ) : (
           <>
             <button onClick={() => setChecks(runChecks())} className="mt-4 rounded-xl bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent-ink)]">
@@ -180,20 +228,20 @@ export function EscudoApp() {
 
       <section className="grid gap-4 md:grid-cols-3">
         {plans.map((p) => (
-          <div key={p.id} className={`${card} ${s.plan === p.id ? 'ring-2 ring-[var(--color-accent)]' : ''}`}>
+          <div key={p.id} className={`${card} ${plan === p.id ? 'ring-2 ring-[var(--color-accent)]' : ''}`}>
             <h3 className="text-lg font-semibold">{p.name}</h3>
             <p className="mt-2 text-3xl font-semibold">{shown(p, yearly)} <span className="text-sm font-normal text-[var(--color-fg-2)]">{p.id === 'trial' ? p.note : yearly ? 'al año' : 'por mes'}</span></p>
             <ul className="mt-4 space-y-1 text-sm text-[var(--color-fg-2)]">{p.feats.map((f) => <li key={f}>✓ {f}</li>)}</ul>
-            {p.id !== 'trial' && (
+            {p.id !== 'trial' && plan === 'trial' && (
               <button
                 onClick={async () => {
                   try {
                     const r = await fetch('/api/checkout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ plan: p.id, yearly }) });
-                    const d = (await r.json().catch(() => ({}))) as { url?: string };
+                    const d = (await r.json().catch(() => ({}))) as { url?: string; error?: string };
                     if (d.url) location.href = d.url;
-                    else alert('Los pagos aún no están activados.');
+                    else setNotice(d.error ?? 'Los pagos aún no están activados.');
                   } catch {
-                    alert('Sin conexión. Inténtalo de nuevo.');
+                    setNotice('Sin conexión. Inténtalo de nuevo.');
                   }
                 }}
                 className="mt-5 w-full rounded-xl border border-[var(--color-line-strong)] px-4 py-2 font-semibold hover:bg-[var(--color-bg-3)]"
@@ -205,12 +253,36 @@ export function EscudoApp() {
         ))}
       </section>
 
-      <button
-        onClick={() => { try { localStorage.removeItem(KEY); } catch {} setS(empty); setChecks([]); setAgree(false); }}
-        className="text-sm text-[var(--color-fg-3)] underline"
-      >
-        Retirar consentimiento y borrar mis datos
-      </button>
+      <div className="flex flex-wrap gap-6">
+        <button
+          onClick={async () => {
+            await fetch('/api/escudo/logout', { method: 'POST' }).catch(() => null);
+            setMe({ user: null });
+            setChecks([]);
+          }}
+          className="text-sm text-[var(--color-fg-3)] underline"
+        >
+          Cerrar sesión
+        </button>
+        <button
+          onClick={async () => {
+            const paid = plan !== 'trial';
+            if (!confirm(paid ? 'Se cancelará tu suscripción y se borrarán tu cuenta y tus datos. ¿Seguro?' : 'Se borrarán tu cuenta y tus datos. ¿Seguro?')) return;
+            const r = await fetch('/api/escudo/me', { method: 'DELETE' }).catch(() => null);
+            const d = r ? ((await r.json().catch(() => ({}))) as { error?: string }) : { error: 'Sin conexión. Inténtalo de nuevo.' };
+            if (r?.ok) {
+              setMe({ user: null });
+              setChecks([]);
+              setAgree(false);
+              setSent(false);
+              setNotice('Consentimiento retirado y datos borrados.');
+            } else setNotice(d.error ?? 'No se pudieron borrar los datos.');
+          }}
+          className="text-sm text-[var(--color-fg-3)] underline"
+        >
+          Retirar consentimiento y borrar mis datos
+        </button>
+      </div>
     </div>
   );
 }
