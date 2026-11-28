@@ -135,7 +135,12 @@ export function EscudoApp() {
             <ul className="mt-4 space-y-1 text-sm text-[var(--color-fg-2)]">{p.feats.map((f) => <li key={f}>✓ {f}</li>)}</ul>
             {p.id !== 'trial' && (
               <button
-                onClick={() => { alert('Modo demo: pasarela de pago (Stripe) pendiente de conectar.'); save({ ...s, plan: p.id }); }}
+                onClick={async () => {
+                  const r = await fetch('/api/checkout', { method: 'POST', body: JSON.stringify({ plan: p.id }) });
+                  const d = (await r.json()) as { url?: string };
+                  if (d.url) location.href = d.url;
+                  else alert('Los pagos aún no están activados.');
+                }}
                 className="mt-5 w-full rounded-xl border border-[var(--color-line-strong)] px-4 py-2 font-semibold hover:bg-[var(--color-bg-3)]"
               >
                 Elegir {p.name}
