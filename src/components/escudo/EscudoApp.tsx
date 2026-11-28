@@ -35,7 +35,7 @@ function runChecks(): Check[] {
 const plans = [
   { id: 'trial', name: 'Prueba', price: 'Gratis', note: `${TRIAL_DAYS} días`, feats: ['Revisión básica del dispositivo', 'Consejos de seguridad', 'Sin tarjeta'] },
   { id: 'basic', name: 'Esencial', price: '20 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Revisiones programadas', 'Alertas de brechas', 'Soporte por email'] },
-  { id: 'pro', name: 'Pro', price: '100 €', note: 'al año', feats: ['Todo lo de Esencial', 'Hasta 10 dispositivos', 'Informes para equipos', 'Soporte prioritario'] },
+  { id: 'pro', name: 'Pro', price: '100 €', note: 'por mes', feats: ['Todo lo de Esencial', 'Hasta 10 dispositivos', 'Informes para equipos', 'Soporte prioritario'] },
 ] as const;
 
 const card = 'rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-2)] p-6 shadow-[0_8px_30px_rgb(0_0_0/0.25)]';

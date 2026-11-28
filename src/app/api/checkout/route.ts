@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 
-// Crea una sesión de Stripe Checkout (suscripción: Esencial mensual, Pro anual). La clave nunca llega al navegador.
+// Crea una sesión de Stripe Checkout (suscripción: mensual). La clave nunca llega al navegador.
 const prices: Record<string, string | undefined> = {
   basic: process.env.STRIPE_PRICE_BASIC,
   pro: process.env.STRIPE_PRICE_PRO,
