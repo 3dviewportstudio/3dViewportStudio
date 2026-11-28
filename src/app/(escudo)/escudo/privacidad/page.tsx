@@ -6,8 +6,8 @@ const s = 'mt-8 text-xl font-semibold';
 
 export default function Page() {
   return (
-    <article className="mx-auto max-w-2xl px-4 py-12 leading-relaxed text-[var(--color-fg-2)]">
-      <h1 className="text-3xl font-semibold text-[var(--color-fg)]">Política de privacidad de Murallo</h1>
+    <article className="mx-auto max-w-2xl px-6 pb-16 pt-32 leading-relaxed text-[var(--m-fg-60)]">
+      <h1 className="text-3xl font-semibold text-[var(--m-fg)]">Política de privacidad de Murallo</h1>
       <p className="mt-2 text-sm">Borrador pendiente de revisión legal antes de publicar con usuarios reales.</p>
 
       <h2 className={s}>1. Consentimiento</h2>

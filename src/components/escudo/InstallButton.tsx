@@ -23,15 +23,15 @@ export function InstallButton() {
     };
   }, []);
 
-  if (done) return <p className="font-semibold">✅ Murallo instalado</p>;
+  if (done) return <p className="font-medium">Murallo instalado. Ya lo tienes en tu pantalla de inicio.</p>;
   if (!evt)
     return (
-      <p className="text-sm text-[var(--color-fg-2)]">
+      <p className="text-sm text-[var(--m-fg-60)]">
         Abre la app y, en el menú del navegador, elige «Instalar aplicación» (Android, Windows) o «Añadir a pantalla de inicio» (iPhone).
       </p>
     );
   return (
-    <button onClick={() => evt.prompt().then(() => setEvt(null))} className="rounded-xl bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent-ink)]">
+    <button onClick={() => evt.prompt().then(() => setEvt(null))} className="rounded-full bg-[var(--m-fg)] px-6 py-3 font-medium text-black transition-colors hover:bg-white">
       Instalar Murallo
     </button>
   );

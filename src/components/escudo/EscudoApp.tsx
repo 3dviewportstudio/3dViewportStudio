@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { PasswordCheck } from './PasswordCheck';
+import { PasswordCheck, StatusDot } from './PasswordCheck';
 
 type Me = {
   user: { email: string | null } | null;
@@ -44,14 +44,14 @@ function runChecks(): Check[] {
 }
 
 const plans = [
-  { id: 'trial', name: 'Prueba', price: 'Gratis', note: `${TRIAL_DAYS} días`, feats: ['Revisión básica del dispositivo', 'Consejos de seguridad', 'Sin tarjeta'] },
-  { id: 'basic', name: 'Esencial', price: '20 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Revisiones programadas', 'Alertas de brechas', 'Soporte por email'] },
-  { id: 'pro', name: 'Pro', price: '100 €', note: 'por mes', feats: ['Todo lo de Esencial', 'Hasta 10 dispositivos', 'Informes para equipos', 'Soporte prioritario'] },
+  { id: 'trial', name: 'Prueba', price: 'Gratis', note: `${TRIAL_DAYS} días`, feats: ['Chequeo rápido del navegador', 'Comprobador de filtraciones', 'Sin tarjeta'] },
+  { id: 'basic', name: 'Esencial', price: '20 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Soporte por email', 'Revisiones programadas (próximamente)', 'Alertas de brechas (próximamente)'] },
+  { id: 'pro', name: 'Pro', price: '100 €', note: 'por mes', feats: ['Todo lo de Esencial', 'Soporte prioritario', 'Hasta 10 dispositivos (próximamente)', 'Informes para equipos (próximamente)'] },
 ] as const;
 
 const shown = (p: (typeof plans)[number], yearly: boolean) => (p.id === 'basic' && yearly ? '200 €' : p.id === 'pro' && yearly ? '1.000 €' : p.price);
 
-const card = 'rounded-2xl border border-[var(--color-line)] bg-[var(--color-bg-2)] p-6 shadow-[0_8px_30px_rgb(0_0_0/0.25)]';
+const card = 'm-glass rounded-[28px] p-6 md:p-8';
 
 export function EscudoApp() {
   const [me, setMe] = useState<Me | null>(null);
@@ -95,15 +95,15 @@ export function EscudoApp() {
 
   if (!ready) return null;
 
-  const btn = 'rounded-xl bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent-ink)] disabled:cursor-not-allowed disabled:opacity-40';
-  const banner = notice && <p role="status" className="rounded-xl border border-[var(--color-line-strong)] px-4 py-3 text-sm">{notice}</p>;
+  const btn = 'rounded-full bg-[var(--m-fg)] px-6 py-3 font-medium text-black transition-colors hover:bg-white disabled:cursor-not-allowed disabled:opacity-40';
+  const banner = notice && <p role="status" className="m-glass rounded-2xl px-5 py-4 text-sm">{notice}</p>;
 
   if (!me) {
     return (
-      <div className="mx-auto max-w-2xl px-4 pb-16 pt-10">
+      <div className="mx-auto max-w-2xl px-4 pb-16 pt-28">
         <div className={card}>
           <h1 className="text-2xl font-semibold">Murallo no está disponible ahora</h1>
-          <p className="mt-3 text-[var(--color-fg-2)]">No pudimos conectar con el servidor. Inténtalo de nuevo en unos minutos.</p>
+          <p className="mt-3 text-[var(--m-fg-60)]">No pudimos conectar con el servidor. Inténtalo de nuevo en unos minutos.</p>
         </div>
       </div>
     );
@@ -112,13 +112,13 @@ export function EscudoApp() {
   // 1a) Modo abierto: consentimiento sin cuenta. Sin aceptar, no se hace nada.
   if (!me.user && me.local) {
     return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-16 pt-10">
+      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-16 pt-28">
         {banner}
         <div className={card}>
-          <h1 className="text-2xl font-semibold">Antes de empezar</h1>
-          <p className="mt-3 text-[var(--color-fg-2)]">Murallo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
-          <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--color-fg-2)]">
-            <li>Revisiones de seguridad que se ejecutan en tu dispositivo.</li>
+          <h1 className="m-display text-[clamp(30px,4vw,44px)]">Antes de empezar</h1>
+          <p className="mt-3 text-[var(--m-fg-60)]">Murallo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
+          <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--m-fg-60)]">
+            <li>Un chequeo básico de seguridad que se hace en tu propio dispositivo.</li>
             <li>No enviamos tus archivos, contraseñas ni historial a ningún servidor, y en esta versión no guardamos ningún dato tuyo.</li>
             <li>Al comprobar una contraseña, solo se envía un trocito cifrado de ella a Have I Been Pwned (que verá tu IP).</li>
           </ul>
@@ -154,13 +154,13 @@ export function EscudoApp() {
       setBusy(false);
     };
     return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-16 pt-10">
+      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-16 pt-28">
         {banner}
         <div className={card}>
-          <h1 className="text-2xl font-semibold">Antes de empezar</h1>
-          <p className="mt-3 text-[var(--color-fg-2)]">Murallo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
-          <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--color-fg-2)]">
-            <li>Revisiones de seguridad que se ejecutan en tu dispositivo.</li>
+          <h1 className="m-display text-[clamp(30px,4vw,44px)]">Antes de empezar</h1>
+          <p className="mt-3 text-[var(--m-fg-60)]">Murallo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
+          <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--m-fg-60)]">
+            <li>Un chequeo básico de seguridad que se hace en tu propio dispositivo.</li>
             <li>No enviamos tus archivos, contraseñas ni historial a ningún servidor.</li>
             <li>Guardamos tu email, la fecha de este consentimiento y tu plan para gestionar la prueba y el pago.</li>
             <li>Al comprobar una contraseña, solo se envía un trocito cifrado de ella a Have I Been Pwned (que verá tu IP).</li>
@@ -187,7 +187,7 @@ export function EscudoApp() {
                 placeholder="tu@email.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-xl border border-[var(--color-line-strong)] bg-transparent px-4 py-3"
+                className="w-full rounded-full border border-[var(--m-fg-40)] bg-transparent px-4 py-3"
               />
               <button type="submit" disabled={!agree || busy} className={btn}>
                 Aceptar y recibir enlace · {TRIAL_DAYS} días gratis
@@ -207,33 +207,34 @@ export function EscudoApp() {
   const score = checks.length ? Math.round((checks.filter((c) => c.ok).length / checks.length) * 100) : null;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 pb-12 pt-10">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 pb-12 pt-28">
       {banner}
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-semibold">Tu panel</h1>
-          {me.user.email && <p className="text-sm text-[var(--color-fg-3)]">{me.user.email}</p>}
+          <h1 className="m-display text-[clamp(36px,5vw,56px)]">Tu panel</h1>
+          {me.user.email && <p className="text-sm text-[var(--m-fg-60)]">{me.user.email}</p>}
         </div>
-        <span className="rounded-full border border-[var(--color-line-strong)] px-4 py-1 text-sm">
+        <span className="rounded-full border border-[var(--m-line)] px-4 py-1 text-sm">
           {me.local ? 'Versión abierta · gratis' : plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${plan === 'basic' ? 'Esencial' : 'Pro'}${me.status === 'past_due' ? ' · pago pendiente' : ''}`}
         </span>
       </header>
 
       <section className={card}>
-        <h2 className="text-xl font-semibold">Revisión del dispositivo</h2>
+        <h2 className="text-xl font-semibold">Chequeo rápido</h2>
+        <p className="mt-2 text-sm text-[var(--m-fg-60)]">Mira ajustes básicos de tu navegador. Es una ayuda, no sustituye a un antivirus.</p>
         {expired ? (
-          <p className="mt-3 text-[var(--color-danger)]">{plan === 'trial' ? 'Tu prueba terminó. Elige un plan para seguir.' : 'Tu suscripción no está activa. Revisa el pago para seguir.'}</p>
+          <p className="mt-3 text-[var(--m-ember)]">{plan === 'trial' ? 'Tu prueba terminó. Elige un plan para seguir.' : 'Tu suscripción no está activa. Revisa el pago para seguir.'}</p>
         ) : (
           <>
-            <button onClick={() => setChecks(runChecks())} className="mt-4 rounded-xl bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent-ink)]">
+            <button onClick={() => setChecks(runChecks())} className="mt-4 rounded-full bg-[var(--m-fg)] px-6 py-3 font-medium text-black transition-colors hover:bg-white">
               Revisar ahora
             </button>
             {score !== null && <p className="mt-4 text-4xl font-semibold">{score}/100</p>}
-            <ul className="mt-4 divide-y divide-[var(--color-line)]">
+            <ul className="mt-4 divide-y divide-[var(--m-line)]">
               {checks.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-4 py-3">
-                  <span>{c.ok ? '✅' : '⚠️'} {c.label}</span>
-                  {!c.ok && <span className="text-sm text-[var(--color-fg-2)]">{c.tip}</span>}
+                  <span className="flex items-center gap-3"><StatusDot ok={c.ok} /> {c.label}</span>
+                  {!c.ok && <span className="text-sm text-[var(--m-fg-60)]">{c.tip}</span>}
                 </li>
               ))}
             </ul>
@@ -243,7 +244,7 @@ export function EscudoApp() {
 
       <section className={card}>
         <h2 className="text-xl font-semibold">¿Te han robado la contraseña?</h2>
-        {expired ? <p className="mt-3 text-[var(--color-danger)]">Disponible con un plan activo.</p> : <div className="mt-3"><PasswordCheck /></div>}
+        {expired ? <p className="mt-3 text-[var(--m-ember)]">Disponible con un plan activo.</p> : <div className="mt-3"><PasswordCheck /></div>}
       </section>
 
       <div className="flex items-center justify-center gap-2">
@@ -252,7 +253,7 @@ export function EscudoApp() {
             key={String(y)}
             onClick={() => setYearly(y)}
             aria-pressed={yearly === y}
-            className={`rounded-full px-4 py-2 text-sm font-semibold ${yearly === y ? 'bg-[var(--color-accent)] text-[var(--color-accent-ink)]' : 'border border-[var(--color-line-strong)]'}`}
+            className={`rounded-full px-4 py-2 text-sm font-semibold ${yearly === y ? 'bg-[var(--m-fg)] text-black' : 'border border-[var(--m-line)]'}`}
           >
             {y ? 'Anual · 2 meses gratis' : 'Mensual'}
           </button>
@@ -261,10 +262,10 @@ export function EscudoApp() {
 
       <section className="grid gap-4 md:grid-cols-3">
         {plans.map((p) => (
-          <div key={p.id} className={`${card} ${plan === p.id ? 'ring-2 ring-[var(--color-accent)]' : ''}`}>
+          <div key={p.id} className={`${card} ${plan === p.id ? 'ring-2 ring-[var(--m-ember)]' : ''}`}>
             <h3 className="text-lg font-semibold">{p.name}</h3>
-            <p className="mt-2 text-3xl font-semibold">{shown(p, yearly)} <span className="text-sm font-normal text-[var(--color-fg-2)]">{p.id === 'trial' ? p.note : yearly ? 'al año' : 'por mes'}</span></p>
-            <ul className="mt-4 space-y-1 text-sm text-[var(--color-fg-2)]">{p.feats.map((f) => <li key={f}>✓ {f}</li>)}</ul>
+            <p className="mt-2 text-3xl font-semibold">{shown(p, yearly)} <span className="text-sm font-normal text-[var(--m-fg-60)]">{p.id === 'trial' ? p.note : yearly ? 'al año' : 'por mes'}</span></p>
+            <ul className="mt-4 space-y-1 text-sm text-[var(--m-fg-60)]">{p.feats.map((f) => <li key={f} className="flex gap-3"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--m-ember)]" />{f}</li>)}</ul>
             {p.id !== 'trial' && plan === 'trial' && (
               <button
                 onClick={async () => {
@@ -281,7 +282,7 @@ export function EscudoApp() {
                     setNotice('Sin conexión. Inténtalo de nuevo.');
                   }
                 }}
-                className="mt-5 w-full rounded-xl border border-[var(--color-line-strong)] px-4 py-2 font-semibold hover:bg-[var(--color-bg-3)]"
+                className="mt-5 w-full rounded-full border border-[var(--m-line)] px-4 py-2 font-semibold hover:bg-white/5"
               >
                 Elegir {p.name}
               </button>
@@ -298,7 +299,7 @@ export function EscudoApp() {
               setMe({ user: null });
               setChecks([]);
             }}
-            className="text-sm text-[var(--color-fg-3)] underline"
+            className="text-sm text-[var(--m-fg-60)] underline"
           >
             Cerrar sesión
           </button>
@@ -324,7 +325,7 @@ export function EscudoApp() {
               setNotice('Consentimiento retirado y datos borrados.');
             } else setNotice(d.error ?? 'No se pudieron borrar los datos.');
           }}
-          className="text-sm text-[var(--color-fg-3)] underline"
+          className="text-sm text-[var(--m-fg-60)] underline"
         >
           Retirar consentimiento y borrar mis datos
         </button>

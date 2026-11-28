@@ -44,7 +44,7 @@ export function PasswordCheck() {
 
   return (
     <div>
-      <p className="text-sm text-[var(--color-fg-2)]">Tu contraseña no sale de este dispositivo: solo se envía un trocito cifrado.</p>
+      <p className="text-sm text-[var(--m-fg-60)]">Tu contraseña no sale de este dispositivo: solo se envía un trocito cifrado.</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <input
           type="password"
@@ -53,14 +53,24 @@ export function PasswordCheck() {
           value={pw}
           onChange={(e) => setPw(e.target.value)}
           placeholder="Contraseña"
-          className="min-w-0 flex-1 rounded-xl border border-[var(--color-line-strong)] bg-[var(--color-bg)] px-4 py-3"
+          className="min-w-0 flex-1 rounded-full border border-[var(--m-fg-40)] bg-transparent px-4 py-3"
         />
-        <button disabled={!pw || busy} onClick={check} className="rounded-xl bg-[var(--color-accent)] px-5 py-3 font-semibold text-[var(--color-accent-ink)] disabled:opacity-40">
+        <button disabled={!pw || busy} onClick={check} className="rounded-full bg-[var(--m-fg)] px-6 py-3 font-medium text-black transition-colors hover:bg-white disabled:opacity-40">
           {busy ? 'Comprobando…' : 'Comprobar'}
         </button>
       </div>
       {pw && <p className="mt-2 text-sm">Fuerza: {strength(pw)}</p>}
-      {msg && <p aria-live="polite" className={`mt-3 ${msg.ok ? '' : 'text-[var(--color-danger)]'}`}>{msg.ok ? '✅' : '⚠️'} {msg.text}</p>}
+      {msg && <p aria-live="polite" className={`mt-3 ${msg.ok ? '' : 'text-[var(--m-ember)]'}`}><span className="flex items-start gap-3"><StatusDot ok={msg.ok} /> {msg.text}</span></p>}
     </div>
+  );
+}
+
+/** Indicador de estado sin emojis: círculo con tic (bien) o con exclamación (atención). */
+export function StatusDot({ ok }: { ok: boolean }) {
+  return (
+    <svg width="20" height="20" viewBox="0 0 20 20" aria-label={ok ? 'Correcto' : 'Atención'} role="img" className="mt-[1px] shrink-0">
+      <circle cx="10" cy="10" r="9" fill={ok ? 'rgb(242 239 233 / 0.12)' : 'rgb(255 122 69 / 0.18)'} stroke={ok ? 'rgb(242 239 233 / 0.5)' : '#ff7a45'} />
+      {ok ? <path d="m6 10.2 2.6 2.6L14 7.4" fill="none" stroke="#f2efe9" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /> : <path d="M10 5.5v5.5M10 14v.5" stroke="#ff7a45" strokeWidth="1.8" strokeLinecap="round" />}
+    </svg>
   );
 }
