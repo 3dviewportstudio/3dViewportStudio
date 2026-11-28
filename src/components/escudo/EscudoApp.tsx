@@ -65,7 +65,7 @@ export function EscudoApp() {
     const q = new URLSearchParams(location.search);
     const err = q.get('error');
     const paid = q.get('pago') === 'ok';
-    if (err || paid) history.replaceState(null, '', '/escudo');
+    if (err || paid) history.replaceState(null, '', '/escudo/app');
     try {
       localStorage.removeItem('escudo.v1'); // Restos de la versión anterior.
     } catch {}
@@ -96,9 +96,9 @@ export function EscudoApp() {
 
   if (!me) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16">
+      <div className="mx-auto max-w-2xl px-4 pb-16 pt-10">
         <div className={card}>
-          <h1 className="text-2xl font-semibold">Escudo no está disponible ahora</h1>
+          <h1 className="text-2xl font-semibold">Murallo no está disponible ahora</h1>
           <p className="mt-3 text-[var(--color-fg-2)]">No pudimos conectar con el servidor. Inténtalo de nuevo en unos minutos.</p>
         </div>
       </div>
@@ -121,11 +121,11 @@ export function EscudoApp() {
       setBusy(false);
     };
     return (
-      <div className="mx-auto max-w-2xl space-y-4 px-4 py-16">
+      <div className="mx-auto max-w-2xl space-y-4 px-4 pb-16 pt-10">
         {banner}
         <div className={card}>
           <h1 className="text-2xl font-semibold">Antes de empezar</h1>
-          <p className="mt-3 text-[var(--color-fg-2)]">Escudo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
+          <p className="mt-3 text-[var(--color-fg-2)]">Murallo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--color-fg-2)]">
             <li>Revisiones de seguridad que se ejecutan en tu dispositivo.</li>
             <li>No enviamos tus archivos, contraseñas ni historial a ningún servidor.</li>
@@ -145,7 +145,7 @@ export function EscudoApp() {
             >
               <label className="flex items-start gap-3">
                 <input type="checkbox" className="mt-1 size-5" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-                <span>He leído la <Link className="underline" href="/privacidad">política de privacidad</Link> y acepto estas revisiones.</span>
+                <span>He leído la <Link className="underline" href="/escudo/privacidad">política de privacidad</Link> y acepto estas revisiones.</span>
               </label>
               <input
                 type="email"
@@ -174,11 +174,11 @@ export function EscudoApp() {
   const score = checks.length ? Math.round((checks.filter((c) => c.ok).length / checks.length) * 100) : null;
 
   return (
-    <div className="mx-auto max-w-5xl space-y-8 px-4 py-12">
+    <div className="mx-auto max-w-5xl space-y-8 px-4 pb-12 pt-10">
       {banner}
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-3xl font-semibold">Escudo</h1>
+          <h1 className="text-3xl font-semibold">Tu panel</h1>
           {me.user.email && <p className="text-sm text-[var(--color-fg-3)]">{me.user.email}</p>}
         </div>
         <span className="rounded-full border border-[var(--color-line-strong)] px-4 py-1 text-sm">

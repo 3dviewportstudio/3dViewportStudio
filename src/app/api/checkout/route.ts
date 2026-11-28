@@ -29,8 +29,8 @@ export async function POST(req: Request) {
     'line_items[0][quantity]': '1',
     'metadata[user_id]': userId,
     'subscription_data[metadata][user_id]': userId,
-    success_url: `${site()}/escudo?pago=ok`,
-    cancel_url: `${site()}/escudo`,
+    success_url: `${site()}/escudo/app?pago=ok`,
+    cancel_url: `${site()}/escudo/app`,
   });
   if (row.stripe_customer_id) body.set('customer', row.stripe_customer_id);
 

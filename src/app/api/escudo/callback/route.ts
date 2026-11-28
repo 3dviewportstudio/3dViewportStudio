@@ -4,7 +4,7 @@ import { configured, exchangeCode, saveConsent } from '@/lib/escudo/supabase';
 
 // Vuelta del magic link: canjea el código PKCE, guarda el consentimiento con su fecha y abre sesión.
 export async function GET(req: Request) {
-  const back = (q = '') => NextResponse.redirect(`${site() ?? new URL(req.url).origin}/escudo${q}`);
+  const back = (q = '') => NextResponse.redirect(`${site() ?? new URL(req.url).origin}/escudo/app${q}`);
   if (!configured()) return back('?error=config');
 
   const code = new URL(req.url).searchParams.get('code');
