@@ -1,0 +1,14 @@
+{
+  "name": "murallo",
+  "productName": "Murallo",
+  "version": "0.1.0",
+  "description": "Murallo — tu muralla digital",
+  "main": "main.js",
+  "author": "Lucas Expósito",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "electron": "^33.4.11"
+  }
+}
