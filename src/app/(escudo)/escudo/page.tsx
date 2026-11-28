@@ -82,7 +82,7 @@ export default function Page() {
         <div>
           <h2 className={h2}>Quiénes somos</h2>
           <p className="mt-4 text-[var(--color-fg-2)]">Murallo nace con una idea sencilla: la seguridad digital tiene que entenderse sin ser experto. Igual que cierras la puerta de casa con llave, deberías saber en un minuto si tus contraseñas están a salvo.</p>
-          <p className="mt-4 text-[var(--color-fg-2)]">Somos un proyecto independiente hecho en España. No vendemos tus datos, no usamos publicidad y nunca revisamos nada sin tu permiso.</p>
+          <p className="mt-4 text-[var(--color-fg-2)]">Murallo es un proyecto independiente creado en España por Lucas Expósito. No vendemos tus datos, no usamos publicidad y nunca revisamos nada sin tu permiso.</p>
         </div>
         <div className={card}>
           <h3 className="text-lg font-semibold">Nuestros principios</h3>

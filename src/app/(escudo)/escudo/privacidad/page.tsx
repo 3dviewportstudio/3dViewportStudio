@@ -27,7 +27,7 @@ export default function Page() {
       <p>Puedes acceder, corregir, borrar u oponerte al tratamiento de tus datos, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 
       <h2 className={s}>5. Responsable y contacto</h2>
-      <p>[Nombre o empresa, NIF y email de contacto: pendiente de completar.]</p>
+      <p>Lucas Expósito (España). NIF: [pendiente]. Email de contacto: [pendiente].</p>
     </article>
   );
 }
