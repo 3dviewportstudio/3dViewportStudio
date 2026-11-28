@@ -27,7 +27,7 @@ export default function Page() {
       <p>Puedes acceder, corregir, borrar u oponerte al tratamiento de tus datos, y reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
 
       <h2 className={s}>5. Responsable y contacto</h2>
-      <p>Lucas Expósito (España). NIF: [pendiente]. Email de contacto: [pendiente].</p>
+      <p>Lucas Expósito (España). NIF: [pendiente]. Email de contacto: <a className="underline" href="mailto:3dviewportstudio@gmail.com">3dviewportstudio@gmail.com</a>.</p>
     </article>
   );
 }
