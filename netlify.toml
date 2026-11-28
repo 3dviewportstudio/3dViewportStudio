@@ -1,0 +1,8 @@
+# Construcción del sitio Murallo (murallo.netlify.app) con la app Next.js.
+# La web del estudio (viewportstudio3d) se publica aparte desde netlify/public y no usa este archivo.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
