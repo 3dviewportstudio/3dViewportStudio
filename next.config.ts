@@ -15,6 +15,10 @@ const nextConfig: NextConfig = {
   // La raíz del proyecto es esta carpeta (evita que Next suba hasta otro package-lock.json del equipo).
   outputFileTracingRoot: __dirname,
   turbopack: { root: __dirname },
+  // En el sitio de Netlify de Murallo (MURALLO_SITE=1) la portada lleva directo a la web de Murallo.
+  async redirects() {
+    return process.env.MURALLO_SITE === '1' ? [{ source: '/', destination: '/escudo', permanent: false }] : [];
+  },
   async headers() {
     return [
       { source: '/:path*', headers: securityHeaders },
