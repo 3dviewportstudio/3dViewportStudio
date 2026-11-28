@@ -11,7 +11,13 @@ export async function GET() {
   const id = await currentUser();
   if (!id) return NextResponse.json({ user: null });
 
-  const row = await getRow(id).catch(() => null);
+  let row;
+  try {
+    row = await getRow(id);
+  } catch {
+    // Fallo temporal de la base de datos: no se toca la sesión.
+    return NextResponse.json({ error: 'Servicio no disponible' }, { status: 503 });
+  }
   if (!row) {
     // Sesión sin fila (p. ej. datos borrados en otro dispositivo): se cierra.
     await endSession();
@@ -39,11 +45,18 @@ export async function DELETE(req: Request) {
   const id = await currentUser();
   if (!id) return NextResponse.json({ error: 'Sin sesión' }, { status: 401 });
 
-  const row = await getRow(id).catch(() => null);
-  const subId = row?.stripe_subscription_id;
-  if (subId && row?.status !== 'canceled' && process.env.STRIPE_SECRET_KEY) {
-    const cancelled = await stripe(`/subscriptions/${encodeURIComponent(subId)}`, { method: 'DELETE' });
-    if (!cancelled) return NextResponse.json({ error: 'No se pudo cancelar la suscripción. Inténtalo de nuevo.' }, { status: 502 });
+  let row;
+  try {
+    row = await getRow(id);
+  } catch {
+    return NextResponse.json({ error: 'Servicio no disponible. Inténtalo de nuevo.' }, { status: 503 });
+  }
+  // Borrar el Customer en Stripe cancela también sus suscripciones (Stripe conserva las facturas por obligación legal).
+  const customer = row?.stripe_customer_id;
+  if (customer) {
+    if (!process.env.STRIPE_SECRET_KEY) return NextResponse.json({ error: 'Pagos no configurados' }, { status: 503 });
+    const gone = await stripe(`/customers/${encodeURIComponent(customer)}`, { method: 'DELETE' });
+    if (!gone) return NextResponse.json({ error: 'No se pudo cancelar la suscripción. Inténtalo de nuevo.' }, { status: 502 });
   }
   try {
     await deleteUser(id);

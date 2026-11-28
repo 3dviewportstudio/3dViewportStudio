@@ -65,20 +65,30 @@ export async function POST(req: Request) {
         const sub = subId ? await stripe<Subscription>(`/subscriptions/${encodeURIComponent(subId)}`) : null;
         if (!sub) throw new Error('Suscripción no encontrada');
         const row = await rowFor(userId, subId, str(o.customer));
-        // Nueva suscripción: se enlaza al usuario aunque tuviera otra anterior.
-        if (row && row.stripe_subscription_id !== sub.id) await updateRow(row.user_id, { stripe_subscription_id: sub.id });
+        const old = row?.stripe_subscription_id;
+        if (row && old !== sub.id) {
+          // Nueva suscripción: se cancela la anterior (si sigue viva) para no cobrar dos veces y se enlaza la nueva.
+          if (old && !['canceled', 'incomplete_expired'].includes(row.status)) {
+            const prev = await stripe<Subscription>(`/subscriptions/${encodeURIComponent(old)}`);
+            if (prev && !['canceled', 'incomplete_expired'].includes(prev.status)) {
+              if (!(await stripe(`/subscriptions/${encodeURIComponent(old)}`, { method: 'DELETE' }))) throw new Error('No se pudo cancelar la suscripción anterior');
+            }
+          }
+          await updateRow(row.user_id, { stripe_subscription_id: sub.id });
+        }
         await applySubscription(sub, userId);
         break;
       }
       case 'customer.subscription.updated':
       case 'customer.subscription.deleted':
-        await applySubscription(o as unknown as Subscription);
-        break;
       case 'invoice.payment_failed': {
+        // Los eventos pueden llegar desordenados: se aplica siempre el estado ACTUAL que da Stripe, no el del evento.
         const parent = o.parent as { subscription_details?: { subscription?: unknown } } | undefined;
-        const subId = str(o.subscription) ?? str(parent?.subscription_details?.subscription);
-        const row = await rowFor(undefined, subId, str(o.customer));
-        if (row && (!subId || row.stripe_subscription_id === subId)) await updateRow(row.user_id, { status: 'past_due' });
+        const subId = event.type === 'invoice.payment_failed' ? (str(o.subscription) ?? str(parent?.subscription_details?.subscription)) : str(o.id);
+        if (!subId) break;
+        const sub = await stripe<Subscription>(`/subscriptions/${encodeURIComponent(subId)}`);
+        if (!sub) throw new Error('Suscripción no encontrada');
+        await applySubscription(sub);
         break;
       }
     }

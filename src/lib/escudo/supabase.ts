@@ -45,10 +45,10 @@ export async function findRow(by: 'stripe_subscription_id' | 'stripe_customer_id
   return rows[0] ?? null;
 }
 
-/** Guarda el consentimiento. La fecha de inicio de la prueba solo se fija la primera vez. */
+/** Guarda el consentimiento la primera vez. Si ya existe, se conserva la fecha original (prueba RGPD) y la prueba no se reinicia. */
 export async function saveConsent(userId: string, consentAt: Date): Promise<Row> {
   const current = await getRow(userId);
-  if (current) return (await updateRow(userId, { consent_at: consentAt.toISOString() })) ?? current;
+  if (current) return current;
   const rows = (await call(`/rest/v1/${TABLE}`, {
     method: 'POST',
     headers: { Prefer: 'return=representation' },
