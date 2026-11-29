@@ -1,30 +1,29 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import { InstallButton } from '@/components/escudo/InstallButton';
 import { BgVideo, Reveal } from '@/components/escudo/MotionBits';
 import { ScamChecker } from '@/components/escudo/ScamChecker';
 import { ScamQuiz } from '@/components/escudo/ScamQuiz';
 import { IconApple, IconArrow, IconChat, IconHand, IconLock, IconPhone, IconShield, IconWindows } from '@/components/escudo/Icons';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Murallo — ¿Es una estafa? Pregúntale a Murallo' },
-  description: 'Pega un SMS, WhatsApp o email sospechoso y Murallo te dice en segundos si es una estafa y qué hacer. En tu móvil, sin enviar tus mensajes a nadie. 15 días gratis.',
+  title: { absolute: 'Murallo — antiestafas para tiendas, clínicas y negocios' },
+  description: 'Murallo vigila los mensajes de los móviles de tu negocio y avisa al momento de facturas falsas, cambios de IBAN, falsos jefes y estafas por SMS o WhatsApp. Todo se analiza en cada móvil. 15 días gratis.',
 };
 
 const scams = [
-  { tag: 'SMS', name: 'El paquete retenido', line: '«Su envío está retenido. Pague 1,79 € de aduana aquí.»', tell: 'Nadie cobra la aduana por SMS con un enlace.' },
-  { tag: 'WhatsApp', name: 'Hola mamá', line: '«Se me ha roto el móvil, este es mi número nuevo. ¿Me haces un Bizum?»', tell: 'Llama siempre al número de siempre.' },
-  { tag: 'SMS', name: 'El banco alarmado', line: '«Acceso no autorizado. Verifique su cuenta en 24 h.»', tell: 'Tu banco nunca te manda a verificar desde un enlace.' },
-  { tag: 'Llamada', name: 'El falso técnico', line: '«Su ordenador tiene un virus. Instale AnyDesk y le ayudo.»', tell: 'Nadie legítimo te pide acceso remoto.' },
-  { tag: 'Redes', name: 'La inversión mágica', line: '«Gané 4.000 € en un mes. Plazas limitadas.»', tell: 'Las ganancias garantizadas no existen.' },
-  { tag: 'Email', name: 'La devolución de Hacienda', line: '«Le corresponden 312 €. Facilite su tarjeta y CVV.»', tell: 'Hacienda devuelve a tu cuenta, no pide la tarjeta.' },
+  { tag: 'Email', name: 'El proveedor que «cambia de banco»', line: '«Hemos cambiado de cuenta. A partir de ahora ingrese las facturas en ES12…»', tell: 'Llama a tu proveedor al número de siempre antes de pagar.' },
+  { tag: 'WhatsApp', name: 'El falso jefe', line: '«Estoy en una reunión, no puedo hablar. Haz una transferencia urgente. Confidencial.»', tell: 'Prisa + secreto + dinero: confirma en persona.' },
+  { tag: 'Email', name: 'La factura que no es tuya', line: '«Factura pendiente de pago. Abone hoy para evitar recargos.»', tell: 'Compruébala en tu contabilidad, no en el enlace.' },
+  { tag: 'Llamada', name: 'El falso inspector', line: '«Su clínica no cumple el RGPD. Evite la sanción llamando hoy.»', tell: 'La AEPD no avisa por SMS ni cobra por teléfono.' },
+  { tag: 'SMS', name: 'El técnico del datáfono', line: '«Actualización obligatoria de su TPV. Un técnico pasará hoy.»', tell: 'Llama al número que aparece en el propio datáfono.' },
+  { tag: 'SMS', name: 'El banco alarmado', line: '«Acceso no autorizado a su cuenta de empresa. Verifique en 24 h.»', tell: 'Tu banco nunca te manda a verificar desde un enlace.' },
 ];
 
 const plans = [
-  { name: 'Prueba', price: '0 €', note: '15 días · sin tarjeta', feats: ['Detector de estafas ilimitado', 'Simulacro para practicar', 'Consejos de qué hacer'], soon: [] as string[], featured: false },
-  { name: 'Personal', price: '7 €', note: 'al mes · o 70 € al año', feats: ['Todo lo de Prueba', 'App en tu móvil y tu PC', 'Simulacros nuevos cada mes', 'Soporte por email'], soon: ['Revisión automática de SMS'], featured: true },
-  { name: 'Familia', price: '12 €', note: 'al mes · o 120 € al año', feats: ['Todo lo de Personal', 'Hasta 5 personas', 'Ideal para proteger a tus padres'], soon: ['Aviso al familiar si alguien cae en una estafa'], featured: false },
+  { name: 'Particular', price: '7 €', note: 'al mes · 1 persona', feats: ['Detector automático en Android', 'Detector en la web para cualquier móvil o PC', 'Simulacros para practicar'], soon: [] as string[], featured: false },
+  { name: 'Comercio', price: '29 €', note: 'al mes · hasta 5 móviles', feats: ['Todo lo de Particular', 'Estafas a negocios: IBAN, facturas, falso jefe', 'Simulacro mensual para tu equipo', 'Soporte por email en 24 h'], soon: ['Panel del responsable con las alertas del equipo'], featured: true },
+  { name: 'Clínica', price: '59 €', note: 'al mes · hasta 15 móviles', feats: ['Todo lo de Comercio', 'Alertas de falsas inspecciones y RGPD', 'Formación online para el personal', 'Soporte prioritario'], soon: ['Informe mensual para tu responsable de protección de datos'], featured: false },
 ];
 
 const principles: [ReactNode, string, string][] = [
@@ -58,14 +57,14 @@ export default function Page() {
           <div>
             <p className="m-label m-in" style={{ animationDelay: '0.15s' }}>
               <span className="mr-3 inline-block h-1.5 w-1.5 rounded-full bg-[var(--m-accent)] align-middle" />
-              Antiestafas · hecho en España
+              Antiestafas para negocios · hecho en España
             </p>
             <h1 id="hero-title" className="m-display m-in mt-5 text-[clamp(42px,5.4vw,82px)]" style={{ animationDelay: '0.3s' }}>
-              ¿Es una estafa?
-              <span className="m-muted-word block">Pregúntale a Murallo.</span>
+              Que nadie estafe a tu negocio.
+              <span className="m-muted-word block">Ni a tu equipo.</span>
             </h1>
             <p className="m-in mt-7 max-w-[30rem] text-[17px] leading-relaxed text-[var(--m-fg-80)]" style={{ animationDelay: '0.45s' }}>
-              Pega el SMS, el WhatsApp o el email que te huele mal. En segundos sabrás si es un engaño y qué hacer. Tus mensajes no salen de tu móvil.
+              Murallo vigila los mensajes de los móviles de tu tienda o clínica y avisa al momento de facturas falsas, cambios de IBAN o falsos jefes. Pruébalo aquí: pega un mensaje sospechoso.
             </p>
             <div className="m-in mt-7 flex flex-wrap items-center gap-3" style={{ animationDelay: '0.6s' }}>
               <Cta href="/escudo/app">Probar 15 días gratis</Cta>
@@ -84,9 +83,9 @@ export default function Page() {
       {/* LAS ESTAFAS DE AQUÍ */}
       <section id="estafas" className="mx-auto max-w-6xl scroll-mt-28 px-6 py-24 md:px-8 md:py-32">
         <Reveal>
-          <p className="m-label">Las de siempre</p>
+          <p className="m-label">Lo que llega cada semana</p>
           <h2 className="m-display mt-4 max-w-3xl text-[clamp(36px,5.5vw,72px)]">
-            Las estafas que llegan a España. <span className="m-muted-word">Murallo las reconoce.</span>
+            Las estafas que llegan a los negocios. <span className="m-muted-word">Murallo las reconoce.</span>
           </h2>
         </Reveal>
         <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -131,14 +130,14 @@ export default function Page() {
         <Reveal>
           <p className="m-label">Cómo funciona</p>
           <h2 className="m-display mt-4 max-w-3xl text-[clamp(36px,5.5vw,72px)]">
-            Tres segundos. <span className="m-muted-word">Ningún dato fuera.</span>
+            Automático. <span className="m-muted-word">Y ningún dato fuera.</span>
           </h2>
         </Reveal>
         <ol className="mt-16 border-t border-[var(--m-line)]">
           {[
-            ['01', 'Pega o comparte', 'Copia el mensaje sospechoso y pégalo en Murallo. Sirve para SMS, WhatsApp, email o lo que te digan por teléfono.'],
-            ['02', 'Murallo lo analiza en tu móvil', 'Busca las trampas típicas: prisa, enlaces que imitan a tu banco, pagos raros o familiares con «número nuevo». Nada sale de tu dispositivo.'],
-            ['03', 'Te dice qué hacer', 'Un veredicto claro y los pasos a seguir: no pulses, bloquea, llama a tu banco o al 017 de INCIBE si necesitas ayuda.'],
+            ['01', 'Instala Murallo en los móviles del equipo', 'Cada persona acepta y activa el vigilante en su Android. En dos minutos está funcionando.'],
+            ['02', 'Vigila solo, en cada móvil', 'Revisa los avisos de SMS, WhatsApp y correo y busca las trampas típicas: prisa, IBAN nuevos, enlaces que imitan a tu banco. Nada sale del móvil: la app no tiene internet.'],
+            ['03', 'Avisa antes de que alguien pague', 'Si algo huele a estafa, salta un aviso con qué hacer: no pagar, llamar al proveedor de siempre o al 017 de INCIBE.'],
           ].map(([n, t, d], i) => (
             <Reveal as="li" key={n} delay={i * 100} className="grid gap-4 border-b border-[var(--m-line)] py-9 md:grid-cols-[120px_1fr_1.2fr] md:items-baseline md:gap-10">
               <span className="m-label !text-[var(--m-accent)]">{n}</span>
@@ -154,9 +153,9 @@ export default function Page() {
         <Reveal>
           <p className="m-label">Planes</p>
           <h2 className="m-display mt-4 text-[clamp(36px,5.5vw,72px)]">
-            Menos que un café a la semana. <span className="m-muted-word">Más tranquilo todo el mes.</span>
+            Menos que una sola transferencia perdida. <span className="m-muted-word">Mucho menos.</span>
           </h2>
-          <p className="mt-5 text-[16px] text-[var(--m-fg-60)]">Paga al año y te regalamos 2 meses.</p>
+          <p className="mt-5 text-[16px] text-[var(--m-fg-60)]">15 días gratis sin tarjeta. Paga al año y te regalamos 2 meses. ¿Más de 15 móviles? <a className="underline" href="mailto:3dviewportstudio@gmail.com">Escríbenos</a>.</p>
         </Reveal>
         <div className="mt-14 grid gap-4 md:grid-cols-3">
           {plans.map((p, i) => (
@@ -164,7 +163,7 @@ export default function Page() {
               <article className={`m-glass flex h-full flex-col rounded-[28px] p-7 ${p.featured ? 'shadow-[0_0_0_1px_rgb(138_240_200/0.4)]' : ''}`}>
                 <div className="flex items-center justify-between">
                   <h3 className="text-[18px] font-medium">{p.name}</h3>
-                  {p.featured && <span className="m-label rounded-full bg-[var(--m-accent)] px-3 py-1 !text-[10px] !text-black">Recomendado</span>}
+                  {p.featured && <span className="m-label rounded-full bg-[var(--m-accent)] px-3 py-1 !text-[10px] !text-black">Para tiendas</span>}
                 </div>
                 <p className="mt-8 text-[56px] font-light leading-none tracking-[-0.04em]">{p.price}</p>
                 <p className="mt-2 text-[13px] text-[var(--m-fg-60)]">{p.note}</p>
@@ -203,17 +202,15 @@ export default function Page() {
               <div>
                 <p className="flex items-center gap-2 text-[16px] font-medium">
                   <IconPhone />
-                  <IconWindows /> Android y Windows
+                  Android · avisa solo
                 </p>
-                <div className="mt-4">
-                  <InstallButton />
-                </div>
+                <p className="mt-4 text-[14px] leading-relaxed text-[var(--m-fg-60)]">La app vigila los mensajes y avisa sola. Pídenos el enlace de instalación para tu equipo mientras llega a Google Play.</p>
               </div>
               <div>
                 <p className="flex items-center gap-2 text-[16px] font-medium">
-                  <IconApple /> iPhone
+                  <IconApple /><IconWindows /> iPhone y PC
                 </p>
-                <p className="mt-4 text-[14px] leading-relaxed text-[var(--m-fg-60)]">Abre la app en Safari, pulsa Compartir y elige «Añadir a pantalla de inicio».</p>
+                <p className="mt-4 text-[14px] leading-relaxed text-[var(--m-fg-60)]">Usa el detector web: pega el mensaje y te dice si es estafa. En iPhone, Apple no permite vigilar mensajes de forma automática.</p>
               </div>
               <div>
                 <p className="flex items-center gap-2 text-[16px] font-medium">
@@ -233,10 +230,10 @@ export default function Page() {
             <Reveal>
               <p className="m-label">Quiénes somos</p>
               <h2 id="qs-title" className="m-display mt-4 text-[clamp(36px,5vw,64px)]">
-                Para que nadie <span className="m-muted-word">engañe a los tuyos.</span>
+                Para que ningún mensaje <span className="m-muted-word">le cueste dinero a tu negocio.</span>
               </h2>
               <p className="mt-6 text-[16px] leading-relaxed text-[var(--m-fg-80)]">
-                Murallo nace de algo que nos ha pasado a casi todos: un mensaje de «tu hijo» con número nuevo, un SMS de un paquete que no esperabas. Detrás hay personas mayores que pierden sus ahorros y gente joven que también pica.
+                Murallo nace de ver cómo pequeños negocios pierden dinero por un solo mensaje: un proveedor que «cambia de banco», un falso jefe con prisa, una factura que no era suya. Las grandes empresas tienen departamentos de seguridad; una tienda o una clínica, no.
               </p>
               <p className="mt-4 text-[16px] leading-relaxed text-[var(--m-fg-80)]">
                 Es un proyecto independiente creado en España por Lucas Expósito. Sin anuncios, sin vender datos y sin revisar nada sin tu permiso.

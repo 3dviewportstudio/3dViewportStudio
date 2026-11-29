@@ -47,11 +47,11 @@ function runChecks(): Check[] {
 
 const plans = [
   { id: 'trial', name: 'Prueba', price: 'Gratis', note: `${TRIAL_DAYS} días`, feats: ['Detector de estafas ilimitado', 'Simulacro para practicar', 'Sin tarjeta'] },
-  { id: 'basic', name: 'Personal', price: '7 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Simulacros nuevos cada mes', 'Soporte por email', 'Revisión automática de SMS (próximamente)'] },
-  { id: 'pro', name: 'Familia', price: '12 €', note: 'por mes', feats: ['Todo lo de Personal', 'Hasta 5 personas', 'Aviso al familiar si alguien cae en una estafa (próximamente)'] },
+  { id: 'basic', name: 'Particular', price: '7 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Detector automático en Android', 'Simulacros para practicar'] },
+  { id: 'pro', name: 'Comercio', price: '29 €', note: 'por mes', feats: ['Hasta 5 móviles', 'Estafas a negocios: IBAN, facturas, falso jefe', 'Simulacro mensual para tu equipo', 'Panel del responsable (próximamente)'] },
 ] as const;
 
-const shown = (p: (typeof plans)[number], yearly: boolean) => (p.id === 'basic' && yearly ? '70 €' : p.id === 'pro' && yearly ? '120 €' : p.price);
+const shown = (p: (typeof plans)[number], yearly: boolean) => (p.id === 'basic' && yearly ? '70 €' : p.id === 'pro' && yearly ? '290 €' : p.price);
 
 const card = 'm-glass rounded-[28px] p-6 md:p-8';
 
@@ -216,7 +216,7 @@ export function EscudoApp() {
           {me.user.email && <p className="text-sm text-[var(--m-fg-60)]">{me.user.email}</p>}
         </div>
         <span className="rounded-full border border-[var(--m-line)] px-4 py-1 text-sm">
-          {me.local ? 'Versión abierta · gratis' : plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${plan === 'basic' ? 'Personal' : 'Familia'}${me.status === 'past_due' ? ' · pago pendiente' : ''}`}
+          {me.local ? 'Versión abierta · gratis' : plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${plan === 'basic' ? 'Particular' : 'Comercio'}${me.status === 'past_due' ? ' · pago pendiente' : ''}`}
         </span>
       </header>
 

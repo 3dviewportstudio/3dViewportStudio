@@ -54,6 +54,12 @@ const RULES: Rule[] = [
   { id: 'cuenta', re: /\b(verifica|verifique|verificar|confirma|confirme|confirmar|actualiza|actualice|actualizar|reactiva|reactive|desbloquea|desbloquee|desbloquear|accede|acceda|inicia sesion|haz clic|pulsa aqui|pulse aqui|pincha|pinche|acceso no autorizado|actividad sospechosa)\b/, label: 'Te pide pulsar o «verificar» tu cuenta', weight: 14, tip: 'No pulses. Entra tú directamente en la app oficial para comprobarlo.' },
   { id: 'amenaza', re: /\b(multa|sancion|denuncia|embargo|deuda|policia|juzgado|orden judicial|deteni)\w*/, label: 'Te amenaza con una multa o problema legal', weight: 18, tip: 'Las multas y avisos oficiales llegan por cauces oficiales (carpeta ciudadana, DEH), no por SMS con enlaces.' },
   { id: 'llame', re: /\b(llame|llama|contacte|contacta) (al|a este|a nuestro)\b|\b(900|901|902|80\d)\s?\d{3}/, label: 'Te pide llamar a un número', weight: 10, tip: 'Si te preocupa, llama tú al número que aparece en la web oficial o en tu tarjeta, no al del mensaje.' },
+  // Estafas a negocios (tiendas, clínicas, oficinas)
+  { id: 'iban', re: /\b(nuevo (iban|numero de cuenta|cuenta bancaria)|(cambiado|cambio|actualizado) (de |el |nuestro |nuestra )?(iban|numero de cuenta|cuenta bancaria|datos bancarios)|a partir de ahora (ingrese|transfiera|pague))/, label: 'Pide pagar a una cuenta bancaria nueva', weight: 50, tip: 'Antes de cambiar el IBAN de un proveedor, llámale al número de siempre. Es el fraude más caro para empresas.' },
+  { id: 'factura', re: /\b(factura (pendiente|impagada|vencida|adjunta)|pago pendiente de (la|su) factura|abone la factura|recibo devuelto)\b/, label: 'Factura pendiente que no reconoces', weight: 18, tip: 'Comprueba la factura en tu contabilidad o con el proveedor por el canal de siempre.' },
+  { id: 'jefe', re: /\b(estoy en una reunion|no puedo hablar ahora|necesito que hagas una transferencia|operacion confidencial|no se lo digas a nadie|compra(me)? (unas )?tarjetas regalo|tarjetas (de )?regalo)\b/, label: 'Se hace pasar por el jefe con prisa y secreto', weight: 36, tip: 'Es el «fraude del CEO». Confirma siempre en persona o por teléfono antes de pagar nada.' },
+  { id: 'inspeccion', re: /\b(inspeccion|inspector|proteccion de datos|aepd|rgpd|lopd|sancion por (no )?cumplir|adecuacion (a la )?(lopd|rgpd))\b/, label: 'Falsa inspección o multa de protección de datos', weight: 16, tip: 'La AEPD no avisa por SMS ni cobra por teléfono. Desconfía de quien te «adapta» a la ley con prisa.' },
+  { id: 'tpv', re: /\b(tpv|datafono|terminal de pago|actualizacion del terminal)\b/, label: 'Habla de tu datáfono o TPV', weight: 12, tip: 'Tu banco no manda técnicos sin cita. Llama al número que aparece en el propio datáfono.' },
   { id: 'whatsapp', re: /\b(escribeme (por|al) whatsapp|agrega(me)? (a|en) whatsapp|habla(me)? por telegram)\b/, label: 'Quiere sacarte a otro chat', weight: 10, tip: 'Mover la conversación a otra app es típico para evitar filtros.' },
 ];
 
@@ -108,7 +114,11 @@ export function analyze(full: string): Verdict {
   if (has('datos') && /no lo (compartas|facilites|des)|nunca te (lo )?pediremos/.test(text)) bonus -= 30;
   const score = Math.max(0, Math.min(100, Math.round(raw + bonus)));
 
-  const kind = score < 22 ? null : has('familiar')
+  const kind = score < 22 ? null : has('iban')
+    ? 'Fraude del cambio de cuenta bancaria'
+    : has('jefe')
+      ? 'Fraude del CEO (falso jefe)'
+      : has('familiar')
     ? 'Estafa del «hijo en apuros»'
     : has('paquete') && (has('pago') || links.length)
       ? 'Falso aviso de paquete'
@@ -152,8 +162,9 @@ export function analyze(full: string): Verdict {
 
 /** Ejemplos reales de estafas habituales en España (texto inventado con el patrón típico). */
 export const EXAMPLES = [
+  { label: 'Cambio de IBAN', text: 'Buenos días, les informamos de que hemos cambiado de cuenta bancaria. A partir de ahora ingrese las facturas en ES12 3456 7890 1234 5678 9012. Saludos, Distribuciones García' },
+  { label: 'Falso jefe', text: 'Soy Marta (gerencia). Estoy en una reunión y no puedo hablar ahora. Necesito que hagas una transferencia urgente de 4.800 € a un proveedor. Operación confidencial.' },
   { label: 'SMS de «Correos»', text: 'Correos: Su paquete esta retenido por falta de pago de 1,79€ en tasas de aduana. Pague hoy mismo: https://correos-envio-es.top/pago' },
-  { label: '«Hola mamá»', text: 'Hola mama, este es mi nuevo numero, se me ha roto el movil. ¿Me puedes hacer un bizum urgente? Te lo devuelvo mañana' },
   { label: 'Aviso del banco', text: 'BBVA: Hemos detectado un acceso no autorizado. Su cuenta sera bloqueada en 24h. Verifique su identidad aqui: bit.ly/bbva-seguridad' },
-  { label: 'Mensaje normal', text: 'Hola! Mañana a las 18:00 en la puerta del cole para recoger a los niños, ¿vale?' },
+  { label: 'Mensaje normal', text: 'Hola, le adjunto la factura de noviembre como siempre. Cualquier duda me dice. Un saludo' },
 ];

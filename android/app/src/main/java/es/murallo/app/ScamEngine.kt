@@ -53,6 +53,12 @@ object ScamEngine {
         Rule("cuenta", Regex("""\b(verifica|verifique|verificar|confirma|confirme|confirmar|actualiza|actualice|actualizar|reactiva|reactive|desbloquea|desbloquee|desbloquear|accede|acceda|inicia sesion|haz clic|pulsa aqui|pulse aqui|pincha|pinche|acceso no autorizado|actividad sospechosa)\b"""), "Te pide pulsar o «verificar» tu cuenta", 14, "No pulses. Entra tú en la app oficial."),
         Rule("amenaza", Regex("""\b(multa|sancion|denuncia|embargo|deuda|policia|juzgado|orden judicial|deteni)\w*"""), "Te amenaza con una multa o problema legal", 18, "Los avisos oficiales llegan por cauces oficiales."),
         Rule("llame", Regex("""\b(llame|llama|contacte|contacta) (al|a este|a nuestro)\b|\b(900|901|902|80\d)\s?\d{3}"""), "Te pide llamar a un número", 10, "Llama tú al número de la web oficial."),
+        // Estafas a negocios (tiendas, clínicas, oficinas)
+        Rule("iban", Regex("""\b(nuevo (iban|numero de cuenta|cuenta bancaria)|(cambiado|cambio|actualizado) (de |el |nuestro |nuestra )?(iban|numero de cuenta|cuenta bancaria|datos bancarios)|a partir de ahora (ingrese|transfiera|pague))"""), "Pide pagar a una cuenta bancaria nueva", 50, "Antes de cambiar el IBAN de un proveedor, llámale al número de siempre."),
+        Rule("factura", Regex("""\b(factura (pendiente|impagada|vencida|adjunta)|pago pendiente de (la|su) factura|abone la factura|recibo devuelto)\b"""), "Factura pendiente que no reconoces", 18, "Comprueba la factura con el proveedor por el canal de siempre."),
+        Rule("jefe", Regex("""\b(estoy en una reunion|no puedo hablar ahora|necesito que hagas una transferencia|operacion confidencial|no se lo digas a nadie|compra(me)? (unas )?tarjetas regalo|tarjetas (de )?regalo)\b"""), "Se hace pasar por el jefe con prisa y secreto", 36, "Es el «fraude del CEO». Confirma en persona antes de pagar."),
+        Rule("inspeccion", Regex("""\b(inspeccion|inspector|proteccion de datos|aepd|rgpd|lopd|sancion por (no )?cumplir|adecuacion (a la )?(lopd|rgpd))\b"""), "Falsa inspección o multa de protección de datos", 16, "La AEPD no avisa por SMS ni cobra por teléfono."),
+        Rule("tpv", Regex("""\b(tpv|datafono|terminal de pago|actualizacion del terminal)\b"""), "Habla de tu datáfono o TPV", 12, "Llama al número que aparece en el propio datáfono."),
         Rule("whatsapp", Regex("""\b(escribeme (por|al) whatsapp|agrega(me)? (a|en) whatsapp|habla(me)? por telegram)\b"""), "Quiere sacarte a otro chat", 10, "Mover la conversación a otra app es típico para evitar filtros."),
     )
 
@@ -114,6 +120,8 @@ object ScamEngine {
 
         val kind = when {
             score < 22 -> null
+            has("iban") -> "Fraude del cambio de cuenta bancaria"
+            has("jefe") -> "Fraude del CEO (falso jefe)"
             has("familiar") -> "Estafa del «hijo en apuros»"
             has("paquete") && (has("pago") || links.isNotEmpty()) -> "Falso aviso de paquete"
             has("tecnico") || has("remoto") -> "Falso soporte técnico"

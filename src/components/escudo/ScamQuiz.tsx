@@ -5,11 +5,11 @@ import { useEffect, useRef, useState } from 'react';
 // Simulacro: mensajes inventados con el patrón de estafas y avisos reales habituales en España.
 const CARDS = [
   { from: '+34 6•• ••• 412', text: 'Hola papá, se me ha caído el móvil al váter. Este es mi número nuevo, guárdalo. ¿Puedes hacerme un Bizum de 380 €? Es urgente.', scam: true, why: 'Número desconocido, «móvil nuevo», prisa y dinero: es la estafa del hijo en apuros. Llama a su número de siempre.' },
-  { from: 'Correos', text: 'Tu envío ES2847… se entregará mañana entre 10:00 y 14:00. Consulta el estado en la app de Correos.', scam: false, why: 'No pide pagos ni datos y te manda a la app oficial. Es un aviso normal.' },
+  { from: 'Distribuciones García', text: 'Les informamos de que hemos cambiado de banco. A partir de ahora ingrese las facturas en la cuenta ES91 2100 0418 4502 0005 1332.', scam: true, why: 'Un «nuevo IBAN» por email es el fraude más caro para negocios. Llama al proveedor al número de siempre antes de pagar.' },
   { from: 'BBVA', text: 'Se ha bloqueado su tarjeta por seguridad. Reactívela antes de 2 h en bbva-clientes-verificacion.com', scam: true, why: 'Prisa + una web que imita al banco. Tu banco nunca te pide reactivar nada desde un enlace.' },
   { from: 'Hacienda', text: 'Le corresponde una devolución de 312,40 €. Para recibirla, facilite su número de tarjeta y CVV aquí.', scam: true, why: 'Hacienda devuelve por transferencia a tu cuenta, nunca pide la tarjeta ni el CVV.' },
-  { from: 'Tu médico', text: 'Recordatorio: cita el jueves 4 a las 9:30 en el centro de salud. Si no puede acudir, llame al centro.', scam: false, why: 'Sin enlaces, sin pagos, y te pide llamar al centro. Es legítimo.' },
-  { from: 'Desconocido', text: 'Gané 4.000 € en un mes con este método de inversión en cripto. Plazas limitadas, escríbeme por Telegram.', scam: true, why: 'Ganancias fáciles, prisa («plazas limitadas») y te saca a otra app: falsa inversión.' },
+  { from: 'Proveedor de siempre', text: 'Hola, te adjunto la factura de noviembre como cada mes. Cualquier duda, me llamas. Un saludo.', scam: false, why: 'Sin prisa, sin cambios de cuenta y te invita a llamar. Es un mensaje normal.' },
+  { from: 'Marta (gerencia)', text: 'Estoy en una reunión y no puedo hablar. Necesito que hagas una transferencia urgente de 4.800 €. Es confidencial, no lo comentes.', scam: true, why: 'Prisa, secreto y dinero: es el «fraude del CEO». Confírmalo siempre en persona o llamando.' },
 ];
 
 export function ScamQuiz() {
