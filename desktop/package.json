@@ -14,6 +14,6 @@
   "scripts": {
     "motor": "node build-motor.js",
     "start": "electron .",
-    "package": "node build-motor.js && electron-packager . Murallo --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.png --ignore=^/dist --ignore=build-motor.js"
+    "package": "node build-motor.js && electron-packager . Murallo --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.ico --ignore=^/dist --ignore=build-motor.js"
   }
 }
