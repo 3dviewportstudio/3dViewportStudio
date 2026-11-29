@@ -2,6 +2,7 @@ package es.murallo.app
 
 import android.Manifest
 import android.app.Activity
+import android.content.ClipboardManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -51,6 +52,19 @@ class MainActivity : Activity() {
     override fun onResume() {
         super.onResume()
         render()
+    }
+
+    // Al volver a Murallo, si has copiado un mensaje nuevo, se analiza solo (Android solo deja leerlo con la app delante).
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (!hasFocus || !Store.consented(this) || shared != null) return
+        val clip = getSystemService(ClipboardManager::class.java)
+        if (clip?.primaryClipDescription?.hasMimeType("text/*") != true) return
+        val t = clip.primaryClip?.getItemAt(0)?.coerceToText(this)?.toString()?.trim() ?: return
+        if (t.length < 12 || !Store.markSeen(this, "clip:${t.hashCode()}")) return
+        shared = t
+        render()
+        shared = null
     }
 
     private fun sharedText(i: Intent?): String? =
@@ -116,6 +130,7 @@ class MainActivity : Activity() {
         }
         val go = button("Aceptar y empezar") {
             Store.setConsent(this)
+            ReminderJob.schedule(this)
             askNotificationPermission()
             render()
         }.apply { isEnabled = false; alpha = 0.4f }
@@ -207,6 +222,7 @@ class MainActivity : Activity() {
         root.addView(
             button("Retirar consentimiento y borrar mis datos", primary = false) {
                 Store.wipe(this)
+                ReminderJob.cancel(this)
                 startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
                 render()
             },

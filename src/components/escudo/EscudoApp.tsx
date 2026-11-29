@@ -47,7 +47,7 @@ function runChecks(): Check[] {
 
 const plans = [
   { id: 'trial', name: 'Prueba', price: 'Gratis', note: `${TRIAL_DAYS} días`, feats: ['Detector de estafas ilimitado', 'Simulacro para practicar', 'Sin tarjeta'] },
-  { id: 'basic', name: 'Particular', price: '7 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Detector automático en Android', 'Simulacros para practicar'] },
+  { id: 'basic', name: 'Particular', price: '7 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Detector automático en Android y PC', 'Simulacros para practicar'] },
   { id: 'pro', name: 'Comercio', price: '29 €', note: 'por mes', feats: ['Hasta 5 móviles', 'Estafas a negocios: IBAN, facturas, falso jefe', 'Simulacro mensual para tu equipo', 'Panel del responsable (próximamente)'] },
 ] as const;
 

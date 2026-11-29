@@ -4,6 +4,7 @@ import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.service.notification.NotificationListenerService
@@ -16,6 +17,15 @@ import android.service.notification.StatusBarNotification
  * la app ni siquiera tiene permiso de internet.
  */
 class GuardService : NotificationListenerService() {
+
+    // Si Android desconecta al vigilante (falta de memoria, actualización), pide volver a conectarlo solo.
+    override fun onListenerDisconnected() {
+        requestRebind(ComponentName(this, GuardService::class.java))
+    }
+
+    override fun onListenerConnected() {
+        if (Store.consented(this)) ReminderJob.schedule(this)
+    }
 
     override fun onNotificationPosted(sbn: StatusBarNotification) {
         if (!Store.consented(this) || !Store.guardOn(this)) return

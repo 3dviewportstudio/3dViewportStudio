@@ -45,7 +45,8 @@ const RULES: Rule[] = [
   { id: 'datos', re: /\b(envi[ae]\w*|enviar|facilit\w*|indiqu\w*|indica\w*|dinos|digame|comparte|comparta|compartir|responde|responda|introduc\w*|confirm\w*|necesitamos|pide|pedir|dame|dime|verifique|verifica)\b[^.!?\n]{0,60}\b(pin|clave|contrasena|codigo|cvv|tarjeta|datos bancarios|credenciales|firma electronica)\b/, label: 'Pide claves o datos de tu tarjeta', weight: 50, tip: 'Nadie legítimo te pide claves, PIN o códigos por mensaje. Nunca.' },
   { id: 'pago', re: /\b(pague|pagar|abone|abona|abonar|tasa|aduana|gastos de envio|1[,.]\d\d ?€|\d+[,.]\d\d ?(eur|€)|transferencia|ingreso|bizum)\b/, label: 'Pide un pago o un Bizum', weight: 16, tip: 'Comprueba siempre el cobro desde la web o la app oficial, nunca desde el enlace del mensaje.' },
   { id: 'paquete', re: /\b(paquete|envio|entrega|pedido|repartidor|direccion incorrecta|no hemos podido entregar|retenido)\b/, label: 'Habla de un paquete que no esperabas', weight: 12, tip: 'Si no esperas nada, ignóralo. Si lo esperas, búscalo con el número de seguimiento en la web oficial.' },
-  { id: 'familiar', re: /\b(hola (mama|papa|abuela|abuelo)|(mama|papa|abuela|abuelo),? soy yo|soy tu (hijo|hija|nieto|nieta)|nuevo numero|numero nuevo|(cambiado|nuevo) (de )?(numero|telefono)|se me ha (roto|caido) el movil|me han robado el movil|movil (roto|nuevo)|este es mi nuevo)\b/, label: 'Se hace pasar por un familiar con número nuevo', weight: 34, tip: 'Llama al número de siempre de tu familiar antes de hacer nada. Es la estafa del «hijo en apuros».' },
+  { id: 'saludo-familiar', re: /\bhola (mama|papa|abuela|abuelo)\b/, label: 'Empieza como un familiar («hola mamá»)', weight: 12, tip: 'Si además te pide dinero o dice tener número nuevo, llama al número de siempre.' },
+  { id: 'familiar', re: /\b((mama|papa|abuela|abuelo),? soy yo|soy tu (hijo|hija|nieto|nieta)|nuevo numero|numero nuevo|(cambiado|nuevo) (de )?(numero|telefono)|se me ha (roto|caido) el movil|me han robado el movil|movil (roto|nuevo)|este es mi nuevo)\b/, label: 'Se hace pasar por un familiar con número nuevo', weight: 34, tip: 'Llama al número de siempre de tu familiar antes de hacer nada. Es la estafa del «hijo en apuros».' },
   { id: 'premio', re: /\b(has ganado|ganador|premio|sorteo|regalo|gratis|cupon|reembolso|devolucion|te corresponde)\b/, label: 'Promete un premio o una devolución', weight: 16, tip: 'Si no has participado en nada, no has ganado nada.' },
   { id: 'inversion', re: /\b(cripto|bitcoin|invierte|inversion|rentabilidad|broker|trading)\b/, label: 'Te ofrece invertir', weight: 18, tip: 'Desconfía de quien te contacta para invertir.' },
   { id: 'garantizado', re: /\b(ganancias garantizadas|rentabilidad garantizada|doblar tu dinero|sin riesgo|dinero facil)\b/, label: 'Promete ganancias garantizadas', weight: 30, tip: 'Las ganancias garantizadas no existen. Desconfía de quien te contacta para invertir.' },
@@ -109,6 +110,7 @@ export function analyze(full: string): Verdict {
   let bonus = 0;
   if (has('paquete') && has('pago')) bonus += 10;
   if (has('familiar') && has('pago')) bonus += 15;
+  if (has('saludo-familiar') && has('pago')) bonus += 10;
   if (has('urgencia') && (has('cuenta') || has('datos'))) bonus += 8;
   if (brand && has('cuenta') && (has('llame') || links.length > 0)) bonus += 14;
   if (has('datos') && /no lo (compartas|facilites|des)|nunca te (lo )?pediremos/.test(text)) bonus -= 30;

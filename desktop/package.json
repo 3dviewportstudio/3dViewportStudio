@@ -1,7 +1,7 @@
 {
   "name": "murallo",
   "productName": "Murallo",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Murallo — tu muralla digital",
   "main": "main.js",
   "author": "Lucas Expósito",
@@ -10,5 +10,10 @@
   "devDependencies": {
     "@electron/packager": "^18.3.6",
     "electron": "^33.4.11"
+  },
+  "scripts": {
+    "motor": "node build-motor.js",
+    "start": "electron .",
+    "package": "node build-motor.js && electron-packager . Murallo --platform=win32 --arch=x64 --out=dist --overwrite --icon=icon.png --ignore=^/dist --ignore=build-motor.js"
   }
 }

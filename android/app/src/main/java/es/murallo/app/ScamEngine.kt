@@ -44,7 +44,8 @@ object ScamEngine {
         Rule("datos", Regex("""\b(envi[ae]\w*|enviar|facilit\w*|indiqu\w*|indica\w*|dinos|digame|comparte|comparta|compartir|responde|responda|introduc\w*|confirm\w*|necesitamos|pide|pedir|dame|dime|verifique|verifica)\b[^.!?\n]{0,60}\b(pin|clave|contrasena|codigo|cvv|tarjeta|datos bancarios|credenciales|firma electronica)\b"""), "Pide claves o datos de tu tarjeta", 50, "Nadie legítimo te pide claves, PIN o códigos por mensaje."),
         Rule("pago", Regex("""\b(pague|pagar|abone|abona|abonar|tasa|aduana|gastos de envio|\d+[,.]\d\d ?(eur|€)|transferencia|ingreso|bizum)"""), "Pide un pago o un Bizum", 16, "Comprueba el cobro desde la app oficial, nunca desde el enlace."),
         Rule("paquete", Regex("""\b(paquete|envio|entrega|pedido|repartidor|direccion incorrecta|no hemos podido entregar|retenido)\b"""), "Habla de un paquete que no esperabas", 12, "Búscalo con el número de seguimiento en la web oficial."),
-        Rule("familiar", Regex("""\b(hola (mama|papa|abuela|abuelo)|(mama|papa|abuela|abuelo),? soy yo|soy tu (hijo|hija|nieto|nieta)|nuevo numero|numero nuevo|(cambiado|nuevo) (de )?(numero|telefono)|se me ha (roto|caido) el movil|me han robado el movil|movil (roto|nuevo)|este es mi nuevo)\b"""), "Se hace pasar por un familiar con número nuevo", 34, "Llama al número de siempre de tu familiar antes de hacer nada."),
+        Rule("saludo-familiar", Regex("""\bhola (mama|papa|abuela|abuelo)\b"""), "Empieza como un familiar («hola mamá»)", 12, "Si además te pide dinero o dice tener número nuevo, llama al número de siempre."),
+        Rule("familiar", Regex("""\b((mama|papa|abuela|abuelo),? soy yo|soy tu (hijo|hija|nieto|nieta)|nuevo numero|numero nuevo|(cambiado|nuevo) (de )?(numero|telefono)|se me ha (roto|caido) el movil|me han robado el movil|movil (roto|nuevo)|este es mi nuevo)\b"""), "Se hace pasar por un familiar con número nuevo", 34, "Llama al número de siempre de tu familiar antes de hacer nada."),
         Rule("premio", Regex("""\b(has ganado|ganador|premio|sorteo|regalo|gratis|cupon|reembolso|devolucion|te corresponde)\b"""), "Promete un premio o una devolución", 16, "Si no has participado en nada, no has ganado nada."),
         Rule("inversion", Regex("""\b(cripto|bitcoin|invierte|inversion|rentabilidad|broker|trading)\b"""), "Te ofrece invertir", 18, "Desconfía de quien te contacta para invertir."),
         Rule("garantizado", Regex("""\b(ganancias garantizadas|rentabilidad garantizada|doblar tu dinero|sin riesgo|dinero facil)\b"""), "Promete ganancias garantizadas", 30, "Las ganancias garantizadas no existen."),
@@ -113,6 +114,7 @@ object ScamEngine {
         var bonus = 0
         if (has("paquete") && has("pago")) bonus += 10
         if (has("familiar") && has("pago")) bonus += 15
+        if (has("saludo-familiar") && has("pago")) bonus += 10
         if (has("urgencia") && (has("cuenta") || has("datos"))) bonus += 8
         if (brand != null && has("cuenta") && (has("llame") || links.isNotEmpty())) bonus += 14
         if (has("datos") && Regex("""no lo (compartas|facilites|des)|nunca te (lo )?pediremos""").containsMatchIn(text)) bonus -= 30
