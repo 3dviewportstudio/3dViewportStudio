@@ -1,0 +1,38 @@
+name: Murallo Android
+
+on:
+  push:
+    paths: ['android/**', '.github/workflows/murallo-android.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Tests del motor de estafas
+        run: ./gradlew --no-daemon testDebugUnitTest
+      - name: Compilar APK
+        run: ./gradlew --no-daemon assembleDebug lintDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: murallo-debug-apk
+          path: android/app/build/outputs/apk/debug/*.apk
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informes
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/
