@@ -2,7 +2,9 @@
 
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { PasswordCheck, StatusDot } from './PasswordCheck';
+import { ScamChecker } from './ScamChecker';
+import { ScamQuiz } from './ScamQuiz';
+import { StatusDot } from './StatusDot';
 
 type Me = {
   user: { email: string | null } | null;
@@ -44,12 +46,12 @@ function runChecks(): Check[] {
 }
 
 const plans = [
-  { id: 'trial', name: 'Prueba', price: 'Gratis', note: `${TRIAL_DAYS} días`, feats: ['Chequeo rápido del navegador', 'Comprobador de filtraciones', 'Sin tarjeta'] },
-  { id: 'basic', name: 'Esencial', price: '20 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Soporte por email', 'Revisiones programadas (próximamente)', 'Alertas de brechas (próximamente)'] },
-  { id: 'pro', name: 'Pro', price: '100 €', note: 'por mes', feats: ['Todo lo de Esencial', 'Soporte prioritario', 'Hasta 10 dispositivos (próximamente)', 'Informes para equipos (próximamente)'] },
+  { id: 'trial', name: 'Prueba', price: 'Gratis', note: `${TRIAL_DAYS} días`, feats: ['Detector de estafas ilimitado', 'Simulacro para practicar', 'Sin tarjeta'] },
+  { id: 'basic', name: 'Personal', price: '7 €', note: 'por mes', feats: ['Todo lo de Prueba', 'Simulacros nuevos cada mes', 'Soporte por email', 'Revisión automática de SMS (próximamente)'] },
+  { id: 'pro', name: 'Familia', price: '12 €', note: 'por mes', feats: ['Todo lo de Personal', 'Hasta 5 personas', 'Aviso al familiar si alguien cae en una estafa (próximamente)'] },
 ] as const;
 
-const shown = (p: (typeof plans)[number], yearly: boolean) => (p.id === 'basic' && yearly ? '200 €' : p.id === 'pro' && yearly ? '1.000 €' : p.price);
+const shown = (p: (typeof plans)[number], yearly: boolean) => (p.id === 'basic' && yearly ? '70 €' : p.id === 'pro' && yearly ? '120 €' : p.price);
 
 const card = 'm-glass rounded-[28px] p-6 md:p-8';
 
@@ -116,15 +118,15 @@ export function EscudoApp() {
         {banner}
         <div className={card}>
           <h1 className="m-display text-[clamp(30px,4vw,44px)]">Antes de empezar</h1>
-          <p className="mt-3 text-[var(--m-fg-60)]">Murallo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
+          <p className="mt-3 text-[var(--m-fg-60)]">Murallo solo actúa si tú lo permites. Esto es lo que haremos:</p>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--m-fg-60)]">
-            <li>Un chequeo básico de seguridad que se hace en tu propio dispositivo.</li>
-            <li>No enviamos tus archivos, contraseñas ni historial a ningún servidor, y en esta versión no guardamos ningún dato tuyo.</li>
-            <li>Al comprobar una contraseña, solo se envía un trocito cifrado de ella a Have I Been Pwned (que verá tu IP).</li>
+            <li>Analizar los mensajes que tú pegues para detectar estafas. El análisis se hace en tu dispositivo: el mensaje no se envía a ningún sitio.</li>
+            <li>Un chequeo básico de los ajustes de tu navegador.</li>
+            <li>En esta versión no guardamos ningún dato tuyo.</li>
           </ul>
           <label className="mt-6 flex items-start gap-3">
             <input type="checkbox" className="mt-1 size-5" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-            <span>He leído la <Link className="underline" href="/escudo/privacidad">política de privacidad</Link> y acepto estas revisiones.</span>
+            <span>He leído la <Link className="underline" href="/escudo/privacidad">política de privacidad</Link> y acepto estas condiciones.</span>
           </label>
           <button
             disabled={!agree}
@@ -158,12 +160,11 @@ export function EscudoApp() {
         {banner}
         <div className={card}>
           <h1 className="m-display text-[clamp(30px,4vw,44px)]">Antes de empezar</h1>
-          <p className="mt-3 text-[var(--m-fg-60)]">Murallo solo revisa tu dispositivo si tú lo permites. Esto es lo que haremos:</p>
+          <p className="mt-3 text-[var(--m-fg-60)]">Murallo solo actúa si tú lo permites. Esto es lo que haremos:</p>
           <ul className="mt-4 list-disc space-y-1 pl-5 text-[var(--m-fg-60)]">
-            <li>Un chequeo básico de seguridad que se hace en tu propio dispositivo.</li>
-            <li>No enviamos tus archivos, contraseñas ni historial a ningún servidor.</li>
-            <li>Guardamos tu email, la fecha de este consentimiento y tu plan para gestionar la prueba y el pago.</li>
-            <li>Al comprobar una contraseña, solo se envía un trocito cifrado de ella a Have I Been Pwned (que verá tu IP).</li>
+            <li>Analizar los mensajes que tú pegues para detectar estafas. El análisis se hace en tu dispositivo: el mensaje no se envía a ningún sitio.</li>
+            <li>Un chequeo básico de los ajustes de tu navegador.</li>
+                        <li>Guardamos tu email, la fecha de este consentimiento y tu plan para gestionar la prueba y el pago.</li>
             <li>Puedes retirar el consentimiento y borrar tus datos cuando quieras.</li>
           </ul>
           {sent ? (
@@ -178,7 +179,7 @@ export function EscudoApp() {
             >
               <label className="flex items-start gap-3">
                 <input type="checkbox" className="mt-1 size-5" checked={agree} onChange={(e) => setAgree(e.target.checked)} />
-                <span>He leído la <Link className="underline" href="/escudo/privacidad">política de privacidad</Link> y acepto estas revisiones.</span>
+                <span>He leído la <Link className="underline" href="/escudo/privacidad">política de privacidad</Link> y acepto estas condiciones.</span>
               </label>
               <input
                 type="email"
@@ -215,15 +216,27 @@ export function EscudoApp() {
           {me.user.email && <p className="text-sm text-[var(--m-fg-60)]">{me.user.email}</p>}
         </div>
         <span className="rounded-full border border-[var(--m-line)] px-4 py-1 text-sm">
-          {me.local ? 'Versión abierta · gratis' : plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${plan === 'basic' ? 'Esencial' : 'Pro'}${me.status === 'past_due' ? ' · pago pendiente' : ''}`}
+          {me.local ? 'Versión abierta · gratis' : plan === 'trial' ? (expired ? 'Prueba terminada' : `Prueba: ${left} días`) : `Plan ${plan === 'basic' ? 'Personal' : 'Familia'}${me.status === 'past_due' ? ' · pago pendiente' : ''}`}
         </span>
       </header>
+
+      <section className={card}>
+        <h2 className="text-xl font-semibold">¿Es una estafa?</h2>
+        <p className="mt-2 text-sm text-[var(--m-fg-60)]">Pega un SMS, WhatsApp o email sospechoso. Se analiza en tu dispositivo.</p>
+        {expired ? <p className="mt-3 text-[var(--m-warn)]">{plan === 'trial' ? 'Tu prueba terminó. Elige un plan para seguir.' : 'Tu suscripción no está activa. Revisa el pago para seguir.'}</p> : <div className="mt-5"><ScamChecker /></div>}
+      </section>
+
+      <section className={card}>
+        <h2 className="text-xl font-semibold">Simulacro</h2>
+        <p className="mt-2 mb-6 text-sm text-[var(--m-fg-60)]">Practica a distinguir estafas de mensajes reales.</p>
+        <ScamQuiz />
+      </section>
 
       <section className={card}>
         <h2 className="text-xl font-semibold">Chequeo rápido</h2>
         <p className="mt-2 text-sm text-[var(--m-fg-60)]">Mira ajustes básicos de tu navegador. Es una ayuda, no sustituye a un antivirus.</p>
         {expired ? (
-          <p className="mt-3 text-[var(--m-ember)]">{plan === 'trial' ? 'Tu prueba terminó. Elige un plan para seguir.' : 'Tu suscripción no está activa. Revisa el pago para seguir.'}</p>
+          <p className="mt-3 text-[var(--m-warn)]">{plan === 'trial' ? 'Tu prueba terminó. Elige un plan para seguir.' : 'Tu suscripción no está activa. Revisa el pago para seguir.'}</p>
         ) : (
           <>
             <button onClick={() => setChecks(runChecks())} className="mt-4 rounded-full bg-[var(--m-fg)] px-6 py-3 font-medium text-black transition-colors hover:bg-white">
@@ -242,11 +255,6 @@ export function EscudoApp() {
         )}
       </section>
 
-      <section className={card}>
-        <h2 className="text-xl font-semibold">¿Te han robado la contraseña?</h2>
-        {expired ? <p className="mt-3 text-[var(--m-ember)]">Disponible con un plan activo.</p> : <div className="mt-3"><PasswordCheck /></div>}
-      </section>
-
       <div className="flex items-center justify-center gap-2">
         {[false, true].map((y) => (
           <button
@@ -262,10 +270,10 @@ export function EscudoApp() {
 
       <section className="grid gap-4 md:grid-cols-3">
         {plans.map((p) => (
-          <div key={p.id} className={`${card} ${plan === p.id ? 'ring-2 ring-[var(--m-ember)]' : ''}`}>
+          <div key={p.id} className={`${card} ${plan === p.id ? 'ring-2 ring-[var(--m-accent)]' : ''}`}>
             <h3 className="text-lg font-semibold">{p.name}</h3>
             <p className="mt-2 text-3xl font-semibold">{shown(p, yearly)} <span className="text-sm font-normal text-[var(--m-fg-60)]">{p.id === 'trial' ? p.note : yearly ? 'al año' : 'por mes'}</span></p>
-            <ul className="mt-4 space-y-1 text-sm text-[var(--m-fg-60)]">{p.feats.map((f) => <li key={f} className="flex gap-3"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--m-ember)]" />{f}</li>)}</ul>
+            <ul className="mt-4 space-y-1 text-sm text-[var(--m-fg-60)]">{p.feats.map((f) => <li key={f} className="flex gap-3"><span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--m-accent)]" />{f}</li>)}</ul>
             {p.id !== 'trial' && plan === 'trial' && (
               <button
                 onClick={async () => {

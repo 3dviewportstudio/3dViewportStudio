@@ -11,14 +11,14 @@ export default function Page() {
       <p className="mt-2 text-sm">Borrador pendiente de revisión legal antes de publicar con usuarios reales.</p>
 
       <h2 className={s}>1. Consentimiento</h2>
-      <p>Murallo no hace ninguna revisión hasta que aceptas de forma expresa. Puedes retirar el consentimiento en cualquier momento con el botón «Retirar consentimiento y borrar mis datos».</p>
+      <p>Murallo no analiza nada hasta que aceptas de forma expresa. Puedes retirar el consentimiento en cualquier momento con el botón «Retirar consentimiento y borrar mis datos».</p>
 
       <h2 className={s}>2. Qué datos tratamos</h2>
       <ul className="list-disc pl-5">
         <li>Tu email (para entrar con un enlace), la fecha de tu consentimiento, el inicio de la prueba y el plan contratado.</li>
         <li>Para que la prueba gratis se use una sola vez, guardamos una huella cifrada e irreversible de tu email (HMAC-SHA-256 con una clave secreta) y la fecha en que empezó tu prueba. Se conserva aunque borres tu cuenta, porque solo sirve para evitar pruebas repetidas (interés legítimo); no permite saber cuál es tu email ni contactarte.</li>
-        <li>Las revisiones del dispositivo se hacen en tu propio navegador y no se envían.</li>
-        <li>Al comprobar una contraseña, se calcula su huella (SHA-1) en tu dispositivo y solo se envían sus 5 primeros caracteres a Have I Been Pwned, que verá tu dirección IP. La contraseña nunca se envía ni se guarda.</li>
+        <li>El chequeo de los ajustes del navegador se hace en tu propio dispositivo y no se envía.</li>
+        <li>Los mensajes que pegas en el detector de estafas se analizan en tu propio dispositivo. No se envían a ningún servidor ni se guardan.</li>
       </ul>
 
       <h2 className={s}>3. Proveedores y cookies</h2>

@@ -1,17 +1,19 @@
 /* Murallo: sistema visual propio (nocturno, sobrio, protector). */
 html,
 body {
-  background: #0a0a0a;
+  background: #05070d;
 }
 
 .m-root {
-  --m-bg: #0a0a0a;
-  --m-fg: #f2efe9;
-  --m-fg-80: rgb(242 239 233 / 0.8);
-  --m-fg-60: rgb(242 239 233 / 0.6);
-  --m-fg-40: rgb(242 239 233 / 0.4);
-  --m-line: rgb(242 239 233 / 0.12);
-  --m-ember: #ff7a45;
+  --m-bg: #05070d;
+  --m-fg: #eef2f7;
+  --m-fg-80: rgb(238 242 247 / 0.8);
+  --m-fg-60: rgb(238 242 247 / 0.62);
+  --m-fg-40: rgb(238 242 247 / 0.42);
+  --m-line: rgb(238 242 247 / 0.12);
+  --m-warn: #ffc857;
+  --m-danger: #ff5c7a;
+  --m-accent: #8af0c8;
   --m-ease: cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--m-bg);
   color: var(--m-fg);
@@ -19,8 +21,8 @@ body {
   overflow-x: clip;
 }
 .m-root ::selection {
-  background: var(--m-ember);
-  color: #0a0a0a;
+  background: var(--m-accent);
+  color: #05070d;
 }
 
 /* Material único: cristal líquido */
@@ -42,6 +44,18 @@ body {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
+}
+
+/* Brillo del cristal que sigue al cursor (lo activa GlassLight) */
+.m-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--m-glow, 0);
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(138 240 200 / 0.12), transparent 60%);
+  transition: opacity 0.3s;
 }
 
 /* Etiquetas técnicas */
@@ -81,7 +95,7 @@ body {
 }
 .m-btn-primary {
   background: var(--m-fg);
-  color: #0a0a0a;
+  color: #05070d;
 }
 .m-btn-primary:hover {
   background: #fff;
@@ -96,8 +110,8 @@ body {
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: var(--m-ember);
-  color: #0a0a0a;
+  background: var(--m-accent);
+  color: #05070d;
   transition: transform 0.25s var(--m-ease);
 }
 .m-btn:hover .m-btn-dot {
@@ -106,13 +120,13 @@ body {
 .m-root a:focus-visible,
 .m-root button:focus-visible,
 .m-root input:focus-visible {
-  outline: 2px solid var(--m-ember);
+  outline: 2px solid var(--m-accent);
   outline-offset: 3px;
 }
 
 /* Vídeo de fondo: aparece suavemente al cargar */
 .m-video {
-  background: #0a0a0a;
+  background: #05070d;
 }
 
 /* Grano para unificar vídeo e interfaz */
