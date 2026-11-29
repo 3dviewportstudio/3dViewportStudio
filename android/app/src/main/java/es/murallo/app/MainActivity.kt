@@ -9,6 +9,7 @@ import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.provider.Settings
@@ -165,7 +166,27 @@ class MainActivity : Activity() {
                 15, muted,
             ).apply { setPadding(0, dp(6), 0, 0) },
         )
-        if (!listenerEnabled()) status.addView(button("Activar el vigilante") { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) })
+        if (!listenerEnabled()) {
+            status.addView(button("Activar el vigilante") { startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS)) })
+            // Android bloquea este permiso a las apps instaladas fuera de Google Play ("ajustes restringidos").
+            if (Build.VERSION.SDK_INT >= 33) {
+                status.addView(
+                    text(
+                        "¿Android dice «Se ha denegado el acceso»? Es normal en apps instaladas fuera de Google Play, no es un fallo de Murallo. Para desbloquearlo:\n\n" +
+                            "1. Pulsa el botón de abajo.\n" +
+                            "2. Toca los tres puntos ⋮ arriba a la derecha.\n" +
+                            "3. Elige «Permitir ajustes restringidos» y pon tu PIN.\n" +
+                            "4. Vuelve aquí y pulsa «Activar el vigilante».",
+                        14, muted,
+                    ).apply { setPadding(0, dp(14), 0, 0) },
+                )
+                status.addView(
+                    button("Abrir los ajustes de Murallo", primary = false) {
+                        startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+                    },
+                )
+            }
+        }
         status.addView(
             Switch(this).apply {
                 text = "Vigilar mensajes y correo"
