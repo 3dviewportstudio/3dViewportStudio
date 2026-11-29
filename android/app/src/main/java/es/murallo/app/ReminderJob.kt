@@ -48,14 +48,13 @@ class ReminderJob : JobService() {
         private const val PERIOD_MS = 30L * 24 * 3600 * 1000
         const val QUIZ_URL = "https://murallo.netlify.app/escudo#simulacro"
 
-        /** Programa el recordatorio una sola vez; sobrevive a reinicios del móvil. */
+        /** Programa el recordatorio una sola vez. Tras reiniciar, el vigilante lo vuelve a programar al conectarse (sin permiso extra). */
         fun schedule(ctx: Context) {
             val js = ctx.getSystemService(JobScheduler::class.java)
             if (js.getPendingJob(JOB_ID) != null) return
             js.schedule(
                 JobInfo.Builder(JOB_ID, ComponentName(ctx, ReminderJob::class.java))
                     .setPeriodic(PERIOD_MS, 24L * 3600 * 1000)
-                    .setPersisted(true)
                     .build(),
             )
         }

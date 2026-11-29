@@ -18,7 +18,6 @@ import android.view.View
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.widget.Button
-import android.widget.CheckBox
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -124,17 +123,13 @@ class MainActivity : Activity() {
     // ---------- Consentimiento ----------
 
     private fun consentScreen(root: LinearLayout) {
-        val check = CheckBox(this).apply {
-            text = "He leído y acepto. Puedo retirarlo cuando quiera."
-            setTextColor(ink)
-        }
-        val go = button("Aceptar y empezar") {
+        // Pulsar el botón es el consentimiento (acción clara y voluntaria): sin casilla extra.
+        val go = button("Aceptar y activar el vigilante") {
             Store.setConsent(this)
             ReminderJob.schedule(this)
-            askNotificationPermission()
+            if (!askNotificationPermission()) openListenerSettings()
             render()
-        }.apply { isEnabled = false; alpha = 0.4f }
-        check.setOnCheckedChangeListener { _, on -> go.isEnabled = on; go.alpha = if (on) 1f else 0.4f }
+        }
         root.addView(
             card(
                 text("Antes de empezar", 20, ink, bold = true),
@@ -146,7 +141,6 @@ class MainActivity : Activity() {
                         "• Puedes retirar el permiso y borrar todo con un botón.",
                     15, muted,
                 ).apply { setPadding(0, dp(8), 0, dp(8)) },
-                check,
                 go,
             ),
         )
@@ -248,9 +242,22 @@ class MainActivity : Activity() {
         box.addView(text("Analizado en tu móvil. Es una orientación, no una garantía.", 12, muted).apply { setPadding(0, dp(10), 0, 0) })
     }
 
-    private fun askNotificationPermission() {
+    /** Pide permiso para enseñar avisos (Android 13+). Devuelve true si ha tenido que preguntar. */
+    private fun askNotificationPermission(): Boolean {
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
             requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 1)
+            return true
         }
+        return false
+    }
+
+    // Tras el permiso de avisos, lleva directo a la pantalla de "Acceso a notificaciones" (sin otro botón).
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == 1) openListenerSettings()
+    }
+
+    private fun openListenerSettings() {
+        if (!listenerEnabled()) startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
     }
 }

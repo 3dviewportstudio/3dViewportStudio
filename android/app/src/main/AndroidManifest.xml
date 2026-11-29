@@ -3,8 +3,6 @@
 
     <!-- Para enseñar el aviso "posible estafa". Murallo no pide acceso a internet: nada sale del móvil. -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
-    <!-- Para que el recordatorio mensual siga programado tras reiniciar el móvil. -->
-    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:allowBackup="false"
