@@ -119,7 +119,8 @@ body {
 }
 .m-root a:focus-visible,
 .m-root button:focus-visible,
-.m-root input:focus-visible {
+.m-root input:focus-visible,
+.m-root textarea:focus-visible {
   outline: 2px solid var(--m-accent);
   outline-offset: 3px;
 }

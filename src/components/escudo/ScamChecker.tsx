@@ -1,7 +1,7 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import { analyze, EXAMPLES, type Verdict } from '@/lib/escudo/scam';
+import { analyze, EXAMPLES, MAX_LEN, type Verdict } from '@/lib/escudo/scam';
 
 const COLOR: Record<Verdict['level'], string> = {
   seguro: 'var(--m-accent)',
@@ -63,6 +63,7 @@ export function ScamChecker({ compact = false }: { compact?: boolean }) {
           if (done) setDone(null);
         }}
         rows={compact ? 3 : 5}
+        maxLength={MAX_LEN}
         placeholder="Ej.: «Su paquete está retenido. Pague 1,79 € aquí…»"
         className="mt-3 w-full resize-none rounded-2xl border border-[var(--m-fg-40)] bg-black/30 px-4 py-3 text-[15px] leading-relaxed placeholder:text-[var(--m-fg-40)]"
       />

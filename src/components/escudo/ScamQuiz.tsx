@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Simulacro: mensajes inventados con el patrón de estafas y avisos reales habituales en España.
 const CARDS = [
@@ -16,6 +16,11 @@ export function ScamQuiz() {
   const [i, setI] = useState(0);
   const [pick, setPick] = useState<boolean | null>(null);
   const [hits, setHits] = useState(0);
+  const nextRef = useRef<HTMLButtonElement>(null);
+  // Al responder, el foco pasa al botón «Siguiente» (los botones de respuesta desaparecen).
+  useEffect(() => {
+    if (pick !== null) nextRef.current?.focus();
+  }, [pick]);
   const end = i >= CARDS.length;
   const c = CARDS[Math.min(i, CARDS.length - 1)]!;
 
@@ -54,6 +59,9 @@ export function ScamQuiz() {
   const right = pick !== null && pick === c.scam;
   return (
     <div>
+      <p role="status" className="sr-only">
+        {pick === null ? '' : `${right ? 'Correcto' : 'Incorrecto'}. ${c.scam ? 'Era una estafa' : 'Era un mensaje real'}. ${c.why}`}
+      </p>
       <div className="flex items-center justify-between">
         <p className="m-label">
           Mensaje {i + 1} / {CARDS.length}
@@ -79,12 +87,12 @@ export function ScamQuiz() {
           </button>
         </div>
       ) : (
-        <div className="m-in mt-6" style={{ animationDuration: '0.5s' }} aria-live="polite">
+        <div className="m-in mt-6" style={{ animationDuration: '0.5s' }}>
           <p className="text-[18px] font-medium" style={{ color: right ? 'var(--m-accent)' : 'var(--m-danger)' }}>
             {right ? '¡Bien visto!' : 'Te la han colado.'} {c.scam ? 'Era una estafa.' : 'Era un mensaje real.'}
           </p>
           <p className="mt-2 max-w-[34rem] text-[15px] leading-relaxed text-[var(--m-fg-80)]">{c.why}</p>
-          <button type="button" onClick={next} className="m-btn m-btn-primary mt-5">
+          <button ref={nextRef} type="button" onClick={next} className="m-btn m-btn-primary mt-5">
             {i + 1 < CARDS.length ? 'Siguiente mensaje' : 'Ver mi resultado'}
           </button>
         </div>
