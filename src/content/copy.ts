@@ -26,6 +26,8 @@ export const copy = {
       play: 'Reproducir animación',
       pause: 'Pausar animación',
       backToTop: 'Volver arriba',
+      themeToLight: 'Cambiar a tema claro',
+      themeToDark: 'Cambiar a tema oscuro',
     },
     nav: {
       work: 'Trabajo',
@@ -296,6 +298,8 @@ export const copy = {
       play: 'Play animation',
       pause: 'Pause animation',
       backToTop: 'Back to top',
+      themeToLight: 'Switch to light theme',
+      themeToDark: 'Switch to dark theme',
     },
     nav: {
       work: 'Work',

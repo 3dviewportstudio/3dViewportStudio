@@ -107,14 +107,15 @@ export function VariantStudio({ strings, posterAlt }: { strings: Strings; poster
   const ready = status === 'ready';
 
   return (
-    <div className="vp-frame" style={{ ['--vp-color' as string]: 'rgb(241 239 234 / 0.35)' }}>
+    <div className="vp-frame" style={{ ['--vp-color' as string]: 'color-mix(in oklab, var(--color-fg) 35%, transparent)' }}>
       <div className="vp-corners" aria-hidden="true">
         <span />
         <span />
         <span />
         <span />
       </div>
-      <div className="vp-media">
+      {/* El escenario es "pantalla": siempre en oscuro, también con el tema claro */}
+      <div className="vp-media theme-dark">
         <div
           ref={stageRef}
           className="studio-stage relative aspect-square md:aspect-[4/5]"
