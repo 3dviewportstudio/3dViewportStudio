@@ -247,7 +247,7 @@ def head(lang, c):
 <link rel="apple-touch-icon" href="/apple-icon.png">
 <link rel="preload" href="/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
 <script>(function(){{var d=document.documentElement;d.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'r':'m')}})();
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}window.gtag=gtag;gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});window.vsLoadGTM=function(){{if(window.vsGTM)return;window.vsGTM=1;var w=window,d=document;w.dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-THP7D9FL';d.head.appendChild(j);}};</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Viewport Studio 3D","url":"{url}","logo":"{SITE}/brand/logo-vs.webp","image":"{SITE}/og.jpg","description":{json.dumps(c["description"], ensure_ascii=False)},"email":"{EMAIL}","inLanguage":"{lang}","priceRange":"€€","sameAs":[{",".join('"%s"' % u for _, u in SOCIALS)}]}}</script>
@@ -288,9 +288,11 @@ def hero(lang, c):
             for w in (part[1:-1] if accent else part).split(' '):
                 if not w:
                     continue
-                out.append(f'<span class="w{" serif" if accent else ""}" style="--i:{i}">{e(w)}</span>')
+                # La puntuación suelta (",") se pega a la palabra anterior, sin espacio
+                glue = '' if (out and w[0] in ',.;:!?') else ' '
+                out.append(glue + f'<span class="w{" serif" if accent else ""}" style="--i:{i}">{e(w)}</span>')
                 i += 1
-        lines.append(f'<span class="line">{" ".join(out)}</span>')
+        lines.append(f'<span class="line">{"".join(out).strip()}</span>')
     plain = ' '.join(re.sub(r'\*', '', l) for l in h['lines'])
     vids = ''.join(
         f'<video muted playsinline preload="{"auto" if k == 0 else "none"}" poster="{p["poster"]}" data-name="{e(p["name"])}" data-tag="{e(h["client"] if p["client"] else h["fan"])}" aria-hidden="true">{sources(p["videos"][0])}</video>'
@@ -471,7 +473,7 @@ def page(lang):
 <main id="main">{body}</main>
 {footer(lang, c)}
 {overlays(lang, c)}
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
 '''

@@ -47,6 +47,17 @@
     setTimeout(function () { d.querySelectorAll('[data-reveal]:not(.in)').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }); }, 2500);
   }
 
+  /* Foco de luz que sigue al cursor en las tarjetas (solo ratón y con movimiento permitido) */
+  if (!reduce && window.matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    d.querySelectorAll('.card,.svc,.ai-card').forEach(function (el) {
+      el.addEventListener('pointermove', function (e) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+      });
+    });
+  }
+
   /* Vídeos de las tarjetas: solo se reproducen mientras se ven */
   var cardVideos = d.querySelectorAll('.card video');
   if ('IntersectionObserver' in window && !reduce) {
