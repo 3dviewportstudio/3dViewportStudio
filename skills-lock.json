@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "skills": {
+    "awwwards-inspiration": {
+      "source": "INSANE0777/awwwards-skills",
+      "commit": "d32273727c6d882b639ec46b669d1e04343ffcf1",
+      "sourceType": "github",
+      "skillPath": "skills/awwwards-inspiration/SKILL.md",
+      "computedHash": "c0c1586555ee1d0116b40a151c9cc062e16a04028e8321aa77541b135b5b78cf"
+    }
+  }
+}
