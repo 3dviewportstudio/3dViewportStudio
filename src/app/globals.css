@@ -108,10 +108,6 @@
     color-scheme: dark;
     interpolate-size: allow-keywords;
   }
-  :root {
-    /* Fondo de la página fijado en la raíz: lo usan los fundidos que salen de una zona `.theme-dark` */
-    --page-bg: var(--color-bg);
-  }
 
   html {
     background: var(--color-bg);
@@ -551,6 +547,12 @@ html.lenis body {
 }
 
 /* ───────────────────────── Hero ───────────────────────── */
+/* En tema claro el hero es la "pantalla" del estudio sobre el papel: esquinas inferiores redondeadas y sombra suave */
+:root[data-theme='light'] [data-hero] {
+  border-radius: 0 0 clamp(24px, 3vw, 40px) clamp(24px, 3vw, 40px);
+  box-shadow: 0 30px 60px -36px rgb(40 32 20 / 0.45);
+}
+
 /* Luz principal: un foco ámbar suave detrás de la marca que "respira" muy despacio */
 .hero-key {
   background: radial-gradient(45% 55% at 18% 30%, rgb(255 166 64 / 0.14), transparent 70%);

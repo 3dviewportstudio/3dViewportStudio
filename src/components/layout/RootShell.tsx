@@ -5,7 +5,7 @@ import type { Locale } from '@/lib/routes';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { MotionProvider } from './MotionProvider';
-import { themeScript } from '@/components/ui/ThemeToggle';
+import { themeScript } from '@/lib/theme';
 
 /**
  * Se ejecuta antes del primer pintado: activa las animaciones de entrada solo si el
