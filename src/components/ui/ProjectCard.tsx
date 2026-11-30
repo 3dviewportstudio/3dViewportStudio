@@ -21,7 +21,7 @@ export function ProjectCard({ project, locale, label, className = '' }: Props) {
 
   return (
     <article
-      className={`card card-lift group flex flex-col overflow-hidden ${className}`}
+      className={`group relative flex flex-col overflow-hidden rounded-[var(--radius-media)] border border-line bg-bg-2 transition-[border-color,transform] duration-300 ease-[var(--ease-out)] hover:-translate-y-1 hover:border-line-strong focus-within:border-accent ${className}`}
     >
       <Media item={project.cover.primary} locale={locale} sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 94vw" ratio="4 / 3" />
 

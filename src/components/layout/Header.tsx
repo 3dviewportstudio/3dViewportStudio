@@ -8,7 +8,6 @@ import { lockScroll } from '@/lib/scroll';
 import { routes, sectionHref, sectionIds, translatePath, type Locale, type SectionKey } from '@/lib/routes';
 import { site } from '@/lib/site';
 import { ArrowRight, Close, Menu } from '@/components/ui/Icons';
-import { ThemeToggle } from '@/components/ui/ThemeToggle';
 
 const NAV: SectionKey[] = ['work', 'services', 'process', 'about', 'faq'];
 
@@ -130,7 +129,7 @@ export function Header({ locale }: { locale: Locale }) {
 
   return (
     <header
-      className="site-header theme-dark fixed inset-x-0 top-0 z-50 h-[var(--header-h)] pt-3"
+      className="site-header fixed inset-x-0 top-0 z-50 h-[var(--header-h)] pt-3"
       data-scrolled={scrolled || open ? 'true' : 'false'}
       data-menu={open ? 'true' : 'false'}
     >
@@ -164,7 +163,6 @@ export function Header({ locale }: { locale: Locale }) {
                 {other.toUpperCase()}
               </a>
             </div>
-            <ThemeToggle labels={{ toLight: c.a11y.themeToLight, toDark: c.a11y.themeToDark }} />
             {onHome ? (
               <a href={ctaHref} className="btn btn-primary btn-sm" data-magnetic>
                 <span className="hidden sm:inline">{c.nav.cta}</span>

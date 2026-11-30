@@ -33,11 +33,8 @@ export function Hero({ locale }: { locale: Locale }) {
     <section
       data-hero
       aria-labelledby="hero-title"
-      className="theme-dark relative isolate flex min-h-svh flex-col overflow-hidden bg-black pt-[var(--header-h)]"
+      className="relative isolate flex min-h-svh flex-col overflow-hidden bg-black pt-[var(--header-h)]"
     >
-      {/* Luz de llave ámbar detrás de la marca */}
-      <div aria-hidden="true" className="hero-key pointer-events-none absolute inset-0 z-[2] mix-blend-screen" />
-
       {/* Bloque superior: marca y propuesta */}
       <div data-hero-copy className="container-x relative z-10 pt-6 md:pt-10">
         <div className="hero-fade flex items-center justify-between gap-6" style={{ '--d': 0 } as CSSProperties}>
@@ -77,11 +74,11 @@ export function Hero({ locale }: { locale: Locale }) {
           </div>
         </div>
         {/* Fundidos para integrar el render con la página y asegurar el contraste del texto */}
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black via-transparent via-25% to-[var(--page-bg)]" />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black via-transparent via-25% to-bg" />
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-black via-black/40 via-40% to-transparent md:block" />
       </div>
       {/* Fundido final fijo (fuera de la capa con parallax) para enlazar el negro del render con el grafito de la página */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-[var(--page-bg)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-40 bg-gradient-to-b from-transparent to-bg" />
 
       {/* Bloque inferior: por qué contactar */}
       <div data-hero-copy className="container-x relative z-10 pb-12 md:mt-auto md:flex md:items-end md:justify-between md:gap-10 md:pb-16">

@@ -5,7 +5,6 @@ import type { Locale } from '@/lib/routes';
 import { Footer } from './Footer';
 import { Header } from './Header';
 import { MotionProvider } from './MotionProvider';
-import { themeScript } from '@/components/ui/ThemeToggle';
 
 /**
  * Se ejecuta antes del primer pintado: activa las animaciones de entrada solo si el
@@ -16,10 +15,10 @@ const motionScript = `(function(){try{var d=document.documentElement;d.classList
 export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const c = t(locale);
   return (
-    <html lang={locale} className={fontVariables} data-theme="dark" suppressHydrationWarning>
+    <html lang={locale} className={fontVariables} suppressHydrationWarning>
       {/* eslint-disable-next-line @next/next/no-head-element -- App Router: <head> en el layout raíz es válido; el script evita parpadeos antes del primer pintado. */}
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript + motionScript }} />
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         <noscript>
           <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
         </noscript>

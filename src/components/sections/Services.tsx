@@ -47,7 +47,7 @@ export function Services({ locale }: { locale: Locale }) {
             return (
               <li
                 key={id}
-                className={`card grid gap-6 p-3 sm:gap-8 ${l.inner} ${l.cell}`}
+                className={`grid gap-6 rounded-[26px] border border-line bg-bg-2 p-3 sm:gap-8 ${l.inner} ${l.cell}`}
                 data-reveal
                 style={{ '--d': i } as CSSProperties}
               >
