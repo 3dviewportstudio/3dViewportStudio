@@ -1,100 +1,167 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{NAME}} · Gestión</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="{{FONT_LINK}}" rel="stylesheet">
 <style>
-:root{ {{THEME_VARS}} ;--line:rgba(var(--fg),.14);--card:rgba(var(--fg),.05);--mut:rgba(var(--fg),.62)}
+:root{ {{THEME_VARS}} ;color-scheme:{{SCHEME}};--line:rgba(var(--fg),.16);--card:rgba(var(--fg),.045);--card2:rgba(var(--fg),.08);--mut:rgba(var(--fg),.74);--r:16px;--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fgc);font:15px/1.5 var(--font)}
-h1,h2,h3{font-family:var(--fonth);font-weight:var(--hw);margin:0;letter-spacing:-.02em}
-.top{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
-.brand{font-family:var(--fonth);font-size:20px;flex:1;min-width:180px}.brand small{display:block;font:12px var(--font);color:var(--mut)}
-nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;color:var(--fgc);padding:8px 14px;border-radius:99px;font:inherit;cursor:pointer}
-nav button[aria-selected=true]{background:var(--btnbg);color:var(--btnfg)}
-main{max-width:1060px;margin:0 auto;padding:22px}section{display:none}section.on{display:block}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
-.card b.n{font:var(--hw) 34px var(--fonth);display:block}.mut{color:var(--mut);font-size:13px}
-.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;flex-wrap:wrap}
-.row .t{font:600 15px var(--font);min-width:54px}.row .g{flex:1;min-width:150px}
-button.b,a.b{background:var(--btnbg);color:var(--btnfg);border:0;border-radius:99px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
-button.b.s,a.b.s{background:none;color:var(--fgc);border:1px solid var(--line)}button.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
-input,select,textarea{font:inherit;color:var(--fgc);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
-label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.bar input,.bar select{width:auto;flex:1;min-width:140px}
-dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--fgc);padding:22px;width:min(440px,92vw)}dialog::backdrop{background:rgba(0,0,0,.5)}
-.tag{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--card);border:1px solid var(--line)}.done{opacity:.5;text-decoration:line-through}
-.note{font-size:12px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+h1,h2,h3{font-family:var(--fonth);font-weight:var(--hw);margin:0;letter-spacing:-.02em;line-height:1.15}h2{font-size:30px}h3{font-size:20px}
+.top{display:flex;align-items:center;gap:12px 16px;padding:12px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+.brand{font-family:var(--fonth);font-weight:var(--hw);font-size:21px;flex:1;min-width:0;line-height:1.2}.brand small{display:block;font:12px var(--font);color:var(--mut);margin-top:2px}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:100%;scrollbar-width:none}nav button{background:none;border:0;color:var(--fgc);padding:8px 14px;border-radius:99px;font:500 14px var(--font);cursor:pointer;white-space:nowrap}
+nav button:hover{background:var(--card2)}nav button[aria-selected=true]{background:var(--btnbg);color:var(--btnfg)}
+main{max-width:1100px;margin:0 auto;padding:24px 22px 40px}section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
+.kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
+.kpi b{font:var(--hw) 36px/1.1 var(--fonth);display:block}.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:8px 12px;align-items:center;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) - 4px);margin:8px 0;flex-wrap:wrap}
+.row .t{font:600 16px var(--font);min-width:52px;font-variant-numeric:tabular-nums}.row .g{flex:1;min-width:160px}.row .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.lnk{background:none;border:0;padding:0;font:600 15px var(--font);color:var(--fgc);cursor:pointer;text-align:left;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}.lnk:hover{text-decoration-color:var(--accent)}
+.b{background:var(--btnbg);color:var(--btnfg);border:1px solid transparent;border-radius:99px;padding:8px 16px;font:500 14px var(--font);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.b:hover{background:var(--btnhover)}.b.s{background:none;color:var(--fgc);border-color:var(--line)}.b.s:hover{background:var(--card2)}.b.sm{padding:6px 12px;font-size:13px}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:20px;line-height:1;padding:4px 8px;border-radius:8px}.x:hover{background:var(--card2);color:var(--fgc)}
+input,select,textarea{font:inherit;color:var(--fgc);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.bar>h2,.bar>h3{flex:1;min-width:150px}.bar input,.bar select{width:auto;min-width:140px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}.seg button{background:none;border:0;color:var(--fgc);padding:6px 14px;border-radius:99px;font:500 13px var(--font);cursor:pointer}.seg button[aria-pressed=true]{background:var(--btnbg);color:var(--btnfg)}
+dialog{border:1px solid var(--line);border-radius:calc(var(--r) + 4px);background:var(--bg);color:var(--fgc);padding:22px;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(0,0,0,.55)}
+dialog h3{font-size:24px;margin-bottom:4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+.tag{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
+.tag.p{border-color:var(--accent);border-style:dashed}.tag.c{background:var(--btnbg);color:var(--btnfg);border-color:var(--btnbg)}.tag.x,.tag.n{color:var(--mut)}
+.row.done{border-style:dashed;background:none}.row.done .lnk{text-decoration:line-through}
+.note{font-size:13px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+.slots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.slots button{background:none;border:1px dashed var(--accent);color:var(--fgc);border-radius:10px;padding:6px 12px;font:500 14px var(--font);cursor:pointer;font-variant-numeric:tabular-nums}.slots button:hover{background:var(--card2)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:14px 0}
+.day{background:var(--card);border:1px solid var(--line);border-radius:calc(var(--r) - 2px);padding:10px;min-height:150px;cursor:pointer;text-align:left;font:inherit;color:inherit;display:flex;flex-direction:column;gap:6px}
+.day:hover{border-color:var(--accent)}.day.today{box-shadow:inset 0 0 0 2px var(--accent)}.day h4{margin:0;font:600 13px var(--font);text-transform:capitalize}.day .mut{font-size:12px}
+.ev{font-size:12px;line-height:1.3;padding:5px 7px;border-radius:8px;background:var(--card2);border-left:3px solid var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ev.c{border-left-color:var(--fgc)}.ev.x,.ev.n{opacity:.8;text-decoration:line-through}
+.days{display:flex;gap:6px;flex-wrap:wrap}.days label{display:inline-flex;align-items:center;gap:4px;margin:0;color:var(--fgc);font-size:14px;border:1px solid var(--line);border-radius:99px;padding:5px 11px;cursor:pointer}.days input{width:auto;margin:0}
+#cwarn:not(:empty){font-size:14px;border-left:3px solid var(--accent);padding:6px 10px;background:var(--card2);border-radius:8px}#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--btnbg);color:var(--btnfg);padding:10px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;max-width:calc(100vw - 32px)}#toast.on{opacity:1}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:600px){main{padding:14px}.top{padding:10px 14px}}
+@media(max-width:900px){.week{grid-template-columns:1fr;gap:6px}.day{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px}.day h4{width:64px;font-size:14px}.day .ev{flex:1 1 140px}.day>.mut{margin:0!important}}
+@media(max-width:600px){main{padding:16px 14px 32px}.top{padding:10px 14px}h2{font-size:26px}.brand{flex-basis:100%}.row .acts{width:100%;justify-content:flex-start}.row .acts .x{margin-left:auto}nav{flex-wrap:wrap;overflow:visible}nav button{padding:7px 10px;font-size:13px}.bar input,.bar select{flex:1}.kpi b{font-size:30px}.grid{grid-template-columns:1fr 1fr;gap:10px}}
 {{THEME_CSS_APP}}
 </style></head><body>
 <header class="top"><div class="brand">{{NAME}}<small>Panel de gestión · {{ADDR_FULL}}</small></div>
-<nav role="tablist"><button role="tab" data-t="hoy" aria-selected="true">Hoy</button><button role="tab" data-t="agenda">Agenda</button><button role="tab" data-t="pac">Pacientes</button><button role="tab" data-t="trat">Tratamientos</button><button role="tab" data-t="datos">Datos</button></nav></header>
+<nav role="tablist" aria-label="Secciones"><button role="tab" data-t="hoy" aria-selected="true">Hoy</button><button role="tab" data-t="agenda" aria-selected="false">Agenda</button><button role="tab" data-t="pac" aria-selected="false">Pacientes</button><button role="tab" data-t="trat" aria-selected="false">Tratamientos</button><button role="tab" data-t="datos" aria-selected="false">Ajustes</button></nav></header>
 <main>
-<section id="hoy" class="on"><h2>Hoy</h2><p class="mut" id="fecha"></p>
-<div class="grid"><div class="card"><b class="n" id="k1">0</b><span class="mut">citas hoy</span></div><div class="card"><b class="n" id="k2">0</b><span class="mut">citas esta semana</span></div><div class="card"><b class="n" id="k3">0</b><span class="mut">pacientes</span></div><div class="card"><b class="n" id="k4">0</b><span class="mut">pendientes de confirmar</span></div></div>
-<div class="bar"><h3 style="flex:1">Agenda de hoy</h3><button class="b" data-new>+ Nueva cita</button></div><div id="lhoy"></div></section>
-<section id="agenda"><div class="bar"><h2 style="flex:1">Agenda</h2><input type="date" id="fday" aria-label="Día"><button class="b" data-new>+ Nueva cita</button></div><div id="lag"></div></section>
-<section id="pac"><div class="bar"><h2 style="flex:1">Pacientes</h2><input id="q" placeholder="Buscar nombre o teléfono" aria-label="Buscar"><button class="b" id="newp">+ Paciente</button></div><div id="lpac"></div></section>
-<section id="trat"><div class="bar"><h2 style="flex:1">Tratamientos</h2><button class="b" id="newt">+ Tratamiento</button></div><p class="mut">{{TREAT_NOTE_APP}}</p><div id="ltrat"></div></section>
-<section id="datos"><h2>Datos</h2><p>Todo se guarda solo en este navegador. Descarga una copia para no perderlo y para pasarlo a otro ordenador.</p>
-<div class="bar"><button class="b" id="exp">Descargar copia (.json)</button><button class="b s" id="csv">Citas en CSV</button><label class="b s" style="margin:0;cursor:pointer">Restaurar copia<input type="file" id="imp" accept=".json" hidden></label><button class="b s" id="demo">Cargar datos de ejemplo</button><button class="b s" id="wipe">Borrar todo</button></div>
-<p class="note">Versión de prueba sin servidor: no envía correos ni WhatsApp solos. El botón «Recordar» abre WhatsApp con el mensaje ya escrito para enviarlo tú. Los tratamientos de partida proceden de datos públicos y están pendientes de confirmar por la clínica.</p></section>
+<section id="hoy" class="on"><div class="bar"><h2>Hoy</h2><button class="b" data-new>+ Nueva cita</button></div><p class="mut" id="fecha"></p>
+<div class="grid"><div class="card kpi"><b id="k1">0</b><span class="mut">citas hoy</span></div><div class="card kpi"><b id="k2">0</b><span class="mut">citas próximos 7 días</span></div><div class="card kpi"><b id="k4">0</b><span class="mut">pendientes de confirmar</span></div><div class="card kpi"><b id="k3">0</b><span class="mut">pacientes</span></div></div>
+<h3>Agenda de hoy</h3><div id="lhoy"></div><div id="hhoy"></div><h3 style="margin-top:24px">Próximas citas</h3><div id="lprox"></div></section>
+<section id="agenda"><div class="bar"><h2>Agenda</h2><div class="seg" role="group" aria-label="Vista"><button data-v="d" aria-pressed="true">Día</button><button data-v="w" aria-pressed="false">Semana</button></div></div>
+<div class="bar"><button class="b s sm" id="prev" aria-label="Anterior">‹</button><input type="date" id="fday" aria-label="Día"><button class="b s sm" id="next" aria-label="Siguiente">›</button><button class="b s sm" id="today">Hoy</button><span style="flex:1"></span><button class="b" data-new>+ Nueva cita</button></div>
+<p class="mut" id="flabel"></p><div id="lag"></div></section>
+<section id="pac"><div class="bar"><h2>Pacientes</h2><button class="b" id="newp">+ Paciente</button></div><div class="bar"><input id="q" type="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar paciente" style="flex:1"></div><div id="lpac"></div></section>
+<section id="trat"><div class="bar"><h2>Tratamientos</h2><button class="b" id="newt">+ Tratamiento</button></div><p class="mut">{{TREAT_NOTE_APP}}</p><div id="ltrat"></div></section>
+<section id="datos"><h2>Ajustes y copia</h2>
+<div class="card" style="margin-top:16px"><h3>Horario para ver huecos libres</h3><p class="mut">{{HORARIO_NOTE}}</p>
+<form id="fh"><div class="two"><div><label for="m1">Mañana, desde</label><input type="time" id="m1" step="900"></div><div><label for="m2">hasta</label><input type="time" id="m2" step="900"></div><div><label for="a1">Tarde, desde</label><input type="time" id="a1" step="900"></div><div><label for="a2">hasta</label><input type="time" id="a2" step="900"></div></div>
+<label for="ps">Cada cuánto hay hueco</label><select id="ps" style="width:auto"><option value="15">15 min</option><option value="20">20 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">60 min</option></select>
+<label>Días que abre</label><div class="days" id="dd"></div><div class="bar" style="margin-top:14px"><button class="b">Guardar horario</button></div></form></div>
+<div class="card" style="margin-top:16px"><h3>Copia de seguridad</h3><p>Todo se guarda solo en este navegador. Descarga una copia a menudo para no perderlo y para pasarlo a otro ordenador.</p>
+<div class="bar"><button class="b" id="exp">Descargar copia (.json)</button><button class="b s" id="csv">Citas en Excel (CSV)</button><label class="b s" style="margin:0">Restaurar copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+<div class="bar"><button class="b s" id="demo">Cargar datos de ejemplo</button><button class="b s" id="wipe">Borrar todo</button></div></div>
+<p class="note">Versión sin servidor: no envía correos ni WhatsApp por sí sola. «Recordar» abre WhatsApp con el mensaje ya escrito para que lo envíes tú. Los datos de ejemplo llevan la marca «EJEMPLO» y se pueden borrar.</p></section>
 </main>
-<dialog id="dc"><form method="dialog" id="fc"><h3>Cita</h3><label for="cp">Paciente</label><select id="cp" required></select>
-<label for="ct">Tratamiento</label><select id="ct"></select><div class="bar"><div style="flex:1"><label for="cd">Día</label><input type="date" id="cd" required></div><div style="flex:1"><label for="ch">Hora</label><input type="time" id="ch" required step="900"></div></div>
-<label for="cn">Notas</label><textarea id="cn" rows="2"></textarea><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
-<dialog id="dp"><form method="dialog" id="fp"><h3>Paciente</h3><label for="pn">Nombre</label><input id="pn" required><label for="pt">Teléfono</label><input id="pt" inputmode="tel"><label for="pe">Notas</label><textarea id="pe" rows="2"></textarea><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
-<dialog id="dt"><form method="dialog" id="ft"><h3>Tratamiento</h3><label for="tn">Nombre</label><input id="tn" required><div class="bar"><div style="flex:1"><label for="tm">Minutos</label><input id="tm" type="number" min="5" step="5" value="30"></div><div style="flex:1"><label for="tp">Precio € (opcional)</label><input id="tp" type="number" min="0"></div></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="dc" aria-labelledby="dct"><form method="dialog" id="fc"><h3 id="dct">Cita</h3><label for="cp">Paciente</label><select id="cp" required></select>
+<label for="ct">Tratamiento</label><select id="ct"></select><div class="two"><div><label for="cd">Día</label><input type="date" id="cd" required></div><div><label for="ch">Hora</label><input type="time" id="ch" required step="300"></div></div>
+<label for="ce">Estado</label><select id="ce"><option value="">Pendiente</option><option value="c">Confirmada</option><option value="x">Atendida</option><option value="n">No vino</option></select>
+<label for="cn">Notas</label><textarea id="cn" rows="2"></textarea><p id="cwarn" role="alert"></p><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="dp" aria-labelledby="dpt"><form method="dialog" id="fp"><h3 id="dpt">Paciente</h3><label for="pn">Nombre y apellidos</label><input id="pn" required autocomplete="off"><label for="pt">Teléfono (móvil para WhatsApp)</label><input id="pt" inputmode="tel" autocomplete="off"><label for="pe">Notas</label><textarea id="pe" rows="2"></textarea><div id="phist"></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="dt" aria-labelledby="dtt"><form method="dialog" id="ft"><h3 id="dtt">Tratamiento</h3><label for="tn">Nombre</label><input id="tn" required><div class="two"><div><label for="tm">Duración (min)</label><input id="tm" type="number" min="5" step="5" value="30"></div><div><label for="tp">Precio € (opcional)</label><input id="tp" type="number" min="0" step="any"></div></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
 <script>
 const KEY="gestion:{{SLUG}}",NAME={{NAME_JS}},SEED={{SEED_JS}};
-let S=JSON.parse(localStorage.getItem(KEY)||"null")||{pac:[],cit:[],trat:SEED.map((n,i)=>({id:"t"+i,n,m:30,p:""}))};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));draw()},uid=()=>Math.random().toString(36).slice(2,9);
+const blank=()=>({v:2,pac:[],cit:[],trat:SEED.map((n,i)=>({id:"t"+i,n,m:30,p:""})),cfg:{m1:"",m2:"",a1:"",a2:"",paso:30,dias:[]}});
+function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}return norm(d)||blank()}
+function norm(d){if(!d||!Array.isArray(d.pac)||!Array.isArray(d.cit)||!Array.isArray(d.trat))return null;d.cfg=Object.assign(blank().cfg,d.cfg||{});d.v=2;return d}
+let S=load(),view="d",editC=null,editP=null,afterP=false;
+const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)};
+const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}draw();if(m)toast(m)};
+const uid=()=>Math.random().toString(36).slice(2,9);
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),hoy=iso(new Date());
-const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const P=id=>S.pac.find(p=>p.id===id)||{n:"(borrado)",t:""},T=id=>(S.trat.find(t=>t.id===id)||{}).n||"";
-const fd=d=>new Date(d+"T12:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
-function citaRow(c){const p=P(c.p),tel=(p.t||"").replace(/\D/g,"").slice(-9);
- const msg=encodeURIComponent(`Hola ${p.n.split(" ")[0]}, te recordamos tu cita en ${NAME} el ${fd(c.d)} a las ${c.h}. Si no puedes venir, avísanos. ¡Gracias!`);
- return `<div class="row ${c.ok==="x"?"done":""}"><span class="t">${c.h}</span><span class="g"><b>${esc(p.n)}</b><br><span class="mut">${esc(T(c.t))}${c.n?" · "+esc(c.n):""}</span></span>
- <span class="tag">${c.ok==="c"?"Confirmada":c.ok==="x"?"Atendida":"Pendiente"}</span>
- <button class="b s" data-st="${c.id}">${c.ok==="c"?"Marcar atendida":"Confirmar"}</button>
- ${tel?`<a class="b s" target="_blank" rel="noopener" href="https://wa.me/34${tel}?text=${msg}">Recordar</a>`:""}<button class="x" data-del="${c.id}" aria-label="Borrar cita">×</button></div>`}
-const list=(arr,empty)=>arr.length?arr.map(citaRow).join(""):`<p class="mut">${empty}</p>`;
-const byT=(a,b)=>(a.d+a.h).localeCompare(b.d+b.h);
-function draw(){const w=iso(new Date(Date.now()+6048e5));
- $("#fecha").textContent=fd(hoy);$("#k1").textContent=S.cit.filter(c=>c.d===hoy).length;$("#k2").textContent=S.cit.filter(c=>c.d>=hoy&&c.d<=w).length;
+const add=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return iso(d)},mon=s=>add(s,-((new Date(s+"T12:00").getDay()+6)%7));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=id=>S.pac.find(p=>p.id===id)||{n:"(paciente borrado)",t:""},TT=id=>S.trat.find(t=>t.id===id),T=id=>(TT(id)||{}).n||"";
+const fd=(d,o={weekday:"long",day:"numeric",month:"long"})=>{const s=new Date(d+"T12:00").toLocaleDateString("es-ES",o);return s[0].toUpperCase()+s.slice(1)};
+const mi=h=>{const[a,b]=(h||"0:0").split(":");return+a*60+ +b},hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
+const dur=c=>(TT(c.t)||{}).m||30,EST={"":["Pendiente","p"],c:["Confirmada","c"],x:["Atendida","x"],n:["No vino","n"]};
+const byT=(a,b)=>(a.d+a.h).localeCompare(b.d+b.h),onDay=d=>S.cit.filter(c=>c.d===d).sort(byT);
+function citaRow(c,showDay){const p=P(c.p),tel=(p.t||"").replace(/\D/g,"").slice(-9),e=EST[c.ok]||EST[""];
+ const msg=encodeURIComponent(`Hola ${p.n.split(" ")[0]}, te recordamos tu cita en ${NAME} el ${fd(c.d).toLowerCase()} a las ${c.h}. Si no puedes venir, avísanos, por favor. ¡Gracias!`);
+ const nxt=!c.ok?["c","Confirmar"]:c.ok==="c"?["x","Marcar atendida"]:null;
+ return `<div class="row ${c.ok==="x"||c.ok==="n"?"done":""}"><span class="t">${c.h}</span><span class="g"><button class="lnk" data-ec="${c.id}">${esc(p.n)}</button><br><span class="mut">${showDay?fd(c.d,{weekday:"short",day:"numeric",month:"short"})+" · ":""}${esc(T(c.t))||"Sin tratamiento"} · ${dur(c)} min${c.n?" · "+esc(c.n):""}</span></span>
+ <span class="acts"><span class="tag ${e[1]}">${e[0]}</span>${nxt?`<button class="b s sm" data-st="${c.id}" data-to="${nxt[0]}">${nxt[1]}</button>`:""}
+ ${tel.length===9&&c.d>=hoy&&c.ok!=="x"&&c.ok!=="n"?`<a class="b s sm" target="_blank" rel="noopener" href="https://wa.me/34${tel}?text=${msg}">Recordar</a>`:""}<button class="x" data-del="${c.id}" aria-label="Borrar cita de ${esc(p.n)}">×</button></span></div>`}
+const list=(arr,empty,sd)=>arr.length?arr.map(c=>citaRow(c,sd)).join(""):`<p class="mut">${empty}</p>`;
+function huecos(d){const g=S.cfg,dow=new Date(d+"T12:00").getDay();if(!g.dias.includes(dow))return null;const r=[];
+ const now=d===hoy?new Date().getHours()*60+new Date().getMinutes():-1,ocu=onDay(d).filter(c=>c.ok!=="n").map(c=>[mi(c.h),mi(c.h)+dur(c)]);
+ for(const[a,b]of[[g.m1,g.m2],[g.a1,g.a2]]){if(!a||!b)continue;for(let t=mi(a);t+ +g.paso<=mi(b);t+= +g.paso)if(t>now&&!ocu.some(([x,y])=>t<y&&t+ +g.paso>x))r.push(hm(t))}return r}
+function huecosHtml(d){const cfgOk=(S.cfg.m1&&S.cfg.m2)||(S.cfg.a1&&S.cfg.a2);
+ if(!cfgOk||!S.cfg.dias.length)return `<p class="mut">Para ver los huecos libres, pon el horario de la clínica en «Ajustes y copia».</p>`;
+ const h=huecos(d);if(h===null)return `<p class="mut">Ese día la clínica no abre según el horario guardado.</p>`;
+ return `<h3 style="margin-top:20px">Huecos libres <span class="mut">(${h.length})</span></h3>`+(h.length?`<div class="slots">${h.map(t=>`<button data-slot="${d} ${t}" aria-label="Nueva cita a las ${t}">${t}</button>`).join("")}</div>`:`<p class="mut">No quedan huecos ese día.</p>`)}
+function draw(){const w=add(hoy,7);
+ $("#fecha").textContent=fd(hoy);$("#k1").textContent=onDay(hoy).length;$("#k2").textContent=S.cit.filter(c=>c.d>=hoy&&c.d<w).length;
  $("#k3").textContent=S.pac.length;$("#k4").textContent=S.cit.filter(c=>c.d>=hoy&&!c.ok).length;
- $("#lhoy").innerHTML=list(S.cit.filter(c=>c.d===hoy).sort(byT),"Sin citas hoy.");
- const fdv=$("#fday").value||hoy;$("#lag").innerHTML=list(S.cit.filter(c=>c.d===fdv).sort(byT),"Sin citas ese día.")+
-  `<h3 style="margin-top:22px">Próximas</h3>`+list(S.cit.filter(c=>c.d>fdv).sort(byT).slice(0,15),"Nada programado.");
- const q=$("#q").value.toLowerCase();$("#lpac").innerHTML=S.pac.filter(p=>(p.n+p.t).toLowerCase().includes(q)).map(p=>`<div class="row"><span class="g"><b>${esc(p.n)}</b><br><span class="mut">${esc(p.t)} ${p.e?"· "+esc(p.e):""}</span></span><span class="mut">${S.cit.filter(c=>c.p===p.id).length} citas</span><button class="b s" data-np="${p.id}">Dar cita</button><button class="x" data-dp="${p.id}" aria-label="Borrar paciente">×</button></div>`).join("")||`<p class="mut">Aún no hay pacientes. Pulsa «+ Paciente».</p>`;
- $("#ltrat").innerHTML=S.trat.map(t=>`<div class="row"><span class="g"><b>${esc(t.n)}</b></span><span class="mut">${t.m} min${t.p?" · "+t.p+" €":""}</span><button class="x" data-dt="${t.id}" aria-label="Borrar tratamiento">×</button></div>`).join("")||`<p class="mut">Sin tratamientos.</p>`}
-$$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("main section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
-function openCita(pid){if(!S.pac.length){alert("Primero añade un paciente.");$("#dp").showModal();return}
- $("#cp").innerHTML=S.pac.map(p=>`<option value="${p.id}" ${p.id===pid?"selected":""}>${esc(p.n)}</option>`).join("");
- $("#ct").innerHTML=`<option value="">—</option>`+S.trat.map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join("");
- $("#cd").value=$("#fday").value||hoy;$("#ch").value="";$("#cn").value="";$("#dc").showModal()}
+ $("#lhoy").innerHTML=list(onDay(hoy),"Sin citas hoy.");$("#hhoy").innerHTML=huecosHtml(hoy);
+ $("#lprox").innerHTML=list(S.cit.filter(c=>c.d>hoy).sort(byT).slice(0,6),"Nada programado.",1);
+ const f=$("#fday").value||hoy;
+ if(view==="d"){$("#flabel").textContent=fd(f)+(f===hoy?" · hoy":"");$("#lag").innerHTML=list(onDay(f),"Sin citas ese día.")+huecosHtml(f)}
+ else{const m=mon(f);$("#flabel").textContent="Semana del "+fd(m,{day:"numeric",month:"long"})+" al "+fd(add(m,6),{day:"numeric",month:"long",year:"numeric"});
+  $("#lag").innerHTML=`<div class="week">${[0,1,2,3,4,5,6].map(i=>{const d=add(m,i),cs=onDay(d),h=huecos(d);
+   return `<button class="day ${d===hoy?"today":""}" data-go="${d}" aria-label="${fd(d)}: ${cs.length} citas"><h4>${fd(d,{weekday:"short",day:"numeric"})}</h4>${cs.map(c=>`<span class="ev ${c.ok}">${c.h} ${esc(P(c.p).n)}</span>`).join("")||`<span class="mut">Sin citas</span>`}${h&&h.length?`<span class="mut" style="margin-top:auto">${h.length} huecos libres</span>`:""}</button>`}).join("")}</div><p class="mut">Pulsa un día para ver el detalle.</p>`}
+ const q=$("#q").value.toLowerCase().trim(),qd=q.replace(/\D/g,"");
+ $("#lpac").innerHTML=S.pac.filter(p=>p.n.toLowerCase().includes(q)||(qd&&(p.t||"").replace(/\D/g,"").includes(qd))).sort((a,b)=>a.n.localeCompare(b.n,"es")).map(p=>{const cs=S.cit.filter(c=>c.p===p.id).sort(byT),nx=cs.find(c=>c.d>=hoy);
+  return `<div class="row"><span class="g"><button class="lnk" data-ep="${p.id}">${esc(p.n)}</button><br><span class="mut">${esc(p.t)||"Sin teléfono"}${p.e?" · "+esc(p.e):""}</span></span><span class="mut">${nx?"Próxima: "+fd(nx.d,{day:"numeric",month:"short"})+" "+nx.h:cs.length+" citas"}</span><span class="acts"><button class="b s sm" data-np="${p.id}">Dar cita</button><button class="x" data-dp="${p.id}" aria-label="Borrar paciente ${esc(p.n)}">×</button></span></div>`}).join("")
+  ||`<p class="mut">${S.pac.length?"Nadie coincide con la búsqueda.":"Aún no hay pacientes. Pulsa «+ Paciente»."}</p>`;
+ $("#ltrat").innerHTML=S.trat.map(t=>`<div class="row"><span class="g"><button class="lnk" data-et="${t.id}">${esc(t.n)}</button></span><span class="mut">${t.m} min${t.p!==""&&t.p!=null?" · "+esc(t.p)+" €":""}</span><button class="x" data-dt="${t.id}" aria-label="Borrar tratamiento ${esc(t.n)}">×</button></div>`).join("")||`<p class="mut">Sin tratamientos. Pulsa «+ Tratamiento».</p>`}
+function tab(id){$$("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===id));$$("main section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
+$$("nav button").forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$$(".seg button").forEach(b=>b.onclick=()=>{view=b.dataset.v;$$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+const step=n=>{$("#fday").value=add($("#fday").value||hoy,view==="w"?7*n:n);draw()};$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);$("#today").onclick=()=>{$("#fday").value=hoy;draw()};
+function openCita(pid,c,d,h){if(!S.pac.length){afterP=true;openPac();toast("Primero añade el paciente");return}editC=c||null;$("#cwarn").textContent="";
+ $("#dct").textContent=c?"Editar cita":"Nueva cita";
+ $("#cp").innerHTML=[...S.pac].sort((a,b)=>a.n.localeCompare(b.n,"es")).map(p=>`<option value="${p.id}" ${p.id===(c?c.p:pid)?"selected":""}>${esc(p.n)}</option>`).join("");
+ $("#ct").innerHTML=`<option value="">Sin tratamiento</option>`+S.trat.map(t=>`<option value="${t.id}" ${c&&c.t===t.id?"selected":""}>${esc(t.n)} (${t.m} min)</option>`).join("");
+ $("#cd").value=c?c.d:d||($("#agenda").classList.contains("on")&&$("#fday").value)||hoy;$("#ch").value=c?c.h:h||"";$("#cn").value=c?c.n:"";$("#ce").value=c?c.ok:"";$("#dc").showModal()}
 $$("[data-new]").forEach(b=>b.onclick=()=>openCita());
-$("#fc").onsubmit=e=>{if(e.submitter.value!=="ok")return;const d=$("#cd").value,h=$("#ch").value;
- if(S.cit.some(c=>c.d===d&&c.h===h&&!confirm("Ya hay una cita a esa hora. ¿Guardar igualmente?"))){e.preventDefault();return}
- S.cit.push({id:uid(),p:$("#cp").value,t:$("#ct").value,d,h,n:$("#cn").value.trim(),ok:""});save()};
-$("#newp").onclick=()=>{$("#fp").reset();$("#dp").showModal()};
-$("#fp").onsubmit=e=>{if(e.submitter.value!=="ok")return;S.pac.push({id:uid(),n:$("#pn").value.trim(),t:$("#pt").value.trim(),e:$("#pe").value.trim()});save()};
-$("#newt").onclick=()=>{$("#ft").reset();$("#dt").showModal()};
-$("#ft").onsubmit=e=>{if(e.submitter.value!=="ok")return;S.trat.push({id:uid(),n:$("#tn").value.trim(),m:+$("#tm").value||30,p:$("#tp").value});save()};
-document.addEventListener("click",e=>{const a=e.target.closest("button");if(!a)return;
- if(a.dataset.st){const c=S.cit.find(c=>c.id===a.dataset.st);c.ok=c.ok==="c"?"x":"c";save()}
- else if(a.dataset.del&&confirm("¿Borrar esta cita?")){S.cit=S.cit.filter(c=>c.id!==a.dataset.del);save()}
- else if(a.dataset.dp&&confirm("¿Borrar paciente y sus citas?")){S.pac=S.pac.filter(p=>p.id!==a.dataset.dp);S.cit=S.cit.filter(c=>c.p!==a.dataset.dp);save()}
- else if(a.dataset.dt&&confirm("¿Borrar tratamiento?")){S.trat=S.trat.filter(t=>t.id!==a.dataset.dt);save()}
- else if(a.dataset.np)openCita(a.dataset.np)});
+$("#fc").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok")return;const d=$("#cd").value,h=$("#ch").value,t=$("#ct").value,m=(TT(t)||{}).m||30;
+ const clash=S.cit.find(c=>c!==editC&&c.d===d&&c.ok!=="n"&&mi(h)<mi(c.h)+dur(c)&&mi(c.h)<mi(h)+m);
+ if(clash&&$("#cwarn").dataset.k!==d+h){e.preventDefault();$("#cwarn").dataset.k=d+h;$("#cwarn").textContent=`Se solapa con ${P(clash.p).n} a las ${clash.h}. Pulsa «Guardar» otra vez para guardarla igualmente.`;return}
+ $("#cwarn").dataset.k="";const v={p:$("#cp").value,t,d,h,n:$("#cn").value.trim(),ok:$("#ce").value};
+ if(editC)Object.assign(editC,v);else S.cit.push({id:uid(),...v});save(editC?"Cita actualizada":"Cita guardada")};
+function openPac(p){editP=p||null;$("#fp").reset();$("#dpt").textContent=p?"Editar paciente":"Nuevo paciente";if(p){$("#pn").value=p.n;$("#pt").value=p.t||"";$("#pe").value=p.e||""}
+ const cs=p?S.cit.filter(c=>c.p===p.id).sort(byT).reverse():[];$("#phist").innerHTML=cs.length?`<label>Historial de citas</label><div class="mut" style="max-height:140px;overflow:auto">${cs.map(c=>`${fd(c.d,{day:"numeric",month:"short",year:"numeric"})} ${c.h} · ${esc(T(c.t))||"—"} · ${EST[c.ok][0]}`).join("<br>")}</div>`:"";$("#dp").showModal()}
+$("#newp").onclick=()=>openPac();
+$("#fp").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok"){afterP=false;return}const v={n:$("#pn").value.trim(),t:$("#pt").value.trim(),e:$("#pe").value.trim()};
+ if(editP){Object.assign(editP,v);save("Paciente actualizado")}else{const id=uid();S.pac.push({id,...v});save("Paciente guardado");if(afterP){afterP=false;setTimeout(()=>openCita(id),0)}}};
+$("#dp").addEventListener("cancel",()=>afterP=false);
+function openTrat(t){editT=t||null;$("#ft").reset();$("#dtt").textContent=t?"Editar tratamiento":"Nuevo tratamiento";if(t){$("#tn").value=t.n;$("#tm").value=t.m;$("#tp").value=t.p}$("#dt").showModal()}let editT=null;
+$("#newt").onclick=()=>openTrat();
+$("#ft").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok")return;const v={n:$("#tn").value.trim(),m:Math.max(5,+$("#tm").value||30),p:$("#tp").value};if(editT)Object.assign(editT,v);else S.trat.push({id:uid(),...v});save("Tratamiento guardado")};
+document.addEventListener("click",e=>{const a=e.target.closest("button");if(!a||a.closest("dialog"))return;const ds=a.dataset;
+ if(ds.st){const c=S.cit.find(c=>c.id===ds.st);c.ok=ds.to;save(ds.to==="c"?"Cita confirmada":"Marcada como atendida")}
+ else if(ds.del){if(confirm("¿Borrar esta cita?")){S.cit=S.cit.filter(c=>c.id!==ds.del);save("Cita borrada")}}
+ else if(ds.dp){if(confirm("¿Borrar este paciente y todas sus citas?")){S.pac=S.pac.filter(p=>p.id!==ds.dp);S.cit=S.cit.filter(c=>c.p!==ds.dp);save("Paciente borrado")}}
+ else if(ds.dt){if(confirm("¿Borrar este tratamiento? Las citas lo conservarán como «Sin tratamiento».")){S.trat=S.trat.filter(t=>t.id!==ds.dt);save("Tratamiento borrado")}}
+ else if(ds.np)openCita(ds.np);else if(ds.ec)openCita(null,S.cit.find(c=>c.id===ds.ec));else if(ds.ep)openPac(S.pac.find(p=>p.id===ds.ep));else if(ds.et)openTrat(S.trat.find(t=>t.id===ds.et));
+ else if(ds.slot){const[d,h]=ds.slot.split(" ");openCita(null,null,d,h)}
+ else if(ds.go){$("#fday").value=ds.go;view="d";$$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="d"));draw()}});
 $("#q").oninput=draw;$("#fday").value=hoy;$("#fday").onchange=draw;
-$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="copia-{{SLUG}}-"+hoy+".json";a.click()};
-$("#csv").onclick=()=>{const r=[["Día","Hora","Paciente","Teléfono","Tratamiento","Estado","Notas"],...S.cit.sort(byT).map(c=>[c.d,c.h,P(c.p).n,P(c.p).t,T(c.t),c.ok==="c"?"Confirmada":c.ok==="x"?"Atendida":"Pendiente",c.n])];
- const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+r.map(x=>x.map(v=>'"'+String(v||"").replace(/"/g,'""')+'"').join(";")).join("\n")],{type:"text/csv"}));a.download="citas-{{SLUG}}.csv";a.click()};
-$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.pac||!d.cit||!d.trat)throw 0;S=d;save()}catch{alert("Archivo no válido")}})};
-$("#demo").onclick=()=>{if(S.pac.length&&!confirm("Se añadirán datos de ejemplo. ¿Seguir?"))return;const a=uid(),b=uid(),n=new Date(Date.now()+864e5);
- S.pac.push({id:a,n:"Ana Ejemplo",t:"600 000 001",e:"DATO DE EJEMPLO"},{id:b,n:"Luis Ejemplo",t:"600 000 002",e:"DATO DE EJEMPLO"});
- S.cit.push({id:uid(),p:a,t:S.trat[0]?.id||"",d:hoy,h:"10:00",n:"ejemplo",ok:"c"},{id:uid(),p:b,t:S.trat[1]?.id||"",d:iso(n),h:"12:30",n:"ejemplo",ok:""});save()};
-$("#wipe").onclick=()=>{if(confirm("Se borrará todo en este navegador. ¿Seguro?")){S={pac:[],cit:[],trat:[]};save()}};
-draw();
+const DN=["L","M","X","J","V","S","D"],DV=[1,2,3,4,5,6,0];$("#dd").innerHTML=DN.map((n,i)=>`<label><input type="checkbox" value="${DV[i]}"> ${n}</label>`).join("");
+function fillCfg(){const g=S.cfg;["m1","m2","a1","a2"].forEach(k=>$("#"+k).value=g[k]||"");$("#ps").value=String(g.paso||30);$$("#dd input").forEach(i=>i.checked=g.dias.includes(+i.value))}
+$("#fh").onsubmit=e=>{e.preventDefault();const g={m1:$("#m1").value,m2:$("#m2").value,a1:$("#a1").value,a2:$("#a2").value,paso:+$("#ps").value,dias:$$("#dd input:checked").map(i=>+i.value)};
+ if((g.m1&&g.m2&&g.m1>=g.m2)||(g.a1&&g.a2&&g.a1>=g.a2)){toast("Revisa las horas: «hasta» debe ser después de «desde»");return}S.cfg=g;save("Horario guardado")};
+const dl=(blob,name)=>{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+$("#exp").onclick=()=>{dl(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}),"copia-{{SLUG}}-"+hoy+".json");toast("Copia descargada")};
+$("#csv").onclick=()=>{const r=[["Día","Hora","Paciente","Teléfono","Tratamiento","Minutos","Estado","Notas"],...[...S.cit].sort(byT).map(c=>[c.d,c.h,P(c.p).n,P(c.p).t,T(c.t),dur(c),EST[c.ok][0],c.n])];
+ dl(new Blob(["﻿"+r.map(x=>x.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(";")).join("\r\n")],{type:"text/csv;charset=utf-8"}),"citas-{{SLUG}}-"+hoy+".csv")};
+$("#imp").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;f.text().then(t=>{let d=null;try{d=norm(JSON.parse(t))}catch(x){}if(!d){toast("Ese archivo no es una copia válida");return}
+ if(!confirm(`La copia tiene ${d.pac.length} pacientes y ${d.cit.length} citas. Sustituirá lo que hay ahora en este navegador. ¿Seguir?`))return;S=d;fillCfg();save("Copia restaurada")})};
+$("#demo").onclick=()=>{if(!confirm("Se añadirán 2 pacientes y 3 citas de EJEMPLO (inventados) para probar. ¿Seguir?"))return;const a=uid(),b=uid();
+ S.pac.push({id:a,n:"Ana EJEMPLO",t:"600 000 001",e:"Dato de ejemplo, bórralo"},{id:b,n:"Luis EJEMPLO",t:"600 000 002",e:"Dato de ejemplo, bórralo"});
+ S.cit.push({id:uid(),p:a,t:S.trat[0]?.id||"",d:hoy,h:"10:00",n:"ejemplo",ok:"c"},{id:uid(),p:b,t:S.trat[1]?.id||"",d:add(hoy,1),h:"12:30",n:"ejemplo",ok:""},{id:uid(),p:a,t:"",d:add(hoy,3),h:"17:00",n:"ejemplo",ok:""});save("Datos de ejemplo cargados")};
+$("#wipe").onclick=()=>{if(confirm("Se borrarán pacientes, citas, tratamientos y horario de este navegador. ¿Has descargado una copia?")){S=blank();S.trat=[];fillCfg();save("Todo borrado")}};
+fillCfg();draw();
 </script></body></html>
