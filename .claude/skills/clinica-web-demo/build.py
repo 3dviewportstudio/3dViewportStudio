@@ -4,22 +4,38 @@ Escribe <out_dir>/index.html (por defecto ./out/<slug>/). Solo usa datos del JSO
 import json, sys, re, urllib.parse
 from pathlib import Path
 H = Path(__file__).parent
-c = json.load(open(sys.argv[1], encoding="utf-8"))
-out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("out") / c["slug"]
 THEMES = ["equilibrium", "crema", "clinico", "salvia", "noche", "coral"]
 LAYOUTS = ["bl", "center", "split", "top"]
-# 6 estilos x 4 composiciones = 24 combinaciones; cada clínica recibe una distinta y se guarda en clinics/_asignadas.json
+# 6 estilos x 4 composiciones = 24 combinaciones, todas distintas. Orden fijo: i -> (estilo i%6, composición (i+i//6)%4).
+# Garantiza que dos clínicas consecutivas nunca comparten estilo ni composición y que las 24 salen una vez cada una.
+SECUENCIA = [f"{THEMES[i % 6]}/{LAYOUTS[(i + i // 6) % 4]}" for i in range(24)]
 reg_path = H / "clinics" / "_asignadas.json"
+
+def asignar_todas():
+    """Regenera clinics/_asignadas.json desde cero: La Serreta primero (equilibrium/bl, la aprobada) y el resto por slug."""
+    slugs = sorted(p.stem for p in (H / "clinics").glob("*.json") if not p.stem.startswith("_"))
+    slugs.sort(key=lambda x: x != "centre-dental-la-serreta")
+    reg = {sl: SECUENCIA[i % 24] for i, sl in enumerate(slugs)}
+    json.dump(reg, open(reg_path, "w"), indent=1, ensure_ascii=False)
+    for sl, cb in reg.items(): print(f"{cb:20} {sl}")
+
+if len(sys.argv) > 1 and sys.argv[1] == "--asignar":
+    asignar_todas(); sys.exit(0)
+c = json.load(open(sys.argv[1], encoding="utf-8"))
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("out") / c["slug"]
 reg = json.load(open(reg_path)) if reg_path.exists() else {}
-combo = c.get("template")  # forzado a mano: "crema/center"
+combo = c.get("template")  # forzado a mano: "crema/center" (no se guarda en el registro)
+forzado = bool(combo)
 if not combo:
     combo = reg.get(c["slug"])
-if not combo:
+if not combo:  # clínica nueva: la siguiente combinación libre que no repita estilo ni composición con la última asignada
     usadas = set(reg.values())
-    orden = [f"{t}/{l}" for i, l in enumerate(LAYOUTS) for t in THEMES[i % len(THEMES):] + THEMES[:i % len(THEMES)]]
-    combo = next(x for x in orden if x not in usadas)
-reg[c["slug"]] = combo
-json.dump(reg, open(reg_path, "w"), indent=1, ensure_ascii=False)
+    ult = list(reg.values())[-1].split("/") if reg else ["", ""]
+    libres = [x for x in SECUENCIA if x not in usadas]
+    combo = next((x for x in libres if x.split("/")[0] != ult[0] and x.split("/")[1] != ult[1]), libres[0])
+if not forzado:
+    reg[c["slug"]] = combo
+    json.dump(reg, open(reg_path, "w"), indent=1, ensure_ascii=False)
 theme_name, layout = combo.split("/")
 TH = json.load(open(H / "themes" / f"{theme_name}.json", encoding="utf-8"))
 t = (H / "template.html").read_text(encoding="utf-8")
@@ -27,15 +43,15 @@ typ = c.get("type", "dentista")
 city = c.get("city", "Rubí")
 phone = c["phone"]
 tel = "+34" + re.sub(r"\D", "", phone)[-9:]
-addr = f'{c["address"]}, {city}'
+addr = f'{c["address"]}, {city}' + (" (dirección por confirmar)" if c.get("address_unconfirmed") else "")
 D = {  # textos por tipo (nada inventado: solo tono y motivos genéricos de cita)
  "dentista": dict(tag=f"Clínica dental · {city}", h1=f"Cuidamos tu sonrisa,<br><em>aquí en {city}.</em>",
    mot=["Revisión", "Limpieza", "Dolor o urgencia", "Otro"], arc=True, sub="Pide cita y encontramos el mejor día para tu revisión."),
- "fisio": dict(tag=f"Fisioterapia · {city}", h1=f"Muévete mejor,<br><em>aquí en {city}.</em>",
+ "fisio": dict(tag=f"Fisioterapia · {city}", h1=f"Tu fisioterapia,<br><em>aquí en {city}.</em>",
    mot=["Primera consulta", "Dolor o lesión", "Seguimiento", "Otro"], arc=False, sub="Pide cita y encontramos el mejor día para valorar tu caso."),
  "psico": dict(tag=f"Psicología · {city}", h1=f"Un espacio para ti,<br><em>aquí en {city}.</em>",
    mot=["Primera consulta", "Seguimiento", "Otro"], arc=False, sub="Pide cita y encontramos un día que te venga bien."),
- "medico": dict(tag=f"Centro médico · {city}", h1=f"Cuidamos de tu salud,<br><em>aquí en {city}.</em>",
+ "medico": dict(tag=f"Centro médico · {city}", h1=f"Tu centro médico,<br><em>aquí en {city}.</em>",
    mot=["Primera consulta", "Revisión", "Otro"], arc=False, sub="Pide cita y encontramos el mejor día para atenderte."),
 }[typ]
 src = c.get("services_source")  # p.ej. "Doctoralia"
@@ -62,7 +78,7 @@ hor = c.get("horario")
 arc = (H / "arcs/smile.svg").read_text(encoding="utf-8") if D["arc"] else ""
 maps_q = urllib.parse.quote_plus(f'{c["name"]} {re.sub(r"^(C/|Av\.|Ctra\.)\s*", "", c["address"])} {city}')
 V = dict(NAME=c["name"], SHORT=c.get("short", c["name"]), CITY=city, ADDR_FULL=addr, PHONE_DISPLAY=phone, PHONE_TEL=tel,
-  MAPS_Q=maps_q, TAG=D["tag"], H1=D["h1"], SUB=f'{c["name"]}, en {"la " if c["address"].startswith(("C/","Av.","Ctra.","Carrer","Calle")) else ""}{c["address"]}. {D["sub"]}',
+  MAPS_Q=maps_q, TAG=D["tag"], H1=D["h1"], SUB=f'{c["name"]}, {c["address"]}{" (dirección por confirmar)" if c.get("address_unconfirmed") else ""}. {D["sub"]}',
   MOTIVOS="".join(f"<option>{m}</option>" for m in D["mot"]), TREAT_LI=li, TREAT_NOTE=note, RATE_BLOCK=rate, FOOT_NOTE=foot,
   HORARIO_CARD=f"Horario: {hor}" if hor else "Horario: consúltalo por teléfono",
   HORARIO_CONTACT=hor or "No publicado. Llama y te lo confirman.", ARC=arc)
