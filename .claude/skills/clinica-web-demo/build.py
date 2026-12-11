@@ -82,12 +82,32 @@ if rv and rvs:
     cards = "".join(f'<figure class="reveal"><blockquote>«{_h.escape(x["text"])}»</blockquote><figcaption><b>{_h.escape(x["author"])}</b>{(" · "+_h.escape(x["date"])) if x.get("date") else ""}{"<span class=vf>cita verificada</span>" if x.get("verified") else ""}</figcaption></figure>' for x in rv)
     reviews_sec = (f'<section class="sec" id="opiniones"><div class="wrap"><p class="kick reveal">Opiniones</p><h2 class="reveal">Lo que dicen <em>sus pacientes.</em></h2>'
       f'<div class="rv">{cards}</div><p class="rvnote reveal">Opiniones reales publicadas por pacientes en <a href="{rvs["url"]}" target="_blank" rel="noopener">{rvs["name"]}</a> (consultadas en {rvs["consulted"]}), copiadas tal cual.{(" "+_h.escape(rvs["note"])) if rvs.get("note") else ""} Selección de la propuesta de diseño; pendiente de que la clínica confirme cuáles quiere mostrar.</p></div></section>')
+
+nm = _h.escape(c["name"])
+fonts_note = "tipografías de Google Fonts (tu navegador se conecta a los servidores de Google, que reciben tu dirección IP)"
+video_note = " y un vídeo de fondo alojado en un servidor externo (CDN)" if TH.get("video") else ""
+extra_links = (" y a " + _h.escape(rvs["name"])) if rvs else ""
+legal_dialog = f"""<dialog id="legal" aria-labelledby="lgt"><div class="dlg glass">
+  <button class="xbtn" type="button" aria-label="Cerrar" data-close>×</button>
+  <h3 id="lgt">Información legal</h3>
+  <p class="warn"><b>Borrador de diseño.</b> Esta página no es la web oficial de {nm}. Los textos siguientes son un modelo orientativo y deben ser revisados y completados por la clínica y su asesor legal antes de publicar la web. Los datos marcados «pendiente» no se conocen y no se han inventado.</p>
+  <h4>Aviso legal</h4>
+  <ul><li>Titular: {nm} (razón social y NIF/CIF: <b>pendiente de la clínica</b>).</li>
+  <li>Domicilio: {_h.escape(addr)}. Teléfono: {_h.escape(phone)}. Correo electrónico de contacto: <b>pendiente</b>.</li>
+  <li>Centro sanitario: n.º de registro o autorización del Departament de Salut: <b>pendiente</b>. Colegiación de los profesionales: <b>pendiente</b>.</li></ul>
+  <p>Los contenidos de esta web son informativos y no sustituyen a una consulta con un profesional sanitario. No se garantizan resultados concretos de ningún tratamiento. Textos, diseño e imágenes están protegidos por la normativa de propiedad intelectual; las opiniones de pacientes, si las hay, pertenecen a sus autores y a la fuente indicada. Ley aplicable: española.</p>
+  <h4>Privacidad (RGPD y LOPDGDD)</h4>
+  <p><b>En esta versión de prueba la web no recoge, envía ni guarda datos personales:</b> el formulario solo prepara un texto en tu dispositivo. Si la clínica activa un formulario o un sistema de citas real, deberá informar de: responsable del tratamiento (la clínica), finalidad (atender tu solicitud de cita), base jurídica (tu consentimiento o medidas precontractuales a petición tuya), destinatarios (proveedores que alojen o envíen el mensaje, con contrato de encargado de tratamiento), plazo de conservación, tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y el derecho a reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  <p>No escribas datos de salud en formularios web: son datos de categoría especial y exigen medidas adicionales.</p>
+  <h4>Cookies</h4>
+  <p>Esta web no instala cookies propias ni de analítica o publicidad, por lo que no muestra banner de cookies. Sí carga {fonts_note}{video_note}. Los enlaces a Google Maps{extra_links} te llevan a sitios de terceros con sus propias políticas. Antes de publicar, la clínica puede alojar las tipografías en su propio servidor para evitar el contacto con Google; si añade analítica, mapas incrustados o píxeles, deberá incluir un banner de consentimiento.</p>
+</div></dialog>"""
 hor = c.get("horario")
 arc = (H / "arcs/smile.svg").read_text(encoding="utf-8") if D["arc"] else ""
 maps_q = urllib.parse.quote_plus(f'{c["name"]} {re.sub(r"^(C/|Av\.|Ctra\.)\s*", "", c["address"])} {city}')
 V = dict(NAME=c["name"], SHORT=c.get("short", c["name"]), CITY=city, ADDR_FULL=addr, PHONE_DISPLAY=phone, PHONE_TEL=tel,
   MAPS_Q=maps_q, TAG=D["tag"], H1=D["h1"], SUB=f'{c["name"]}, {c["address"]}{" (dirección por confirmar)" if c.get("address_unconfirmed") else ""}. {D["sub"]}',
-  MOTIVOS="".join(f"<option>{m}</option>" for m in D["mot"]), TREAT_LI=li, TREAT_NOTE=note, RATE_BLOCK=rate, REVIEWS_SEC=reviews_sec, FOOT_NOTE=foot,
+  MOTIVOS="".join(f"<option>{m}</option>" for m in D["mot"]), TREAT_LI=li, TREAT_NOTE=note, RATE_BLOCK=rate, REVIEWS_SEC=reviews_sec, LEGAL_DIALOG=legal_dialog, FOOT_NOTE=foot,
   HORARIO_CARD=f"Horario: {hor}" if hor else "Horario: consúltalo por teléfono",
   HORARIO_CONTACT=hor or "No publicado. Llama y te lo confirman.", ARC=arc)
 LOGO_SMILE = '<path d="M4 9c3 9 13 9 16 0"/><path d="M8 5.5c1.5 1 6.5 1 8 0"/>'
