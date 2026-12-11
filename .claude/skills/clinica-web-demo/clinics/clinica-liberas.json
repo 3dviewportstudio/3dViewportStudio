@@ -6,5 +6,55 @@
  "city": "Rubí",
  "address": "Passatge de Cronos 1",
  "phone": "628 278 090",
- "note": "sin web"
+ "note": "sin web",
+ "rating": {
+  "score": "5",
+  "count": "192",
+  "source": "Doctoralia",
+  "url": "https://www.doctoralia.es/clinicas/clinica-liberas",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "Me ha ayudado a entender de dónde vienen mis dolores de espalda y a tratarlos de manera diferente.",
+   "author": "A. L.",
+   "date": "25 nov 2026",
+   "verified": true
+  },
+  {
+   "text": "Profesional TOP. Cumplió las expectativas generadas con anterioridad. Repetiré seguro!",
+   "author": "Sergi Oña",
+   "date": "18 nov 2026",
+   "verified": true
+  },
+  {
+   "text": "Berta es maravillosa. He salido como nueva y además con recomendaciones para prevenir tensiones.",
+   "author": "Maria",
+   "date": "3 nov 2026",
+   "verified": true
+  },
+  {
+   "text": "Muy profesional, muy preparada para cada visita, me esta siendo clave durante mi embarazo",
+   "author": "MICAELA",
+   "date": "17 sep 2026",
+   "verified": true
+  },
+  {
+   "text": "La conversación, el trato y amabilidad y por supuesto el resultado",
+   "author": "Xavier Costas",
+   "date": "16 sep 2026",
+   "verified": true
+  },
+  {
+   "text": "Muy profesional, explicación detallada y de manera que entienda lo que se tiene.",
+   "author": "Mariana Vinueza",
+   "date": "17 jun 2026",
+   "verified": true
+  }
+ ],
+ "reviews_source": {
+  "name": "Doctoralia",
+  "url": "https://www.doctoralia.es/clinicas/clinica-liberas",
+  "consulted": "diciembre de 2026"
+ }
 }
