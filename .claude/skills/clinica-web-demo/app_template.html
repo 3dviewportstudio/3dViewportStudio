@@ -24,7 +24,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.bar>h2,.bar>h3{flex:1;min-width:150px}.bar input,.bar select{width:auto;min-width:140px}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:3px}.seg button{background:none;border:0;color:var(--fgc);padding:6px 14px;border-radius:99px;font:500 13px var(--font);cursor:pointer}.seg button[aria-pressed=true]{background:var(--btnbg);color:var(--btnfg)}
 dialog{border:1px solid var(--line);border-radius:calc(var(--r) + 4px);background:var(--bg);color:var(--fgc);padding:22px;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(0,0,0,.55)}
-dialog h3{font-size:24px;margin-bottom:4px}.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+dialog h3{font-size:24px;margin-bottom:4px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}.two>div{min-width:0}input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}p.err{color:var(--fgc);font-size:14px;border-left:3px solid var(--accent);padding:6px 10px;background:var(--card2);border-radius:8px;margin:10px 0 0}p.err:empty{display:none}.inv{border-color:var(--accent)!important}
 .tag{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
 .tag.p{border-color:var(--accent);border-style:dashed}.tag.c{background:var(--btnbg);color:var(--btnfg);border-color:var(--btnbg)}.tag.x,.tag.n{color:var(--mut)}
 .row.done{border-style:dashed;background:none}.row.done .lnk{text-decoration:line-through}
@@ -63,18 +63,21 @@ dialog h3{font-size:24px;margin-bottom:4px}.two{display:grid;grid-template-colum
 <p class="note">Versión sin servidor: no envía correos ni WhatsApp por sí sola. «Recordar» abre WhatsApp con el mensaje ya escrito para que lo envíes tú. Los datos de ejemplo llevan la marca «EJEMPLO» y se pueden borrar.</p></section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
-<dialog id="dc" aria-labelledby="dct"><form method="dialog" id="fc"><h3 id="dct">Cita</h3><label for="cp">Paciente</label><select id="cp" required></select>
+<dialog id="dc" aria-labelledby="dct"><form method="dialog" id="fc" novalidate><h3 id="dct">Cita</h3><label for="cp">Paciente</label><select id="cp" required></select>
 <label for="ct">Tratamiento</label><select id="ct"></select><div class="two"><div><label for="cd">Día</label><input type="date" id="cd" required></div><div><label for="ch">Hora</label><input type="time" id="ch" required step="300"></div></div>
 <label for="ce">Estado</label><select id="ce"><option value="">Pendiente</option><option value="c">Confirmada</option><option value="x">Atendida</option><option value="n">No vino</option></select>
 <label for="cn">Notas</label><textarea id="cn" rows="2"></textarea><p id="cwarn" role="alert"></p><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
-<dialog id="dp" aria-labelledby="dpt"><form method="dialog" id="fp"><h3 id="dpt">Paciente</h3><label for="pn">Nombre y apellidos</label><input id="pn" required autocomplete="off"><label for="pt">Teléfono (móvil para WhatsApp)</label><input id="pt" inputmode="tel" autocomplete="off"><label for="pe">Notas</label><textarea id="pe" rows="2"></textarea><div id="phist"></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
-<dialog id="dt" aria-labelledby="dtt"><form method="dialog" id="ft"><h3 id="dtt">Tratamiento</h3><label for="tn">Nombre</label><input id="tn" required><div class="two"><div><label for="tm">Duración (min)</label><input id="tm" type="number" min="5" step="5" value="30"></div><div><label for="tp">Precio € (opcional)</label><input id="tp" type="number" min="0" step="any"></div></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="dp" aria-labelledby="dpt"><form method="dialog" id="fp" novalidate><h3 id="dpt">Paciente</h3><label for="pn">Nombre y apellidos</label><input id="pn" required autocomplete="off"><label for="pt">Teléfono (móvil para WhatsApp)</label><input id="pt" inputmode="tel" autocomplete="off"><label for="pe">Notas</label><textarea id="pe" rows="2"></textarea><div id="phist"></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="dt" aria-labelledby="dtt"><form method="dialog" id="ft" novalidate><h3 id="dtt">Tratamiento</h3><label for="tn">Nombre</label><input id="tn" required><div class="two"><div><label for="tm">Duración (min)</label><input id="tm" type="number" min="5" step="5" value="30"></div><div><label for="tp">Precio € (opcional)</label><input id="tp" type="number" min="0" step="any"></div></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
 <script>
 const KEY="gestion:{{SLUG}}",NAME={{NAME_JS}},SEED={{SEED_JS}};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const blank=()=>({v:2,pac:[],cit:[],trat:SEED.map((n,i)=>({id:"t"+i,n,m:30,p:""})),cfg:{m1:"",m2:"",a1:"",a2:"",paso:30,dias:[]}});
 function load(){let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch(e){}return norm(d)||blank()}
 function norm(d){if(!d||!Array.isArray(d.pac)||!Array.isArray(d.cit)||!Array.isArray(d.trat))return null;d.cfg=Object.assign(blank().cfg,d.cfg||{});d.v=2;return d}
+function bad(e){const f=e.target;if(e.submitter&&e.submitter.value!=="ok")return false;let m=f.querySelector("p.err");if(!m){m=document.createElement("p");m.className="err";m.setAttribute("role","alert");f.querySelector(".bar").before(m)}
+ f.querySelectorAll(".inv").forEach(x=>x.classList.remove("inv"));const x=[...f.querySelectorAll("[required]")].find(i=>!i.value.trim());
+ if(x){e.preventDefault();x.classList.add("inv");m.textContent="Falta rellenar: "+(f.querySelector(`label[for=${x.id}]`)||{textContent:"este campo"}).textContent.toLowerCase()+".";x.focus();return true}m.textContent="";return false}
 let S=load(),view="d",editC=null,editP=null,afterP=false;
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)};
 const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}draw();if(m)toast(m)};
@@ -126,7 +129,7 @@ function openCita(pid,c,d,h){if(!S.pac.length){afterP=true;openPac();toast("Prim
  $("#ct").innerHTML=`<option value="">Sin tratamiento</option>`+S.trat.map(t=>`<option value="${t.id}" ${c&&c.t===t.id?"selected":""}>${esc(t.n)} (${t.m} min)</option>`).join("");
  $("#cd").value=c?c.d:d||($("#agenda").classList.contains("on")&&$("#fday").value)||hoy;$("#ch").value=c?c.h:h||"";$("#cn").value=c?c.n:"";$("#ce").value=c?c.ok:"";$("#dc").showModal()}
 $$("[data-new]").forEach(b=>b.onclick=()=>openCita());
-$("#fc").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok")return;const d=$("#cd").value,h=$("#ch").value,t=$("#ct").value,m=(TT(t)||{}).m||30;
+$("#fc").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok")return;if(bad(e))return;const d=$("#cd").value,h=$("#ch").value,t=$("#ct").value,m=(TT(t)||{}).m||30;
  const clash=S.cit.find(c=>c!==editC&&c.d===d&&c.ok!=="n"&&mi(h)<mi(c.h)+dur(c)&&mi(c.h)<mi(h)+m);
  if(clash&&$("#cwarn").dataset.k!==d+h){e.preventDefault();$("#cwarn").dataset.k=d+h;$("#cwarn").textContent=`Se solapa con ${P(clash.p).n} a las ${clash.h}. Pulsa «Guardar» otra vez para guardarla igualmente.`;return}
  $("#cwarn").dataset.k="";const v={p:$("#cp").value,t,d,h,n:$("#cn").value.trim(),ok:$("#ce").value};
@@ -134,12 +137,12 @@ $("#fc").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok")return;const d=$(
 function openPac(p){editP=p||null;$("#fp").reset();$("#dpt").textContent=p?"Editar paciente":"Nuevo paciente";if(p){$("#pn").value=p.n;$("#pt").value=p.t||"";$("#pe").value=p.e||""}
  const cs=p?S.cit.filter(c=>c.p===p.id).sort(byT).reverse():[];$("#phist").innerHTML=cs.length?`<label>Historial de citas</label><div class="mut" style="max-height:140px;overflow:auto">${cs.map(c=>`${fd(c.d,{day:"numeric",month:"short",year:"numeric"})} ${c.h} · ${esc(T(c.t))||"—"} · ${EST[c.ok][0]}`).join("<br>")}</div>`:"";$("#dp").showModal()}
 $("#newp").onclick=()=>openPac();
-$("#fp").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok"){afterP=false;return}const v={n:$("#pn").value.trim(),t:$("#pt").value.trim(),e:$("#pe").value.trim()};
+$("#fp").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok"){afterP=false;return}if(bad(e))return;const v={n:$("#pn").value.trim(),t:$("#pt").value.trim(),e:$("#pe").value.trim()};
  if(editP){Object.assign(editP,v);save("Paciente actualizado")}else{const id=uid();S.pac.push({id,...v});save("Paciente guardado");if(afterP){afterP=false;setTimeout(()=>openCita(id),0)}}};
 $("#dp").addEventListener("cancel",()=>afterP=false);
 function openTrat(t){editT=t||null;$("#ft").reset();$("#dtt").textContent=t?"Editar tratamiento":"Nuevo tratamiento";if(t){$("#tn").value=t.n;$("#tm").value=t.m;$("#tp").value=t.p}$("#dt").showModal()}let editT=null;
 $("#newt").onclick=()=>openTrat();
-$("#ft").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok")return;const v={n:$("#tn").value.trim(),m:Math.max(5,+$("#tm").value||30),p:$("#tp").value};if(editT)Object.assign(editT,v);else S.trat.push({id:uid(),...v});save("Tratamiento guardado")};
+$("#ft").onsubmit=e=>{if(e.submitter&&e.submitter.value!=="ok")return;if(bad(e))return;const v={n:$("#tn").value.trim(),m:Math.max(5,+$("#tm").value||30),p:$("#tp").value};if(editT)Object.assign(editT,v);else S.trat.push({id:uid(),...v});save("Tratamiento guardado")};
 document.addEventListener("click",e=>{const a=e.target.closest("button");if(!a||a.closest("dialog"))return;const ds=a.dataset;
  if(ds.st){const c=S.cit.find(c=>c.id===ds.st);c.ok=ds.to;save(ds.to==="c"?"Cita confirmada":"Marcada como atendida")}
  else if(ds.del){if(confirm("¿Borrar esta cita?")){S.cit=S.cit.filter(c=>c.id!==ds.del);save("Cita borrada")}}
