@@ -1,7 +1,7 @@
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const errs=[];
 for(const [name,vp] of [['desktop',{width:1440,height:900}],['mobile',{width:390,height:844}]]){
-const p=await b.newPage({viewport:vp});p.on('pageerror',e=>errs.push(name+' '+e.message));
+const p=await b.newPage({viewport:vp});await p.route(/cloudfront\.net/,r=>r.abort());p.on('pageerror',e=>errs.push(name+' '+e.message));
 p.on('console',m=>{if(m.type()==='error'&&!/ERR_|403|Failed to load/.test(m.text()))errs.push(name+' '+m.text())});
 await p.goto('file://'+process.argv[2]);await p.waitForTimeout(2000);
 const dir=process.argv[3];

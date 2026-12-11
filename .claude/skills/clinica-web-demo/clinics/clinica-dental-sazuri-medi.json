@@ -6,5 +6,6 @@
  "city": "Rubí",
  "address": "Av. de l'Estatut 28",
  "phone": "936 991 987",
- "note": "sin web; dirección dudosa (Av. Estatut 28 / C. Joaquim Bartrina 38)"
+ "note": "sin web; dirección dudosa (Av. Estatut 28 / C. Joaquim Bartrina 38)",
+ "address_unconfirmed": true
 }

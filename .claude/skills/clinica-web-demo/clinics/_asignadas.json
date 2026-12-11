@@ -1,8 +1,18 @@
 {
  "centre-dental-la-serreta": "equilibrium/bl",
- "clinicas-marve": "crema/bl",
- "dental-maragall": "clinico/bl",
- "evoluciona": "salvia/bl",
- "optims": "noche/bl",
- "judit-albella-psicologia": "coral/bl"
+ "centre-dental-progres": "crema/center",
+ "centre-medic-orso": "clinico/split",
+ "centre-medic-rubi": "salvia/top",
+ "centro-dental-rubi-dent": "noche/bl",
+ "clinica-dental-ntra-sra-de-las-nieves": "coral/center",
+ "clinica-dental-sazuri-medi": "equilibrium/top",
+ "clinica-liberas": "crema/bl",
+ "clinicas-marve": "clinico/center",
+ "dental-maragall": "salvia/split",
+ "dental-rubi": "noche/top",
+ "evoluciona": "coral/bl",
+ "judit-albella-psicologia": "equilibrium/split",
+ "natx-medicina-oral-y-estetica": "crema/top",
+ "odontologics-rubi": "clinico/bl",
+ "optims": "salvia/center"
 }
