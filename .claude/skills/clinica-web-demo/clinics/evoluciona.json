@@ -6,5 +6,50 @@
  "city": "Rubí",
  "address": "C/ de la Creu 11",
  "phone": "936 972 012",
- "note": "dominio muerto"
+ "note": "dominio muerto",
+ "rating": {
+  "score": "4,7",
+  "count": "44",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJhRRaSXeRpBIRE60MyCLPihg",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "Llevo mucho tiempo acudiendo al fisio y realmente estoy muy contenta con sus servicios 👍",
+   "author": "Josefina Fuentes Martinez",
+   "date": "7 dic 2026"
+  },
+  {
+   "text": "Hola, porto 6 anys amb ells, és el millor que he fet tant a les classes dirigides com a la part de fisioterapeuta i altres modalitats. El tracte sempre és correcte, amable i amb respecte. La meva valoració del 0 al 9.....un 10",
+   "author": "Roser Polo Pascual",
+   "date": "7 dic 2026"
+  },
+  {
+   "text": "Mi experiencia es muy positiva, buenos profesionales y buen trato personal,los conocí a través del boca a boca y los recomiendo al 100%.",
+   "author": "Antonio Navarro Roselló",
+   "date": "2 nov 2026"
+  },
+  {
+   "text": "Llevo más de 1 año yendo una vez al mes, comencé con Mireia como fisio y cuando se fue me pasaron a Sara. Estoy súper contenta por cómo está resultando los tratamientos. Son muy buenos profesionales",
+   "author": "Elisabeth Pelfer",
+   "date": "2 nov 2026"
+  },
+  {
+   "text": "Buenísimas profesionales y trato maravilloso!!",
+   "author": "Maria Carmona",
+   "date": "16 oct 2026"
+  },
+  {
+   "text": "Encantada con el centro y con Sara. Profesional ,trato excelente!!… y sobretodo muy efectiva!!",
+   "author": "Silvia Valls",
+   "date": "2 oct 2026"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJhRRaSXeRpBIRE60MyCLPihg",
+  "consulted": "diciembre de 2026",
+  "note": "En la misma ficha también hay opiniones negativas recientes (tres de 1★ en 2025, por esperas, un cambio de fisio y un masaje doloroso)."
+ }
 }

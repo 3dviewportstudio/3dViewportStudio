@@ -6,5 +6,50 @@
  "city": "Rubí",
  "address": "C/ Font de la Via 1",
  "phone": "935 881 246",
- "note": "web rota (listado de carpetas)"
+ "note": "web rota (listado de carpetas)",
+ "rating": {
+  "score": "4,6",
+  "count": "65",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJjQJ65GORpBIRkZJOL65pGdc",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "Encantado de sus servicios, estan tratando a mi hijo de 8 años y toda mi familia con excelente profesionalidad.",
+   "author": "Sergi Serrano",
+   "date": "24 nov 2026"
+  },
+  {
+   "text": "Equipo cercanos super profesionales. Trasmiten tranquilidad haciendo que te sientas tranquilo con un trato inmejorable. Recomendables 100%",
+   "author": "Salvador Carvajal Fuentes (Salva)",
+   "date": "21 jul 2026"
+  },
+  {
+   "text": "Me visito desde hace muchos años, trato genial, muy profesionales",
+   "author": "Nuria Arrabal",
+   "date": "3 jul 2026"
+  },
+  {
+   "text": "Trato perfecto y bien. Con precios asequibles. Ni recuerdo el tiempo ya que llevo con ellos y seguirá así.",
+   "author": "daniel caparros",
+   "date": "4 abr 2026"
+  },
+  {
+   "text": "Un equipo genial. Me he hecho la ortodoncia invisible y sigo confiando en ellos para todas las revisiones y consultas, ya que te aconsejan lo mejor para ti y no para vender más. ¡Gracias!",
+   "author": "Sheila Odena Galceran",
+   "date": "3 mar 2026"
+  },
+  {
+   "text": "Como siempre un trato excelente.el Doctor Germán .un gran profesional..es mi clínica dental preferida.",
+   "author": "Miki citroen",
+   "date": "24 sep 2025"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJjQJ65GORpBIRkZJOL65pGdc",
+  "consulted": "diciembre de 2026",
+  "note": "En la misma ficha también hay alguna opinión negativa reciente (1★, diciembre de 2024)."
+ }
 }

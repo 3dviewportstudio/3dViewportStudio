@@ -6,5 +6,49 @@
  "city": "Rubí",
  "address": "C/ Magí Ramentol 1",
  "phone": "936 992 107",
- "note": "sin web (tel2: 682 494 923)"
+ "note": "sin web (tel2: 682 494 923)",
+ "rating": {
+  "score": "4,9",
+  "count": "57",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJ3Z1QFXGRpBIRJ41DypQPoVQ",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "Lo recomiendo 100% después de dos años seguimos súper contentos con ellos. Muchas gracias!",
+   "author": "Jessica Garcia Robles",
+   "date": "10 dic 2026"
+  },
+  {
+   "text": "Somos clientes, estamos muy contentos con el trato recibido por todos, siempre salimos muy satisfechos, lo recomendamos.",
+   "author": "Antonio Sánchez Sánchez",
+   "date": "13 oct 2026"
+  },
+  {
+   "text": "Estoy súper contenta con mis dientes rectos! Ya no tengo vergüenza de sonreír en las fotos! Gracias a todos, por su ayuda y trabajo profesional y sobre todo por su paciencia.",
+   "author": "Jennifer Roberts",
+   "date": "16 sep 2026"
+  },
+  {
+   "text": "Super profesionales todos, estamos super contentas tanto yo como mis hijas el trato es estupendo ,cinco estrellas se quedan cortas lo recomiendo 100por 100",
+   "author": "paqui carrasco fernadez",
+   "date": "15 abr 2026"
+  },
+  {
+   "text": "Mi familia ha ido a odontologics Rubí, yo mi hijo y mi suegra. Buen trato, siempre con una sonrisa y sobre todo muy contentos con el resultado final,vale la pena invertir en ellos.",
+   "author": "Marius Lluma",
+   "date": "15 abr 2026"
+  },
+  {
+   "text": "Estamos muy satisfechos con ellos. El servicio es eficiente y el trato humano próximo y cálido. Tienen un equipo excelente, profesional y humanamente hablando. Lo recomiendo 100%, sin matices.",
+   "author": "Jaime Torres Rodríguez",
+   "date": "6 sep 2025"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJ3Z1QFXGRpBIRJ41DypQPoVQ",
+  "consulted": "diciembre de 2026"
+ }
 }

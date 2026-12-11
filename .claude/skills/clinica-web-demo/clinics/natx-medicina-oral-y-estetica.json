@@ -6,5 +6,49 @@
  "city": "Rubí",
  "address": "C/ Joan Maragall 5",
  "phone": "640 571 626",
- "note": "sin web (solo WhatsApp)"
+ "note": "sin web (solo WhatsApp)",
+ "rating": {
+  "score": "5",
+  "count": "13",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJsy2C6daRpBIRWOaYUqbknGg",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "Por fin encontré mi dentista 🩵🫶🏻 !!!! Gracias por todo , por atenderme tan bien, sanearme la boca y ahora ortodoncia! 🥰 Gracias por tu atención Natalia y estar conmigo para todo lo que he necesitado, y los doctores 10/10.",
+   "author": "andrea ramos",
+   "date": "11 dic 2024"
+  },
+  {
+   "text": "Son super simpaticos Dr Pau genial con mis implantes .muy profesionales calidad precio increibles",
+   "author": "María Dolores González",
+   "date": "15 oct 2024"
+  },
+  {
+   "text": "Con el yuyu que me da el dentista, encantada con el trato, la amabilidad y la atención, y precios razonables¡ Además super limpio, volveré por supuesto :)",
+   "author": "Isabel B",
+   "date": "3 oct 2024"
+  },
+  {
+   "text": "Super puntuales, i super agradables, es muy buena clínica dental",
+   "author": "Daniel Mohedano Gemar",
+   "date": "17 sep 2024"
+  },
+  {
+   "text": "Los mejores de rubi..buena atención y grandes profesionales",
+   "author": "ramon castro núñez",
+   "date": "17 sep 2024"
+  },
+  {
+   "text": "Puntuales, súper amables te explican todos los tratamientos que te pueden hacer y los que más te convengan sin ningún compromiso ninguno me encantan los recomiendo al 100%",
+   "author": "Ester Marin garcia",
+   "date": "5 sep 2024"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJsy2C6daRpBIRWOaYUqbknGg",
+  "consulted": "diciembre de 2026"
+ }
 }

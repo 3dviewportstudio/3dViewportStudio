@@ -45,5 +45,10 @@ Misma estructura y funciones en todas (Tratamientos / Primera visita / Contacto,
 ## Respuesta al usuario (CLAUDE.md)
 Corta (≤3 frases): fallos primero, y cierra con el siguiente paso para hoy y el dato que falta (normalmente horario/tratamientos y email o WhatsApp de la clínica). Tarjeta/resumen y archivos con `SendUserFile`.
 
+## Reseñas (sección #opiniones)
+- Campos: `reviews` [{text, author, date, verified?}], `reviews_source` {name, url, consulted, note?}; sin reseñas no se pinta. `note` se añade a la nota de la sección (úsala para avisar de negativas recientes; no se ocultan).
+- Fuente: Doctoralia si tiene opiniones; si no, Google Maps vía Firecrawl Alexandria `firecrawl-maps` (`businesses/search` con country es + locality Rubí → `businesses/reviews` con `sort newest` y otra con `sort lowest` para ver negativas). Usa `original_text` si existe (nunca la traducción). Comprueba dirección/teléfono antes de usarla.
+- Texto literal (solo se unen los saltos de línea), autor como lo publica la fuente, fecha; `verified` solo si la fuente dice «cita verificada». Máx. 6 positivas recientes.
+
 ## Ideas de mejora ya detectadas
 Comentarios de pacientes (pedir permiso), vídeo propio de la clínica, fotos reales del local (si las dan), conectar el formulario a su email/WhatsApp.

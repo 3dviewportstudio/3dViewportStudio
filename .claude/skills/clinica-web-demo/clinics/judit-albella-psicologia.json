@@ -6,5 +6,49 @@
  "city": "Rubí",
  "address": "Ctra. de Sant Cugat 16",
  "phone": "722 263 062",
- "note": "dominio muerto"
+ "note": "dominio muerto",
+ "rating": {
+  "score": "5",
+  "count": "27",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJC1W_6m2RpBIRZy2TBmuz5MQ",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "Mi experiencia con Judit ha sido genial. Me ha ayudado mucho a mejorar en mi vida en general. Recomiendo muchísimo que si alguien necesita ir a terapia sea con ella. Muchas gracias!",
+   "author": "Adriana Sanchez",
+   "date": "10 oct 2023"
+  },
+  {
+   "text": "Ha sido una experiencia estupenda, me he sentido muy cómoda, me ha ayudado mucho, sin duda un gran profesional.",
+   "author": "Eva Tarrias",
+   "date": "4 oct 2023"
+  },
+  {
+   "text": "Sabe escuchar y enfocar cada sesión acorde a las circunstancias.",
+   "author": "Zeus Ros",
+   "date": "4 oct 2023"
+  },
+  {
+   "text": "Me parece muy buena en su trabajo. Siempre me ha respetado mucho, nunca juzga nada y, aunque sus métodos son poco convencionales, de verdad me ha ayudado.",
+   "author": "Carlota Romero",
+   "date": "13 jul 2021"
+  },
+  {
+   "text": "Sin duda lo mejor que pude hacer, me ha ayudado muchísimo en todo mi proceso. Es muy cercana pero profesional, educada, atenta y amable. Muy muy recomendada.",
+   "author": "Alba Díaz",
+   "date": "4 feb 2021"
+  },
+  {
+   "text": "La Judit m’ha ajudat moltíssim amb els problemes que tenia. M’ha fet sentir molt compresa i m’ha donat moltes eines per saber gestionar els meus pensaments. Molt contenta d’haver-la triat!",
+   "author": "Júlia Lucas",
+   "date": "28 ene 2021"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJC1W_6m2RpBIRZy2TBmuz5MQ",
+  "consulted": "diciembre de 2026"
+ }
 }

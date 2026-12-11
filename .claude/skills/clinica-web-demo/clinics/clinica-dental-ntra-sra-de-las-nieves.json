@@ -6,5 +6,24 @@
  "city": "Rubí",
  "address": "Grup 25 de Setembre 24",
  "phone": "634 966 313",
- "note": "dominio muerto"
+ "note": "dominio muerto",
+ "rating": {
+  "score": "5",
+  "count": "2",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJ7ef9Im2RpBIR2XmEB-MS1Y0",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "La Dra. Edita es una gran profesional y un excelente ser humano.",
+   "author": "Liz Andrade",
+   "date": "17 jul 2025"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJ7ef9Im2RpBIR2XmEB-MS1Y0",
+  "consulted": "diciembre de 2026"
+ }
 }

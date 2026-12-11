@@ -6,5 +6,50 @@
  "city": "Rubí",
  "address": "C/ Cal Gerrer 7",
  "phone": "935 887 835",
- "note": "enlace equivocado"
+ "note": "enlace equivocado",
+ "rating": {
+  "score": "4,7",
+  "count": "53",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJJU8Jg3GRpBIRD8G25bYRMiA",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "¡Totalmente recomendable! Cristina es una profesional increíble. El trato siempre es el mejor. Imposible cambiar de clínica ♥️",
+   "author": "Ana Gutiérrez",
+   "date": "8 dic 2026"
+  },
+  {
+   "text": "Molt bona atenció, com sempre, i molt bona feina",
+   "author": "Joan García Masagué",
+   "date": "19 nov 2026"
+  },
+  {
+   "text": "Llevo más de 25 años como cliente de Dental Rubi,la tranquilidad que te da saber que es un dentista de toda la vida en Rubi para mí es muy importante. El trato amable y cercano y su buen trabajo es inmejorable .",
+   "author": "Teresa Romero",
+   "date": "13 nov 2026"
+  },
+  {
+   "text": "Grandes profesionales, amables y cercanos. Trato excelente y mucha confianza desde el primer momento. ¡Totalmente recomendables!",
+   "author": "Marina Perez Gómez",
+   "date": "6 nov 2026"
+  },
+  {
+   "text": "Un equipo excepcional, profesional y muy atento, mi total confianza desde hace muchos años. ( Muy recomendable)",
+   "author": "Lourdes Ruiz fortes",
+   "date": "25 sep 2026"
+  },
+  {
+   "text": "Llevo muchos años que vamos toda la familia a Dental Rubí y son muy buenos profesionales todos y la que más trato es la higienista Cristina un 10",
+   "author": "Concepcion Estepa",
+   "date": "22 sep 2026"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJJU8Jg3GRpBIRD8G25bYRMiA",
+  "consulted": "diciembre de 2026",
+  "note": "En la misma ficha también hay alguna opinión negativa reciente (1★, marzo de 2026, por el precio de un empaste)."
+ }
 }

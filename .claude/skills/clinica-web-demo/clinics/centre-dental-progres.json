@@ -6,5 +6,49 @@
  "city": "Rubí",
  "address": "C/ Mare de Déu de Fàtima 20",
  "phone": "936 991 833",
- "note": "sin web"
+ "note": "sin web",
+ "rating": {
+  "score": "4,8",
+  "count": "25",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJM1EvQXeRpBIRxYsiHz-qzeM",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "Muy amables, todo correcto, precio también. Recomendó 💯.",
+   "author": "Gloría",
+   "date": "22 jun 2026"
+  },
+  {
+   "text": "Una clínica muy profesional, con muy buena atención, y precios ajustados. Honestidad 100%.",
+   "author": "Marta Torralba",
+   "date": "1 jun 2026"
+  },
+  {
+   "text": "Muy buena atención x ambos y muy bien echo su trabajo 😮‍💨",
+   "author": "Jordy Sanchez",
+   "date": "1 may 2025"
+  },
+  {
+   "text": "Soy cliente desde hace varios años y no tengo ninguna queja. Me parece gente honrada que no trata de 'venderte' tratamientos innecesarios por el hecho de facturar. (Creo que hasta la tercera o cuarta visita, no me hicieron el primer tratamiento). En cuanto al trabajo, todo muy correcto. A mi me dan confianza.",
+   "author": "Roberto Martín",
+   "date": "25 ene 2023"
+  },
+  {
+   "text": "Trato super cordial, de verdad te buscan la mejor solucion sin ir a sacarte el dinero...una maravilla de sitio, 10/10!",
+   "author": "Mar V.",
+   "date": "19 sep 2019"
+  },
+  {
+   "text": "Calidad Humana y Profesional, sin duda, muy recomendable.",
+   "author": "Laura Fernández",
+   "date": "28 jun 2019"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJM1EvQXeRpBIRxYsiHz-qzeM",
+  "consulted": "diciembre de 2026"
+ }
 }

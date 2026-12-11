@@ -7,5 +7,34 @@
  "address": "Av. de l'Estatut 28",
  "phone": "936 991 987",
  "note": "sin web; dirección dudosa (Av. Estatut 28 / C. Joaquim Bartrina 38)",
- "address_unconfirmed": true
+ "address_unconfirmed": true,
+ "rating": {
+  "score": "5",
+  "count": "6",
+  "source": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJGcoKzW2RpBIR-vlEhnL7RUI",
+  "date": "diciembre de 2026"
+ },
+ "reviews": [
+  {
+   "text": "Estoy muy contenta con la experiencia en Clínica Dental Sazuri Medi. Desde el primer momento me atendieron de manera muy profesional, cercana y amable, haciéndome sentir cómoda y tranquila en todo momento. Se nota que se preocupan de verdad por el paciente y por ofrecer un trato humano. Sin duda, una clínica totalmente recomendable. ¡Gracias por el excelente trato!",
+   "author": "Emma Ruiz",
+   "date": "28 ene 2026"
+  },
+  {
+   "text": "Buena atención y buen trato, me he sentido muy a gusto, me atendió la Dra. Andrea y su madre.",
+   "author": "ceci torres",
+   "date": "8 oct 2022"
+  },
+  {
+   "text": "De lo mejor en Rubi muy buenos profesionales atención de primera",
+   "author": "Marco Salas",
+   "date": "23 mar 2022"
+  }
+ ],
+ "reviews_source": {
+  "name": "Google Maps",
+  "url": "https://www.google.com/maps/place/?q=place_id:ChIJGcoKzW2RpBIR-vlEhnL7RUI",
+  "consulted": "diciembre de 2026"
+ }
 }

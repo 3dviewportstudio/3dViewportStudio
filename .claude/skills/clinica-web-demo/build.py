@@ -81,7 +81,7 @@ reviews_sec = ""
 if rv and rvs:
     cards = "".join(f'<figure class="reveal"><blockquote>«{_h.escape(x["text"])}»</blockquote><figcaption><b>{_h.escape(x["author"])}</b>{(" · "+_h.escape(x["date"])) if x.get("date") else ""}{"<span class=vf>cita verificada</span>" if x.get("verified") else ""}</figcaption></figure>' for x in rv)
     reviews_sec = (f'<section class="sec" id="opiniones"><div class="wrap"><p class="kick reveal">Opiniones</p><h2 class="reveal">Lo que dicen <em>sus pacientes.</em></h2>'
-      f'<div class="rv">{cards}</div><p class="rvnote reveal">Opiniones reales publicadas por pacientes en <a href="{rvs["url"]}" target="_blank" rel="noopener">{rvs["name"]}</a> (consultadas en {rvs["consulted"]}), copiadas tal cual. Selección de la propuesta de diseño; pendiente de que la clínica confirme cuáles quiere mostrar.</p></div></section>')
+      f'<div class="rv">{cards}</div><p class="rvnote reveal">Opiniones reales publicadas por pacientes en <a href="{rvs["url"]}" target="_blank" rel="noopener">{rvs["name"]}</a> (consultadas en {rvs["consulted"]}), copiadas tal cual.{(" "+_h.escape(rvs["note"])) if rvs.get("note") else ""} Selección de la propuesta de diseño; pendiente de que la clínica confirme cuáles quiere mostrar.</p></div></section>')
 hor = c.get("horario")
 arc = (H / "arcs/smile.svg").read_text(encoding="utf-8") if D["arc"] else ""
 maps_q = urllib.parse.quote_plus(f'{c["name"]} {re.sub(r"^(C/|Av\.|Ctra\.)\s*", "", c["address"])} {city}')
