@@ -87,6 +87,29 @@ nm = _h.escape(c["name"])
 fonts_note = "tipografías de Google Fonts (tu navegador se conecta a los servidores de Google, que reciben tu dirección IP)"
 video_note = " y un vídeo de fondo alojado en un servidor externo (CDN)" if TH.get("video") else ""
 extra_links = (" y a " + _h.escape(rvs["name"])) if rvs else ""
+# Versión automática: si el JSON trae api_url, «Pedir cita» reserva en el servidor (backend/) y la privacidad lo explica.
+api = (c.get("api_url") or "").rstrip("/")
+assert not api or re.match(r"^(https://[a-z0-9.-]+(:\d+)?|http://(127\.0\.0\.1|localhost)(:\d+)?)$", api), "api_url debe ser https://dominio (sin ruta)"
+if api:
+    api_host = urllib.parse.urlparse(api).hostname
+    prov = f' ({_h.escape(c["api_provider"])})' if c.get("api_provider") else " (nombre y datos: <b>pendiente</b>)"
+    ret = c.get("api_retention_days")
+    cons = (f"las citas se borran automáticamente {int(ret)} días después de su fecha, y los datos de contacto que no tengan ninguna cita en ese plazo, también. Antes, si lo pides tú."
+            if ret else "plazo <b>pendiente de fijar por la clínica</b>; el sistema borra automáticamente las citas antiguas cuando se cumple ese plazo.")
+    contacto = _h.escape(c["email"]) if c.get("email") else "email de contacto: <b>pendiente</b>"
+    priv_html = f"""<p><b>Cuando pides cita desde esta web</b> se guardan en el sistema de citas de la clínica tu nombre, tu teléfono, tu email (si lo das), el motivo general que eliges, el día y la hora, y el momento en que aceptaste esta información.</p>
+  <ul><li><b>Responsable:</b> {nm} (razón social, NIF y contacto de privacidad: <b>pendiente de la clínica</b>). Domicilio: {_h.escape(addr)}.</li>
+  <li><b>Finalidad:</b> gestionar tu solicitud de cita y contactarte para confirmarla, cambiarla o recordártela.</li>
+  <li><b>Base jurídica:</b> tu consentimiento al marcar la casilla y la gestión, a petición tuya, de la cita que solicitas (art. 6.1.a y 6.1.b RGPD). Puedes retirar el consentimiento cuando quieras.</li>
+  <li><b>Destinatarios:</b> no se ceden datos a terceros salvo obligación legal. El proveedor técnico que aloja y mantiene el sistema de citas{prov} accede a ellos como encargado del tratamiento, con contrato (art. 28 RGPD). Si la clínica activa avisos por email, el servicio de envío de correo también es encargado del tratamiento; si alguno está fuera del Espacio Económico Europeo, aquí se indicarán las garantías aplicables (<b>pendiente</b>).</li>
+  <li><b>Conservación:</b> {cons}</li>
+  <li><b>Derechos:</b> acceso, rectificación, supresión, oposición, limitación y portabilidad, escribiendo a la clínica ({contacto}) o en el propio centro. Puedes reclamar ante la Agencia Española de Protección de Datos (aepd.es).</li></ul>
+  <p>No escribas datos de salud: solo te pedimos un motivo general de una lista.</p>"""
+    api_note = f" Al pedir cita, la web se conecta al sistema de citas de la clínica ({_h.escape(api_host)}) solo para mostrar los huecos libres y enviar tu solicitud; no usa cookies."
+else:
+    priv_html = """<p><b>En esta versión de prueba la web no recoge, envía ni guarda datos personales:</b> el formulario solo prepara un texto en tu dispositivo. Si la clínica activa un formulario o un sistema de citas real, deberá informar de: responsable del tratamiento (la clínica), finalidad (atender tu solicitud de cita), base jurídica (tu consentimiento o medidas precontractuales a petición tuya), destinatarios (proveedores que alojen o envíen el mensaje, con contrato de encargado de tratamiento), plazo de conservación, tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y el derecho a reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  <p>No escribas datos de salud en formularios web: son datos de categoría especial y exigen medidas adicionales.</p>"""
+    api_note = ""
 legal_dialog = f"""<dialog id="legal" aria-labelledby="lgt"><div class="dlg glass">
   <button class="xbtn" type="button" aria-label="Cerrar" data-close>×</button>
   <h3 id="lgt">Información legal</h3>
@@ -97,10 +120,9 @@ legal_dialog = f"""<dialog id="legal" aria-labelledby="lgt"><div class="dlg glas
   <li>Centro sanitario: n.º de registro o autorización del Departament de Salut: <b>pendiente</b>. Colegiación de los profesionales: <b>pendiente</b>.</li></ul>
   <p>Los contenidos de esta web son informativos y no sustituyen a una consulta con un profesional sanitario. No se garantizan resultados concretos de ningún tratamiento. Textos, diseño e imágenes están protegidos por la normativa de propiedad intelectual; las opiniones de pacientes, si las hay, pertenecen a sus autores y a la fuente indicada. Ley aplicable: española.</p>
   <h4>Privacidad (RGPD y LOPDGDD)</h4>
-  <p><b>En esta versión de prueba la web no recoge, envía ni guarda datos personales:</b> el formulario solo prepara un texto en tu dispositivo. Si la clínica activa un formulario o un sistema de citas real, deberá informar de: responsable del tratamiento (la clínica), finalidad (atender tu solicitud de cita), base jurídica (tu consentimiento o medidas precontractuales a petición tuya), destinatarios (proveedores que alojen o envíen el mensaje, con contrato de encargado de tratamiento), plazo de conservación, tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y el derecho a reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
-  <p>No escribas datos de salud en formularios web: son datos de categoría especial y exigen medidas adicionales.</p>
+  {priv_html}
   <h4>Cookies</h4>
-  <p>Esta web no instala cookies propias ni de analítica o publicidad, por lo que no muestra banner de cookies. Sí carga {fonts_note}{video_note}. Los enlaces a Google Maps{extra_links} te llevan a sitios de terceros con sus propias políticas. Antes de publicar, la clínica puede alojar las tipografías en su propio servidor para evitar el contacto con Google; si añade analítica, mapas incrustados o píxeles, deberá incluir un banner de consentimiento.</p>
+  <p>Esta web no instala cookies propias ni de analítica o publicidad, por lo que no muestra banner de cookies. Sí carga {fonts_note}{video_note}.{api_note} Los enlaces a Google Maps{extra_links} te llevan a sitios de terceros con sus propias políticas. Antes de publicar, la clínica puede alojar las tipografías en su propio servidor para evitar el contacto con Google; si añade analítica, mapas incrustados o píxeles, deberá incluir un banner de consentimiento.</p>
 </div></dialog>"""
 hor = c.get("horario")
 arc = (H / "arcs/smile.svg").read_text(encoding="utf-8") if D["arc"] else ""
@@ -117,6 +139,11 @@ if typ != "dentista":
 V.update(LAYOUT=layout, FONT_LINK=TH["font_link"], VIDEO=TH["video"],
   THEME_VARS=";".join(f"--{k}:{v}" for k, v in TH["vars"].items()),
   THEME_CSS=(H / "layouts.css").read_text(encoding="utf-8") + TH["css"])
+modo = "api" if api else "copiar"
+t = (t.replace("{{CITA_DIALOG}}", (H / "cita" / f"{modo}.dialog.html").read_text(encoding="utf-8"))
+      .replace("{{CITA_JS}}", (H / "cita" / f"{modo}.js").read_text(encoding="utf-8"))
+      .replace("{{STEPS_12}}", (H / "cita" / f"{modo}.steps.html").read_text(encoding="utf-8")))
+if api: V.update(API_URL_JS=json.dumps(api), SLUG_JS=json.dumps(c["slug"]))
 for k, v in V.items():
     t = t.replace("{{" + k + "}}", v)
 left = re.findall(r"\{\{\w+\}\}", t)

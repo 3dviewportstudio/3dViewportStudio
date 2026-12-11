@@ -68,7 +68,7 @@ h2 em{font-style:normal;color:rgba(var(--fg),.62)}
 .tlist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(var(--fg),.12);display:grid;grid-template-columns:repeat(2,1fr);column-gap:32px}
 .tlist li{border-bottom:1px solid rgba(var(--fg),.12);padding:20px 4px;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.02em}
 .rv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}.rv figure{margin:0;border:1px solid rgba(var(--fg),.14);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;background:rgba(var(--fg),.04)}.rv blockquote{margin:0;font-size:16px;line-height:1.55}.rv figcaption{margin-top:auto;font-size:13px;color:rgba(var(--fg),.7)}.rv figcaption b{color:var(--fgc);font-weight:500}.rv .vf{display:inline-block;margin-left:6px;font-size:11px;border:1px solid rgba(var(--fg),.25);border-radius:99px;padding:1px 8px}.rvnote{margin:22px 0 0;color:rgba(var(--fg),.7);font-size:14px;max-width:42rem}.rvnote a{color:var(--fgc);border-bottom:1px solid rgba(var(--fg),.4)}@media(max-width:860px){.rv{grid-template-columns:1fr}}
-.lglink{background:none;border:0;border-bottom:1px solid rgba(var(--fg),.4);color:inherit;font:inherit;padding:0;cursor:pointer}.fl{display:flex;gap:18px;flex-wrap:wrap}.priv{font-size:12px;color:rgba(var(--fg),.7);margin:12px 0 0;line-height:1.5}#legal .dlg{max-height:84vh;overflow:auto}#legal h4{margin:18px 0 6px;font-size:16px}#legal p,#legal li{font-size:14px;line-height:1.6;color:rgba(var(--fg),.82)}#legal ul{padding-left:18px;margin:6px 0}#legal .warn{border-left:3px solid var(--accent,#c60);padding:8px 12px;background:rgba(var(--fg),.06);border-radius:8px}
+.lglink{background:none;border:0;border-bottom:1px solid rgba(var(--fg),.4);color:inherit;font:inherit;padding:0;cursor:pointer}.fl{display:flex;gap:18px;flex-wrap:wrap}.priv{font-size:12px;color:rgba(var(--fg),.7);margin:12px 0 0;line-height:1.5}#legal .dlg{max-height:84vh;overflow:auto}#legal .dlg.glass::before{display:none}#legal h4{margin:18px 0 6px;font-size:16px}#legal p,#legal li{font-size:14px;line-height:1.6;color:rgba(var(--fg),.82)}#legal ul{padding-left:18px;margin:6px 0}#legal .warn{border-left:3px solid var(--accent,#c60);padding:8px 12px;background:rgba(var(--fg),.06);border-radius:8px}
 .tnote{margin:28px 0 0;color:rgba(var(--fg),.7);font-size:16px;line-height:1.6;max-width:42rem}
 .tnote a{color:var(--fgc);border-bottom:1px solid rgba(var(--fg),.4)}
 .acc{border-top:1px solid rgba(var(--fg),.12)}
@@ -200,8 +200,7 @@ footer{background:var(--bg);color:rgba(var(--fg),.76);font-size:12px;padding:20p
   <p class="kick reveal">Primera visita</p>
   <h2 class="reveal">Pedir cita, <em>paso a paso.</em></h2>
   <div class="steps">
-    <div class="glass step reveal"><b>01</b><h3>Nos llamas</h3><p>Llama a la clínica. Si quieres, usa «Pedir cita» para dejar preparado lo que vas a decir.</p></div>
-    <div class="glass step reveal"><b>02</b><h3>Acordamos el día</h3><p>Te proponemos una fecha y hora que te encaje.</p></div>
+    {{STEPS_12}}
     <div class="glass step reveal"><b>03</b><h3>Vienes a la clínica</h3><p>{{ADDR_FULL}}.</p></div>
   </div>
 </div></section>
@@ -217,26 +216,7 @@ footer{background:var(--bg);color:rgba(var(--fg),.76);font-size:12px;padding:20p
   </div>
 </div></section>
 
-<dialog id="cita"><div class="dlg glass">
-  <button class="xbtn" type="button" aria-label="Cerrar" data-close>×</button>
-  <h3>Pedir cita</h3>
-  <p>Rellena tus datos y te preparamos un mensaje con tu petición. <strong style="color:var(--fgc);font-weight:600">La web no lo envía</strong>: cópialo y úsalo al llamar a la clínica o envíalo por el medio que prefieras.</p>
-  <form id="f" novalidate>
-    <div class="fld"><label for="n">Nombre</label><input id="n" name="n" autocomplete="name" required></div>
-    <div class="fld"><label for="t">Teléfono</label><input id="t" name="t" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9 +]{9,15}"></div>
-    <div class="two">
-      <div class="fld"><label for="motivo">Motivo</label><select id="motivo">{{MOTIVOS}}</select></div>
-      <div class="fld"><label for="h">Preferencia</label><select id="h"><option>Mañana</option><option>Tarde</option><option>Me da igual</option></select></div>
-    </div>
-    <button class="btn w" type="submit" style="border:0;cursor:pointer;font-family:inherit;width:100%">Preparar mensaje</button>
-  </form>
-  <p class="priv">Esta web no guarda ni envía lo que escribes: el mensaje se prepara solo en tu dispositivo. No escribas datos de salud. <button type="button" class="lglink" data-legal>Información legal</button></p>
-  <div class="out" id="out">
-    <p class="hint">Tu mensaje está listo. Cópialo o llama y léelo; la web no lo ha enviado.</p>
-    <pre id="msg"></pre>
-    <div class="row"><button class="btn w" type="button" id="copymsg" style="border:0;cursor:pointer;font-family:inherit">Copiar mensaje</button><a class="btn g glass" href="tel:{{PHONE_TEL}}">Llamar</a></div>
-  </div>
-</div></dialog>
+{{CITA_DIALOG}}
 {{LEGAL_DIALOG}}
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <footer><span>{{FOOT_NOTE}}</span><span class="fl"><button type="button" class="lglink" data-legal>Aviso legal · Privacidad · Cookies</button><a href="#inicio">Volver arriba ↑</a></span></footer>
@@ -263,21 +243,7 @@ ids.forEach(i=>spy.observe(document.getElementById(i)));
 // reveal
 const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');rv.unobserve(e.target)}}),{threshold:.12});
 $$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';rv.observe(el)});
-// diálogo de cita
-const dlg=$('#cita'),f=$('#f'),out=$('#out'),msg=$('#msg');
-let lastFocus=null;
-const openCita=()=>{lastFocus=document.activeElement;closeMenu();f.style.display='';out.classList.remove('show');dlg.showModal();setTimeout(()=>$('#n').focus(),50)};
-$$('[data-cita]').forEach(b=>b.addEventListener('click',openCita));
-$$('[data-close]').forEach(b=>b.addEventListener('click',()=>dlg.close()));
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-dlg.addEventListener('close',()=>{if(lastFocus&&lastFocus.focus)lastFocus.focus()});
-f.addEventListener('submit',e=>{e.preventDefault();
-  if(!f.checkValidity()){f.reportValidity();return}
-  msg.textContent=`Hola, soy ${$('#n').value.trim()}. Quisiera pedir cita en {{NAME}} (${$('#motivo').value.toLowerCase()}), preferiblemente por la ${$('#h').value==='Me da igual'?'mañana o la tarde':$('#h').value.toLowerCase()}. Mi teléfono: ${$('#t').value.trim()}. Gracias.`;
-  f.style.display='none';out.classList.add('show');$('#copymsg').focus()});
-const lg=$('#legal');$$('[data-legal]').forEach(b=>b.addEventListener('click',()=>{if(dlg.open)dlg.close();lg.showModal()}));lg.addEventListener('click',e=>{if(e.target===lg||e.target.closest('[data-close]'))lg.close()});
-$('#copymsg').addEventListener('click',()=>copy(msg.textContent,'Mensaje copiado'));
-$('#copyaddr').addEventListener('click',()=>copy($('#addr').textContent,'Dirección copiada'));
+{{CITA_JS}}$('#copyaddr').addEventListener('click',()=>copy($('#addr').textContent,'Dirección copiada'));
 
 </script>
 </body>

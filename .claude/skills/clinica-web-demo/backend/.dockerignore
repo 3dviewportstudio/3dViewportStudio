@@ -1,0 +1,5 @@
+data
+test
+docs
+*.db
+.env

@@ -1,0 +1,46 @@
+<style>
+#cita .lbl{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--fg),.65);margin:0 0 8px}
+#cita .dsel{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+#cita .dsel button,#cita .ssel button{font:inherit;color:var(--fgc);background:rgba(var(--fg),.06);border:1px solid rgba(var(--fg),.2);border-radius:14px;cursor:pointer;transition:background .2s,border-color .2s}
+#cita .dsel button{flex:none;min-width:64px;min-height:58px;padding:6px 8px;scroll-snap-align:start;line-height:1.2;font-size:13px;text-transform:capitalize}
+#cita .dsel button b{display:block;font-size:19px;font-weight:600}
+#cita .ssel{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:8px;min-height:46px}
+#cita .ssel button{min-height:44px;font-size:15px;font-variant-numeric:tabular-nums}
+#cita .dsel button:hover,#cita .ssel button:hover{border-color:var(--accent)}
+#cita .dsel button[aria-pressed=true],#cita .ssel button[aria-pressed=true]{background:var(--btnbg);color:var(--btnfg);border-color:var(--btnbg)}
+#cita .ssel p,#cita .dsel p{grid-column:1/-1;margin:0;font-size:14px;color:rgba(var(--fg),.7);line-height:1.5}
+#cita .chk{display:flex;gap:12px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:14px;line-height:1.5;color:rgba(var(--fg),.85);margin:4px 0 16px;cursor:pointer}
+#cita .chk input{width:22px;height:22px;min-height:0;flex:none;margin:1px 0 0;accent-color:var(--accent);padding:0}
+#cita .two{row-gap:0}
+#cita .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#cita .ferr{margin:0 0 14px;font-size:14px;line-height:1.5;border-left:3px solid #ff9c8a;padding:8px 12px;border-radius:8px;background:rgba(var(--fg),.06)}
+#cita .ferr:empty{display:none}
+#cita .ferr a{border-bottom:1px solid currentColor}
+#cita .okbox{font-size:16px;line-height:1.55;margin:0 0 16px;border-left:3px solid var(--accent);padding:12px 14px;border-radius:10px;background:rgba(var(--fg),.06)}
+#cita .okbox b{display:block;font-size:20px;margin-bottom:4px}
+#cita button[disabled]{opacity:.6;cursor:wait}
+</style>
+<dialog id="cita" aria-labelledby="citat"><div class="dlg glass">
+  <button class="xbtn" type="button" aria-label="Cerrar" data-close>×</button>
+  <h3 id="citat">Pedir cita</h3>
+  <p>Elige un hueco libre y deja tus datos. <strong style="color:var(--fgc);font-weight:600">La clínica te contactará para confirmar la cita.</strong></p>
+  <form id="f" novalidate>
+    <div class="fld"><span class="lbl" id="dlab">Día</span><div class="dsel" id="days" role="group" aria-labelledby="dlab"><p>Cargando días…</p></div></div>
+    <div class="fld"><span class="lbl" id="hlab">Hora</span><div class="ssel" id="slots" role="group" aria-labelledby="hlab" aria-live="polite"></div></div>
+    <div class="fld"><label for="n">Nombre</label><input id="n" name="nombre" autocomplete="name" required minlength="2" maxlength="80"></div>
+    <div class="two">
+      <div class="fld"><label for="t">Teléfono</label><input id="t" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9 +]{9,15}" maxlength="18"></div>
+      <div class="fld"><label for="em">Email (opcional)</label><input id="em" name="email" type="email" autocomplete="email" maxlength="120"></div>
+    </div>
+    <div class="fld"><label for="motivo">Motivo</label><select id="motivo" required></select></div>
+    <div class="hp" aria-hidden="true"><label for="website">No rellenes este campo</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <label class="chk" for="ok"><input type="checkbox" id="ok" required><span>He leído la <button type="button" class="lglink" data-legal>información sobre privacidad</button> y acepto que {{NAME}} use estos datos para gestionar mi cita.</span></label>
+    <p class="ferr" id="ferr" role="alert"></p>
+    <button class="btn w" type="submit" id="send" style="border:0;cursor:pointer;font-family:inherit;width:100%">Pedir esta cita</button>
+  </form>
+  <p class="priv" id="privn">Solo pedimos lo necesario para darte cita. No escribas datos de salud: basta con el motivo general. <button type="button" class="lglink" data-legal>Información legal</button></p>
+  <div class="out" id="out">
+    <div class="okbox" id="msg" role="status" tabindex="-1"></div>
+    <div class="row"><button class="btn w" type="button" data-close style="border:0;cursor:pointer;font-family:inherit">Cerrar</button><a class="btn g glass" href="tel:{{PHONE_TEL}}">Llamar</a></div>
+  </div>
+</div></dialog>

@@ -1,0 +1,20 @@
+<dialog id="cita"><div class="dlg glass">
+  <button class="xbtn" type="button" aria-label="Cerrar" data-close>×</button>
+  <h3>Pedir cita</h3>
+  <p>Rellena tus datos y te preparamos un mensaje con tu petición. <strong style="color:var(--fgc);font-weight:600">La web no lo envía</strong>: cópialo y úsalo al llamar a la clínica o envíalo por el medio que prefieras.</p>
+  <form id="f" novalidate>
+    <div class="fld"><label for="n">Nombre</label><input id="n" name="n" autocomplete="name" required></div>
+    <div class="fld"><label for="t">Teléfono</label><input id="t" name="t" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9 +]{9,15}"></div>
+    <div class="two">
+      <div class="fld"><label for="motivo">Motivo</label><select id="motivo">{{MOTIVOS}}</select></div>
+      <div class="fld"><label for="h">Preferencia</label><select id="h"><option>Mañana</option><option>Tarde</option><option>Me da igual</option></select></div>
+    </div>
+    <button class="btn w" type="submit" style="border:0;cursor:pointer;font-family:inherit;width:100%">Preparar mensaje</button>
+  </form>
+  <p class="priv">Esta web no guarda ni envía lo que escribes: el mensaje se prepara solo en tu dispositivo. No escribas datos de salud. <button type="button" class="lglink" data-legal>Información legal</button></p>
+  <div class="out" id="out">
+    <p class="hint">Tu mensaje está listo. Cópialo o llama y léelo; la web no lo ha enviado.</p>
+    <pre id="msg"></pre>
+    <div class="row"><button class="btn w" type="button" id="copymsg" style="border:0;cursor:pointer;font-family:inherit">Copiar mensaje</button><a class="btn g glass" href="tel:{{PHONE_TEL}}">Llamar</a></div>
+  </div>
+</div></dialog>

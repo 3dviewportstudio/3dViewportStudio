@@ -26,7 +26,9 @@ label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 dialog{border:1px solid var(--line);border-radius:calc(var(--r) + 4px);background:var(--bg);color:var(--fgc);padding:22px;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(0,0,0,.55)}
 dialog h3{font-size:24px;margin-bottom:4px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px}.two>div{min-width:0}input[type=date],input[type=time]{min-width:0;max-width:100%;-webkit-appearance:none;appearance:none}p.err{color:var(--fgc);font-size:14px;border-left:3px solid var(--accent);padding:6px 10px;background:var(--card2);border-radius:8px;margin:10px 0 0}p.err:empty{display:none}.inv{border-color:var(--accent)!important}
 .tag{font-size:12px;font-weight:600;border-radius:99px;padding:3px 10px;border:1px solid var(--line);white-space:nowrap}
-.tag.p{border-color:var(--accent);border-style:dashed}.tag.c{background:var(--btnbg);color:var(--btnfg);border-color:var(--btnbg)}.tag.x,.tag.n{color:var(--mut)}
+.tag.p{border-color:var(--accent);border-style:dashed}.tag.w{border:2px solid var(--accent)}.web{font-size:12px;font-weight:600;color:var(--fgc)}
+#webnew{display:none;align-items:center;gap:10px 14px;flex-wrap:wrap;font-size:14px;padding:10px 22px;background:var(--card2);border-bottom:2px solid var(--accent)}#webnew.on{display:flex}#webnew b{flex:1;min-width:200px}
+.srvst{font-size:14px;margin:10px 0 0}.srvst.on{border-left:3px solid var(--accent);padding:6px 10px;background:var(--card2);border-radius:8px}.tag.c{background:var(--btnbg);color:var(--btnfg);border-color:var(--btnbg)}.tag.x,.tag.n{color:var(--mut)}
 .row.done{border-style:dashed;background:none}.row.done .lnk{text-decoration:line-through}
 .note{font-size:13px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
 .slots{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.slots button{background:none;border:1px dashed var(--accent);color:var(--fgc);border-radius:10px;padding:6px 12px;font:500 14px var(--font);cursor:pointer;font-variant-numeric:tabular-nums}.slots button:hover{background:var(--card2)}
@@ -43,7 +45,8 @@ dialog h3{font-size:24px;margin-bottom:4px}.two{display:grid;grid-template-colum
 </style></head><body>
 <header class="top"><div class="brand">{{NAME}}<small>Panel de gestión · {{ADDR_FULL}}</small></div>
 <nav role="tablist" aria-label="Secciones"><button role="tab" data-t="hoy" aria-selected="true">Hoy</button><button role="tab" data-t="agenda" aria-selected="false">Agenda</button><button role="tab" data-t="pac" aria-selected="false">Pacientes</button><button role="tab" data-t="trat" aria-selected="false">Tratamientos</button><button role="tab" data-t="datos" aria-selected="false">Ajustes</button></nav></header>
-<div class="demo-warn" role="note"><b>Versión de prueba.</b> No introduzcas datos reales de pacientes: son datos de salud y esta versión no cumple aún RGPD (sin cifrado, sin copias seguras, sin contrato de encargado). Todo se guarda solo en este navegador.</div>
+<div class="demo-warn" id="dwarn" role="note"><b>Versión de prueba.</b> No introduzcas datos reales de pacientes: son datos de salud y esta versión no cumple aún RGPD (sin cifrado, sin copias seguras, sin contrato de encargado). Todo se guarda solo en este navegador.</div>
+<div id="webnew" role="status" aria-live="polite"><b id="webtxt"></b><button class="b sm" id="webver">Ver en la agenda</button><button class="b s sm" id="webok">Entendido</button></div>
 <main>
 <section id="hoy" class="on"><div class="bar"><h2>Hoy</h2><button class="b" data-new>+ Nueva cita</button></div><p class="mut" id="fecha"></p>
 <div class="grid"><div class="card kpi"><b id="k1">0</b><span class="mut">citas hoy</span></div><div class="card kpi"><b id="k2">0</b><span class="mut">citas próximos 7 días</span></div><div class="card kpi"><b id="k4">0</b><span class="mut">pendientes de confirmar</span></div><div class="card kpi"><b id="k3">0</b><span class="mut">pacientes</span></div></div>
@@ -54,19 +57,22 @@ dialog h3{font-size:24px;margin-bottom:4px}.two{display:grid;grid-template-colum
 <section id="pac"><div class="bar"><h2>Pacientes</h2><button class="b" id="newp">+ Paciente</button></div><div class="bar"><input id="q" type="search" placeholder="Buscar por nombre o teléfono" aria-label="Buscar paciente" style="flex:1"></div><div id="lpac"></div></section>
 <section id="trat"><div class="bar"><h2>Tratamientos</h2><button class="b" id="newt">+ Tratamiento</button></div><p class="mut">{{TREAT_NOTE_APP}}</p><div id="ltrat"></div></section>
 <section id="datos"><h2>Ajustes y copia</h2>
+<div class="card" style="margin-top:16px" id="srvcard"><h3>Conectar con servidor</h3><p class="mut">Versión automática (opcional): con el servidor de citas, las reservas de la web llegan aquí solas y los datos se guardan en el servidor, no en este navegador. La dirección y el token te los da quien instala el servidor.</p>
+<form id="fsrv" autocomplete="off"><div class="two"><div><label for="su">Dirección del servidor</label><input id="su" type="url" placeholder="https://citas.tudominio.es" inputmode="url" spellcheck="false"></div><div><label for="stk">Token de la clínica</label><input id="stk" type="password" spellcheck="false"></div></div>
+<div class="bar" style="margin-top:14px"><button class="b" id="sconn">Conectar</button><button class="b s" type="button" id="sdis" hidden>Desconectar</button></div></form><p class="srvst" id="srvst" role="status"></p></div>
 <div class="card" style="margin-top:16px"><h3>Horario para ver huecos libres</h3><p class="mut">{{HORARIO_NOTE}}</p>
 <form id="fh"><div class="two"><div><label for="m1">Mañana, desde</label><input type="time" id="m1" step="900"></div><div><label for="m2">hasta</label><input type="time" id="m2" step="900"></div><div><label for="a1">Tarde, desde</label><input type="time" id="a1" step="900"></div><div><label for="a2">hasta</label><input type="time" id="a2" step="900"></div></div>
 <label for="ps">Cada cuánto hay hueco</label><select id="ps" style="width:auto"><option value="15">15 min</option><option value="20">20 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">60 min</option></select>
 <label>Días que abre</label><div class="days" id="dd"></div><div class="bar" style="margin-top:14px"><button class="b">Guardar horario</button></div></form></div>
 <div class="card" style="margin-top:16px"><h3>Copia de seguridad</h3><p>Todo se guarda solo en este navegador. Descarga una copia a menudo para no perderlo y para pasarlo a otro ordenador.</p>
-<div class="bar"><button class="b" id="exp">Descargar copia (.json)</button><button class="b s" id="csv">Citas en Excel (CSV)</button><label class="b s" style="margin:0">Restaurar copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
-<div class="bar"><button class="b s" id="demo">Cargar datos de ejemplo</button><button class="b s" id="wipe">Borrar todo</button></div></div>
+<div class="bar"><button class="b" id="exp">Descargar copia (.json)</button><button class="b s" id="csv">Citas en Excel (CSV)</button><label class="b s" style="margin:0" id="implbl">Restaurar copia<input type="file" id="imp" accept=".json,application/json" hidden></label></div>
+<div class="bar" id="localops"><button class="b s" id="demo">Cargar datos de ejemplo</button><button class="b s" id="wipe">Borrar todo</button></div></div>
 <p class="note">Versión sin servidor: no envía correos ni WhatsApp por sí sola. «Recordar» abre WhatsApp con el mensaje ya escrito para que lo envíes tú. Los datos de ejemplo llevan la marca «EJEMPLO» y se pueden borrar.</p></section>
 </main>
 <div id="toast" role="status" aria-live="polite"></div>
 <dialog id="dc" aria-labelledby="dct"><form method="dialog" id="fc" novalidate><h3 id="dct">Cita</h3><label for="cp">Paciente</label><select id="cp" required></select>
 <label for="ct">Tratamiento</label><select id="ct"></select><div class="two"><div><label for="cd">Día</label><input type="date" id="cd" required></div><div><label for="ch">Hora</label><input type="time" id="ch" required step="300"></div></div>
-<label for="ce">Estado</label><select id="ce"><option value="">Pendiente</option><option value="c">Confirmada</option><option value="x">Atendida</option><option value="n">No vino</option></select>
+<label for="ce">Estado</label><select id="ce"><option value="">Pendiente</option><option value="w">Pendiente (web)</option><option value="c">Confirmada</option><option value="x">Atendida</option><option value="n">No vino</option></select>
 <label for="cn">Notas</label><textarea id="cn" rows="2"></textarea><p id="cwarn" role="alert"></p><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
 <dialog id="dp" aria-labelledby="dpt"><form method="dialog" id="fp" novalidate><h3 id="dpt">Paciente</h3><label for="pn">Nombre y apellidos</label><input id="pn" required autocomplete="off"><label for="pt">Teléfono (móvil para WhatsApp)</label><input id="pt" inputmode="tel" autocomplete="off"><label for="pe">Notas</label><textarea id="pe" rows="2"></textarea><div id="phist"></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
 <dialog id="dt" aria-labelledby="dtt"><form method="dialog" id="ft" novalidate><h3 id="dtt">Tratamiento</h3><label for="tn">Nombre</label><input id="tn" required><div class="two"><div><label for="tm">Duración (min)</label><input id="tm" type="number" min="5" step="5" value="30"></div><div><label for="tp">Precio € (opcional)</label><input id="tp" type="number" min="0" step="any"></div></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
@@ -79,9 +85,40 @@ function norm(d){if(!d||!Array.isArray(d.pac)||!Array.isArray(d.cit)||!Array.isA
 function bad(e){const f=e.target;if(e.submitter&&e.submitter.value!=="ok")return false;let m=f.querySelector("p.err");if(!m){m=document.createElement("p");m.className="err";m.setAttribute("role","alert");f.querySelector(".bar").before(m)}
  f.querySelectorAll(".inv").forEach(x=>x.classList.remove("inv"));const x=[...f.querySelectorAll("[required]")].find(i=>!i.value.trim());
  if(x){e.preventDefault();x.classList.add("inv");m.textContent="Falta rellenar: "+(f.querySelector(`label[for=${x.id}]`)||{textContent:"este campo"}).textContent.toLowerCase()+".";x.focus();return true}m.textContent="";return false}
-let S=load(),view="d",editC=null,editP=null,afterP=false;
+const SK=KEY+":servidor";let SRV=null;try{SRV=JSON.parse(localStorage.getItem(SK)||"null")}catch(e){}
+let S=SRV?blank():load(),view="d",editC=null,editP=null,afterP=false,B=null,seenW=null,syncing=Promise.resolve();
 const toast=m=>{const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),2200)};
-const save=m=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}draw();if(m)toast(m)};
+const save=m=>{if(SRV){draw();sync().then(()=>{if(m)toast(m)},e=>{toast("No se guardó en el servidor: "+e.message);pull().catch(()=>{})});return}
+ try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast("No se pudo guardar en este navegador")}draw();if(m)toast(m)};
+// ---- servidor (versión automática) ----
+async function api(m,p,b){let r;try{r=await fetch(SRV.url+"/api/{{SLUG}}/admin"+p,{method:m,cache:"no-store",headers:{Authorization:"Bearer "+SRV.token,...(b?{"Content-Type":"application/json"}:{})},body:b?JSON.stringify(b):undefined})}
+ catch(e){throw new Error("sin conexión con el servidor")}let j={};try{j=await r.json()}catch(e){}if(!r.ok){const x=new Error(j.mensaje||"error "+r.status);x.status=r.status;throw x}return j}
+const snap=()=>({pac:new Map(S.pac.map(x=>[x.id,JSON.stringify(x)])),cit:new Map(S.cit.map(x=>[x.id,JSON.stringify(x)])),trat:new Map(S.trat.map(x=>[x.id,JSON.stringify(x)])),cfg:JSON.stringify(S.cfg)});
+function sync(){return syncing=syncing.catch(()=>{}).then(async()=>{if(!SRV||!B)return;const N=snap(),ops=[];
+ const up=(k,r)=>{for(const[id,js]of N[k])if(B[k].get(id)!==js)ops.push(["PUT",`/${r}/${id}`,JSON.parse(js),k,id,js])},del=(k,r)=>{for(const id of B[k].keys())if(!N[k].has(id))ops.push(["DELETE",`/${r}/${id}`,null,k,id,null])};
+ up("pac","pacientes");up("trat","tratamientos");up("cit","citas");del("cit","citas");del("trat","tratamientos");del("pac","pacientes");
+ for(const[m,p,b,k,id,js]of ops){await api(m,p,b);if(js)B[k].set(id,js);else B[k].delete(id)}
+ if(N.cfg!==B.cfg){await api("PUT","/horario",S.cfg);B.cfg=N.cfg}})}
+async function pull(){const j=await api("GET","/state");await syncing.catch(()=>{});
+ S={v:2,pac:j.pac,cit:j.cit,trat:j.trat,cfg:Object.assign(blank().cfg,j.cfg)};B=snap();
+ const ws=S.cit.filter(c=>c.ok==="w"),nuevas=seenW?ws.filter(c=>!seenW.has(c.id)):[];seenW=new Set(ws.map(c=>c.id));
+ if(!S.trat.length&&SEED.length){S.trat=SEED.map(n=>({id:uid(),n,m:30,p:""}));save()}
+ fillCfg();draw();estado(true);if(nuevas.length)avisoWeb(nuevas);return j}
+function avisoWeb(ns){const c=ns[0],t=ns.length>1?`${ns.length} reservas nuevas desde la web`:`Nueva reserva web: ${P(c.p).n}, ${fd(c.d,{weekday:"long",day:"numeric",month:"long"}).toLowerCase()} a las ${c.h}`;
+ $("#webtxt").textContent=t+" · pendiente de confirmar";$("#webnew").classList.add("on");$("#webver").dataset.d=c.d;toast(t);document.title="● "+NAME+" · Gestión"}
+$("#webok").onclick=()=>{$("#webnew").classList.remove("on");document.title=NAME+" · Gestión"};
+$("#webver").onclick=e=>{$("#webok").onclick();tab("agenda");$("#fday").value=e.target.dataset.d;view="d";$$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.v==="d"));draw()};
+function estado(ok,err){const on=!!SRV;$("#dwarn").innerHTML=on?(ok?"<b>Conectado al servidor de citas.</b> Las reservas de la web llegan solas (se revisa cada minuto) y los datos se guardan en el servidor, no en este navegador.":"<b>Sin conexión con el servidor.</b> Los cambios no se guardan hasta que vuelva la conexión."+(err?" ("+esc(err)+")":"")):"<b>Versión de prueba.</b> No introduzcas datos reales de pacientes: son datos de salud y esta versión no cumple aún RGPD (sin cifrado, sin copias seguras, sin contrato de encargado). Todo se guarda solo en este navegador.";
+ $("#srvst").className="srvst"+(on?" on":"");$("#srvst").textContent=on?(ok?"Conectado a "+SRV.url+". Los datos locales de este navegador no se mezclan con los del servidor.":"No se pudo conectar con "+SRV.url+(err?": "+err:"")):"";
+ $("#sdis").hidden=!on;$("#sconn").textContent=on?"Volver a conectar":"Conectar";$("#localops").hidden=on;$("#implbl").hidden=on;if(on){$("#su").value=SRV.url}}
+$("#fsrv").onsubmit=async e=>{e.preventDefault();const url=$("#su").value.trim().replace(/\/+$/,""),token=$("#stk").value.trim()||(SRV&&SRV.token)||"";
+ if(!/^https:\/\/[^/]+$/.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(url)){$("#srvst").textContent="La dirección debe empezar por https:// (sin nada detrás del dominio).";return}
+ if(!token){$("#srvst").textContent="Falta el token.";return}
+ const prev=SRV;SRV={url,token};seenW=null;try{await pull();localStorage.setItem(SK,JSON.stringify(SRV));$("#stk").value="";toast("Conectado al servidor")}
+ catch(er){SRV=prev;if(!prev){S=load();B=null;fillCfg();draw()}estado(!!prev);$("#srvst").className="srvst on";$("#srvst").textContent="No se pudo conectar: "+er.message}};
+$("#sdis").onclick=()=>{if(!confirm("¿Desconectar del servidor? Esta pantalla volverá al modo local de prueba (los datos del servidor no se borran)."))return;SRV=null;B=null;seenW=null;localStorage.removeItem(SK);S=load();fillCfg();draw();estado();toast("Desconectado")};
+setInterval(()=>{if(SRV&&!document.querySelector("dialog[open]"))pull().catch(e=>estado(false,e.message))},60000);
+window.pollNow=()=>pull();
 const uid=()=>Math.random().toString(36).slice(2,9);
 const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),hoy=iso(new Date());
 const add=(s,n)=>{const d=new Date(s+"T12:00");d.setDate(d.getDate()+n);return iso(d)},mon=s=>add(s,-((new Date(s+"T12:00").getDay()+6)%7));
@@ -89,12 +126,12 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const P=id=>S.pac.find(p=>p.id===id)||{n:"(paciente borrado)",t:""},TT=id=>S.trat.find(t=>t.id===id),T=id=>(TT(id)||{}).n||"";
 const fd=(d,o={weekday:"long",day:"numeric",month:"long"})=>{const s=new Date(d+"T12:00").toLocaleDateString("es-ES",o);return s[0].toUpperCase()+s.slice(1)};
 const mi=h=>{const[a,b]=(h||"0:0").split(":");return+a*60+ +b},hm=m=>String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0");
-const dur=c=>(TT(c.t)||{}).m||30,EST={"":["Pendiente","p"],c:["Confirmada","c"],x:["Atendida","x"],n:["No vino","n"]};
+const dur=c=>(TT(c.t)||{}).m||+S.cfg.paso||30,EST={"":["Pendiente","p"],w:["Pendiente (web)","w"],c:["Confirmada","c"],x:["Atendida","x"],n:["No vino","n"]};
 const byT=(a,b)=>(a.d+a.h).localeCompare(b.d+b.h),onDay=d=>S.cit.filter(c=>c.d===d).sort(byT);
 function citaRow(c,showDay){const p=P(c.p),tel=(p.t||"").replace(/\D/g,"").slice(-9),e=EST[c.ok]||EST[""];
  const msg=encodeURIComponent(`Hola ${p.n.split(" ")[0]}, te recordamos tu cita en ${NAME} el ${fd(c.d).toLowerCase()} a las ${c.h}. Si no puedes venir, avísanos, por favor. ¡Gracias!`);
- const nxt=!c.ok?["c","Confirmar"]:c.ok==="c"?["x","Marcar atendida"]:null;
- return `<div class="row ${c.ok==="x"||c.ok==="n"?"done":""}"><span class="t">${c.h}</span><span class="g"><button class="lnk" data-ec="${c.id}">${esc(p.n)}</button><br><span class="mut">${showDay?fd(c.d,{weekday:"short",day:"numeric",month:"short"})+" · ":""}${esc(T(c.t))||"Sin tratamiento"} · ${dur(c)} min${c.n?" · "+esc(c.n):""}</span></span>
+ const nxt=!c.ok||c.ok==="w"?["c","Confirmar"]:c.ok==="c"?["x","Marcar atendida"]:null;
+ return `<div class="row ${c.ok==="x"||c.ok==="n"?"done":""}"><span class="t">${c.h}</span><span class="g"><button class="lnk" data-ec="${c.id}">${esc(p.n)}</button><br><span class="mut">${showDay?fd(c.d,{weekday:"short",day:"numeric",month:"short"})+" · ":""}${c.src==="web"?`<span class="web">Web${c.mo?": "+esc(c.mo):""}</span> · `:""}${esc(T(c.t))||"Sin tratamiento"} · ${dur(c)} min${c.n?" · "+esc(c.n):""}</span></span>
  <span class="acts"><span class="tag ${e[1]}">${e[0]}</span>${nxt?`<button class="b s sm" data-st="${c.id}" data-to="${nxt[0]}">${nxt[1]}</button>`:""}
  ${tel.length===9&&c.d>=hoy&&c.ok!=="x"&&c.ok!=="n"?`<a class="b s sm" target="_blank" rel="noopener" href="https://wa.me/34${tel}?text=${msg}">Recordar</a>`:""}<button class="x" data-del="${c.id}" aria-label="Borrar cita de ${esc(p.n)}">×</button></span></div>`}
 const list=(arr,empty,sd)=>arr.length?arr.map(c=>citaRow(c,sd)).join(""):`<p class="mut">${empty}</p>`;
@@ -107,7 +144,7 @@ function huecosHtml(d){const cfgOk=(S.cfg.m1&&S.cfg.m2)||(S.cfg.a1&&S.cfg.a2);
  return `<h3 style="margin-top:20px">Huecos libres <span class="mut">(${h.length})</span></h3>`+(h.length?`<div class="slots">${h.map(t=>`<button data-slot="${d} ${t}" aria-label="Nueva cita a las ${t}">${t}</button>`).join("")}</div>`:`<p class="mut">No quedan huecos ese día.</p>`)}
 function draw(){const w=add(hoy,7);
  $("#fecha").textContent=fd(hoy);$("#k1").textContent=onDay(hoy).length;$("#k2").textContent=S.cit.filter(c=>c.d>=hoy&&c.d<w).length;
- $("#k3").textContent=S.pac.length;$("#k4").textContent=S.cit.filter(c=>c.d>=hoy&&!c.ok).length;
+ $("#k3").textContent=S.pac.length;$("#k4").textContent=S.cit.filter(c=>c.d>=hoy&&(!c.ok||c.ok==="w")).length;
  $("#lhoy").innerHTML=list(onDay(hoy),"Sin citas hoy.");$("#hhoy").innerHTML=huecosHtml(hoy);
  $("#lprox").innerHTML=list(S.cit.filter(c=>c.d>hoy).sort(byT).slice(0,6),"Nada programado.",1);
  const f=$("#fday").value||hoy;
@@ -117,7 +154,7 @@ function draw(){const w=add(hoy,7);
    return `<button class="day ${d===hoy?"today":""}" data-go="${d}" aria-label="${fd(d)}: ${cs.length} citas"><h4>${fd(d,{weekday:"short",day:"numeric"})}</h4>${cs.map(c=>`<span class="ev ${c.ok}">${c.h} ${esc(P(c.p).n)}</span>`).join("")||`<span class="mut">Sin citas</span>`}${h&&h.length?`<span class="mut" style="margin-top:auto">${h.length} huecos libres</span>`:""}</button>`}).join("")}</div><p class="mut">Pulsa un día para ver el detalle.</p>`}
  const q=$("#q").value.toLowerCase().trim(),qd=q.replace(/\D/g,"");
  $("#lpac").innerHTML=S.pac.filter(p=>p.n.toLowerCase().includes(q)||(qd&&(p.t||"").replace(/\D/g,"").includes(qd))).sort((a,b)=>a.n.localeCompare(b.n,"es")).map(p=>{const cs=S.cit.filter(c=>c.p===p.id).sort(byT),nx=cs.find(c=>c.d>=hoy);
-  return `<div class="row"><span class="g"><button class="lnk" data-ep="${p.id}">${esc(p.n)}</button><br><span class="mut">${esc(p.t)||"Sin teléfono"}${p.e?" · "+esc(p.e):""}</span></span><span class="mut">${nx?"Próxima: "+fd(nx.d,{day:"numeric",month:"short"})+" "+nx.h:cs.length+" citas"}</span><span class="acts"><button class="b s sm" data-np="${p.id}">Dar cita</button><button class="x" data-dp="${p.id}" aria-label="Borrar paciente ${esc(p.n)}">×</button></span></div>`}).join("")
+  return `<div class="row"><span class="g"><button class="lnk" data-ep="${p.id}">${esc(p.n)}</button><br><span class="mut">${esc(p.t)||"Sin teléfono"}${p.m?" · "+esc(p.m):""}${p.e?" · "+esc(p.e):""}</span></span><span class="mut">${nx?"Próxima: "+fd(nx.d,{day:"numeric",month:"short"})+" "+nx.h:cs.length+" citas"}</span><span class="acts"><button class="b s sm" data-np="${p.id}">Dar cita</button><button class="x" data-dp="${p.id}" aria-label="Borrar paciente ${esc(p.n)}">×</button></span></div>`}).join("")
   ||`<p class="mut">${S.pac.length?"Nadie coincide con la búsqueda.":"Aún no hay pacientes. Pulsa «+ Paciente»."}</p>`;
  $("#ltrat").innerHTML=S.trat.map(t=>`<div class="row"><span class="g"><button class="lnk" data-et="${t.id}">${esc(t.n)}</button></span><span class="mut">${t.m} min${t.p!==""&&t.p!=null?" · "+esc(t.p)+" €":""}</span><button class="x" data-dt="${t.id}" aria-label="Borrar tratamiento ${esc(t.n)}">×</button></div>`).join("")||`<p class="mut">Sin tratamientos. Pulsa «+ Tratamiento».</p>`}
 function tab(id){$$("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===id));$$("main section").forEach(s=>s.classList.toggle("on",s.id===id));scrollTo(0,0)}
@@ -167,5 +204,5 @@ $("#demo").onclick=()=>{if(!confirm("Se añadirán 2 pacientes y 3 citas de EJEM
  S.pac.push({id:a,n:"Ana EJEMPLO",t:"600 000 001",e:"Dato de ejemplo, bórralo"},{id:b,n:"Luis EJEMPLO",t:"600 000 002",e:"Dato de ejemplo, bórralo"});
  S.cit.push({id:uid(),p:a,t:S.trat[0]?.id||"",d:hoy,h:"10:00",n:"ejemplo",ok:"c"},{id:uid(),p:b,t:S.trat[1]?.id||"",d:add(hoy,1),h:"12:30",n:"ejemplo",ok:""},{id:uid(),p:a,t:"",d:add(hoy,3),h:"17:00",n:"ejemplo",ok:""});save("Datos de ejemplo cargados")};
 $("#wipe").onclick=()=>{if(confirm("Se borrarán pacientes, citas, tratamientos y horario de este navegador. ¿Has descargado una copia?")){S=blank();S.trat=[];fillCfg();save("Todo borrado")}};
-fillCfg();draw();
+fillCfg();draw();estado();if(SRV)pull().catch(e=>estado(false,e.message));
 </script></body></html>
