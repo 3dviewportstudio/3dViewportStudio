@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{NAME}} · Gestión</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="{{FONT_LINK}}" rel="stylesheet">
+<style>
+:root{ {{THEME_VARS}} ;--line:rgba(var(--fg),.14);--card:rgba(var(--fg),.05);--mut:rgba(var(--fg),.62)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fgc);font:15px/1.5 var(--font)}
+h1,h2,h3{font-family:var(--fonth);font-weight:var(--hw);margin:0;letter-spacing:-.02em}
+.top{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5;flex-wrap:wrap}
+.brand{font-family:var(--fonth);font-size:20px;flex:1;min-width:180px}.brand small{display:block;font:12px var(--font);color:var(--mut)}
+nav{display:flex;gap:4px;flex-wrap:wrap}nav button{background:none;border:0;color:var(--fgc);padding:8px 14px;border-radius:99px;font:inherit;cursor:pointer}
+nav button[aria-selected=true]{background:var(--btnbg);color:var(--btnfg)}
+main{max-width:1060px;margin:0 auto;padding:22px}section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:14px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 6px 20px rgba(0,0,0,.06)}
+.card b.n{font:var(--hw) 34px var(--fonth);display:block}.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border:1px solid var(--line);border-radius:12px;margin:8px 0;flex-wrap:wrap}
+.row .t{font:600 15px var(--font);min-width:54px}.row .g{flex:1;min-width:150px}
+button.b,a.b{background:var(--btnbg);color:var(--btnfg);border:0;border-radius:99px;padding:9px 16px;font:inherit;cursor:pointer;text-decoration:none;display:inline-block}
+button.b.s,a.b.s{background:none;color:var(--fgc);border:1px solid var(--line)}button.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:18px}
+input,select,textarea{font:inherit;color:var(--fgc);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}.bar input,.bar select{width:auto;flex:1;min-width:140px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--fgc);padding:22px;width:min(440px,92vw)}dialog::backdrop{background:rgba(0,0,0,.5)}
+.tag{font-size:12px;border-radius:99px;padding:2px 10px;background:var(--card);border:1px solid var(--line)}.done{opacity:.5;text-decoration:line-through}
+.note{font-size:12px;color:var(--mut);margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:600px){main{padding:14px}.top{padding:10px 14px}}
+{{THEME_CSS_APP}}
+</style></head><body>
+<header class="top"><div class="brand">{{NAME}}<small>Panel de gestión · {{ADDR_FULL}}</small></div>
+<nav role="tablist"><button role="tab" data-t="hoy" aria-selected="true">Hoy</button><button role="tab" data-t="agenda">Agenda</button><button role="tab" data-t="pac">Pacientes</button><button role="tab" data-t="trat">Tratamientos</button><button role="tab" data-t="datos">Datos</button></nav></header>
+<main>
+<section id="hoy" class="on"><h2>Hoy</h2><p class="mut" id="fecha"></p>
+<div class="grid"><div class="card"><b class="n" id="k1">0</b><span class="mut">citas hoy</span></div><div class="card"><b class="n" id="k2">0</b><span class="mut">citas esta semana</span></div><div class="card"><b class="n" id="k3">0</b><span class="mut">pacientes</span></div><div class="card"><b class="n" id="k4">0</b><span class="mut">pendientes de confirmar</span></div></div>
+<div class="bar"><h3 style="flex:1">Agenda de hoy</h3><button class="b" data-new>+ Nueva cita</button></div><div id="lhoy"></div></section>
+<section id="agenda"><div class="bar"><h2 style="flex:1">Agenda</h2><input type="date" id="fday" aria-label="Día"><button class="b" data-new>+ Nueva cita</button></div><div id="lag"></div></section>
+<section id="pac"><div class="bar"><h2 style="flex:1">Pacientes</h2><input id="q" placeholder="Buscar nombre o teléfono" aria-label="Buscar"><button class="b" id="newp">+ Paciente</button></div><div id="lpac"></div></section>
+<section id="trat"><div class="bar"><h2 style="flex:1">Tratamientos</h2><button class="b" id="newt">+ Tratamiento</button></div><p class="mut">{{TREAT_NOTE_APP}}</p><div id="ltrat"></div></section>
+<section id="datos"><h2>Datos</h2><p>Todo se guarda solo en este navegador. Descarga una copia para no perderlo y para pasarlo a otro ordenador.</p>
+<div class="bar"><button class="b" id="exp">Descargar copia (.json)</button><button class="b s" id="csv">Citas en CSV</button><label class="b s" style="margin:0;cursor:pointer">Restaurar copia<input type="file" id="imp" accept=".json" hidden></label><button class="b s" id="demo">Cargar datos de ejemplo</button><button class="b s" id="wipe">Borrar todo</button></div>
+<p class="note">Versión de prueba sin servidor: no envía correos ni WhatsApp solos. El botón «Recordar» abre WhatsApp con el mensaje ya escrito para enviarlo tú. Los tratamientos de partida proceden de datos públicos y están pendientes de confirmar por la clínica.</p></section>
+</main>
+<dialog id="dc"><form method="dialog" id="fc"><h3>Cita</h3><label for="cp">Paciente</label><select id="cp" required></select>
+<label for="ct">Tratamiento</label><select id="ct"></select><div class="bar"><div style="flex:1"><label for="cd">Día</label><input type="date" id="cd" required></div><div style="flex:1"><label for="ch">Hora</label><input type="time" id="ch" required step="900"></div></div>
+<label for="cn">Notas</label><textarea id="cn" rows="2"></textarea><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="dp"><form method="dialog" id="fp"><h3>Paciente</h3><label for="pn">Nombre</label><input id="pn" required><label for="pt">Teléfono</label><input id="pt" inputmode="tel"><label for="pe">Notas</label><textarea id="pe" rows="2"></textarea><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<dialog id="dt"><form method="dialog" id="ft"><h3>Tratamiento</h3><label for="tn">Nombre</label><input id="tn" required><div class="bar"><div style="flex:1"><label for="tm">Minutos</label><input id="tm" type="number" min="5" step="5" value="30"></div><div style="flex:1"><label for="tp">Precio € (opcional)</label><input id="tp" type="number" min="0"></div></div><div class="bar"><button class="b" value="ok">Guardar</button><button class="b s" value="x" formnovalidate>Cancelar</button></div></form></dialog>
+<script>
+const KEY="gestion:{{SLUG}}",NAME={{NAME_JS}},SEED={{SEED_JS}};
+let S=JSON.parse(localStorage.getItem(KEY)||"null")||{pac:[],cit:[],trat:SEED.map((n,i)=>({id:"t"+i,n,m:30,p:""}))};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const save=()=>{localStorage.setItem(KEY,JSON.stringify(S));draw()},uid=()=>Math.random().toString(36).slice(2,9);
+const iso=d=>new Date(d.getTime()-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),hoy=iso(new Date());
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const P=id=>S.pac.find(p=>p.id===id)||{n:"(borrado)",t:""},T=id=>(S.trat.find(t=>t.id===id)||{}).n||"";
+const fd=d=>new Date(d+"T12:00").toLocaleDateString("es-ES",{weekday:"long",day:"numeric",month:"long"});
+function citaRow(c){const p=P(c.p),tel=(p.t||"").replace(/\D/g,"").slice(-9);
+ const msg=encodeURIComponent(`Hola ${p.n.split(" ")[0]}, te recordamos tu cita en ${NAME} el ${fd(c.d)} a las ${c.h}. Si no puedes venir, avísanos. ¡Gracias!`);
+ return `<div class="row ${c.ok==="x"?"done":""}"><span class="t">${c.h}</span><span class="g"><b>${esc(p.n)}</b><br><span class="mut">${esc(T(c.t))}${c.n?" · "+esc(c.n):""}</span></span>
+ <span class="tag">${c.ok==="c"?"Confirmada":c.ok==="x"?"Atendida":"Pendiente"}</span>
+ <button class="b s" data-st="${c.id}">${c.ok==="c"?"Marcar atendida":"Confirmar"}</button>
+ ${tel?`<a class="b s" target="_blank" rel="noopener" href="https://wa.me/34${tel}?text=${msg}">Recordar</a>`:""}<button class="x" data-del="${c.id}" aria-label="Borrar cita">×</button></div>`}
+const list=(arr,empty)=>arr.length?arr.map(citaRow).join(""):`<p class="mut">${empty}</p>`;
+const byT=(a,b)=>(a.d+a.h).localeCompare(b.d+b.h);
+function draw(){const w=iso(new Date(Date.now()+6048e5));
+ $("#fecha").textContent=fd(hoy);$("#k1").textContent=S.cit.filter(c=>c.d===hoy).length;$("#k2").textContent=S.cit.filter(c=>c.d>=hoy&&c.d<=w).length;
+ $("#k3").textContent=S.pac.length;$("#k4").textContent=S.cit.filter(c=>c.d>=hoy&&!c.ok).length;
+ $("#lhoy").innerHTML=list(S.cit.filter(c=>c.d===hoy).sort(byT),"Sin citas hoy.");
+ const fdv=$("#fday").value||hoy;$("#lag").innerHTML=list(S.cit.filter(c=>c.d===fdv).sort(byT),"Sin citas ese día.")+
+  `<h3 style="margin-top:22px">Próximas</h3>`+list(S.cit.filter(c=>c.d>fdv).sort(byT).slice(0,15),"Nada programado.");
+ const q=$("#q").value.toLowerCase();$("#lpac").innerHTML=S.pac.filter(p=>(p.n+p.t).toLowerCase().includes(q)).map(p=>`<div class="row"><span class="g"><b>${esc(p.n)}</b><br><span class="mut">${esc(p.t)} ${p.e?"· "+esc(p.e):""}</span></span><span class="mut">${S.cit.filter(c=>c.p===p.id).length} citas</span><button class="b s" data-np="${p.id}">Dar cita</button><button class="x" data-dp="${p.id}" aria-label="Borrar paciente">×</button></div>`).join("")||`<p class="mut">Aún no hay pacientes. Pulsa «+ Paciente».</p>`;
+ $("#ltrat").innerHTML=S.trat.map(t=>`<div class="row"><span class="g"><b>${esc(t.n)}</b></span><span class="mut">${t.m} min${t.p?" · "+t.p+" €":""}</span><button class="x" data-dt="${t.id}" aria-label="Borrar tratamiento">×</button></div>`).join("")||`<p class="mut">Sin tratamientos.</p>`}
+$$("nav button").forEach(b=>b.onclick=()=>{$$("nav button").forEach(x=>x.setAttribute("aria-selected",x===b));$$("main section").forEach(s=>s.classList.toggle("on",s.id===b.dataset.t))});
+function openCita(pid){if(!S.pac.length){alert("Primero añade un paciente.");$("#dp").showModal();return}
+ $("#cp").innerHTML=S.pac.map(p=>`<option value="${p.id}" ${p.id===pid?"selected":""}>${esc(p.n)}</option>`).join("");
+ $("#ct").innerHTML=`<option value="">—</option>`+S.trat.map(t=>`<option value="${t.id}">${esc(t.n)}</option>`).join("");
+ $("#cd").value=$("#fday").value||hoy;$("#ch").value="";$("#cn").value="";$("#dc").showModal()}
+$$("[data-new]").forEach(b=>b.onclick=()=>openCita());
+$("#fc").onsubmit=e=>{if(e.submitter.value!=="ok")return;const d=$("#cd").value,h=$("#ch").value;
+ if(S.cit.some(c=>c.d===d&&c.h===h&&!confirm("Ya hay una cita a esa hora. ¿Guardar igualmente?"))){e.preventDefault();return}
+ S.cit.push({id:uid(),p:$("#cp").value,t:$("#ct").value,d,h,n:$("#cn").value.trim(),ok:""});save()};
+$("#newp").onclick=()=>{$("#fp").reset();$("#dp").showModal()};
+$("#fp").onsubmit=e=>{if(e.submitter.value!=="ok")return;S.pac.push({id:uid(),n:$("#pn").value.trim(),t:$("#pt").value.trim(),e:$("#pe").value.trim()});save()};
+$("#newt").onclick=()=>{$("#ft").reset();$("#dt").showModal()};
+$("#ft").onsubmit=e=>{if(e.submitter.value!=="ok")return;S.trat.push({id:uid(),n:$("#tn").value.trim(),m:+$("#tm").value||30,p:$("#tp").value});save()};
+document.addEventListener("click",e=>{const a=e.target.closest("button");if(!a)return;
+ if(a.dataset.st){const c=S.cit.find(c=>c.id===a.dataset.st);c.ok=c.ok==="c"?"x":"c";save()}
+ else if(a.dataset.del&&confirm("¿Borrar esta cita?")){S.cit=S.cit.filter(c=>c.id!==a.dataset.del);save()}
+ else if(a.dataset.dp&&confirm("¿Borrar paciente y sus citas?")){S.pac=S.pac.filter(p=>p.id!==a.dataset.dp);S.cit=S.cit.filter(c=>c.p!==a.dataset.dp);save()}
+ else if(a.dataset.dt&&confirm("¿Borrar tratamiento?")){S.trat=S.trat.filter(t=>t.id!==a.dataset.dt);save()}
+ else if(a.dataset.np)openCita(a.dataset.np)});
+$("#q").oninput=draw;$("#fday").value=hoy;$("#fday").onchange=draw;
+$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:"application/json"}));a.download="copia-{{SLUG}}-"+hoy+".json";a.click()};
+$("#csv").onclick=()=>{const r=[["Día","Hora","Paciente","Teléfono","Tratamiento","Estado","Notas"],...S.cit.sort(byT).map(c=>[c.d,c.h,P(c.p).n,P(c.p).t,T(c.t),c.ok==="c"?"Confirmada":c.ok==="x"?"Atendida":"Pendiente",c.n])];
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["﻿"+r.map(x=>x.map(v=>'"'+String(v||"").replace(/"/g,'""')+'"').join(";")).join("\n")],{type:"text/csv"}));a.download="citas-{{SLUG}}.csv";a.click()};
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.pac||!d.cit||!d.trat)throw 0;S=d;save()}catch{alert("Archivo no válido")}})};
+$("#demo").onclick=()=>{if(S.pac.length&&!confirm("Se añadirán datos de ejemplo. ¿Seguir?"))return;const a=uid(),b=uid(),n=new Date(Date.now()+864e5);
+ S.pac.push({id:a,n:"Ana Ejemplo",t:"600 000 001",e:"DATO DE EJEMPLO"},{id:b,n:"Luis Ejemplo",t:"600 000 002",e:"DATO DE EJEMPLO"});
+ S.cit.push({id:uid(),p:a,t:S.trat[0]?.id||"",d:hoy,h:"10:00",n:"ejemplo",ok:"c"},{id:uid(),p:b,t:S.trat[1]?.id||"",d:iso(n),h:"12:30",n:"ejemplo",ok:""});save()};
+$("#wipe").onclick=()=>{if(confirm("Se borrará todo en este navegador. ¿Seguro?")){S={pac:[],cit:[],trat:[]};save()}};
+draw();
+</script></body></html>
