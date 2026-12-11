@@ -1,0 +1,31 @@
+{
+ "slug": "centre-dental-la-serreta",
+ "name": "Centre Dental La Serreta",
+ "short": "La Serreta",
+ "type": "dentista",
+ "city": "Rubí",
+ "address": "C/ Castella 22",
+ "phone": "936 978 781",
+ "services": [
+  "Primera visita informativa gratuita",
+  "Empaste dental",
+  "Endodoncia",
+  "Ortodoncia",
+  "Implantes dentales",
+  "Prótesis dentales",
+  "Blanqueamiento dental",
+  "Odontología pediátrica"
+ ],
+ "services_source": "Doctoralia",
+ "services_total": 12,
+ "private_only": true,
+ "rating": {
+  "score": "5",
+  "count": "376",
+  "source": "Doctoralia",
+  "url": "https://www.doctoralia.es/clinicas/centre-dental-la-serreta",
+  "date": "diciembre de 2026"
+ },
+ "horario": null,
+ "note": "web caída (503); HECHA y entregada"
+}

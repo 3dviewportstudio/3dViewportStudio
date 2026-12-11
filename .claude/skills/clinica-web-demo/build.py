@@ -1,0 +1,63 @@
+#!/usr/bin/env python3
+"""Genera la web demo de una clínica: python build.py clinics/<slug>.json [out_dir]
+Escribe <out_dir>/index.html (por defecto ./out/<slug>/). Solo usa datos del JSON."""
+import json, sys, re, urllib.parse
+from pathlib import Path
+H = Path(__file__).parent
+c = json.load(open(sys.argv[1], encoding="utf-8"))
+out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("out") / c["slug"]
+t = (H / "template.html").read_text(encoding="utf-8")
+typ = c.get("type", "dentista")
+city = c.get("city", "Rubí")
+phone = c["phone"]
+tel = "+34" + re.sub(r"\D", "", phone)[-9:]
+addr = f'{c["address"]}, {city}'
+D = {  # textos por tipo (nada inventado: solo tono y motivos genéricos de cita)
+ "dentista": dict(tag=f"Clínica dental · {city}", h1=f"Cuidamos tu sonrisa,<br><em>aquí en {city}.</em>",
+   mot=["Revisión", "Limpieza", "Dolor o urgencia", "Otro"], arc=True, sub="Pide cita y encontramos el mejor día para tu revisión."),
+ "fisio": dict(tag=f"Fisioterapia · {city}", h1=f"Muévete mejor,<br><em>aquí en {city}.</em>",
+   mot=["Primera consulta", "Dolor o lesión", "Seguimiento", "Otro"], arc=False, sub="Pide cita y encontramos el mejor día para valorar tu caso."),
+ "psico": dict(tag=f"Psicología · {city}", h1=f"Un espacio para ti,<br><em>aquí en {city}.</em>",
+   mot=["Primera consulta", "Seguimiento", "Otro"], arc=False, sub="Pide cita y encontramos un día que te venga bien."),
+ "medico": dict(tag=f"Centro médico · {city}", h1=f"Cuidamos de tu salud,<br><em>aquí en {city}.</em>",
+   mot=["Primera consulta", "Revisión", "Otro"], arc=False, sub="Pide cita y encontramos el mejor día para atenderte."),
+}[typ]
+src = c.get("services_source")  # p.ej. "Doctoralia"
+services = c.get("services") or []
+li = "".join(f"<li>{s}</li>" for s in services) or "<li>Consulta los tratamientos por teléfono</li>"
+priv = " Atienden solo a pacientes privados, sin aseguradoras." if c.get("private_only") else ""
+n_tot = f' (la clínica indica {c["services_total"]} en total)' if c.get("services_total") else ""
+if services and src:
+    note = f'Estos son algunos de los servicios que figuran en su ficha pública de {src}{n_tot}.{priv} <a href="tel:{tel}">Llama</a> para confirmar tratamientos y precios.'
+else:
+    note = f'La lista de tratamientos está pendiente de confirmar por la clínica. <a href="tel:{tel}">Llama</a> para consultarla.'
+r = c.get("rating")
+rate = ""
+if r:
+    rate = (f'<a class="rate" href="{r["url"]}" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span>'
+            f'<span><b>{r["score"]}/5</b> · {r["count"]} opiniones <em>en {r["source"]}</em></span></a><hr>')
+foot_parts = []
+if r: foot_parts.append(f'valoración ({r["score"]}/5, {r["count"]} opiniones, consultadas en {r["date"]})')
+if services and src: foot_parts.append("servicios")
+foot = ("Borrador de diseño para su valoración. " +
+        (" y ".join(foot_parts).capitalize() + f' tomados de su ficha pública de {src or (r or {}).get("source","directorios")}; ' if foot_parts else "") +
+        "servicios, precios y horarios pendientes de confirmar por la clínica.")
+hor = c.get("horario")
+arc = (H / "arcs/smile.svg").read_text(encoding="utf-8") if D["arc"] else ""
+maps_q = urllib.parse.quote_plus(f'{c["name"]} {re.sub(r"^(C/|Av\.|Ctra\.)\s*", "", c["address"])} {city}')
+V = dict(NAME=c["name"], SHORT=c.get("short", c["name"]), CITY=city, ADDR_FULL=addr, PHONE_DISPLAY=phone, PHONE_TEL=tel,
+  MAPS_Q=maps_q, TAG=D["tag"], H1=D["h1"], SUB=f'{c["name"]}, en {"la " if c["address"].startswith(("C/","Av.","Ctra.","Carrer","Calle")) else ""}{c["address"]}. {D["sub"]}',
+  MOTIVOS="".join(f"<option>{m}</option>" for m in D["mot"]), TREAT_LI=li, TREAT_NOTE=note, RATE_BLOCK=rate, FOOT_NOTE=foot,
+  HORARIO_CARD=f"Horario: {hor}" if hor else "Horario: consúltalo por teléfono",
+  HORARIO_CONTACT=hor or "No publicado. Llama y te lo confirman.", ARC=arc)
+LOGO_SMILE = '<path d="M4 9c3 9 13 9 16 0"/><path d="M8 5.5c1.5 1 6.5 1 8 0"/>'
+if typ != "dentista":
+    assert LOGO_SMILE in t
+    t = t.replace(LOGO_SMILE, '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/>')
+for k, v in V.items():
+    t = t.replace("{{" + k + "}}", v)
+left = re.findall(r"\{\{\w+\}\}", t)
+assert not left, left
+out.mkdir(parents=True, exist_ok=True)
+(out / "index.html").write_text(t, encoding="utf-8")
+print("OK", out / "index.html")
