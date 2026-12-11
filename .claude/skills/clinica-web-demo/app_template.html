@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{{NAME}} · Gestión</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="{{FONT_LINK}}" rel="stylesheet">
+<meta name="robots" content="noindex,nofollow,noarchive"><title>{{NAME}} · Gestión</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="{{FONT_LINK}}" rel="stylesheet">
 <style>
 :root{ {{THEME_VARS}} ;color-scheme:{{SCHEME}};--line:rgba(var(--fg),.16);--card:rgba(var(--fg),.045);--card2:rgba(var(--fg),.08);--mut:rgba(var(--fg),.74);--r:16px;--sh:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06)}
 *{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--fgc);font:15px/1.5 var(--font)}
@@ -8,7 +8,7 @@ h1,h2,h3{font-family:var(--fonth);font-weight:var(--hw);margin:0;letter-spacing:
 .brand{font-family:var(--fonth);font-weight:var(--hw);font-size:21px;flex:1;min-width:0;line-height:1.2}.brand small{display:block;font:12px var(--font);color:var(--mut);margin-top:2px}
 nav{display:flex;gap:4px;overflow-x:auto;max-width:100%;scrollbar-width:none}nav button{background:none;border:0;color:var(--fgc);padding:8px 14px;border-radius:99px;font:500 14px var(--font);cursor:pointer;white-space:nowrap}
 nav button:hover{background:var(--card2)}nav button[aria-selected=true]{background:var(--btnbg);color:var(--btnfg)}
-main{max-width:1100px;margin:0 auto;padding:24px 22px 40px}section{display:none}section.on{display:block}
+.demo-warn{font-size:13px;padding:8px 22px;background:rgba(var(--fg),.08);border-bottom:1px solid var(--line)}main{max-width:1100px;margin:0 auto;padding:24px 22px 40px}section{display:none}section.on{display:block}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:16px 0 22px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--sh)}
 .kpi{position:relative;overflow:hidden}.kpi:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent)}
@@ -43,6 +43,7 @@ dialog h3{font-size:24px;margin-bottom:4px}.two{display:grid;grid-template-colum
 </style></head><body>
 <header class="top"><div class="brand">{{NAME}}<small>Panel de gestión · {{ADDR_FULL}}</small></div>
 <nav role="tablist" aria-label="Secciones"><button role="tab" data-t="hoy" aria-selected="true">Hoy</button><button role="tab" data-t="agenda" aria-selected="false">Agenda</button><button role="tab" data-t="pac" aria-selected="false">Pacientes</button><button role="tab" data-t="trat" aria-selected="false">Tratamientos</button><button role="tab" data-t="datos" aria-selected="false">Ajustes</button></nav></header>
+<div class="demo-warn" role="note"><b>Versión de prueba.</b> No introduzcas datos reales de pacientes: son datos de salud y esta versión no cumple aún RGPD (sin cifrado, sin copias seguras, sin contrato de encargado). Todo se guarda solo en este navegador.</div>
 <main>
 <section id="hoy" class="on"><div class="bar"><h2>Hoy</h2><button class="b" data-new>+ Nueva cita</button></div><p class="mut" id="fecha"></p>
 <div class="grid"><div class="card kpi"><b id="k1">0</b><span class="mut">citas hoy</span></div><div class="card kpi"><b id="k2">0</b><span class="mut">citas próximos 7 días</span></div><div class="card kpi"><b id="k4">0</b><span class="mut">pendientes de confirmar</span></div><div class="card kpi"><b id="k3">0</b><span class="mut">pacientes</span></div></div>

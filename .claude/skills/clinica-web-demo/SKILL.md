@@ -47,3 +47,10 @@ Corta (≤3 frases): fallos primero, y cierra con el siguiente paso para hoy y e
 
 ## Ideas de mejora ya detectadas
 Comentarios de pacientes (pedir permiso), vídeo propio de la clínica, fotos reales del local (si las dan), conectar el formulario a su email/WhatsApp.
+
+## Legal (revisar siempre antes de enseñar o publicar)
+- Las demos llevan `noindex`, el aviso «No es la web oficial» y un diálogo «Información legal» (aviso legal LSSI, privacidad RGPD/LOPDGDD, cookies) con los datos desconocidos marcados «pendiente». Son textos orientativos: los debe revisar un abogado o gestoría y rellenar la clínica (razón social, NIF, email, registro sanitario, colegiación).
+- No se inventan datos legales. Las reseñas son de terceros: texto literal, autor y fuente enlazada; si la clínica no las quiere, se quitan.
+- Las apps de gestión muestran un aviso: no meter datos reales de pacientes (datos de salud, sin cumplimiento RGPD en esta versión).
+- Hay que corregir antes de publicar: tipografías de Google Fonts (alojarlas en local) y vídeo externo del estilo equilibrium; publicidad sanitaria sujeta a la normativa del Departament de Salut; formulario real con casilla de consentimiento y contrato de encargado de tratamiento.
+- No enviar las demos por correo masivo (LSSI art. 21): contacto por teléfono o en persona, y enseñarla en privado.
