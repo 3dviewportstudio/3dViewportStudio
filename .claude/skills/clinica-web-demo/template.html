@@ -65,6 +65,7 @@ h2{font-family:var(--fonth);font-weight:var(--hw);font-size:clamp(30px,4.6vw,56p
 h2 em{font-style:normal;color:rgba(var(--fg),.62)}
 .tlist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(var(--fg),.12);display:grid;grid-template-columns:repeat(2,1fr);column-gap:32px}
 .tlist li{border-bottom:1px solid rgba(var(--fg),.12);padding:20px 4px;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.02em}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}.rv figure{margin:0;border:1px solid rgba(var(--fg),.14);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;background:rgba(var(--fg),.04)}.rv blockquote{margin:0;font-size:16px;line-height:1.55}.rv figcaption{margin-top:auto;font-size:13px;color:rgba(var(--fg),.7)}.rv figcaption b{color:var(--fgc);font-weight:500}.rv .vf{display:inline-block;margin-left:6px;font-size:11px;border:1px solid rgba(var(--fg),.25);border-radius:99px;padding:1px 8px}.rvnote{margin:22px 0 0;color:rgba(var(--fg),.7);font-size:14px;max-width:42rem}.rvnote a{color:var(--fgc);border-bottom:1px solid rgba(var(--fg),.4)}@media(max-width:860px){.rv{grid-template-columns:1fr}}
 .tnote{margin:28px 0 0;color:rgba(var(--fg),.7);font-size:16px;line-height:1.6;max-width:42rem}
 .tnote a{color:var(--fgc);border-bottom:1px solid rgba(var(--fg),.4)}
 .acc{border-top:1px solid rgba(var(--fg),.12)}
@@ -191,6 +192,7 @@ footer{background:var(--bg);color:rgba(var(--fg),.76);font-size:12px;padding:20p
   <p class="tnote reveal">{{TREAT_NOTE}}</p>
 </div></section>
 
+{{REVIEWS_SEC}}
 <section class="sec" id="visita"><div class="wrap">
   <p class="kick reveal">Primera visita</p>
   <h2 class="reveal">Pedir cita, <em>paso a paso.</em></h2>

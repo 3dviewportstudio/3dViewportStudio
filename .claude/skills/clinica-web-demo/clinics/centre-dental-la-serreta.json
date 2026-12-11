@@ -27,5 +27,48 @@
   "date": "diciembre de 2026"
  },
  "horario": null,
- "note": "web caída (503); HECHA y entregada"
+ "note": "web caída (503); HECHA y entregada",
+ "reviews": [
+  {
+   "text": "Muy profesional y muy pendiente del paciente su calma ha sido mi calma , muchas gracias",
+   "author": "Carolina",
+   "date": "24 oct 2026",
+   "verified": true
+  },
+  {
+   "text": "Para variar, puntual, rápido y efectivo. Lo recomiendo totalmente",
+   "author": "Juan Carlos",
+   "date": "1 oct 2026",
+   "verified": true
+  },
+  {
+   "text": "Fueron amables en todo momento. Me retiraron las picaduras y me hicieron empastes, me encantó el resultado. Yo me había tratado en otra clínica que hicieron mal su trabajo y ellos me lo mejoraron. Muchas gracias.",
+   "author": "M.A.",
+   "date": "19 oct 2026",
+   "verified": true
+  },
+  {
+   "text": "Trato perfecto y puntualidad. Facilidad para volver a darme cita.",
+   "author": "Rebeca Pinilla",
+   "date": "19 sep 2026",
+   "verified": true
+  },
+  {
+   "text": "Fue muy bien muy rápido y sin dolor y además muy puntual",
+   "author": "Marino E.J",
+   "date": "10 sep 2026",
+   "verified": true
+  },
+  {
+   "text": "Gran profesional y muy buena atención. Lo recomiendo.",
+   "author": "D.C.",
+   "date": "16 nov 2026",
+   "verified": true
+  }
+ ],
+ "reviews_source": {
+  "name": "Doctoralia",
+  "url": "https://www.doctoralia.es/clinicas/centre-dental-la-serreta",
+  "consulted": "diciembre de 2026"
+ }
 }

@@ -74,12 +74,20 @@ if services and src: foot_parts.append("servicios")
 foot = ("Borrador de diseño para su valoración. " +
         (" y ".join(foot_parts).capitalize() + f' tomados de su ficha pública de {src or (r or {}).get("source","directorios")}; ' if foot_parts else "") +
         ("Servicios, precios y horarios" if not foot_parts else "servicios, precios y horarios") + " pendientes de confirmar por la clínica.")
+import html as _h
+rv = c.get("reviews") or []
+rvs = c.get("reviews_source") or {}
+reviews_sec = ""
+if rv and rvs:
+    cards = "".join(f'<figure class="reveal"><blockquote>«{_h.escape(x["text"])}»</blockquote><figcaption><b>{_h.escape(x["author"])}</b>{(" · "+_h.escape(x["date"])) if x.get("date") else ""}{"<span class=vf>cita verificada</span>" if x.get("verified") else ""}</figcaption></figure>' for x in rv)
+    reviews_sec = (f'<section class="sec" id="opiniones"><div class="wrap"><p class="kick reveal">Opiniones</p><h2 class="reveal">Lo que dicen <em>sus pacientes.</em></h2>'
+      f'<div class="rv">{cards}</div><p class="rvnote reveal">Opiniones reales publicadas por pacientes en <a href="{rvs["url"]}" target="_blank" rel="noopener">{rvs["name"]}</a> (consultadas en {rvs["consulted"]}), copiadas tal cual. Selección de la propuesta de diseño; pendiente de que la clínica confirme cuáles quiere mostrar.</p></div></section>')
 hor = c.get("horario")
 arc = (H / "arcs/smile.svg").read_text(encoding="utf-8") if D["arc"] else ""
 maps_q = urllib.parse.quote_plus(f'{c["name"]} {re.sub(r"^(C/|Av\.|Ctra\.)\s*", "", c["address"])} {city}')
 V = dict(NAME=c["name"], SHORT=c.get("short", c["name"]), CITY=city, ADDR_FULL=addr, PHONE_DISPLAY=phone, PHONE_TEL=tel,
   MAPS_Q=maps_q, TAG=D["tag"], H1=D["h1"], SUB=f'{c["name"]}, {c["address"]}{" (dirección por confirmar)" if c.get("address_unconfirmed") else ""}. {D["sub"]}',
-  MOTIVOS="".join(f"<option>{m}</option>" for m in D["mot"]), TREAT_LI=li, TREAT_NOTE=note, RATE_BLOCK=rate, FOOT_NOTE=foot,
+  MOTIVOS="".join(f"<option>{m}</option>" for m in D["mot"]), TREAT_LI=li, TREAT_NOTE=note, RATE_BLOCK=rate, REVIEWS_SEC=reviews_sec, FOOT_NOTE=foot,
   HORARIO_CARD=f"Horario: {hor}" if hor else "Horario: consúltalo por teléfono",
   HORARIO_CONTACT=hor or "No publicado. Llama y te lo confirman.", ARC=arc)
 LOGO_SMILE = '<path d="M4 9c3 9 13 9 16 0"/><path d="M8 5.5c1.5 1 6.5 1 8 0"/>'
