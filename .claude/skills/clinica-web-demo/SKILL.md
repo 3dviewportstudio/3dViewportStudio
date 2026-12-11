@@ -36,6 +36,12 @@ Misma estructura y funciones en todas (Tratamientos / Primera visita / Contacto,
 - Los diálogos y el menú móvil deben ser opacos: el tema define `.glass` con casi 0 de opacidad, por eso `.dlg.glass` y `.mmenu.glass` fijan fondo propio.
 - Mantén siempre el aviso «Propuesta de diseño (borrador) · No es la web oficial de la clínica».
 
+## App de gestión (agenda del propio negocio)
+- `python build_app.py clinics/<slug>.json [out_dir]` → `gestion.html` con el mismo estilo que su web (usa `_asignadas.json`: ejecuta antes `build.py`). Para las 16: `for f in clinics/[a-z]*.json; do python build_app.py $f; done`.
+- Incluye: Hoy (resumen en tarjetas), Agenda día/semana con huecos libres (solo si la clínica pone su horario en «Ajustes»; no viene rellenado), pacientes con historial, tratamientos (lista pública marcada «pendiente de confirmar»), estados Pendiente/Confirmada/Atendida/No vino, aviso de solapes, «Recordar» por WhatsApp (abre wa.me con el texto), CSV, copia/restaurar .json. Datos de ejemplo solo con el botón y marcados «EJEMPLO».
+- QA: `node app_qa.js <gestion.html> <dir> <etiqueta>` (1440 y 390, flujo completo, contraste ≥4.5) → debe dar `errores [] fallos []`; mira las capturas con Read.
+- **Límites (díselos al usuario): las citas NO son automáticas.** Sin servidor: no envía nada solo (ni WhatsApp ni email), los datos viven solo en ese navegador (si borran el navegador se pierden: que descarguen copia) y no se comparte entre ordenadores ni con la web pública. Para citas automáticas reales (reserva desde la web, recordatorios solos, varios puestos) hace falta backend, p. ej. Supabase (datos) + Resend (emails) o la API de WhatsApp Business: presupuestar aparte.
+
 ## Respuesta al usuario (CLAUDE.md)
 Corta (≤3 frases): fallos primero, y cierra con el siguiente paso para hoy y el dato que falta (normalmente horario/tratamientos y email o WhatsApp de la clínica). Tarjeta/resumen y archivos con `SendUserFile`.
 
