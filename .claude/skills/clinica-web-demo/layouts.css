@@ -1,13 +1,25 @@
-/* Layouts: solo escritorio (en móvil todo se apila) */
+/* Layouts: solo escritorio (en móvil todo se apila). Nada debe solaparse: tag, titular, texto, botones y tarjeta van en columnas/zonas separadas.
+   En pantallas bajas (<=820px de alto) center y top pasan a flujo normal (tarjeta debajo) para que la tarjeta no pise los botones. */
 @media(min-width:861px){
- body[data-layout=center] .hero{left:0;right:0;top:0;bottom:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 48px 230px}
+ body[data-layout=bl] .arc,body[data-layout=top] .arc{width:min(46vw,680px,60vh)}
+ body[data-layout=bl] .arc{top:13vh}
+ body[data-layout=center] .hero{left:0;right:0;top:0;bottom:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 48px 250px}
  body[data-layout=center] .btns{justify-content:center}
  body[data-layout=center] p.sub{margin-left:auto;margin-right:auto}
  body[data-layout=center] .card{left:0;right:0;margin:0 auto;bottom:36px;width:min(520px,calc(100% - 48px))}
- body[data-layout=center] .arc{right:auto;left:50%;top:46%;transform:translate(-50%,-50%);width:min(760px,60vw);opacity:.12}
- body[data-layout=split] .hero{top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:110px}
- body[data-layout=split] .arc{top:12vh}
+ /* la sonrisa va al fondo, detrás de la tarjeta, y no cruza el titular */
+ body[data-layout=center] .arc{right:auto;left:50%;top:auto;bottom:-3vh;transform:translateX(-50%);width:min(880px,70vw,52vh);opacity:.1;z-index:1}
+ body[data-layout=split] .hero{top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:150px}
+ body[data-layout=split] .arc{top:84px;width:min(34vw,520px,46vh)}
  body[data-layout=top] .hero{bottom:auto;top:128px;display:flex;flex-direction:column;align-items:flex-start}
  body[data-layout=top] .card{right:auto;left:clamp(24px,4vw,48px)}
  body[data-layout=top] .arc{top:auto;bottom:6vh;right:5vw}
+}
+@media(min-width:861px) and (max-height:820px){
+ body[data-layout=center] .stage,body[data-layout=top] .stage{height:auto;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-bottom:48px}
+ body[data-layout=center] .hero,body[data-layout=top] .hero{position:relative;top:auto;bottom:auto;left:auto;right:auto;padding:150px clamp(24px,4vw,48px) 36px;width:100%}
+ body[data-layout=center] .hero{max-width:none}
+ body[data-layout=center] .card,body[data-layout=top] .card{position:relative;left:auto;right:auto;bottom:auto;margin:0 auto}
+ body[data-layout=top] .stage{align-items:flex-start}
+ body[data-layout=top] .card{margin:0 auto 0 clamp(24px,4vw,48px);align-self:flex-start}
 }

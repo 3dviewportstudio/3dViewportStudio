@@ -46,11 +46,11 @@ nav.top{display:flex;align-items:center;justify-content:space-between;padding:20
 .tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg),.85);margin-bottom:22px}
 .tag i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
 h1{font-family:var(--fonth);font-weight:var(--hw);font-size:clamp(34px,6.4vw,80px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px}
-h1 em{font-style:normal;color:rgba(var(--fg),.55)}
-p.sub{color:rgba(var(--fg),.66);font-size:16px;line-height:1.6;max-width:30rem;margin:0 0 28px}
+h1 em{font-style:normal;color:rgba(var(--fg),.62)}
+p.sub{color:rgba(var(--fg),.76);font-size:16px;line-height:1.6;max-width:30rem;margin:0 0 28px}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .card{position:absolute;right:clamp(24px,3vw,32px);bottom:clamp(40px,6vw,64px);z-index:20;width:300px;border-radius:24px;padding:22px 24px}
-.card small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--fg),.65);margin-bottom:6px}
+.card small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--fg),.76);margin-bottom:6px}
 .card a.num{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em;margin-bottom:14px}
 .card p{margin:0;font-size:14px;color:rgba(var(--fg),.7);line-height:1.5}
 .card hr{border:0;border-top:1px solid rgba(var(--fg),.14);margin:14px 0}
@@ -61,8 +61,8 @@ section[id],main[id]{scroll-margin-top:24px}
 .sec{background:var(--bg);position:relative}
 .sec+.sec{border-top:1px solid rgba(var(--fg),.08)}
 .kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--fg),.65);margin:0 0 16px}
-h2{font-family:var(--fonth);font-weight:var(--hw);font-size:clamp(30px,4.6vw,56px);line-height:1.04;letter-spacing:-.03em;margin:0 0 clamp(32px,5vw,56px);max-width:18ch}
-h2 em{font-style:normal;color:rgba(var(--fg),.55)}
+h2{font-family:var(--fonth);font-weight:var(--hw);font-size:clamp(30px,4.6vw,56px);line-height:1.04;letter-spacing:-.03em;margin:0 0 clamp(32px,5vw,56px);max-width:28ch}
+h2 em{font-style:normal;color:rgba(var(--fg),.62)}
 .tlist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(var(--fg),.12);display:grid;grid-template-columns:repeat(2,1fr);column-gap:32px}
 .tlist li{border-bottom:1px solid rgba(var(--fg),.12);padding:20px 4px;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.02em}
 .tnote{margin:28px 0 0;color:rgba(var(--fg),.7);font-size:16px;line-height:1.6;max-width:42rem}
@@ -98,6 +98,7 @@ h2 em{font-style:normal;color:rgba(var(--fg),.55)}
 dialog{border:0;padding:0;background:transparent;color:var(--fgc);max-width:min(520px,calc(100vw - 32px));width:100%;margin:auto;max-height:calc(100dvh - 32px);overflow:auto}
 dialog::backdrop{background:rgba(var(--scrim),.72);backdrop-filter:blur(6px)}
 .dlg{border-radius:28px;padding:clamp(24px,4vw,36px);background:var(--dlg);position:relative}
+.dlg.glass{background:var(--dlg)}
 .dlg h3{margin:0 0 6px;padding-right:52px;font-weight:500;font-size:26px;letter-spacing:-.025em}
 .dlg>p{margin:0 0 22px;color:rgba(var(--fg),.62);font-size:14px;line-height:1.5}
 .xbtn{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(var(--fg),.08);color:var(--fgc);font-size:20px;cursor:pointer;z-index:2}
@@ -126,7 +127,7 @@ footer a:hover{color:var(--fgc)}
 @keyframes in{to{opacity:1;transform:none;filter:none}}
 .menu{display:none}
 foot{display:none}
-footer{background:var(--bg);color:rgba(var(--fg),.65);font-size:12px;padding:20px clamp(24px,4vw,48px);border-top:1px solid rgba(var(--fg),.1)}
+footer{background:var(--bg);color:rgba(var(--fg),.76);font-size:12px;padding:20px clamp(24px,4vw,48px);border-top:1px solid rgba(var(--fg),.1)}
 @media(max-width:860px){
  .pillnav,.hide-m{display:none}
  .card{position:static;width:auto;margin:0 24px 0}
@@ -136,7 +137,8 @@ footer{background:var(--bg);color:rgba(var(--fg),.65);font-size:12px;padding:20p
  .burger{display:grid}
  nav.top{gap:8px}
  nav.top .rgt{display:flex;gap:8px;align-items:center}
- .mmenu{position:absolute;left:16px;right:16px;top:calc(100% - 4px);border-radius:20px;padding:10px;background:var(--mm);flex-direction:column;gap:2px}
+ .mmenu{position:absolute;left:16px;right:16px;top:calc(100% - 4px);border-radius:20px;padding:10px;background:var(--bg);flex-direction:column;gap:2px}
+ .mmenu.glass{background:var(--bg)}
  .mmenu.open{display:flex}
  .mmenu a{padding:14px 16px;border-radius:12px;font-size:16px;min-height:44px}
  .mmenu a:hover,.mmenu a.act{background:rgba(var(--fg),.1)}
@@ -149,6 +151,7 @@ footer{background:var(--bg);color:rgba(var(--fg),.65);font-size:12px;padding:20p
  .arc{width:84vw;right:8vw;top:12vh}
  .l1{width:120vw;height:120vw;right:-50vw;top:-30vw}
 }
+@media(max-width:360px){h1{font-size:27px}.hero{padding-left:20px;padding-right:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in,.reveal{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
 {{THEME_CSS}}
 </style>
