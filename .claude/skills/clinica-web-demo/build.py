@@ -6,6 +6,22 @@ from pathlib import Path
 H = Path(__file__).parent
 c = json.load(open(sys.argv[1], encoding="utf-8"))
 out = Path(sys.argv[2]) if len(sys.argv) > 2 else Path("out") / c["slug"]
+THEMES = ["equilibrium", "crema", "clinico", "salvia", "noche", "coral"]
+LAYOUTS = ["bl", "center", "split", "top"]
+# 6 estilos x 4 composiciones = 24 combinaciones; cada clínica recibe una distinta y se guarda en clinics/_asignadas.json
+reg_path = H / "clinics" / "_asignadas.json"
+reg = json.load(open(reg_path)) if reg_path.exists() else {}
+combo = c.get("template")  # forzado a mano: "crema/center"
+if not combo:
+    combo = reg.get(c["slug"])
+if not combo:
+    usadas = set(reg.values())
+    orden = [f"{t}/{l}" for i, l in enumerate(LAYOUTS) for t in THEMES[i % len(THEMES):] + THEMES[:i % len(THEMES)]]
+    combo = next(x for x in orden if x not in usadas)
+reg[c["slug"]] = combo
+json.dump(reg, open(reg_path, "w"), indent=1, ensure_ascii=False)
+theme_name, layout = combo.split("/")
+TH = json.load(open(H / "themes" / f"{theme_name}.json", encoding="utf-8"))
 t = (H / "template.html").read_text(encoding="utf-8")
 typ = c.get("type", "dentista")
 city = c.get("city", "Rubí")
@@ -41,7 +57,7 @@ if r: foot_parts.append(f'valoración ({r["score"]}/5, {r["count"]} opiniones, c
 if services and src: foot_parts.append("servicios")
 foot = ("Borrador de diseño para su valoración. " +
         (" y ".join(foot_parts).capitalize() + f' tomados de su ficha pública de {src or (r or {}).get("source","directorios")}; ' if foot_parts else "") +
-        "servicios, precios y horarios pendientes de confirmar por la clínica.")
+        ("Servicios, precios y horarios" if not foot_parts else "servicios, precios y horarios") + " pendientes de confirmar por la clínica.")
 hor = c.get("horario")
 arc = (H / "arcs/smile.svg").read_text(encoding="utf-8") if D["arc"] else ""
 maps_q = urllib.parse.quote_plus(f'{c["name"]} {re.sub(r"^(C/|Av\.|Ctra\.)\s*", "", c["address"])} {city}')
@@ -54,10 +70,13 @@ LOGO_SMILE = '<path d="M4 9c3 9 13 9 16 0"/><path d="M8 5.5c1.5 1 6.5 1 8 0"/>'
 if typ != "dentista":
     assert LOGO_SMILE in t
     t = t.replace(LOGO_SMILE, '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2"/>')
+V.update(LAYOUT=layout, FONT_LINK=TH["font_link"], VIDEO=TH["video"],
+  THEME_VARS=";".join(f"--{k}:{v}" for k, v in TH["vars"].items()),
+  THEME_CSS=(H / "layouts.css").read_text(encoding="utf-8") + TH["css"])
 for k, v in V.items():
     t = t.replace("{{" + k + "}}", v)
 left = re.findall(r"\{\{\w+\}\}", t)
 assert not left, left
 out.mkdir(parents=True, exist_ok=True)
 (out / "index.html").write_text(t, encoding="utf-8")
-print("OK", out / "index.html")
+print("OK", out / "index.html", "· plantilla:", combo)

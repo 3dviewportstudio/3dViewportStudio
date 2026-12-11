@@ -1,0 +1,25 @@
+{
+ "video": "",
+ "font_link": "https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&display=swap",
+ "vars": {
+  "bg": "#f8ede5",
+  "fg": "58,29,29",
+  "fgc": "#3a1d1d",
+  "scrim": "248,237,229",
+  "accent": "#c4452d",
+  "btnbg": "#3a1d1d",
+  "btnfg": "#f8ede5",
+  "btnhover": "#2a1414",
+  "notbg": "#c4452d",
+  "notfg": "#fff",
+  "stage": "linear-gradient(150deg,#fbf1ea 0%,#f1d9c9 100%)",
+  "l1c": "rgba(196,69,45,.2)",
+  "l2c": "rgba(240,170,120,.3)",
+  "dlg": "rgba(248,237,229,.97)",
+  "mm": "rgba(248,237,229,.94)",
+  "font": "'DM Sans',system-ui,sans-serif",
+  "fonth": "'DM Serif Display',Georgia,serif",
+  "hw": "400"
+ },
+ "css": ".glass{background:rgba(var(--fg),.04)}.acc{}h1,h2{letter-spacing:-.02em}.arc{opacity:.5}"
+}

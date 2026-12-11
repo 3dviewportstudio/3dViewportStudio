@@ -1,0 +1,25 @@
+{
+ "video": "",
+ "font_link": "https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap",
+ "vars": {
+  "bg": "#0a1022",
+  "fg": "255,255,255",
+  "fgc": "#f4f6ff",
+  "scrim": "6,9,22",
+  "accent": "#f2b45a",
+  "btnbg": "#f2b45a",
+  "btnfg": "#0a1022",
+  "btnhover": "#f7c57e",
+  "notbg": "#f2b45a",
+  "notfg": "#0a1022",
+  "stage": "radial-gradient(120% 90% at 20% 10%,#1b2a5c 0%,#0f1838 50%,#0a1022 100%)",
+  "l1c": "rgba(242,180,90,.18)",
+  "l2c": "rgba(70,110,220,.25)",
+  "dlg": "rgba(14,22,50,.95)",
+  "mm": "rgba(10,16,34,.92)",
+  "font": "'Bricolage Grotesque',system-ui,sans-serif",
+  "fonth": "'Bricolage Grotesque',system-ui,sans-serif",
+  "hw": "600"
+ },
+ "css": "h1,h2{letter-spacing:-.04em}"
+}

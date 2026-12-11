@@ -1,0 +1,25 @@
+{
+ "video": "",
+ "font_link": "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&display=swap",
+ "vars": {
+  "bg": "#eef2ea",
+  "fg": "31,59,46",
+  "fgc": "#1f3b2e",
+  "scrim": "238,242,234",
+  "accent": "#8a5a12",
+  "btnbg": "#1f3b2e",
+  "btnfg": "#eef2ea",
+  "btnhover": "#162b21",
+  "notbg": "#1f3b2e",
+  "notfg": "#eef2ea",
+  "stage": "radial-gradient(110% 90% at 80% 10%,#d6e4cf 0%,#e6eee1 55%,#eef2ea 100%)",
+  "l1c": "rgba(154,190,140,.35)",
+  "l2c": "rgba(200,160,80,.18)",
+  "dlg": "rgba(238,242,234,.97)",
+  "mm": "rgba(238,242,234,.94)",
+  "font": "'Inter',system-ui,sans-serif",
+  "fonth": "'Instrument Serif',Georgia,serif",
+  "hw": "400"
+ },
+ "css": ".glass{background:rgba(var(--fg),.04)}.acc{}h1{font-size:clamp(40px,7.2vw,96px);letter-spacing:-.02em}h2{letter-spacing:-.02em;font-size:clamp(34px,5.2vw,64px)}.arc{opacity:.5}"
+}

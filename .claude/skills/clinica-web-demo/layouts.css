@@ -1,0 +1,13 @@
+/* Layouts: solo escritorio (en móvil todo se apila) */
+@media(min-width:861px){
+ body[data-layout=center] .hero{left:0;right:0;top:0;bottom:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 48px 230px}
+ body[data-layout=center] .btns{justify-content:center}
+ body[data-layout=center] p.sub{margin-left:auto;margin-right:auto}
+ body[data-layout=center] .card{left:0;right:0;margin:0 auto;bottom:36px;width:min(520px,calc(100% - 48px))}
+ body[data-layout=center] .arc{right:auto;left:50%;top:46%;transform:translate(-50%,-50%);width:min(760px,60vw);opacity:.12}
+ body[data-layout=split] .hero{top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:110px}
+ body[data-layout=split] .arc{top:12vh}
+ body[data-layout=top] .hero{bottom:auto;top:128px;display:flex;flex-direction:column;align-items:flex-start}
+ body[data-layout=top] .card{right:auto;left:clamp(24px,4vw,48px)}
+ body[data-layout=top] .arc{top:auto;bottom:6vh;right:5vw}
+}

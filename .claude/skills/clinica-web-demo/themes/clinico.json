@@ -1,0 +1,25 @@
+{
+ "video": "",
+ "font_link": "https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap",
+ "vars": {
+  "bg": "#f5f9ff",
+  "fg": "11,37,69",
+  "fgc": "#0b2545",
+  "scrim": "245,249,255",
+  "accent": "#1858b8",
+  "btnbg": "#0b2545",
+  "btnfg": "#fff",
+  "btnhover": "#12376a",
+  "notbg": "#0b2545",
+  "notfg": "#fff",
+  "stage": "linear-gradient(180deg,#dbe9ff 0%,#f5f9ff 100%)",
+  "l1c": "rgba(24,88,184,.18)",
+  "l2c": "rgba(90,170,255,.18)",
+  "dlg": "rgba(245,249,255,.97)",
+  "mm": "rgba(245,249,255,.94)",
+  "font": "'Manrope',system-ui,sans-serif",
+  "fonth": "'Manrope',system-ui,sans-serif",
+  "hw": "700"
+ },
+ "css": ".glass{background:rgba(var(--fg),.04)}.acc{}h1,h2{letter-spacing:-.045em}.arc{opacity:.5}"
+}

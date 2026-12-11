@@ -1,0 +1,25 @@
+{
+ "video": "<video id=\"bg\" autoplay muted loop playsinline preload=\"auto\" src=\"https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260511_230229_7c9bc431-46cf-489a-948d-e8144d8eb5d4.mp4\"></video>",
+ "font_link": "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap",
+ "vars": {
+  "bg": "#061a1f",
+  "fg": "255,255,255",
+  "fgc": "#fff",
+  "scrim": "3,14,17",
+  "accent": "#7fe3c8",
+  "btnbg": "#fff",
+  "btnfg": "#061a1f",
+  "btnhover": "rgba(255,255,255,.88)",
+  "notbg": "rgba(255,255,255,.92)",
+  "notfg": "#061a1f",
+  "stage": "radial-gradient(120% 90% at 70% 20%,#14525a 0%,#0a2e35 45%,#061a1f 100%)",
+  "l1c": "rgba(95,205,190,.32)",
+  "l2c": "rgba(40,120,140,.28)",
+  "dlg": "rgba(10,38,45,.92)",
+  "mm": "rgba(6,26,31,.88)",
+  "font": "'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif",
+  "fonth": "'Geist',-apple-system,sans-serif",
+  "hw": "500"
+ },
+ "css": ""
+}
