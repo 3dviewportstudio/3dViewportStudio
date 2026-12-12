@@ -5,9 +5,9 @@ const {chromium,devices}=require('playwright');const fs=require('fs');
 const [file,dir,tag,rm]=process.argv.slice(2);fs.mkdirSync(dir,{recursive:true});
 (async()=>{const b=await chromium.launch();const errs=[];
 const ctx=await b.newContext({...(tag.startsWith('d')?{viewport:{width:1440,height:900}}:devices['Pixel 7']),reducedMotion:rm?'reduce':'no-preference',locale:'es-ES'});
-const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>{errs.push('diálogo nativo: '+d.message());d.dismiss()});
 const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
-await p.goto('file://'+file);await p.waitForTimeout(1500);await p.evaluate(()=>document.getElementById('demo').click());await p.waitForTimeout(800);
+await p.goto('file://'+file);await p.waitForTimeout(1500);await p.evaluate(()=>document.getElementById('demo').click());await p.click('#dqok');await p.waitForTimeout(800);
 const out=[];
 for(const t of ['agenda','hoy','pac','datos','trat','hoy']){
  const btn=p.locator(`nav button[data-t=${t}]`);const t0=Date.now();

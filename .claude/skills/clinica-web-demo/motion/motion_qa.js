@@ -27,7 +27,8 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     const p = await ctx.newPage(); p.setDefaultTimeout(6000);
     p.on('pageerror', e => errs.push(`${tag} ${e.message}`));
     p.on('console', m => { if (m.type() === 'error' && !/fonts\.g|ERR_|status of (400|409|429)/.test(m.text())) errs.push(`${tag} ${m.text()}`) });
-    p.on('dialog', d => d.accept());
+    p.on('dialog', d => { errs.push(`${tag} diálogo nativo: ${d.message()}`); d.dismiss() });
+    p.yes = async () => { await p.click('#dq button[value=ok]'); await p.waitForFunction(() => !document.querySelector('#dq').open) };
     p.shot = async (n, label) => { const f = `${tag}-${n}.png`; await p.screenshot({ path: path.join(SH, f) }); if (label) frames.push({ f, label, tag }); return f };
     p.ovf = async w => ok(!(await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `${tag}: sin desborde horizontal (${w})`);
     p.tab = t => p.click(`nav button[data-t=${t}]`);
@@ -44,7 +45,7 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     await p.tab('datos'); await p.waitForTimeout(900);
     await p.fill('#m1', '09:00'); await p.fill('#m2', '14:00'); await p.fill('#a1', '16:00'); await p.fill('#a2', '20:00');
     for (const i of await p.$$('#dd input')) await i.check(); await p.click('#fh button');
-    await p.click('#demo'); await p.waitForTimeout(300);
+    await p.click('#demo'); await p.yes(); await p.waitForTimeout(300);
     await p.tab('hoy'); await p.waitForTimeout(1300); await p.shot('1-hoy', 'Hoy (reposo)'); await p.ovf('hoy');
     ok(await p.evaluate(() => getComputedStyle(document.querySelector('#k1')).filter === 'none' && document.querySelector('#k1').textContent === String(onDay(hoy).length)), `${tag}: cifras finales correctas y nítidas`);
     // transición Hoy -> Agenda: salida, esqueleto, entrada escalonada
@@ -69,11 +70,25 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     // confirmar (chip) y borrar (salida en fantasma)
     await p.click('#lag [data-st]'); await p.waitForTimeout(60); await p.shot('5-chip', 'Cambio de estado (chip)');
     const n1 = await p.$$eval('#lag .row', r => r.length);
-    await film(p, 'borrar', () => p.click('#lag [data-del]'), [40, 120, 220, 400]);
+    // confirmación propia (no confirm() nativo): Cancelar, Esc y clic fuera no borran; Eliminar borra; Deshacer recupera
+    await p.click('#lag [data-del]'); await p.waitForTimeout(450);
+    ok(await p.evaluate(() => document.querySelector('#dq').open && document.activeElement.id === 'dqno' && /Eliminar esta cita/.test(dqt.textContent)), `${tag}: papelera abre la confirmación (foco en Cancelar)`);
+    await p.shot('confirmar', 'Confirmar eliminar cita');
+    await p.click('#dqno'); await p.waitForTimeout(350); ok((await p.$$('#lag .row')).length === n1, `${tag}: Cancelar no borra`);
+    await p.click('#lag [data-del]'); await p.waitForTimeout(300); await p.keyboard.press('Escape'); await p.waitForTimeout(350); ok((await p.$$('#lag .row')).length === n1 && !(await p.$eval('#dq', d => d.open)), `${tag}: Esc no borra`);
+    await p.click('#lag [data-del]'); await p.waitForTimeout(300); await p.mouse.click(5, 5); await p.waitForTimeout(350); ok((await p.$$('#lag .row')).length === n1 && !(await p.$eval('#dq', d => d.open)), `${tag}: clic fuera no borra`);
+    await p.click('#lag [data-del]'); await p.waitForTimeout(300);
+    await film(p, 'borrar', () => p.click('#dq button[value=ok]'), [40, 120, 220, 400]);
     ok((await p.$$('#lag .row')).length === n1 - 1 && (await p.$$('#ghosts .ghost')).length === 0, `${tag}: borrar cita (fantasma retirado)`);
+    ok(await p.evaluate(k => JSON.parse(localStorage.getItem(k)).cit.length === S.cit.length, 'gestion:' + c.slug), `${tag}: borrado guardado en localStorage`);
+    await p.click('#toast .undo'); await p.waitForTimeout(400); ok((await p.$$('#lag .row')).length === n1, `${tag}: Deshacer recupera la cita`);
+    await p.click('#lag [data-del]'); await p.waitForTimeout(300); await p.click('#dq button[value=ok]'); await p.waitForTimeout(400);
     // resto de secciones
     for (const [t, n] of [['pac', '6-pacientes'], ['trat', '7-tratamientos'], ['datos', '8-ajustes']]) { await p.tab(t); await p.waitForTimeout(1100); await p.shot(n, n.slice(2)); await p.ovf(t) }
-    await p.tab('pac'); await p.waitForTimeout(900); await p.click('#lpac [data-ep]'); await p.waitForTimeout(450); await p.shot('9-historial', 'Paciente + historial'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    await p.tab('pac'); await p.waitForTimeout(900);
+    await p.click('#lpac [data-dp]'); await p.waitForTimeout(450); ok(/Eliminar a .*EJEMPLO/.test(await p.textContent('#dqt')) && /cita/.test(await p.textContent('#dqm')), `${tag}: confirmación de paciente con nombre y nº de citas`);
+    await p.shot('confirmar-paciente', 'Confirmar eliminar paciente'); await p.click('#dqno'); await p.waitForTimeout(350);
+    await p.click('#lpac [data-ep]'); await p.waitForTimeout(450); await p.shot('9-historial', 'Paciente + historial'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     ok(!(await p.$eval('#dp', d => d.open)), `${tag}: Escape cierra el diálogo con animación`);
     // tooltip con ratón (escritorio) y con teclado
     if (tag === 'd') { await p.hover('nav button[data-t=agenda]'); await p.waitForTimeout(250); ok(await p.evaluate(() => !tip.hidden && tip.textContent === 'Agenda'), 'tooltip al pasar el ratón'); await p.shot('10-tooltip', 'Tooltip (ratón)'); await p.mouse.move(700, 450); await p.waitForTimeout(250) }
@@ -126,8 +141,11 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     await p.evaluate(() => pollNow()); await p.waitForSelector('#webnew.on'); await p.waitForTimeout(400); await p.shot('2-aviso', 'Aviso de reserva web');
     await p.click('#webver'); await p.waitForSelector('#lag .tag.w'); await p.waitForTimeout(1100); await p.shot('3-agenda-web', 'Pendiente (web)');
     await p.click('#lag [data-st]'); await p.waitForFunction(() => document.querySelector('#lag .tag').textContent === 'Confirmada'); await p.waitForTimeout(500);
-    const st = (await adm('GET', '/state'))[1];
+    let st = (await adm('GET', '/state'))[1];
     ok(st.cit.some(x => x.d === d1 && x.h === '16:00' && x.ok === 'c'), 'servidor: confirmar en la app guarda «Confirmada» en el servidor');
+    await p.click('#lag [data-del]'); await p.waitForTimeout(300); await p.click('#dq button[value=ok]'); await p.waitForTimeout(800);
+    st = (await adm('GET', '/state'))[1];
+    ok(!st.cit.some(x => x.d === d1 && x.h === '16:00'), 'servidor: eliminar cita (con confirmación) la borra del servidor');
     await ctx.close(); srv.kill(); stat.close();
   }
 

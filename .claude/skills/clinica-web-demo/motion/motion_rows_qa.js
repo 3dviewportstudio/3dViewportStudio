@@ -6,7 +6,7 @@ const {chromium,devices}=require('playwright');const fs=require('fs');
 const [file,dir]=process.argv.slice(2);fs.mkdirSync(dir,{recursive:true});const fails=[],errs=[];const ok=(c,m)=>{if(!c){fails.push(m);console.log('  FALLO:',m)}};
 (async()=>{const b=await chromium.launch();
 for(const [tag,opt] of [['390',devices['Pixel 7']],['320',{viewport:{width:320,height:700},hasTouch:true,isMobile:true,deviceScaleFactor:2}]]){
- const ctx=await b.newContext({...opt,locale:'es-ES'});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+ const ctx=await b.newContext({...opt,locale:'es-ES'});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>{errs.push('diálogo nativo: '+d.message());d.dismiss()});
  const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
  await p.goto('file://'+file);await p.waitForTimeout(1200);
  await p.evaluate(()=>{const id='pz';S.pac.push({id,n:'María Fernández López',t:'612 345 678'});
@@ -23,7 +23,7 @@ for(const [tag,opt] of [['390',devices['Pixel 7']],['320',{viewport:{width:320,h
   return r.rows.length};
  await tap('nav button[data-t=agenda]');console.log(tag,'filas',await check('agenda'));await p.screenshot({path:`${dir}/${tag}-1-estados.png`,fullPage:true});
  await tap('#lag [data-st][data-to=x]');await p.waitForTimeout(120);await p.screenshot({path:`${dir}/${tag}-2-atendida-120ms.png`});await check('marcar atendida');
- await tap('#lag button.x');await p.waitForTimeout(100);await p.screenshot({path:`${dir}/${tag}-3-borrar-100ms.png`});await check('papelera');
+ const nb=await p.$$eval('#lag .row',r=>r.length);await tap('#lag button.x');await p.waitForTimeout(450);ok(await p.$eval('#dq',d=>d.open),`${tag}: papelera abre confirmación`);await p.screenshot({path:`${dir}/${tag}-confirmar.png`});await tap('#dq button[value=ok]');await p.waitForTimeout(100);await p.screenshot({path:`${dir}/${tag}-3-borrar-100ms.png`});await check('papelera');ok(await p.$$eval('#lag .row',r=>r.length)===nb-1,`${tag}: eliminar cita con toque`);
  await tap('#agenda [data-new]');await p.waitForTimeout(150);await p.screenshot({path:`${dir}/${tag}-4-dialogo.png`});await tap('#fc button[value=x]');await check('diálogo');
  for(const t of ['hoy','pac','trat','datos','agenda']){await tap(`nav button[data-t=${t}]`);await check('pestaña '+t)}
  await p.screenshot({path:`${dir}/${tag}-5-final.png`,fullPage:true});await ctx.close()}

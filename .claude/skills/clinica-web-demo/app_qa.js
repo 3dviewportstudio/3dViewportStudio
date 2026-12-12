@@ -18,7 +18,8 @@ const contrast=()=>{const P=s=>{const m=s.match(/[\d.]+/g).map(Number);return{r:
 for(const [name,vp] of [['d',{width:1440,height:900}],['m',{width:390,height:844}]]){
  const ctx=await br.newContext({viewport:vp,acceptDownloads:true,locale:'es-ES'});const p=await ctx.newPage();p.setDefaultTimeout(5000);
  p.on('pageerror',e=>errs.push(name+' '+e.message));p.on('console',m=>{if(m.type()==='error'&&!/fonts\.g|ERR_/.test(m.text()))errs.push(name+' '+m.text())});
- p.on('dialog',d=>d.accept());
+ p.on('dialog',d=>{errs.push(name+' diálogo nativo: '+d.message());d.dismiss()});
+ const yes=async()=>{await p.click('#dq button[value=ok]');await p.waitForFunction(()=>!document.querySelector('#dq').open)};
  const shot=async n=>{await p.waitForTimeout(250);await p.screenshot({path:`${dir}/${tag}-${name}-${n}.png`})};
  const ovf=async w=>{const o=await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth);ok(!o,`${name} desborde en ${w}`)};
  const tab=t=>p.click(`nav button[data-t=${t}]`);
@@ -56,15 +57,15 @@ for(const [name,vp] of [['d',{width:1440,height:900}],['m',{width:390,height:844
  await tab('datos');
  let [dl]=await Promise.all([p.waitForEvent('download'),p.click('#csv')]);const csv=fs.readFileSync(await dl.path(),'utf8');ok(csv.includes('Prueba Uno')&&csv.includes('Atendida'),`${name} CSV incompleto`);
  [dl]=await Promise.all([p.waitForEvent('download'),p.click('#exp')]);const cp=`${dir}/${tag}-${name}-copia.json`;await dl.saveAs(cp);
- await p.click('#wipe');ok(await p.evaluate(()=>S.pac.length+S.cit.length)===0,`${name} no borra todo`);
- await p.setInputFiles('#imp',cp);await p.waitForTimeout(400);ok(await p.evaluate(()=>S.pac.length===1&&S.cit.length===2&&S.cfg.m1==='09:00'),`${name} no restaura`);
+ await p.click('#wipe');await yes();ok(await p.evaluate(()=>S.pac.length+S.cit.length)===0,`${name} no borra todo`);
+ await p.setInputFiles('#imp',cp);await yes();await p.waitForTimeout(400);ok(await p.evaluate(()=>S.pac.length===1&&S.cit.length===2&&S.cfg.m1==='09:00'),`${name} no restaura`);
  await p.reload();await p.waitForTimeout(500);ok(await p.evaluate(()=>S.cit.length)===2,`${name} no persiste tras recargar`);
- await tab('datos');await p.click('#demo');await tab('hoy');await ovf('hoy con datos');await shot('7-hoy');
+ await tab('datos');await p.click('#demo');await yes();await tab('hoy');await ovf('hoy con datos');await shot('7-hoy');
  // borrar
- await tab('pac');await p.fill('#q','prueba');await p.click('#lpac [data-dp]');await p.fill('#q','');await p.dispatchEvent('#q','input');
+ await tab('pac');await p.fill('#q','prueba');await p.click('#lpac [data-dp]');await yes();await p.fill('#q','');await p.dispatchEvent('#q','input');
  ok(await p.evaluate(()=>!S.pac.some(x=>x.n==='Prueba Uno')&&!S.cit.some(c=>c.n==='nota editada')),`${name} no borra paciente y citas`);
  await tab('agenda');await p.fill('#fday',hoy);await p.dispatchEvent('#fday','change');const n0=await p.$$eval('#lag .row',r=>r.length);
- if(n0){await p.click('#lag [data-del]');ok((await p.$$('#lag .row')).length===n0-1,`${name} no borra cita`)}
+ if(n0){await p.click('#lag [data-del]');await yes();ok((await p.$$('#lag .row')).length===n0-1,`${name} no borra cita`)}
  await tab('trat');await shot('8-trat');await ovf('tratamientos');
  const low=cr.filter(([s,v])=>v<4.5);ok(!low.length,`${name} contraste bajo ${JSON.stringify(low)}`);
  console.log(tag,name,'contraste',cr.map(([s,v])=>s.split(' ')[0]+':'+v).join(' '));

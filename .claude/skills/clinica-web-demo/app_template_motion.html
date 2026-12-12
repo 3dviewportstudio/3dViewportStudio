@@ -95,7 +95,9 @@ dialog{border:0;border-radius:26px;background:var(--card);color:var(--ink);paddi
 dialog::backdrop{background:rgba(var(--ink-rgb),.42);backdrop-filter:blur(3px)}dialog[open]::backdrop{animation:bd .25s ease-out}dialog.closing::backdrop{opacity:0;transition:opacity .15s}@keyframes bd{from{opacity:0}}
 dialog h3{font-size:24px;margin-bottom:4px}dialog .bar{margin-top:18px}
 /* toast, fantasmas, esqueleto */
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;z-index:70;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 30px rgba(var(--ink-rgb),.3)}#toast.on{opacity:1}
+#toast .undo{margin-left:12px;background:none;border:0;color:var(--acc);font:600 14px var(--font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px 4px;min-height:40px}
+.b.danger{background:#b3261e;color:#fff;border-color:#b3261e}.b.danger:hover{background:#8c1d18}#dqm{margin:10px 0 0;line-height:1.5;color:var(--ink)}#dq{width:min(420px,calc(100vw - 24px))}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:99px;font-size:14px;opacity:0;pointer-events:none;z-index:70;width:max-content;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 30px rgba(var(--ink-rgb),.3)}#toast.on{opacity:1}#toast.on:has(.undo){pointer-events:auto}
 #ghosts{position:fixed;inset:0;pointer-events:none;z-index:4}.ghost{list-style:none}
 #skel{position:absolute;inset:0;z-index:2}#skel[hidden]{display:none}
 .sk{background:var(--paper2);border-radius:14px;position:relative;overflow:hidden}.sk:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.65),transparent);transform:translateX(-100%);animation:sh 1s ease-in-out infinite}

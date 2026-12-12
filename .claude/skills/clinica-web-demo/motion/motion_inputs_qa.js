@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs');const [file,dir]=p
 const fails=[],errs=[];const ok=(c,m)=>{if(!c){fails.push(m);console.log('  FALLO:',m)}};
 (async()=>{const b=await chromium.launch();
 for(const w of [320,360,390,412]){const ctx=await b.newContext({viewport:{width:w,height:800},hasTouch:true,isMobile:true,deviceScaleFactor:2,locale:'es-ES'});
- const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.goto('file://'+file);await p.waitForTimeout(900);await p.evaluate(()=>{S.pac.push({id:'p1',n:'Paciente Prueba',t:''});save()});
+ const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>{errs.push('diálogo nativo: '+d.message());d.dismiss()});await p.goto('file://'+file);await p.waitForTimeout(900);await p.evaluate(()=>{S.pac.push({id:'p1',n:'Paciente Prueba',t:''});save()});
  const chk=async(where)=>{await p.waitForTimeout(500);const r=await p.evaluate(()=>({ovf:document.documentElement.scrollWidth>innerWidth,
    inp:[...document.querySelectorAll('input[type=date],input[type=time],select')].filter(e=>e.offsetParent||e.closest('dialog[open]')).filter(e=>e.getBoundingClientRect().width>0)
    .map(e=>({id:e.id,w:Math.round(e.getBoundingClientRect().width),cut:e.scrollWidth>e.clientWidth,narrow:e.type!=='select-one'&&e.getBoundingClientRect().width<128}))}));
