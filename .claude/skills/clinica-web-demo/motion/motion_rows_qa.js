@@ -10,7 +10,7 @@ for(const [tag,opt] of [['390',devices['Pixel 7']],['320',{viewport:{width:320,h
  const cdp=await ctx.newCDPSession(p);await cdp.send('Emulation.setCPUThrottlingRate',{rate:4});
  await p.goto('file://'+file);await p.waitForTimeout(1200);
  await p.evaluate(()=>{const id='pz';S.pac.push({id,n:'María Fernández López',t:'612 345 678'});
-  [['','09:00'],['w','10:00'],['c','11:00'],['x','12:00'],['n','13:00'],['','14:00']].forEach(([ok,h],i)=>S.cit.push({id:'c'+i,p:id,t:S.trat[1].id,d:hoy,h,n:i==5?'':'',ok,src:ok==='w'?'web':undefined,mo:ok==='w'?'Revisión':undefined}));save()});
+  [['','09:00'],['w','10:00'],['c','11:00'],['x','12:00'],['n','13:00'],['','14:00']].forEach(([ok,h],i)=>S.cit.push({id:'c'+i,p:id,t:(S.trat[1]||S.trat[0]||{}).id||'',d:hoy,h,n:i==5?'':'',ok,src:ok==='w'?'web':undefined,mo:ok==='w'?'Revisión':undefined}));save()});
  const tap=async sel=>{await p.locator(sel).first().tap()};
  const check=async(when)=>{await p.waitForTimeout(600);const r=await p.evaluate(()=>{
    const res={ovf:document.documentElement.scrollWidth>innerWidth,tf:[...document.querySelectorAll('main *, nav *, dialog *')].filter(e=>e.offsetParent&&getComputedStyle(e).transform!=='none'&&!e.matches('.fill,.pill,.search svg')).map(e=>e.className||e.tagName).slice(0,5),rows:[]};
