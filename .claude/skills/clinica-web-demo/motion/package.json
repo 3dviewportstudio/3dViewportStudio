@@ -1,0 +1,13 @@
+{
+  "name": "clinica-gestion-motion",
+  "private": true,
+  "description": "Bundle mínimo de Motion + iconos lucide para gestion.html (variante --motion). npm ci && npm run build",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "lucide": "1.91.0",
+    "motion": "15.0.2"
+  }
+}
