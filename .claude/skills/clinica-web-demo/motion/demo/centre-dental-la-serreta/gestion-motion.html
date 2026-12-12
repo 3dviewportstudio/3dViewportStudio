@@ -112,8 +112,10 @@ dialog h3{font-size:24px;margin-bottom:4px}dialog .bar{margin-top:18px}
  .shell{margin:0;padding:0 0 96px}.panel{border-radius:0;padding:18px 14px 24px;min-height:100vh;background:var(--paper)}
  h2{font-size:28px}.hero{padding:22px 20px;min-height:0}.hero h2{font-size:30px}.grid{gap:10px}.kpi{min-height:112px;padding:14px}.kpi b{font-size:30px}.cols,.stack{gap:12px}
  .card{padding:16px}.row .acts{width:100%}.row{padding-right:48px}.row .acts button.x{position:absolute;top:6px;right:4px}.bar input,.bar select{flex:1}
- #toast{bottom:96px}#fday{flex:1 1 130px;min-width:130px}#agenda .bar>span[style]{display:none}#agenda .bar [data-new]{flex:1 1 100%;justify-content:center}.top{margin-bottom:12px}.sk-g{grid-template-columns:1fr 1fr;gap:10px}
+ #toast{bottom:96px}#agenda .bar{gap:8px}#prev,#next{padding:6px 10px}#fday{flex:1 1 140px;min-width:0;padding:9px 10px}#agenda .bar>span[style]{display:none}#agenda .bar [data-new]{flex:1 1 100%;justify-content:center}.top{margin-bottom:12px}.sk-g{grid-template-columns:1fr 1fr;gap:10px}
 }
+input[type=date]::-webkit-calendar-picker-indicator,input[type=time]::-webkit-calendar-picker-indicator{margin-left:6px;flex:none}input[type=date]::-webkit-datetime-edit,input[type=time]::-webkit-datetime-edit{padding:0}
+@media(max-width:360px){.two{grid-template-columns:minmax(0,1fr)}#agenda .bar{gap:6px}#today{padding:6px 10px}}
 @media(max-width:380px){.seg button{min-width:70px;padding:7px 12px}}
 </style></head><body>
 <aside class="side" aria-label="Menú">
