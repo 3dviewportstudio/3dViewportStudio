@@ -56,7 +56,7 @@ main{position:relative;max-width:1320px}section{display:none}section.on{display:
 .lnk{background:none;border:0;padding:0;font:600 15px var(--font);color:var(--ink);cursor:pointer;text-align:left;text-decoration:none;border-radius:4px}.lnk:hover{text-decoration:underline;text-decoration-color:var(--acc-ink);text-underline-offset:3px}
 .b{background:var(--ink);color:#fff;border:1px solid transparent;border-radius:99px;padding:9px 17px;font:500 14px var(--font);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;line-height:1.2}
 .b svg.i{width:17px;height:17px}.b:hover{background:var(--ink2)}.b.s{background:var(--card);color:var(--ink);border-color:var(--line2)}.b.s:hover{background:var(--paper)}.b.sm{padding:6px 12px;font-size:13px}.b.sm svg.i{width:15px;height:15px}
-.x{background:none;border:0;color:var(--mut);cursor:pointer;line-height:0;padding:7px;border-radius:10px;display:grid;place-items:center}.x:hover{background:var(--paper);color:var(--ink)}.x svg.i{width:17px;height:17px}
+button.x{background:none;border:0;color:var(--mut);cursor:pointer;line-height:0;padding:0;width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center}button.x:hover{background:var(--paper);color:var(--ink)}button.x svg.i{width:18px;height:18px}
 input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;width:100%;transition:border-color .15s,box-shadow .15s}
 input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc-ink);box-shadow:0 0 0 3px var(--acc-soft)}
 label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weight:500}
@@ -67,7 +67,7 @@ label{display:block;font-size:13px;color:var(--mut);margin:12px 0 5px;font-weigh
 .seg button[aria-pressed=true]{background:var(--ink);color:#fff}.seg.moving button[aria-pressed=true]{background:transparent}.seg .pill{background:var(--ink)}
 .seg button{transition:color .2s}.seg.moving button[aria-pressed=true]{color:#fff}
 /* chips de estado */
-.tag{font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px;white-space:nowrap;display:inline-block;background:var(--sand);color:var(--sand-ink)}
+.tag{font-size:12px;font-weight:600;border-radius:99px;padding:4px 10px;white-space:nowrap;display:inline-block;flex:none;line-height:1.4;background:var(--sand);color:var(--sand-ink)}
 .tag.w{background:var(--card);color:var(--acc-ink);box-shadow:inset 0 0 0 1.5px var(--acc-ink)}.tag.c{background:var(--acc-soft);color:var(--acc-ink2)}.tag.x{background:var(--paper2);color:var(--ink)}.tag.n{background:var(--rose);color:var(--rose-ink)}
 .web{font-size:12px;font-weight:600;color:var(--acc-ink)}
 .row.done{background:transparent;border-style:dashed}.row.done .lnk{text-decoration:line-through}
@@ -111,7 +111,7 @@ dialog h3{font-size:24px;margin-bottom:4px}dialog .bar{margin-top:18px}
  nav button{--tip-side:top;width:auto;flex:1;height:52px;border-radius:26px;grid-template-rows:auto auto;gap:2px;align-content:center}nav button .lbl{display:block;font:500 10.5px/1 var(--font)}
  .shell{margin:0;padding:0 0 96px}.panel{border-radius:0;padding:18px 14px 24px;min-height:100vh;background:var(--paper)}
  h2{font-size:28px}.hero{padding:22px 20px;min-height:0}.hero h2{font-size:30px}.grid{gap:10px}.kpi{min-height:112px;padding:14px}.kpi b{font-size:30px}.cols,.stack{gap:12px}
- .card{padding:16px}.row .acts{width:100%}.row{padding-right:44px}.row .acts .x{position:absolute;top:8px;right:6px}.bar input,.bar select{flex:1}
+ .card{padding:16px}.row .acts{width:100%}.row{padding-right:48px}.row .acts button.x{position:absolute;top:6px;right:4px}.bar input,.bar select{flex:1}
  #toast{bottom:96px}#fday{flex:1 1 130px;min-width:130px}#agenda .bar>span[style]{display:none}#agenda .bar [data-new]{flex:1 1 100%;justify-content:center}.top{margin-bottom:12px}.sk-g{grid-template-columns:1fr 1fr;gap:10px}
 }
 @media(max-width:380px){.seg button{min-width:70px;padding:7px 12px}}
@@ -228,7 +228,7 @@ tab=function(id){const cur=document.querySelector("main section.on");
  inTransition=true;
  MX.pageTransition(cur,()=>{_tab(id);MX.slidingPill(seg,segPill,seg.querySelector("[aria-pressed=true]"),true)},()=>{const s=document.getElementById(id);enter(s);return items(s)},document.getElementById("skel")).then(()=>{inTransition=false})};
 MX.dialogs([...document.querySelectorAll("dialog")]);MX.toast(document.getElementById("toast"));MX.tooltip(document.getElementById("tip"));
-MX.hoverTap(".kpi,.day,.card.hov",".b,.slots button,.day,.seg button,.x");
+MX.hoverTap(".kpi,.day,.card.hov",".b,.slots button,.day,.seg button,button.x");
 addEventListener("resize",()=>pills(true));
 draw();pills(true);
 // entrada inicial (como en el vídeo: tarjetas escalonadas y cifras que se enfocan)
