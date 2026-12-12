@@ -1,0 +1,24 @@
+/* index-motion.html: solo se añade a la web normal. Oculta lo que va a entrar SOLO con html.mo (la pone JS). */
+*{-webkit-tap-highlight-color:transparent}
+.in{animation:none!important;opacity:1;transform:none;filter:none}
+.reveal{opacity:1;transform:none;transition:none}
+.btn{transition:background .25s}.btn:active{transform:none}
+.mo .hero .tag:not(.mshown),.mo .hero h1:not(.mshown),.mo .hero p.sub:not(.mshown),.mo .hero .btns:not(.mshown),.mo .stage>aside.card:not(.mshown),.mo .stage>.arc:not(.mshown),
+.mo .reveal:not(.mshown),.mo .tlist li:not(.mshown){opacity:0}
+section[id],main[id]{scroll-margin-top:84px}
+.mhead{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px clamp(16px,3vw,32px);background:var(--bg);box-shadow:0 1px 0 rgba(var(--fg),.1),0 10px 30px rgba(0,0,0,.12);transform:translateY(-110%);opacity:0}
+.mhead.on{transform:none;opacity:1}
+.mhead .logo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhead .mtag{font-size:11px;color:rgba(var(--fg),.7);white-space:nowrap}
+.mhead .btn{min-height:40px;padding:8px 18px}
+@media(max-width:520px){.mhead .mtag{display:none}}
+.toast{transition:none}
+.pillbox{position:relative}
+.pillbox>.pill{position:absolute;left:0;top:0;border-radius:14px;background:var(--btnbg);z-index:0;opacity:0;pointer-events:none}
+.pillbox.moving>.pill{opacity:1}
+.pillbox>button{position:relative;z-index:1}
+.pillbox.moving>button[aria-pressed=true]{background:transparent;border-color:transparent}
+.rv figure,.step,.cbox{position:relative}
+.rv figure:after,.step:after,.cbox:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 18px 40px rgba(0,0,0,.18);opacity:0;transition:opacity .25s;pointer-events:none}
+.is-hover:after{opacity:1}
+@media(prefers-reduced-motion:reduce){.mo .reveal,.mo .tlist li,.mo .hero *,.mo .stage>*{opacity:1}.mhead{transition:none}}

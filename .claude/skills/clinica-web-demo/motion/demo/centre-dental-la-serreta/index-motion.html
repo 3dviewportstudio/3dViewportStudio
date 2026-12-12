@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Centre Dental La Serreta · Rubí (propuesta de diseño)</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Propuesta de diseño para Centre Dental La Serreta, C/ Castella 22, Rubí. Borrador, no es la web oficial.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23061a1f'/%3E%3Cpath d='M7 14c3 8 15 8 18 0' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{background:var(--bg);margin:0}
+:root{--ease:cubic-bezier(.16,1,.3,1);--bg:#061a1f;--fg:255,255,255;--fgc:#fff;--scrim:3,14,17;--accent:#7fe3c8;--btnbg:#fff;--btnfg:#061a1f;--btnhover:rgba(255,255,255,.88);--notbg:rgba(255,255,255,.92);--notfg:#061a1f;--stage:radial-gradient(120% 90% at 70% 20%,#14525a 0%,#0a2e35 45%,#061a1f 100%);--l1c:rgba(95,205,190,.32);--l2c:rgba(40,120,140,.28);--dlg:rgba(10,38,45,.92);--mm:rgba(6,26,31,.88);--font:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--fonth:'Geist',-apple-system,sans-serif;--hw:500}
+*{box-sizing:border-box}
+body{font-family:var(--font);color:var(--fgc);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:var(--bg)}
+:focus-visible{outline:2px solid var(--fgc);outline-offset:3px;border-radius:8px}
+.glass{background:rgba(var(--fg),.01);background-blend-mode:luminosity;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);box-shadow:inset 0 1px 1px rgba(var(--fg),.1);position:relative;overflow:hidden}
+.glass::before{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.4px;background:linear-gradient(180deg,rgba(var(--fg),.45),rgba(var(--fg),.15) 20%,rgba(var(--fg),0) 40%,rgba(var(--fg),0) 60%,rgba(var(--fg),.15) 80%,rgba(var(--fg),.45));-webkit-mask:linear-gradient(var(--fgc) 0 0) content-box,linear-gradient(var(--fgc) 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.stage{position:relative;width:100%;height:100vh;height:100dvh;min-height:620px;overflow:hidden;background:var(--stage)}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+video.on{opacity:1}
+.scrim{position:absolute;inset:0;background:linear-gradient(to top,rgba(var(--scrim),.78) 0%,rgba(var(--scrim),.35) 38%,rgba(var(--scrim),0) 65%)}
+header.head{position:absolute;top:0;left:0;right:0;z-index:30}
+.notice{text-align:center;font-size:12px;line-height:1.35;padding:8px 16px;background:var(--notbg);color:var(--notfg);font-weight:500}
+nav.top{display:flex;align-items:center;justify-content:space-between;padding:20px clamp(20px,3vw,32px)}
+.light{position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none}
+.l1{width:60vw;height:60vw;max-width:900px;max-height:900px;right:-12vw;top:-18vw;background:radial-gradient(circle,var(--l1c),transparent 65%);}
+.l2{width:42vw;height:42vw;left:18vw;top:10vh;background:radial-gradient(circle,var(--l2c),transparent 65%);}
+.grain{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.arc{position:absolute;right:5vw;top:15vh;width:46vw;max-width:680px;opacity:.28;pointer-events:none}
+.live .l1{animation:drift 18s ease-in-out infinite alternate}.live .l2{animation:drift 24s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate(-6vw,4vh) scale(1.08)}}
+.btn.callm{display:none}
+.logo{font-weight:500;font-size:16px;display:flex;align-items:center;gap:8px}
+.pillnav{display:flex;gap:4px;padding:8px;border-radius:12px}
+.pillnav a{padding:6px 12px;border-radius:8px;font-size:14px;color:rgba(var(--fg),.7);transition:color .2s,background .2s}
+.pillnav a:hover{color:var(--fgc)}
+.pillnav a.act{background:rgba(var(--fg),.15);color:var(--fgc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:11px 24px;border-radius:999px;font-size:14px;font-weight:500;transition:background .25s,transform .25s var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.w{background:var(--btnbg);color:var(--btnfg)}.btn.w:hover{background:var(--btnhover)}
+.btn.g{color:var(--fgc)}.btn.g:hover{background:rgba(var(--fg),.06)}
+.hero{position:absolute;left:0;bottom:0;z-index:20;padding:0 clamp(24px,4vw,48px) clamp(40px,6vw,64px);max-width:58rem}
+.tag{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 14px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(var(--fg),.85);margin-bottom:22px}
+.tag i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
+h1{font-family:var(--fonth);font-weight:var(--hw);font-size:clamp(34px,6.4vw,80px);line-height:1.02;letter-spacing:-.035em;margin:0 0 18px}
+h1 em{font-style:normal;color:rgba(var(--fg),.62)}
+p.sub{color:rgba(var(--fg),.76);font-size:16px;line-height:1.6;max-width:30rem;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.card{position:absolute;right:clamp(24px,3vw,32px);bottom:clamp(40px,6vw,64px);z-index:20;width:300px;border-radius:24px;padding:22px 24px}
+.card small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--fg),.76);margin-bottom:6px}
+.card a.num{display:block;font-size:30px;font-weight:500;letter-spacing:-.03em;margin-bottom:14px}
+.card p{margin:0;font-size:14px;color:rgba(var(--fg),.7);line-height:1.5}
+.card hr{border:0;border-top:1px solid rgba(var(--fg),.14);margin:14px 0}
+
+html{scroll-behavior:smooth}
+section[id],main[id]{scroll-margin-top:24px}
+.wrap{padding:clamp(72px,10vw,140px) clamp(24px,4vw,48px);max-width:1200px;margin:0 auto}
+.sec{background:var(--bg);position:relative}
+.sec+.sec{border-top:1px solid rgba(var(--fg),.08)}
+.kick{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--fg),.65);margin:0 0 16px}
+h2{font-family:var(--fonth);font-weight:var(--hw);font-size:clamp(30px,4.6vw,56px);line-height:1.04;letter-spacing:-.03em;margin:0 0 clamp(32px,5vw,56px);max-width:28ch}
+h2 em{font-style:normal;color:rgba(var(--fg),.62)}
+.tlist{list-style:none;margin:0;padding:0;border-top:1px solid rgba(var(--fg),.12);display:grid;grid-template-columns:repeat(2,1fr);column-gap:32px}
+.tlist li{border-bottom:1px solid rgba(var(--fg),.12);padding:20px 4px;font-size:clamp(19px,2.2vw,26px);letter-spacing:-.02em}
+.rv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}.rv figure{margin:0;border:1px solid rgba(var(--fg),.14);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:14px;background:rgba(var(--fg),.04)}.rv blockquote{margin:0;font-size:16px;line-height:1.55}.rv figcaption{margin-top:auto;font-size:13px;color:rgba(var(--fg),.7)}.rv figcaption b{color:var(--fgc);font-weight:500}.rv .vf{display:inline-block;margin-left:6px;font-size:11px;border:1px solid rgba(var(--fg),.25);border-radius:99px;padding:1px 8px}.rvnote{margin:22px 0 0;color:rgba(var(--fg),.7);font-size:14px;max-width:42rem}.rvnote a{color:var(--fgc);border-bottom:1px solid rgba(var(--fg),.4)}@media(max-width:860px){.rv{grid-template-columns:1fr}}
+.lglink{background:none;border:0;border-bottom:1px solid rgba(var(--fg),.4);color:inherit;font:inherit;padding:0;cursor:pointer}.fl{display:flex;gap:18px;flex-wrap:wrap}.priv{font-size:12px;color:rgba(var(--fg),.7);margin:12px 0 0;line-height:1.5}#legal .dlg{max-height:84vh;overflow:auto}#legal .dlg.glass::before{display:none}#legal h4{margin:18px 0 6px;font-size:16px}#legal p,#legal li{font-size:14px;line-height:1.6;color:rgba(var(--fg),.82)}#legal ul{padding-left:18px;margin:6px 0}#legal .warn{border-left:3px solid var(--accent,#c60);padding:8px 12px;background:rgba(var(--fg),.06);border-radius:8px}
+.tnote{margin:28px 0 0;color:rgba(var(--fg),.7);font-size:16px;line-height:1.6;max-width:42rem}
+.tnote a{color:var(--fgc);border-bottom:1px solid rgba(var(--fg),.4)}
+.acc{border-top:1px solid rgba(var(--fg),.12)}
+.acc details{border-bottom:1px solid rgba(var(--fg),.12)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 4px;font-size:clamp(20px,2.4vw,28px);letter-spacing:-.02em;min-height:44px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid rgba(var(--fg),.25);display:grid;place-items:center;transition:transform .35s var(--ease),background .25s}
+.acc summary i::before{content:'+';font-style:normal;font-size:18px;line-height:1;color:var(--fgc)}
+.acc details[open] summary i{transform:rotate(45deg);background:rgba(var(--fg),.12)}
+.acc summary:hover{color:var(--fgc)}
+.acc .body{padding:0 4px 24px;color:rgba(var(--fg),.62);max-width:42rem;font-size:15px;line-height:1.6}
+.acc .body a{color:var(--fgc);border-bottom:1px solid rgba(var(--fg),.4)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.step{border-radius:24px;padding:28px}
+.step b{display:block;font-size:13px;letter-spacing:.14em;color:var(--accent);margin-bottom:28px;font-weight:500}
+.step h3{margin:0 0 8px;font-weight:500;font-size:22px;letter-spacing:-.02em}
+.step p{margin:0;color:rgba(var(--fg),.62);font-size:15px;line-height:1.55}
+.cgrid{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.cbox{border-radius:24px;padding:clamp(24px,3vw,36px)}
+.cbox small{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--fg),.65);margin-bottom:8px}
+.cbox .big{display:block;font-size:clamp(34px,5vw,64px);font-weight:500;letter-spacing:-.035em;line-height:1.05;margin-bottom:24px}
+.cbox p{margin:0 0 20px;color:rgba(var(--fg),.7);line-height:1.55}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.cbox dl{margin:0}.cbox dt{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:rgba(var(--fg),.65);margin-bottom:6px}
+.cbox dd{margin:0 0 22px;font-size:18px}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.reveal.vis{opacity:1;transform:none}
+.rgt{display:none}
+.burger{display:none;width:44px;height:44px;border-radius:12px;color:var(--fgc);background:none;border:0;cursor:pointer;place-items:center;font:inherit}
+.mmenu{display:none}
+dialog{border:0;padding:0;background:transparent;color:var(--fgc);max-width:min(520px,calc(100vw - 32px));width:100%;margin:auto;max-height:calc(100dvh - 32px);overflow:auto}
+dialog::backdrop{background:rgba(var(--scrim),.72);backdrop-filter:blur(6px)}
+.dlg{border-radius:28px;padding:clamp(24px,4vw,36px);background:var(--dlg);position:relative}
+.dlg.glass{background:var(--dlg)}
+.dlg h3{margin:0 0 6px;padding-right:52px;font-weight:500;font-size:26px;letter-spacing:-.025em}
+.dlg>p{margin:0 0 22px;color:rgba(var(--fg),.62);font-size:14px;line-height:1.5}
+.xbtn{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(var(--fg),.08);color:var(--fgc);font-size:20px;cursor:pointer;z-index:2}
+.xbtn:hover{background:rgba(var(--fg),.16)}
+label{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(var(--fg),.65);margin:0 0 6px}
+.fld{margin-bottom:16px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--fgc);background:rgba(var(--fg),.06);border:1px solid rgba(var(--fg),.18);border-radius:14px;padding:12px 14px;min-height:46px;transition:border-color .2s,background .2s}
+select option{color:#061a1f;background:#fff}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);background:rgba(var(--fg),.1)}
+input:user-invalid{border-color:#ff9c8a}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.out{display:none}
+.out.show{display:block}
+.out .hint{margin:0 0 12px;color:rgba(var(--fg),.7);font-size:14px;line-height:1.5}
+.out pre{white-space:pre-wrap;font:inherit;font-size:15px;line-height:1.55;background:rgba(var(--fg),.06);border:1px solid rgba(var(--fg),.14);border-radius:14px;padding:14px;margin:0 0 16px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;background:var(--btnbg);color:var(--btnfg);padding:12px 20px;border-radius:999px;font-size:14px;font-weight:500;z-index:200;transition:.35s var(--ease);pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a:hover{color:var(--fgc)}
+.rate{display:flex;align-items:center;gap:10px;font-size:14px;color:rgba(var(--fg),.8);transition:color .2s}
+.rate:hover{color:var(--fgc)}
+.rate b{font-weight:600;color:var(--fgc)}
+.rate em{font-style:normal;color:rgba(var(--fg),.6)}
+.stars{color:var(--accent);letter-spacing:2px;font-size:13px;flex:none}
+.in{opacity:0;transform:translateY(24px);filter:blur(8px);animation:in .9s var(--ease) forwards}
+@keyframes in{to{opacity:1;transform:none;filter:none}}
+.menu{display:none}
+foot{display:none}
+footer{background:var(--bg);color:rgba(var(--fg),.76);font-size:12px;padding:20px clamp(24px,4vw,48px);border-top:1px solid rgba(var(--fg),.1)}
+@media(max-width:860px){
+ .pillnav,.hide-m{display:none}
+ .card{position:static;width:auto;margin:0 24px 0}
+ .stage{height:auto;min-height:100dvh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:32px}
+ .hero{position:relative;padding-bottom:28px}
+ .btn.callm{display:inline-flex;min-height:44px;padding:10px 18px;font-size:13px}
+ .burger{display:grid}
+ nav.top{gap:8px}
+ nav.top .rgt{display:flex;gap:8px;align-items:center}
+ .mmenu{position:absolute;left:16px;right:16px;top:calc(100% - 4px);border-radius:20px;padding:10px;background:var(--bg);flex-direction:column;gap:2px}
+ .mmenu.glass{background:var(--bg)}
+ .mmenu.open{display:flex}
+ .mmenu a{padding:14px 16px;border-radius:12px;font-size:16px;min-height:44px}
+ .mmenu a:hover,.mmenu a.act{background:rgba(var(--fg),.1)}
+ .steps,.cgrid,.tlist{grid-template-columns:1fr}
+ .row>.btn{flex:1 1 220px}
+ .dlg h3{font-size:22px}
+ .two{grid-template-columns:1fr}
+ .notice{font-size:11px;padding:7px 12px}
+ nav.top{padding:14px 20px}
+ .arc{position:relative;right:auto;top:auto;align-self:center;width:min(80vw,440px);margin:124px 0 8px;z-index:2}
+ .l1{width:120vw;height:120vw;right:-50vw;top:-30vw}
+}
+@media(max-width:360px){h1{font-size:27px}.hero{padding-left:20px;padding-right:20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.in,.reveal{opacity:1;transform:none;filter:none}html{scroll-behavior:auto}}
+/* Layouts: solo escritorio (en móvil todo se apila). Nada debe solaparse: tag, titular, texto, botones y tarjeta van en columnas/zonas separadas.
+   En pantallas bajas (<=820px de alto) center y top pasan a flujo normal (tarjeta debajo) para que la tarjeta no pise los botones. */
+@media(min-width:861px){
+ body[data-layout=bl] .arc,body[data-layout=top] .arc{width:min(46vw,680px,60vh)}
+ body[data-layout=bl] .arc{top:13vh}
+ body[data-layout=center] .hero{left:0;right:0;top:0;bottom:0;max-width:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 48px 250px}
+ body[data-layout=center] .btns{justify-content:center}
+ body[data-layout=center] p.sub{margin-left:auto;margin-right:auto}
+ body[data-layout=center] .card{left:0;right:0;margin:0 auto;bottom:36px;width:min(520px,calc(100% - 48px))}
+ /* la sonrisa va al fondo, detrás de la tarjeta, y no cruza el titular */
+ body[data-layout=center] .arc{right:auto;left:50%;top:auto;bottom:-3vh;transform:translateX(-50%);width:min(880px,70vw,52vh);opacity:.1;z-index:1}
+ body[data-layout=split] .hero{top:0;bottom:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-top:150px}
+ body[data-layout=split] .arc{top:84px;width:min(34vw,520px,46vh)}
+ body[data-layout=top] .hero{bottom:auto;top:128px;display:flex;flex-direction:column;align-items:flex-start}
+ body[data-layout=top] .card{right:auto;left:clamp(24px,4vw,48px)}
+ body[data-layout=top] .arc{top:auto;bottom:6vh;right:5vw}
+}
+@media(min-width:861px) and (max-height:820px){
+ body[data-layout=center] .stage,body[data-layout=top] .stage{height:auto;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-bottom:48px}
+ body[data-layout=center] .hero,body[data-layout=top] .hero{position:relative;top:auto;bottom:auto;left:auto;right:auto;padding:150px clamp(24px,4vw,48px) 36px;width:100%}
+ body[data-layout=center] .hero{max-width:none}
+ body[data-layout=center] .card,body[data-layout=top] .card{position:relative;left:auto;right:auto;bottom:auto;margin:0 auto}
+ body[data-layout=top] .stage{align-items:flex-start}
+ body[data-layout=top] .card{margin:0 auto 0 clamp(24px,4vw,48px);align-self:flex-start}
+}
+
+</style>
+<script>document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__moReady)document.documentElement.classList.remove("mo")},2500)</script>
+<style>/* index-motion.html: solo se añade a la web normal. Oculta lo que va a entrar SOLO con html.mo (la pone JS). */
+*{-webkit-tap-highlight-color:transparent}
+.in{animation:none!important;opacity:1;transform:none;filter:none}
+.reveal{opacity:1;transform:none;transition:none}
+.btn{transition:background .25s}.btn:active{transform:none}
+.mo .hero .tag:not(.mshown),.mo .hero h1:not(.mshown),.mo .hero p.sub:not(.mshown),.mo .hero .btns:not(.mshown),.mo .stage>aside.card:not(.mshown),.mo .stage>.arc:not(.mshown),
+.mo .reveal:not(.mshown),.mo .tlist li:not(.mshown){opacity:0}
+section[id],main[id]{scroll-margin-top:84px}
+.mhead{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px clamp(16px,3vw,32px);background:var(--bg);box-shadow:0 1px 0 rgba(var(--fg),.1),0 10px 30px rgba(0,0,0,.12);transform:translateY(-110%);opacity:0}
+.mhead.on{transform:none;opacity:1}
+.mhead .logo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mhead .mtag{font-size:11px;color:rgba(var(--fg),.7);white-space:nowrap}
+.mhead .btn{min-height:40px;padding:8px 18px}
+@media(max-width:520px){.mhead .mtag{display:none}}
+.toast{transition:none}
+.pillbox{position:relative}
+.pillbox>.pill{position:absolute;left:0;top:0;border-radius:14px;background:var(--btnbg);z-index:0;opacity:0;pointer-events:none}
+.pillbox.moving>.pill{opacity:1}
+.pillbox>button{position:relative;z-index:1}
+.pillbox.moving>button[aria-pressed=true]{background:transparent;border-color:transparent}
+.rv figure,.step,.cbox{position:relative}
+.rv figure:after,.step:after,.cbox:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 18px 40px rgba(0,0,0,.18);opacity:0;transition:opacity .25s;pointer-events:none}
+.is-hover:after{opacity:1}
+@media(prefers-reduced-motion:reduce){.mo .reveal,.mo .tlist li,.mo .hero *,.mo .stage>*{opacity:1}.mhead{transition:none}}
+</style>
+</head>
+<body data-layout="bl">
+<div class="mhead" id="mhead" inert><a class="logo" href="#inicio">La Serreta</a><span class="mtag">Borrador · no es la web oficial</span><button class="btn w" type="button" data-cita style="border:0;cursor:pointer;font-family:inherit">Pedir cita</button></div>
+<main class="stage" id="inicio">
+  
+  <div class="light l1"></div><div class="light l2"></div>
+  <svg class="arc" viewBox="0 0 640 300" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><clipPath id="m"><path d="M40 100C190 185 450 185 600 100C520 280 120 280 40 100Z"/></clipPath></defs><g clip-path="url(#m)" stroke-width="1.1" opacity=".6"><path d="M101.0 127.9L99.1 143.3Q98.1 151.6 106.1 154.3L116.7 157.8Q124.7 160.5 125.6 152.1L127.2 136.7M132.6 138.3L130.7 157.6Q129.7 167.9 139.7 170.5L151.0 173.4Q161.0 176.0 161.9 165.7L163.4 146.4M169.1 147.7L167.7 166.2Q166.1 187.7 187.2 191.6L187.2 191.6Q208.3 195.5 209.4 174.1L210.4 155.5M216.4 156.4L215.2 180.8Q214.4 194.8 228.4 196.4L241.5 197.9Q255.5 199.5 255.9 185.5L256.6 161.0M262.7 161.5L261.9 191.4Q261.5 205.8 275.9 206.3L302.5 207.4Q316.9 208.0 316.9 193.6L316.9 163.7M323.1 163.7L323.1 193.6Q323.1 208.0 337.5 207.4L364.1 206.3Q378.5 205.8 378.1 191.4L377.3 161.5M383.4 161.0L384.1 185.5Q384.5 199.5 398.5 197.9L411.6 196.4Q425.6 194.8 424.8 180.8L423.6 156.4M429.6 155.5L430.6 174.1Q431.7 195.5 452.8 191.6L452.8 191.6Q473.9 187.7 472.3 166.2L470.9 147.7M476.6 146.4L478.1 165.7Q479.0 176.0 489.0 173.4L500.3 170.5Q510.3 167.9 509.3 157.6L507.4 138.3M512.8 136.7L514.4 152.1Q515.3 160.5 523.3 157.8L533.9 154.3Q541.9 151.6 540.9 143.3L539.0 127.9"/></g><g clip-path="url(#m)" stroke-width=".9" opacity=".28"><path d="M147.6 200.2L148.3 195.4Q149.4 188.2 156.1 191.0L171.1 197.1Q177.8 199.8 176.9 207.0L176.4 211.8M184.1 214.4L184.7 209.2Q185.5 201.4 193.1 203.5L210.9 208.5Q218.5 210.6 217.9 218.4L217.4 223.6M225.6 225.4L226.0 219.9Q226.6 211.6 234.8 213.0L255.7 216.5Q263.8 217.8 263.5 226.1L263.3 231.6M271.8 232.6L272.0 226.9Q272.3 218.4 280.8 218.8L307.2 220.3Q315.7 220.8 315.7 229.3L315.7 235.0M324.3 235.0L324.3 229.3Q324.3 220.8 332.8 220.3L359.2 218.8Q367.7 218.4 368.0 226.9L368.2 232.6M376.7 231.6L376.5 226.1Q376.2 217.8 384.3 216.5L405.2 213.0Q413.4 211.6 414.0 219.9L414.4 225.4M422.6 223.6L422.1 218.4Q421.5 210.6 429.1 208.5L446.9 203.5Q454.5 201.4 455.3 209.2L455.9 214.4M463.6 211.8L463.1 207.0Q462.2 199.8 468.9 197.1L483.9 191.0Q490.6 188.2 491.7 195.4L492.4 200.2"/></g><path d="M40 100C190 185 450 185 600 100C520 280 120 280 40 100Z" stroke-width="1.8"/><path d="M22 74C8 94 10 116 24 132M618 74C632 94 630 116 616 132" stroke-width="1.8"/></svg>
+  <div class="grain"></div>
+  <div class="scrim"></div>
+  <header class="head">
+  <div class="notice">Propuesta de diseño (borrador) · No es la web oficial de la clínica</div>
+  <nav class="top">
+    <a class="logo" href="#inicio"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9c3 9 13 9 16 0"/><path d="M8 5.5c1.5 1 6.5 1 8 0"/></svg>La Serreta</a>
+    <div class="glass pillnav" id="pnav"><a class="act" href="#inicio">Inicio</a><a href="#tratamientos">Tratamientos</a><a href="#visita">Primera visita</a><a href="#contacto">Contacto</a></div>
+    <div class="hide-m"><button class="btn w" type="button" data-cita style="border:0;cursor:pointer;font-family:inherit">Pedir cita</button></div>
+    <div class="rgt"><a class="btn g glass callm" href="tel:+34936978781">Llamar</a><button class="burger glass" type="button" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="mm"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 8h16M4 16h16"/></svg></button></div>
+  </nav>
+  <div class="glass mmenu" id="mm"><a href="#inicio">Inicio</a><a href="#tratamientos">Tratamientos</a><a href="#visita">Primera visita</a><a href="#contacto">Contacto</a></div>
+  </header>
+  <section class="hero">
+    <div class="glass tag in" style="animation-delay:.15s"><i></i>Clínica dental · Rubí</div>
+    <h1 class="in" style="animation-delay:.3s">Cuidamos tu sonrisa,<br><em>aquí en Rubí.</em></h1>
+    <p class="sub in" style="animation-delay:.5s">Centre Dental La Serreta, C/ Castella 22. Pide cita y encontramos el mejor día para tu revisión.</p>
+    <div class="btns in" style="animation-delay:.7s"><button class="btn w" type="button" data-cita style="border:0;cursor:pointer;font-family:inherit">Pedir cita</button><a class="btn g glass" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Centre+Dental+La+Serreta+Castella+22+Rub%C3%AD">Cómo llegar</a></div>
+  </section>
+  <aside class="glass card in" style="animation-delay:.9s">
+    <small>Teléfono</small><a class="num" href="tel:+34936978781">936 978 781</a>
+    <p>C/ Castella 22, Rubí</p><hr><a class="rate" href="https://www.doctoralia.es/clinicas/centre-dental-la-serreta" target="_blank" rel="noopener"><span class="stars" aria-hidden="true">★★★★★</span><span><b>5/5</b> · 376 opiniones <em>en Doctoralia</em></span></a><hr><p style="color:rgba(var(--fg),.65)">Horario: consúltalo por teléfono</p>
+  </aside>
+</main>
+<section class="sec" id="tratamientos"><div class="wrap">
+  <p class="kick reveal">Tratamientos</p>
+  <h2 class="reveal">Lo que puedes <em>preguntarnos.</em></h2>
+  <ul class="tlist reveal"><li>Primera visita informativa gratuita</li><li>Empaste dental</li><li>Endodoncia</li><li>Ortodoncia</li><li>Implantes dentales</li><li>Prótesis dentales</li><li>Blanqueamiento dental</li><li>Odontología pediátrica</li></ul>
+  <p class="tnote reveal">Estos son algunos de los servicios que figuran en su ficha pública de Doctoralia (la clínica indica 12 en total). Atienden solo a pacientes privados, sin aseguradoras. <a href="tel:+34936978781">Llama</a> para confirmar tratamientos y precios.</p>
+</div></section>
+
+<section class="sec" id="opiniones"><div class="wrap"><p class="kick reveal">Opiniones</p><h2 class="reveal">Lo que dicen <em>sus pacientes.</em></h2><div class="rv"><figure class="reveal"><blockquote>«Muy profesional y muy pendiente del paciente su calma ha sido mi calma , muchas gracias»</blockquote><figcaption><b>Carolina</b> · 24 oct 2026<span class=vf>cita verificada</span></figcaption></figure><figure class="reveal"><blockquote>«Para variar, puntual, rápido y efectivo. Lo recomiendo totalmente»</blockquote><figcaption><b>Juan Carlos</b> · 1 oct 2026<span class=vf>cita verificada</span></figcaption></figure><figure class="reveal"><blockquote>«Fueron amables en todo momento. Me retiraron las picaduras y me hicieron empastes, me encantó el resultado. Yo me había tratado en otra clínica que hicieron mal su trabajo y ellos me lo mejoraron. Muchas gracias.»</blockquote><figcaption><b>M.A.</b> · 19 oct 2026<span class=vf>cita verificada</span></figcaption></figure><figure class="reveal"><blockquote>«Trato perfecto y puntualidad. Facilidad para volver a darme cita.»</blockquote><figcaption><b>Rebeca Pinilla</b> · 19 sep 2026<span class=vf>cita verificada</span></figcaption></figure><figure class="reveal"><blockquote>«Fue muy bien muy rápido y sin dolor y además muy puntual»</blockquote><figcaption><b>Marino E.J</b> · 10 sep 2026<span class=vf>cita verificada</span></figcaption></figure><figure class="reveal"><blockquote>«Gran profesional y muy buena atención. Lo recomiendo.»</blockquote><figcaption><b>D.C.</b> · 16 nov 2026<span class=vf>cita verificada</span></figcaption></figure></div><p class="rvnote reveal">Opiniones reales publicadas por pacientes en <a href="https://www.doctoralia.es/clinicas/centre-dental-la-serreta" target="_blank" rel="noopener">Doctoralia</a> (consultadas en diciembre de 2026), copiadas tal cual. Selección de la propuesta de diseño; pendiente de que la clínica confirme cuáles quiere mostrar.</p></div></section>
+<section class="sec" id="visita"><div class="wrap">
+  <p class="kick reveal">Primera visita</p>
+  <h2 class="reveal">Pedir cita, <em>paso a paso.</em></h2>
+  <div class="steps">
+    <div class="glass step reveal"><b>01</b><h3>Nos llamas</h3><p>Llama a la clínica. Si quieres, usa «Pedir cita» para dejar preparado lo que vas a decir.</p></div>
+    <div class="glass step reveal"><b>02</b><h3>Acordamos el día</h3><p>Te proponemos una fecha y hora que te encaje.</p></div>
+    <div class="glass step reveal"><b>03</b><h3>Vienes a la clínica</h3><p>C/ Castella 22, Rubí.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="contacto"><div class="wrap">
+  <p class="kick reveal">Contacto</p>
+  <h2 class="reveal">Hablemos <em>cuando quieras.</em></h2>
+  <div class="cgrid">
+    <div class="glass cbox reveal"><small>Teléfono</small><a class="big" href="tel:+34936978781">936 978 781</a>
+      <p>Toca el número para llamar.</p><div class="row"><button class="btn g glass" type="button" data-cita style="cursor:pointer;font-family:inherit;border:0">Pedir cita</button></div></div>
+    <div class="glass cbox reveal"><dl><dt>Dirección</dt><dd id="addr">C/ Castella 22, Rubí</dd><dt>Horario</dt><dd>No publicado. Llama y te lo confirman.</dd></dl>
+      <div class="row"><a class="btn w" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Centre+Dental+La+Serreta+Castella+22+Rub%C3%AD">Abrir en el mapa</a><button class="btn g glass" type="button" id="copyaddr" style="cursor:pointer;font-family:inherit;border:0">Copiar dirección</button></div></div>
+  </div>
+</div></section>
+
+<dialog id="cita"><div class="dlg glass">
+  <button class="xbtn" type="button" aria-label="Cerrar" data-close>×</button>
+  <h3>Pedir cita</h3>
+  <p>Rellena tus datos y te preparamos un mensaje con tu petición. <strong style="color:var(--fgc);font-weight:600">La web no lo envía</strong>: cópialo y úsalo al llamar a la clínica o envíalo por el medio que prefieras.</p>
+  <form id="f" novalidate>
+    <div class="fld"><label for="n">Nombre</label><input id="n" name="n" autocomplete="name" required></div>
+    <div class="fld"><label for="t">Teléfono</label><input id="t" name="t" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9 +]{9,15}"></div>
+    <div class="two">
+      <div class="fld"><label for="motivo">Motivo</label><select id="motivo"><option>Revisión</option><option>Limpieza</option><option>Dolor o urgencia</option><option>Otro</option></select></div>
+      <div class="fld"><label for="h">Preferencia</label><select id="h"><option>Mañana</option><option>Tarde</option><option>Me da igual</option></select></div>
+    </div>
+    <button class="btn w" type="submit" style="border:0;cursor:pointer;font-family:inherit;width:100%">Preparar mensaje</button>
+  </form>
+  <p class="priv">Esta web no guarda ni envía lo que escribes: el mensaje se prepara solo en tu dispositivo. No escribas datos de salud. <button type="button" class="lglink" data-legal>Información legal</button></p>
+  <div class="out" id="out">
+    <p class="hint">Tu mensaje está listo. Cópialo o llama y léelo; la web no lo ha enviado.</p>
+    <pre id="msg"></pre>
+    <div class="row"><button class="btn w" type="button" id="copymsg" style="border:0;cursor:pointer;font-family:inherit">Copiar mensaje</button><a class="btn g glass" href="tel:+34936978781">Llamar</a></div>
+  </div>
+</div></dialog>
+<dialog id="legal" aria-labelledby="lgt"><div class="dlg glass">
+  <button class="xbtn" type="button" aria-label="Cerrar" data-close>×</button>
+  <h3 id="lgt">Información legal</h3>
+  <p class="warn"><b>Borrador de diseño.</b> Esta página no es la web oficial de Centre Dental La Serreta. Los textos siguientes son un modelo orientativo y deben ser revisados y completados por la clínica y su asesor legal antes de publicar la web. Los datos marcados «pendiente» no se conocen y no se han inventado.</p>
+  <h4>Aviso legal</h4>
+  <ul><li>Titular: Centre Dental La Serreta (razón social y NIF/CIF: <b>pendiente de la clínica</b>).</li>
+  <li>Domicilio: C/ Castella 22, Rubí. Teléfono: 936 978 781. Correo electrónico de contacto: <b>pendiente</b>.</li>
+  <li>Centro sanitario: n.º de registro o autorización del Departament de Salut: <b>pendiente</b>. Colegiación de los profesionales: <b>pendiente</b>.</li></ul>
+  <p>Los contenidos de esta web son informativos y no sustituyen a una consulta con un profesional sanitario. No se garantizan resultados concretos de ningún tratamiento. Textos, diseño e imágenes están protegidos por la normativa de propiedad intelectual; las opiniones de pacientes, si las hay, pertenecen a sus autores y a la fuente indicada. Ley aplicable: española.</p>
+  <h4>Privacidad (RGPD y LOPDGDD)</h4>
+  <p><b>En esta versión de prueba la web no recoge, envía ni guarda datos personales:</b> el formulario solo prepara un texto en tu dispositivo. Si la clínica activa un formulario o un sistema de citas real, deberá informar de: responsable del tratamiento (la clínica), finalidad (atender tu solicitud de cita), base jurídica (tu consentimiento o medidas precontractuales a petición tuya), destinatarios (proveedores que alojen o envíen el mensaje, con contrato de encargado de tratamiento), plazo de conservación, tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, y el derecho a reclamar ante la Agencia Española de Protección de Datos (aepd.es).</p>
+  <p>No escribas datos de salud en formularios web: son datos de categoría especial y exigen medidas adicionales.</p>
+  <h4>Cookies</h4>
+  <p>Esta web no instala cookies propias ni de analítica o publicidad, por lo que no muestra banner de cookies. Sí carga tipografías de Google Fonts (tu navegador se conecta a los servidores de Google, que reciben tu dirección IP). Los enlaces a Google Maps y a Doctoralia te llevan a sitios de terceros con sus propias políticas. Antes de publicar, la clínica puede alojar las tipografías en su propio servidor para evitar el contacto con Google; si añade analítica, mapas incrustados o píxeles, deberá incluir un banner de consentimiento.</p>
+</div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer><span>Borrador de diseño para su valoración. Valoración (5/5, 376 opiniones, consultadas en diciembre de 2026) y servicios tomados de su ficha pública de Doctoralia; servicios, precios y horarios pendientes de confirmar por la clínica.</span><span class="fl"><button type="button" class="lglink" data-legal>Aviso legal · Privacidad · Cookies</button><a href="#inicio">Volver arriba ↑</a></span></footer>
+<script>
+const v=document.getElementById('bg');
+const show=()=>v&&v.classList.add('on');
+if(v){v.addEventListener('loadeddata',show);if(v.readyState>=2)show()}
+setTimeout(()=>document.body.classList.add('live'),1600);
+const $=(q,c=document)=>c.querySelector(q),$$=(q,c=document)=>[...c.querySelectorAll(q)];
+const toast=(m)=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)};
+const copy=async(txt,ok)=>{try{await navigator.clipboard.writeText(txt);toast(ok)}catch(e){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast(ok)}catch(_){toast('No se pudo copiar')}a.remove()}};
+// menú móvil
+const bg=$('#burger'),mm=$('#mm');
+const closeMenu=()=>{mm.classList.remove('open');bg.setAttribute('aria-expanded','false')};
+bg.addEventListener('click',()=>{const o=mm.classList.toggle('open');bg.setAttribute('aria-expanded',o)});
+$$('#mm a').forEach(a=>a.addEventListener('click',closeMenu));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+addEventListener('resize',()=>{if(innerWidth>860)closeMenu()});
+// scrollspy
+const ids=['inicio','tratamientos','visita','contacto'];
+const links=$$('#pnav a,#mm a');
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-45% 0px -50% 0px'});
+ids.forEach(i=>spy.observe(document.getElementById(i)));
+// reveal
+const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');rv.unobserve(e.target)}}),{threshold:.12});
+$$('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';rv.observe(el)});
+// diálogo de cita
+const dlg=$('#cita'),f=$('#f'),out=$('#out'),msg=$('#msg');
+let lastFocus=null;
+const openCita=()=>{lastFocus=document.activeElement;closeMenu();f.style.display='';out.classList.remove('show');dlg.showModal();setTimeout(()=>$('#n').focus(),50)};
+$$('[data-cita]').forEach(b=>b.addEventListener('click',openCita));
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>dlg.close()));
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{if(lastFocus&&lastFocus.focus)lastFocus.focus()});
+f.addEventListener('submit',e=>{e.preventDefault();
+  if(!f.checkValidity()){f.reportValidity();return}
+  msg.textContent=`Hola, soy ${$('#n').value.trim()}. Quisiera pedir cita en Centre Dental La Serreta (${$('#motivo').value.toLowerCase()}), preferiblemente por la ${$('#h').value==='Me da igual'?'mañana o la tarde':$('#h').value.toLowerCase()}. Mi teléfono: ${$('#t').value.trim()}. Gracias.`;
+  f.style.display='none';out.classList.add('show');$('#copymsg').focus()});
+const lg=$('#legal');$$('[data-legal]').forEach(b=>b.addEventListener('click',()=>{if(dlg.open)dlg.close();lg.showModal()}));lg.addEventListener('click',e=>{if(e.target===lg||e.target.closest('[data-close]'))lg.close()});
+$('#copymsg').addEventListener('click',()=>copy(msg.textContent,'Mensaje copiado'));
+$('#copyaddr').addEventListener('click',()=>copy($('#addr').textContent,'Dirección copiada'));
+
+</script>
+<script>/*! motion 15.0.2 (MIT) · bundle mínimo: animate (mini, WAAPI), stagger, inView, spring */
+var Motion=(()=>{var te=Object.defineProperty;var nt=Object.getOwnPropertyDescriptor;var it=Object.getOwnPropertyNames;var at=Object.prototype.hasOwnProperty;var st=(e,t)=>{for(var o in t)te(e,o,{get:t[o],enumerable:!0})},mt=(e,t,o,r)=>{if(t&&typeof t=="object"||typeof t=="function")for(let n of it(t))!at.call(e,n)&&n!==o&&te(e,n,{get:()=>t[n],enumerable:!(r=nt(t,n))||r.enumerable});return e};var pt=e=>mt(te({},"__esModule",{value:!0}),e);var Pt={};st(Pt,{animate:()=>Me,inView:()=>De,spring:()=>de,stagger:()=>Ee});var z=class{constructor(t){this.stop=()=>{for(let r of this.animations)r.stop()};let o=new Set;for(let r of t)r&&o.add(r.grouped||r);this.animations=[...o]}get finished(){return Promise.all(this.animations.map(t=>t.finished))}getAll(t){return this.animations[0][t]}attachTimeline(t){let o=this.animations.map(r=>r.attachTimeline(t));return()=>{o.forEach((r,n)=>{r&&r(),this.animations[n].stop()})}}get time(){return this.getAll("time")}set time(t){for(let o of this.animations)o.time=t}get speed(){return this.getAll("speed")}set speed(t){for(let o of this.animations)o.speed=t}get state(){return this.getAll("state")}get startTime(){return this.getAll("startTime")}get duration(){return Ae(this.animations,"duration")}get iterationDuration(){return Ae(this.animations,"iterationDuration")}play(){for(let t of this.animations)t.play()}pause(){for(let t of this.animations)t.pause()}cancel(){for(let t of this.animations)t.cancel()}complete(){for(let t of this.animations)t.complete()}};function Ae(e,t){let o=0;for(let r=0;r<e.length;r++){let n=e[r][t];n!==null&&n>o&&(o=n)}return o}var F=class extends z{then(t,o){return this.finished.finally(t).then(()=>{})}};var oe=(e,t,o)=>o>t?t:o<e?e:o;var re={};function ne(e){let t;return()=>(t===void 0&&(t=e()),t)}var I=e=>e;var b=e=>e*1e3,V=e=>e/1e3;var ie=(e,t,o)=>e*(3*(1-e)*((1-e)*t+e*o)+e*e);function D(e,t,o,r){return e===t&&o===r?I:n=>{let i=0,s=1,m=n;for(let u=0;;u++){m>=i&&m<=s||(m=(i+s)/2);let a=ie(m,e,o)-n;if(a*a<1e-28||u===40)break;a>0?s=m:i=m,m-=a*1e-7/(ie(m+1e-7,e,o)-n-a)}return ie(m,t,r)}}var j=e=>t=>t<=.5?e(2*t)/2:(2-e(2*(1-t)))/2;var K=e=>t=>1-e(1-t);var ae=D(.33,1.53,.69,.99),C=K(ae),Ie=j(C);var Pe=e=>e>=1?1:(e*=2)<1?.5*C(e):.5*(2-Math.pow(2,-10*(e-1)));var q=e=>1-Math.sin(Math.acos(e)),Be=K(q),Oe=j(q);var we=D(.42,0,1,1),Ne=D(0,0,.58,1),Re=D(.42,0,.58,1);var G=e=>Array.isArray(e)&&typeof e[0]=="number";var lt={linear:I,easeIn:we,easeInOut:Re,easeOut:Ne,circIn:q,circInOut:Oe,circOut:Be,backIn:C,backInOut:Ie,backOut:ae,anticipate:Pe},ft=e=>typeof e=="string",se=e=>{if(G(e)){let[t,o,r,n]=e;return D(t,o,r,n)}else if(ft(e))return lt[e];return e};var N={delta:0,timestamp:0,isProcessing:!1};var $;function ct(){$=void 0}var me={now:()=>($===void 0&&me.set(N.isProcessing||re.useManualTiming?N.timestamp:performance.now()),$),set:e=>{$=e,queueMicrotask(ct)}};var H=e=>e.startsWith("--");function Fe(e,t,o){H(t)?e.style.setProperty(t,o):e.style[t]=o}var Ce=(e,t,o)=>e.animate(t,o);function Ge(e,{repeat:t,repeatType:o="loop"},r,n=1){let i,s,m=0;for(let p=0;p<e.length;p++){let f=e[p];f!==null&&(m++||(i=f),s=f)}let a=n<0||t&&o!=="loop"&&t%2===1?0:m-1;return!a||r===void 0?a?s:i:r}var U=(e,t,o=10)=>{let r="",n=Math.max(Math.round(t/o),2);for(let i=0;i<n;i++)r+=Math.round(e(i/(n-1))*1e4)/1e4+", ";return`linear(${r.substring(0,r.length-2)})`};function Y(e,t=50,o=2e4,r){let n=0,i=e.next(n);for(r==null||r.push(i.value);!i.done&&n<o;)n+=t,i=e.next(n),r==null||r.push(i.value);return n>=o?1/0:n}function ke(e,t=100,o){let{keyframes:r,velocity:n}=e,i=r&&r[r.length-1]-r[0],s=o({...e,velocity:n&&i?n*t/i:n,keyframes:[0,t]}),m=Math.min(Y(s),2e4);return{type:"keyframes",ease:u=>s.next(m*u).value/t,duration:V(m)}}var Le=100,_e=10,ut=1,dt=800,je=.3,xt=.3,gt=.01,ht=2,yt=.005,St=.5,Tt=.01,vt=10,We=.05,Ke=e=>e<0?1/Math.max(1+e,We):Math.max(1-e,We);function qe(e,t){if(!(e>1))return 1;let o=Math.sqrt(e*e-1),r=e-o,n=e+o,i=2*o*Math.exp(-t)*(1+t);return $e(s=>n*Math.exp(-r*s)-r*Math.exp(-n*s)-i,s=>Math.exp(-n*s)-Math.exp(-r*s),t)/t}function ce(e,t){return e*Math.sqrt(1-t*t)}var bt=12;function $e(e,t,o){let r=o;for(let n=1;n<bt;n++)r=r-e(r)/t(r);return r}var le=.001;function Vt({duration:e=dt,bounce:t=je}){let o,r,n=Ke(t);e=oe(Tt,vt,V(e)),n<1?(o=a=>{let p=a*n,f=p*e,x=ce(a,n),g=Math.exp(-f);return le-p/x*g},r=a=>{let f=a*n*e,x=n*n*a*a*e,g=Math.exp(-f),h=ce(a*a,n);return(-o(a)+le>0?-1:1)*-x*g/h}):(o=a=>{let p=Math.exp(-a*e),f=a*e+1;return-le+p*f},r=a=>{let p=Math.exp(-a*e),f=-a*(e*e);return p*f});let i=5/e,s=$e(o,r,i),m=s*qe(n,s*e),u=m*m;return{stiffness:u,damping:n*2*Math.sqrt(u),duration:b(e)}}var ue=(e,t)=>(t?e>=0:e>0)&&e<1/0;function fe(e,t){if(ue(e,t))return e}function He(e){var i;let t=fe(e.stiffness),o=fe(e.damping,!0),r=fe(e.mass),n={...e,stiffness:t!=null?t:Le,damping:o!=null?o:_e,mass:r!=null?r:ut,isResolvedFromDuration:!1,isTimeDefined:((i=t!=null?t:o)!=null?i:r)===void 0&&(e.duration!==void 0||e.bounce!==void 0)};if(n.isTimeDefined){if(e.visualDuration){let s=Ke(e.bounce||0),m=2*Math.PI/(e.visualDuration*1.2)*qe(s,2*Math.PI/1.2);n.stiffness=m*m,n.damping=2*s*Math.sqrt(n.stiffness)}else Object.assign(n,Vt(n)),n.isResolvedFromDuration=!0;(!ue(n.stiffness)||!ue(n.damping,!0))&&(n.stiffness=Le,n.damping=_e)}return n}function ze(e=xt,t=je){let o=typeof e!="object"?{visualDuration:e,keyframes:[0,1],bounce:t}:e,r=o.keyframes[0],n=o.keyframes[o.keyframes.length-1],i={done:!1,value:r},{stiffness:s,damping:m,mass:u,duration:a,isResolvedFromDuration:p,isTimeDefined:f}=He(o),x=c=>p?0:-V(c),g=m/(2*Math.sqrt(s*u)),h=V(Math.sqrt(s/u)),y=g*h,d={target:n,delta:n-r,velocity:x(o.velocity)||0,restSpeed:0,restDelta:0},_=()=>{let c=Math.abs(d.delta)<5;d.restSpeed=o.restSpeed||(c?gt:ht),d.restDelta=o.restDelta||(c?yt:St)};_();let B,S,M;if(g<1){let c=ce(h,g),l={A:0,sinC:0,cosC:0,t:-1,env:0,sin:0,cos:0};M=()=>{l.A=(d.velocity+y*d.delta)/c,l.sinC=y*l.A+d.delta*c,l.cosC=y*d.delta-l.A*c};let E=T=>{T!==l.t&&(l.t=T,l.env=Math.exp(-y*T),l.sin=Math.sin(c*T),l.cos=Math.cos(c*T))};B=T=>(E(T),d.target-l.env*(l.A*l.sin+d.delta*l.cos)),S=T=>(E(T),l.env*(l.sinC*l.sin+l.cosC*l.cos))}else if(g===1){let c={C:0};M=()=>{c.C=d.velocity+h*d.delta},B=l=>d.target-Math.exp(-h*l)*(d.delta+c.C*l),S=l=>Math.exp(-h*l)*(h*c.C*l-d.velocity)}else{let c=h*Math.sqrt(g*g-1),l=y-c,E=y+c,T=c<1||f?1/0:300/c,W=(v,ee)=>Math.exp(ee>T?(y-v)*T-y*ee:-v*ee),w={S:0,F:0};M=()=>{let v=(d.velocity+y*d.delta)/c;w.S=(d.delta+v)/2,w.F=(d.delta-v)/2},B=v=>d.target-w.S*W(l,v)-w.F*W(E,v),S=v=>l*w.S*W(l,v)+E*w.F*W(E,v)}M();let O=p&&a||null,A={calculatedDuration:O,retarget:(c,l)=>{d.target=c[c.length-1],d.delta=d.target-c[0],d.velocity=x(l),o.restSpeed&&o.restDelta||_(),A.calculatedDuration=O,i.done=!1,M()},velocity:c=>b(S(c)),next:c=>{let l=B(c);if(p)i.done=c>=a;else{let E=b(S(c));i.done=Math.abs(E)<=d.restSpeed&&Math.abs(d.target-l)<=d.restDelta}return i.value=i.done?d.target:l,i},toString:()=>{let c=Math.min(Y(A),2e4),l=U(E=>A.next(c*E).value,c,30);return c+"ms "+l}};return A}var de=Object.assign(ze,{applyToOptions:e=>{let t=ke(e,100,ze);return e.ease=t.ease,e.duration=b(t.duration),e.type="keyframes",e}});function Et(e,t){return{kind:e,animation:t,timestamp:me.now(),frameTimestamp:N.timestamp,frameIsProcessing:N.isProcessing}}function Ue(e,t,o){let r=globalThis.__MOTION_INSPECT__;if(r)try{r({...Et("animation-start",e),options:o?{...t,...o}:t})}catch{}}var Z=class{constructor(){this.isResolved=!1}get finished(){return this._finished||(this._finished=this.isResolved?Promise.resolve():new Promise(t=>{this._resolve=t}))}updateFinished(){this._finished=this._resolve=void 0,this.isResolved=!1}notifyFinished(){var t;this.isResolved=!0,(t=this._resolve)==null||t.call(this)}then(t,o){return this.finished.then(t,o)}};var P=([e,t,o,r])=>`cubic-bezier(${e}, ${t}, ${o}, ${r})`;var xe={linear:"linear",ease:"ease",easeIn:"ease-in",easeOut:"ease-out",easeInOut:"ease-in-out",circIn:P([0,.65,.55,1]),circOut:P([.55,0,1,.45]),backIn:P([.31,.01,.66,-.59]),backOut:P([.33,1.53,.69,.99])};var Ye={};function J(e,t){let o=ne(e);return()=>{var r;return(r=Ye[t])!=null?r:o()}}var Q=J(()=>{try{document.createElement("div").animate({opacity:0},{easing:"linear(0, 1)"})}catch{return!1}return!0},"linearEasing");var Ze=J(()=>window.ScrollTimeline!==void 0,"scrollTimeline");function ge(e){var t;for(let o=1;o<e.length;o++)(t=e[o])!=null||(e[o]=e[o-1])}function he(e,t){if(e)return typeof e=="function"?Q()?U(e,t):"ease-out":G(e)?P(e):Array.isArray(e)?e.map(o=>he(o,t)||xe.easeOut):xe[e]}function Je(e,t,o,{delay:r=0,duration:n=300,repeat:i=0,repeatType:s,ease:m="easeOut",times:u}={},a){let p={[t]:o};u&&(p.offset=u);let f=he(m,n);Array.isArray(f)&&(p.easing=f);let x={delay:r,duration:n,easing:Array.isArray(f)?"linear":f,fill:"both",iterations:i+1,direction:s==="reverse"?"alternate":"normal"};return a&&(x.pseudoElement=a),Ce(e,p,x)}function Qe(e){return typeof e=="function"&&"applyToOptions"in e}function Xe({type:e,...t}){var o,r;return Qe(e)&&Q()?e.applyToOptions(t):((o=t.duration)!=null||(t.duration=300),(r=t.ease)!=null||(t.ease="easeOut"),t)}var k=class extends Z{constructor(t){if(super(),this.finishedTime=null,this.isStopped=!1,this.manualStartTime=null,!t)return;let{element:o,name:r,keyframes:n,pseudoElement:i,allowFlatten:s=!1,finalKeyframe:m,onComplete:u}=t;this.isPseudoElement=!!i,this.allowFlatten=s,this.options=t;let a=Xe(t);this.animation=Je(o,r,n,a,i),a.autoplay===!1&&this.animation.pause(),this.animation.onfinish=this.onFinish=()=>{var p;if(this.animation.onfinish=null,this.finishedTime=this.time,!i){let f=Ge(n,this.options,m,this.speed);(p=this.updateMotionValue)==null||p.call(this,f),Fe(o,r,f),this.animation.cancel()}u==null||u(),this.notifyFinished()},Ue(this,t,a)}play(){this.isStopped||(this.manualStartTime=null,this.animation.onfinish=this.onFinish,this.animation.play(),this.state==="finished"&&this.updateFinished())}pause(){this.animation.pause()}complete(){var t,o;this.isStopped||(this.animation.onfinish=this.onFinish),(o=(t=this.animation).finish)==null||o.call(t)}cancel(){this.animation.onfinish=null;try{this.animation.cancel()}catch{}}stop(){this.isStopped||(this.isStopped=!0,!(this.state==="idle"||this.finishedTime!==null)&&(this.updateMotionValue?this.updateMotionValue():this.commitStyles(),this.isPseudoElement||this.cancel()))}commitStyles(){var o,r,n;let t=(o=this.options)==null?void 0:o.element;!this.isPseudoElement&&(t!=null&&t.isConnected)&&((n=(r=this.animation).commitStyles)==null||n.call(r))}get duration(){var o,r;let t=((r=(o=this.animation.effect)==null?void 0:o.getComputedTiming)==null?void 0:r.call(o).duration)||0;return V(Number(t))}get iterationDuration(){let{delay:t=0}=this.options||{};return this.duration+V(t)}get time(){return V(Number(this.animation.currentTime)||0)}set time(t){let o=this.finishedTime!==null;this.manualStartTime=null,this.finishedTime=null,this.animation.currentTime=b(t),o&&(this.animation.pause(),this.updateFinished())}get speed(){return this.animation.playbackRate}set speed(t){t<0&&(this.finishedTime=null),this.animation.playbackRate=t}get state(){return this.finishedTime!==null?"finished":this.animation.playState}get startTime(){var t;return(t=this.manualStartTime)!=null?t:Number(this.animation.startTime)}set startTime(t){this.manualStartTime=this.animation.startTime=t}attachTimeline({timeline:t,onAttach:o,observe:r}){var n;return this.allowFlatten&&((n=this.animation.effect)==null||n.updateTiming({easing:"linear"})),this.animation.onfinish=this.onFinish=null,t&&Ze()?(this.animation.timeline=t,o==null||o(this.animation),I):r(this)}};var et=new WeakMap,ye=(e,t="")=>`${e}:${t}`;function Se(e){let t=et.get(e);return t||(t=new Map,et.set(e,t)),t}function tt(e,t){if(e!=null&&e.inherit&&t){let{inherit:o,...r}=e;return{...t,...r}}return e}function Te(e,t){var r,n;let o=(n=(r=e==null?void 0:e[t])!=null?r:e==null?void 0:e.default)!=null?n:e;return o!==e?tt(o,e):o}var ot=new Set(["borderWidth","borderTopWidth","borderRightWidth","borderBottomWidth","borderLeftWidth","borderRadius","borderTopLeftRadius","borderTopRightRadius","borderBottomRightRadius","borderBottomLeftRadius","width","maxWidth","height","maxHeight","top","right","bottom","left","inset","insetBlock","insetBlockStart","insetBlockEnd","insetInline","insetInlineStart","insetInlineEnd","padding","paddingTop","paddingRight","paddingBottom","paddingLeft","paddingBlock","paddingBlockStart","paddingBlockEnd","paddingInline","paddingInlineStart","paddingInlineEnd","margin","marginTop","marginRight","marginBottom","marginLeft","marginBlock","marginBlockStart","marginBlockEnd","marginInline","marginInlineStart","marginInlineEnd","fontSize","backgroundPositionX","backgroundPositionY"]);function ve(e,t){for(let o=0;o<e.length;o++)typeof e[o]=="number"&&ot.has(t)&&(e[o]=e[o]+"px")}var R={};function be(e){var t;return(t=R.current)==null||t.add(e),e}var Ve=e=>R.current?R.current.bind(e):e;function L(e,t,o){var r,n;if(e==null)return[];if(e instanceof EventTarget)return[e];if(typeof e=="string"){let i=t?t.current:((r=R.current)==null?void 0:r.root)||document,s=(n=o==null?void 0:o[e])!=null?n:i.querySelectorAll(e);return s?Array.from(s):[]}return Array.from(e).filter(i=>i!=null)}function X(e,t){let o=window.getComputedStyle(e);return H(t)?o.getPropertyValue(t):o[t]}function Ee(e=.1,{startDelay:t=0,from:o=0,ease:r,grid:n}={}){let i={};return(s,m)=>{let u=i[m];if(!u){let[f,x]=n||[1/0,1],g=Math.min(f,m)-1,h=Math.max(x,Math.ceil(m/f))-1,y=typeof o=="number",d=o==="first"?0:o==="last"?1:.5,_=y?o%f:g*d,B=y?Math.floor(o/f):h*d;u=i[m]=[];for(let S=0;S<m;S++){let M=S%f,O=Math.floor(S/f),A=Math.min(M,g-M),c=Math.min(O,h-O);if(o==="random"){let l=Math.random()*(S+1)|0;u[S]=u[l],u[l]=S}else u[S]=o==="edges"?Math.min(g?A:c,h?c:A):Math.hypot(M-_,O-B)}u.push(n?Math.max(...u):m)}let a=e*u[s],p=e*u[m];return r&&p&&(a=se(r)(a/p)*p),t+a}}function rt(e,t,o,r){let n=[];return Mt(n,e,t,o,r),Dt(n)}function Mt(e,t,o,r,n){if(t==null)return;let i=L(t,n),s=i.length;for(let m=0;m<s;m++){let u=i[m],a={...r};typeof a.delay=="function"&&(a.delay=a.delay(m,s));for(let p in o){let f=o[p];Array.isArray(f)||(f=[f]);let x={...Te(a,p)};x.duration&&(x.duration=b(x.duration)),x.delay&&(x.delay=b(x.delay));let g=Se(u),h=ye(p,x.pseudoElement||""),y=g.get(h);y&&y.stop(),e.push({map:g,key:h,unresolvedKeyframes:f,options:{...x,element:u,name:p,allowFlatten:!a.type&&!a.ease}})}}}function Dt(e){for(let o=0;o<e.length;o++){let{unresolvedKeyframes:r,options:n}=e[o],{element:i,name:s,pseudoElement:m}=n;!m&&r[0]===null&&(r[0]=X(i,s)),ge(r),ve(r,s),!m&&r.length<2&&r.unshift(X(i,s)),n.keyframes=r}let t=[];for(let o=0;o<e.length;o++){let{map:r,key:n,options:i}=e[o],s=new k(i);r.set(n,s),s.finished.finally(()=>r.delete(n)),t.push(s)}return t}var At=e=>{function t(o,r,n){return new F(rt(o,r,n,e))}return t},Me=At();var It={some:0,all:1};function De(e,t,{root:o,margin:r,amount:n="some"}={}){let i=L(e);t=Ve(t);let s=new WeakMap,m=a=>{a.forEach(p=>{let f=s.get(p.target);if(p.isIntersecting!==!!f)if(p.isIntersecting){let x=t(p.target,p);typeof x=="function"?s.set(p.target,x):u.unobserve(p.target)}else typeof f=="function"&&(f(p),s.delete(p.target))})},u=new IntersectionObserver(m,{root:o,rootMargin:r,threshold:typeof n=="number"?n:It[n]});return i.forEach(a=>u.observe(a)),be(()=>u.disconnect())}return pt(Pt);})();
+</script>
+<script>/* Módulo único de motion para gestion-motion.html (Motion 15 vía window.Motion).
+   Tokens + funciones reutilizables. Solo anima transform / opacity / filter (ligero).
+   Con prefers-reduced-motion: sin desplazamientos, ni blur, ni esqueleto: solo fundidos cortos. */
+const MX = (() => {
+  const { animate, stagger, spring } = window.Motion;
+  const mq = matchMedia("(prefers-reduced-motion: reduce)");
+  let RM = mq.matches; mq.addEventListener("change", e => (RM = e.matches));
+  // blur solo en escritorio con ratón (en móvil cuesta y se ve borroso en gamas normales); máximo 2px
+  const mqB = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 761px)");
+  const mqSlide = matchMedia("(hover: hover) and (pointer: fine)");  // deslizar el indicador solo con ratón
+  const BL = n => (mqB.matches ? { filter: [`blur(${Math.min(n, 2)}px)`, "blur(0px)"] } : {});
+  // ---- tokens ----
+  const T = {
+    dur: { fast: 0.15, base: 0.25, slow: 0.4 },
+    ease: { out: [0.22, 1, 0.36, 1], inOut: [0.65, 0, 0.35, 1], in: [0.4, 0, 1, 1] },
+    spring: { snappy: { type: spring, stiffness: 520, damping: 38, mass: 1 }, soft: { type: spring, stiffness: 260, damping: 30, mass: 1 }, pill: { type: spring, stiffness: 420, damping: 34, mass: 1 } },
+    stagger: 0.035, staggerMax: 8, rise: 8, page: 0.22, skeletonAfter: 150, skeleton: 120,
+  };
+  const reduced = () => RM;
+  const PROPS = ["opacity", "transform", "filter"];
+  // anima y devuelve promesa que nunca rechaza; clear=true borra los estilos inline al acabar
+  function run(el, kf, o = {}, clear = false) {
+    const els = (Array.isArray(el) ? el : [el]).filter(Boolean);
+    if (!els.length) return Promise.resolve();
+    const a = animate(els, kf, o);
+    const p = (a.finished || a).then(() => true, () => false);
+    return clear ? p.then(ok => { if (ok) els.forEach(e => PROPS.forEach(k => e.style.removeProperty(k))); return ok }) : p;
+  }
+  const clean = els => els.forEach(e => { e.getAnimations().forEach(a => a.cancel()); PROPS.forEach(k => e.style.removeProperty(k)) });
+  const fade = (els, dir = 1) => run(els, { opacity: dir > 0 ? [0, 1] : [1, 0] }, { duration: T.dur.fast }, dir > 0);
+
+  // entrada escalonada: fade + subir + blur que se aclara
+  function staggerIn(els) {
+    els = els.filter(e => e && e.offsetParent !== null);
+    const now = els.slice(0, T.staggerMax), rest = els.slice(T.staggerMax);
+    if (RM) return fade(els);
+    run(rest, { opacity: [0, 1] }, { duration: T.page, delay: T.stagger * now.length }, true);
+    return run(now, { opacity: [0, 1], transform: [`translateY(${T.rise}px)`, "none"], ...BL(2) },
+      { duration: T.page, ease: T.ease.out, delay: stagger(T.stagger) }, true);
+  }
+  // salida de una vista: se desvanece con ligero blur y desplazamiento
+  const viewOut = el => RM ? run(el, { opacity: [1, 0] }, { duration: T.dur.fast })
+    : run(el, { opacity: [1, 0], transform: ["none", "translateY(-6px)"] }, { duration: T.dur.fast, ease: T.ease.in });
+
+  // transición de página: el indicador y la sección cambian A LA VEZ (sin fase de salida que retrase el contenido).
+  // La vista nueva entra con opacity + translateY corto (220 ms). Esqueleto solo si montar la vista tarda > 150 ms.
+  // Una transición nueva limpia la anterior: nunca queda contenido a medias.
+  let tok = 0, last = [];
+  async function pageTransition(from, switchFn, getItems, skel) {
+    const my = ++tok; clean(last); if (from) clean([from]);
+    const t0 = performance.now(); switchFn();
+    if (!RM && skel && performance.now() - t0 > T.skeletonAfter) {
+      skel.hidden = false; await new Promise(r => setTimeout(r, T.skeleton)); skel.hidden = true;
+      if (my !== tok) return false;
+    }
+    last = getItems();
+    await staggerIn(last);
+    return my === tok;
+  }
+
+  // cifras: cuenta hasta el valor y se "enfocan" (blur -> nítido)
+  function countUp(el, to, from = 0) {
+    to = +to; from = +from || 0;
+    if (RM || to === from || !isFinite(to)) { el.textContent = to; return }
+    const t0 = performance.now(), d = 450 + Math.min(Math.abs(to - from), 40) * 6;
+    el._cu = t0;
+    const tick = t => { if (el._cu !== t0) return; const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(tick) };
+    requestAnimationFrame(tick);
+    run(el, { opacity: [0.35, 1], transform: ["translateY(4px)", "none"], ...BL(2) }, { duration: T.dur.slow, ease: T.ease.out }, true);
+  }
+
+  // indicador activo deslizante (solo translate). container .moving oculta el fondo estático durante el viaje
+  function slidingPill(container, pill, target, instant) {
+    if (!target || !pill) return;
+    const x = target.offsetLeft, y = target.offsetTop, last = pill._xy, to = `translate(${x}px,${y}px)`;
+    pill.style.width = target.offsetWidth + "px"; pill.style.height = target.offsetHeight + "px";
+    pill._xy = to;
+    const jump = instant || RM || !last || last === to || !container.offsetParent || !mqSlide.matches;
+    if (jump) { container._pt = (container._pt || 0) + 1; container.classList.remove("moving"); pill.getAnimations().forEach(a => a.cancel()); pill.style.transform = to;
+      // móvil/táctil: el indicador salta en el mismo fotograma que cambia la sección, con un "pop" corto (solo transform)
+      if (!instant && !RM && last && last !== to) run(target, { transform: ["scale(.9)", "none"] }, { duration: T.dur.fast + 0.03, ease: T.ease.out }, true);
+      return }
+    const my = (container._pt = (container._pt || 0) + 1);
+    container.classList.add("moving");
+    run(pill, { transform: [last, to] }, { duration: 0.18, ease: T.ease.out }).then(() => { if (container._pt === my) container.classList.remove("moving") });
+  }
+
+  // tooltip oscuro con flecha, accesible: aparece con hover y con foco de teclado (Esc lo cierra)
+  function tooltip(tip) {
+    let cur = null, hideT = 0;
+    const show = (el, fromKey) => {
+      clearTimeout(hideT); cur = el; tip.textContent = el.dataset.tip; tip.hidden = false;
+      const r = el.getBoundingClientRect(), side = getComputedStyle(el).getPropertyValue("--tip-side").trim() || "right";
+      tip.dataset.side = side; const tw = tip.offsetWidth, th = tip.offsetHeight;
+      let x, y; if (side === "top") { x = r.left + r.width / 2 - tw / 2; y = r.top - th - 10 } else { x = r.right + 12; y = r.top + r.height / 2 - th / 2 }
+      x = Math.max(8, Math.min(innerWidth - tw - 8, x));
+      tip.style.left = x + "px"; tip.style.top = y + "px";
+      const off = side === "top" ? "translateY(4px)" : "translateX(-4px)";
+      run(tip, RM ? { opacity: [0, 1] } : { opacity: [0, 1], transform: [off + " scale(.96)", "none"] }, { duration: T.dur.fast, ease: T.ease.out }, true);
+    };
+    const hide = () => { if (!cur) return; cur = null; run(tip, { opacity: [1, 0] }, { duration: 0.1 }).then(() => { if (!cur) { tip.hidden = true; tip.style.removeProperty("opacity") } }) };
+    document.addEventListener("pointerover", e => { const el = e.target.closest("[data-tip]"); if (el && e.pointerType === "mouse" && el !== cur) show(el) });
+    document.addEventListener("pointerout", e => { const el = e.target.closest("[data-tip]"); if (el && !el.contains(e.relatedTarget)) hide() });
+    document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); if (el && el.matches(":focus-visible")) show(el); else hide() });
+    document.addEventListener("focusout", hide);
+    document.addEventListener("keydown", e => { if (e.key === "Escape") hide() });
+    document.addEventListener("pointerdown", hide);
+    addEventListener("scroll", hide, { passive: true });
+  }
+
+  // <dialog>: apertura/cierre animados (los de la app, sin tocar su lógica)
+  function dialogs(list) {
+    const open = HTMLDialogElement.prototype.showModal;
+    HTMLDialogElement.prototype.showModal = function () {
+      open.call(this); if (!list.includes(this)) return;
+      this.classList.remove("closing");
+      run(this, RM ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(14px) scale(.97)", "none"], ...BL(2) },
+        RM ? { duration: T.dur.fast } : { ...T.spring.soft }, true);
+    };
+    const close = d => {
+      if (!d.open || d.classList.contains("closing")) return;
+      d.classList.add("closing");
+      run(d, RM ? { opacity: [1, 0] } : { opacity: [1, 0], transform: ["none", "translateY(8px) scale(.98)"] }, { duration: T.dur.fast, ease: T.ease.in })
+        .then(() => { d.classList.remove("closing"); d.close(); PROPS.forEach(k => d.style.removeProperty(k)) });
+    };
+    list.forEach(d => {
+      // se registra después de los onsubmit de la app: si la app no ha cancelado el envío, cerramos con animación
+      d.querySelector("form").addEventListener("submit", e => { if (e.defaultPrevented) return; e.preventDefault(); close(d) });
+      d.addEventListener("cancel", e => { e.preventDefault(); close(d) });
+    });
+  }
+
+  // listas: entrada de filas nuevas, salida (fantasma) de las borradas y FLIP de las que se mueven
+  function listSnapshot(rows, key) {
+    const m = new Map(); rows.forEach(r => { const k = key(r); if (k) m.set(k, { el: r, rect: r.getBoundingClientRect(), tag: (r.querySelector(".tag") || {}).textContent }) }); return m;
+  }
+  function listDiff(before, rows, key, ghostLayer, animateNew) {
+    const seen = new Set();
+    rows.forEach((r, i) => {
+      const k = key(r); if (!k) return; seen.add(k); const b = before.get(k);
+      if (!b) { if (animateNew && !RM) run(r, { opacity: [0, 1], transform: ["translateY(10px) scale(.98)", "none"], ...BL(2) }, { ...T.spring.soft, delay: Math.min(i, 6) * 0.03 }, true); else if (animateNew) fade([r]); return }
+      const n = r.getBoundingClientRect(), dy = b.rect.top - n.top, dx = b.rect.left - n.left;
+      if (!RM && (Math.abs(dy) > 1 || Math.abs(dx) > 1) && b.rect.height) run(r, { transform: [`translate(${dx}px,${dy}px)`, "none"] }, { ...T.spring.soft, delay: 0.07 }, true);
+      const t = r.querySelector(".tag"); if (t && b.tag !== undefined && t.textContent !== b.tag) run(t, RM ? { opacity: [0.3, 1] } : { transform: ["scale(.82)", "none"], opacity: [0.4, 1] }, RM ? { duration: T.dur.fast } : T.spring.snappy, true);
+    });
+    if (RM || !ghostLayer) return;
+    for (const [k, b] of before) if (!seen.has(k) && b.rect.height) {
+      const g = b.el; g.removeAttribute("id"); g.setAttribute("aria-hidden", "true"); g.classList.add("ghost");
+      Object.assign(g.style, { position: "fixed", left: b.rect.left + "px", top: b.rect.top + "px", width: b.rect.width + "px", height: b.rect.height + "px", margin: 0 });
+      ghostLayer.append(g);
+      run(g, { opacity: [1, 0], transform: ["none", "translateX(-16px) scale(.95)"] }, { duration: T.dur.fast, ease: T.ease.in }).then(() => g.remove());
+    }
+  }
+
+  // toast: entra con spring desde abajo, sale con fundido (observa la clase .on que pone la app)
+  function toast(el) {
+    new MutationObserver(() => {
+      const on = el.classList.contains("on"); if (on === el._on) return; el._on = on;
+      if (on) run(el, RM ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translate(-50%,16px) scale(.96)", "translate(-50%,0)"] }, RM ? { duration: T.dur.fast } : T.spring.snappy, true);
+      else run(el, { opacity: [1, 0] }, { duration: T.dur.fast }, true);
+    }).observe(el, { attributes: true, attributeFilter: ["class"] });
+  }
+
+  // barras de progreso: se llenan (scaleX) al entrar
+  function fillBars(els) {
+    els.forEach((b, i) => { const v = Math.max(0, Math.min(1, +b.dataset.v || 0)); b.style.transform = `scaleX(${v})`;
+      if (!RM) run(b, { transform: ["scaleX(0)", `scaleX(${v})`] }, { duration: T.dur.slow + 0.2, ease: T.ease.out, delay: 0.15 + i * 0.05 }) });
+  }
+
+  // hover (elevación sutil, solo con ratón) y tap (escala .97) en tarjetas y botones
+  function hoverTap(liftSel, tapSel) {
+    const set = el => { const l = el._lift ? -3 : 0, s = el._press ? 0.97 : el._lift ? 1.01 : 1;
+      el.classList.toggle("is-hover", !!el._lift);
+      if (RM) return; run(el, { transform: `translateY(${l}px) scale(${s})` }, T.spring.snappy).then(ok => { if (ok && !el._lift && !el._press) el.style.removeProperty("transform") }) };
+    const canHover = matchMedia("(hover: hover)").matches;
+    if (canHover) {
+      document.addEventListener("pointerover", e => { const el = e.target.closest(liftSel); if (el && !el._lift && e.pointerType === "mouse") { el._lift = 1; set(el) } });
+      document.addEventListener("pointerout", e => { const el = e.target.closest(liftSel); if (el && el._lift && !el.contains(e.relatedTarget)) { el._lift = 0; el._press = 0; set(el) } });
+    }
+    document.addEventListener("pointerdown", e => { const el = e.target.closest(tapSel); if (el && !el.disabled) { el._press = 1; set(el); const up = () => { el._press = 0; set(el); removeEventListener("pointerup", up); removeEventListener("pointercancel", up) }; addEventListener("pointerup", up); addEventListener("pointercancel", up) } });
+  }
+
+  return { T, reduced, run, clean, fade, staggerIn, viewOut, pageTransition, countUp, slidingPill, tooltip, dialogs, listSnapshot, listDiff, toast, fillBars, hoverTap };
+})();
+</script>
+<script>/* Motion de la web pública (index-motion.html). Usa el núcleo MX (motion-app.js): tokens, run, slidingPill, toast, hoverTap.
+   Mejora progresiva: sin JS (o si falla) todo se ve; el HTML solo oculta lo que va a entrar cuando <html> tiene la clase .mo,
+   que pone un script del <head> y que se quita sola a los 2,5 s si este módulo no arranca.
+   Solo transform/opacity, sin blur. Con prefers-reduced-motion no hay movimiento: todo visible al instante. */
+(() => {
+  const root = document.documentElement, $ = (q, c = document) => c.querySelector(q), $$ = (q, c = document) => [...c.querySelectorAll(q)];
+  const { run, T } = MX;
+  const ease = T.ease.out, PROPS = ["opacity", "transform"];
+  const clear = els => els.forEach(e => PROPS.forEach(k => e.style.removeProperty(k)));
+  const shown = els => { els.forEach(e => e.classList.add("mshown")); clear(els) };
+  window.__moReady = true;
+  if (MX.reduced()) { root.classList.remove("mo") }
+
+  // ---- entrada del hero (rótulo, titular, subtítulo, botones, tarjeta, sonrisa) ----
+  const heroEls = [$(".hero .tag"), $(".hero h1"), $(".hero p.sub"), $(".hero .btns"), $(".stage > aside.card")].filter(Boolean);
+  const arc = $(".stage > .arc");
+  if (root.classList.contains("mo")) {
+    requestAnimationFrame(() => {
+      run(heroEls, { opacity: [0, 1], transform: ["translateY(16px)", "none"] }, { duration: 0.55, ease, delay: i => 0.02 + i * 0.06 }).then(() => shown(heroEls));
+      if (arc) { arc.classList.add("mshown"); const o = getComputedStyle(arc).opacity;
+        run(arc, { opacity: [0, o], transform: ["translateY(10px) scale(.97)", "none"] }, { duration: 0.9, ease, delay: 0.2 }).then(() => clear([arc])) }
+    });
+  }
+
+  // ---- reveal al hacer scroll: lo que entra en el mismo fotograma sale escalonado (50 ms) ----
+  const targets = [];
+  $$(".reveal").forEach(el => { if (el.matches(".tlist")) { el.classList.add("mshown"); targets.push(...$$("li", el)) } else targets.push(el) });
+  targets.forEach(el => el.classList.add("rv-t"));
+  let queue = [], raf = 0;
+  const flush = () => { raf = 0; const q = queue.sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top || a.getBoundingClientRect().left - b.getBoundingClientRect().left); queue = [];
+    run(q, { opacity: [0, 1], transform: ["translateY(12px)", "none"] }, { duration: 0.45, ease, delay: i => Math.min(i, 8) * 0.05 }).then(() => shown(q)) };
+  if (root.classList.contains("mo")) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; io.unobserve(e.target); queue.push(e.target); if (!raf) raf = requestAnimationFrame(flush) }), { rootMargin: "0px 0px 0px 0px", threshold: 0 });
+    targets.forEach(el => io.observe(el));
+  }
+
+  // ---- cabecera compacta al pasar el hero ----
+  const mh = $("#mhead"), stage = $(".stage");
+  let mhOn = false;
+  const onScroll = () => { const on = scrollY > stage.offsetHeight - 90; if (on === mhOn) return; mhOn = on;
+    mh.toggleAttribute("inert", !on); mh.classList.toggle("on", on);
+    if (!MX.reduced()) run(mh, { transform: on ? ["translateY(-110%)", "none"] : ["none", "translateY(-110%)"], opacity: on ? [0, 1] : [1, 0] }, { duration: 0.25, ease }, true) };
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  // ---- diálogos «Pedir cita» y «Aviso legal»: apertura y cierre animados ----
+  const dl = [$("#cita"), $("#legal")].filter(Boolean);
+  const open = HTMLDialogElement.prototype.showModal, close = HTMLDialogElement.prototype.close;
+  HTMLDialogElement.prototype.showModal = function () { open.call(this); if (!dl.includes(this) || MX.reduced()) return;
+    this._closing = 0; run(this, { opacity: [0, 1], transform: ["translateY(16px) scale(.97)", "none"] }, { ...T.spring.soft }, true) };
+  HTMLDialogElement.prototype.close = function (v) {
+    if (!dl.includes(this) || !this.open || this._closing || MX.reduced()) return close.call(this, v);
+    this._closing = 1; this.classList.add("closing");
+    run(this, { opacity: [1, 0], transform: ["none", "translateY(10px) scale(.98)"] }, { duration: T.dur.fast, ease: T.ease.in })
+      .then(() => { this._closing = 0; this.classList.remove("closing"); close.call(this, v); clear([this]) }) };
+  dl.forEach(d => d.addEventListener("cancel", e => { e.preventDefault(); d.close() }));
+
+  // ---- confirmación (mensaje listo / solicitud enviada) ----
+  const out = $("#out");
+  if (out) new MutationObserver(() => { const s = out.classList.contains("show"); if (s === out._s) return; out._s = s;
+    if (s && !MX.reduced()) run(out, { opacity: [0, 1], transform: ["translateY(10px) scale(.98)", "none"] }, { ...T.spring.snappy }, true) })
+    .observe(out, { attributes: true, attributeFilter: ["class"] });
+
+  // ---- selector de día y hora (versión con servidor): pastilla deslizante bajo la opción elegida ----
+  ["#days", "#slots"].forEach(sel => { const box = $(sel); if (!box) return; box.classList.add("pillbox");
+    const ensure = () => { let p = box.querySelector(":scope > .pill"); if (!p) { p = document.createElement("span"); p.className = "pill"; p.setAttribute("aria-hidden", "true"); box.prepend(p) } return p };
+    const sync = instant => { const b = box.querySelector("button[aria-pressed=true]"), p = ensure(); p.hidden = !b; if (b) MX.slidingPill(box, p, b, instant) };
+    new MutationObserver(ms => { const added = ms.some(m => m.type === "childList" && [...m.addedNodes].some(n => n.nodeType === 1 && !n.classList.contains("pill"))); sync(added) })
+      .observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ["aria-pressed"] }) });
+
+  MX.toast($("#toast"));
+  MX.hoverTap(".rv figure,.step,.cbox", ".btn,.xbtn,.burger,.dsel button,.ssel button");
+})();
+</script>
+</body>
+</html>

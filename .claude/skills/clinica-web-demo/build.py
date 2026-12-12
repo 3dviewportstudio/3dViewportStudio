@@ -19,6 +19,8 @@ def asignar_todas():
     json.dump(reg, open(reg_path, "w"), indent=1, ensure_ascii=False)
     for sl, cb in reg.items(): print(f"{cb:20} {sl}")
 
+MOTION = "--motion" in sys.argv  # variante con motion design -> index-motion.html (no sustituye a index.html)
+sys.argv = [x for x in sys.argv if x != "--motion"]
 if len(sys.argv) > 1 and sys.argv[1] == "--asignar":
     asignar_todas(); sys.exit(0)
 c = json.load(open(sys.argv[1], encoding="utf-8"))
@@ -148,6 +150,16 @@ for k, v in V.items():
     t = t.replace("{{" + k + "}}", v)
 left = re.findall(r"\{\{\w+\}\}", t)
 assert not left, left
+fn = "index.html"
+if MOTION:
+    fn = "index-motion.html"; M = H / "motion"
+    head = ('<script>document.documentElement.classList.add("mo");setTimeout(function(){if(!window.__moReady)document.documentElement.classList.remove("mo")},2500)</script>\n'
+            '<style>' + (M / "web.css").read_text(encoding="utf-8") + '</style>\n</head>')
+    mhead = (f'<div class="mhead" id="mhead" inert><a class="logo" href="#inicio">{_h.escape(V["SHORT"])}</a><span class="mtag">Borrador · no es la web oficial</span>'
+             '<button class="btn w" type="button" data-cita style="border:0;cursor:pointer;font-family:inherit">Pedir cita</button></div>\n<main class="stage" id="inicio">')
+    js = "".join(f"<script>{(M / n).read_text(encoding='utf-8').replace('</script', '<\\/script')}</script>\n" for n in ("vendor.min.js", "motion-app.js", "motion-web.js"))
+    assert t.count("</head>") == 1 and t.count('<main class="stage" id="inicio">') == 1 and t.count("</body>") == 1
+    t = t.replace("</head>", head).replace('<main class="stage" id="inicio">', mhead).replace("</body>", js + "</body>")
 out.mkdir(parents=True, exist_ok=True)
-(out / "index.html").write_text(t, encoding="utf-8")
-print("OK", out / "index.html", "· plantilla:", combo)
+(out / fn).write_text(t, encoding="utf-8")
+print("OK", out / fn, "· plantilla:", combo)

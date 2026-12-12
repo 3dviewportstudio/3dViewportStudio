@@ -37,6 +37,12 @@ Misma estructura y funciones en todas (Tratamientos / Primera visita / Contacto,
 - Los diálogos y el menú móvil deben ser opacos: el tema define `.glass` con casi 0 de opacidad, por eso `.dlg.glass` y `.mmenu.glass` fijan fondo propio.
 - Mantén siempre el aviso «Propuesta de diseño (borrador) · No es la web oficial de la clínica».
 
+## Web pública con motion (en prueba con La Serreta)
+- `python build.py clinics/<slug>.json [out_dir] --motion` → `index-motion.html` (no sustituye a `index.html`). Misma web (colores, tipografías, composición, aviso de borrador, aviso legal, reseñas tal cual, `noindex`, reserva con o sin servidor) con movimiento añadido: entrada escalonada del hero y la sonrisa, aparición al hacer scroll (50 ms entre elementos), cabecera compacta al bajar, diálogos «Pedir cita» y aviso legal animados, confirmación animada, pastilla bajo el día y la hora elegidos (con servidor), hover/tap y toasts.
+- Archivos: `motion/web.css` (solo añade; oculta lo que entra **solo** con `html.mo`, que pone JS) y `motion/motion-web.js` (usa el núcleo `motion-app.js`). Mejora progresiva: sin JS o si falla, todo se ve (la clase `mo` se quita sola a los 2,5 s). Solo transform/opacity, sin blur; con reduced-motion no hay movimiento.
+- QA: `node motion/web_qa.js clinics/<slug>.json <dir>` (Pixel 7 táctil CPU 4x, 320, 1440, reduced-motion, sin JS, reserva real con servidor local, hoja `hoja-web.png`) → `errores [] fallos []`; además `qa.js` y `layout_check.js` sobre el `index-motion.html`. Mira las capturas.
+- Demo: `motion/demo/centre-dental-la-serreta/index-motion.html` y `web-*.jpg`. Pendiente de que el usuario la apruebe antes de generarla para las demás.
+
 ## App de gestión (agenda del propio negocio)
 - `python build_app.py clinics/<slug>.json [out_dir]` → `gestion.html` con el mismo estilo que su web (usa `_asignadas.json`: ejecuta antes `build.py`). Para las 16: `for f in clinics/[a-z]*.json; do python build_app.py $f; done`.
 - Incluye: Hoy (resumen en tarjetas), Agenda día/semana con huecos libres (solo si la clínica pone su horario en «Ajustes»; no viene rellenado), pacientes con historial, tratamientos (lista pública marcada «pendiente de confirmar»), estados Pendiente/Confirmada/Atendida/No vino, aviso de solapes, «Recordar» por WhatsApp (abre wa.me con el texto), CSV, copia/restaurar .json. Datos de ejemplo solo con el botón y marcados «EJEMPLO».
