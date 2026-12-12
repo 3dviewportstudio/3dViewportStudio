@@ -7,7 +7,8 @@
 .mo .reveal:not(.mshown),.mo .tlist li:not(.mshown){opacity:0}
 section[id],main[id]{scroll-margin-top:84px}
 .mhead{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;gap:12px;padding:10px clamp(16px,3vw,32px);background:var(--bg);box-shadow:0 1px 0 rgba(var(--fg),.1),0 10px 30px rgba(0,0,0,.12);transform:translateY(-110%);opacity:0}
-.mhead.on{transform:none;opacity:1}
+.mhead{visibility:hidden;transition:visibility 0s .3s}
+.mhead.on{transform:none;opacity:1;visibility:visible;transition:visibility 0s}
 .mhead .logo{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mhead .mtag{font-size:11px;color:rgba(var(--fg),.7);white-space:nowrap}
 .mhead .btn{min-height:40px;padding:8px 18px}
