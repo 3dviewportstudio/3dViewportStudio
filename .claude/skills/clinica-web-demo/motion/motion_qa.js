@@ -88,8 +88,8 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     await p.tab('pac'); await p.waitForTimeout(900);
     await p.click('#lpac [data-dp]'); await p.waitForTimeout(450); ok(/Eliminar a .*EJEMPLO/.test(await p.textContent('#dqt')) && /cita/.test(await p.textContent('#dqm')), `${tag}: confirmación de paciente con nombre y nº de citas`);
     await p.shot('confirmar-paciente', 'Confirmar eliminar paciente'); await p.click('#dqno'); await p.waitForTimeout(350);
-    await p.click('#lpac [data-ep]'); await p.waitForTimeout(450); await p.shot('9-historial', 'Paciente + historial'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
-    ok(!(await p.$eval('#dp', d => d.open)), `${tag}: Escape cierra el diálogo con animación`);
+    await p.click('#lpac [data-ep]'); await p.waitForTimeout(450); await p.shot('9-historial', 'Paciente + historial'); await p.keyboard.press('Escape');
+    ok(await p.waitForFunction(() => !document.querySelector('#dp').open, null, { timeout: 2000 }).then(() => true, () => false), `${tag}: Escape cierra el diálogo con animación`);
     // tooltip con ratón (escritorio) y con teclado
     if (tag === 'd') { await p.hover('nav button[data-t=agenda]'); await p.waitForTimeout(250); ok(await p.evaluate(() => !tip.hidden && tip.textContent === 'Agenda'), 'tooltip al pasar el ratón'); await p.shot('10-tooltip', 'Tooltip (ratón)'); await p.mouse.move(700, 450); await p.waitForTimeout(250) }
     await p.focus('nav button[data-t=hoy]'); await p.keyboard.press('Tab'); await p.keyboard.press('Shift+Tab'); await p.waitForTimeout(250);
