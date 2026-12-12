@@ -4,7 +4,7 @@
 <style>
 :root{ {{MOTION_VARS}} ;color-scheme:light;--line:rgba(var(--ink-rgb),.09);--line2:rgba(var(--ink-rgb),.16);--card:#fff;--r:22px;--rs:16px;
  --sh:0 1px 2px rgba(var(--ink-rgb),.04),0 6px 20px rgba(var(--ink-rgb),.06);--sh2:0 2px 4px rgba(var(--ink-rgb),.05),0 16px 36px rgba(var(--ink-rgb),.12);--side:76px;--gap:18px}
-*{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--page)}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html{background:var(--page)}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--fonth);font-weight:600;margin:0;letter-spacing:-.025em;line-height:1.12}h2{font-size:34px}h3{font-size:18px;letter-spacing:-.015em}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -13,8 +13,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .side{position:fixed;left:16px;top:16px;bottom:16px;width:var(--side);background:var(--ink);border-radius:40px;display:flex;flex-direction:column;align-items:center;padding:18px 0;z-index:10;box-shadow:0 18px 40px rgba(var(--ink-rgb),.28)}
 .logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--acc);border:1px solid rgba(255,255,255,.14);margin-bottom:26px}.logo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 nav{position:relative;display:flex;flex-direction:column;gap:10px}
-nav button{--tip-side:right;position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:rgba(255,255,255,.74);display:grid;place-items:center;cursor:pointer;padding:0;transition:color .15s}
-nav button:hover{color:#fff}nav button[aria-selected=true]{color:var(--on-acc);background:var(--acc)}nav.moving button[aria-selected=true]{background:transparent}
+nav button{--tip-side:right;position:relative;z-index:1;-webkit-appearance:none;appearance:none;outline:none;width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:rgba(255,255,255,.74);display:grid;place-items:center;cursor:pointer;padding:0;transition:color .15s}
+nav button:hover{color:#fff}nav button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}nav button::-moz-focus-inner{border:0}nav button[aria-selected=true]{color:var(--on-acc);background:var(--acc)}nav.moving button[aria-selected=true]{background:transparent}
 nav .pill,.seg .pill{position:absolute;left:0;top:0;background:var(--acc);border-radius:99px;z-index:0;opacity:0;pointer-events:none}nav.moving .pill,.seg.moving .pill{opacity:1}
 nav button .lbl{display:none}
 .side .foot{margin-top:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);writing-mode:vertical-rl;transform:rotate(180deg)}
@@ -226,9 +226,9 @@ tab=function(id){const cur=document.querySelector("main section.on");
  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===id));pills();
  if(!cur||cur.id===id){if(cur)MX.clean([cur]);_tab(id);return}
  inTransition=true;
- MX.pageTransition(cur,()=>{_tab(id);document.getElementById(id).style.opacity=0;MX.slidingPill(seg,segPill,seg.querySelector("[aria-pressed=true]"),true)},()=>{const s=document.getElementById(id);s.style.removeProperty("opacity");enter(s);return items(s)},document.getElementById("skel")).then(()=>{inTransition=false})};
+ MX.pageTransition(cur,()=>{_tab(id);MX.slidingPill(seg,segPill,seg.querySelector("[aria-pressed=true]"),true)},()=>{const s=document.getElementById(id);enter(s);return items(s)},document.getElementById("skel")).then(()=>{inTransition=false})};
 MX.dialogs([...document.querySelectorAll("dialog")]);MX.toast(document.getElementById("toast"));MX.tooltip(document.getElementById("tip"));
-MX.hoverTap(".kpi,.day,.card.hov",".b,nav button,.slots button,.day,.seg button,.x");
+MX.hoverTap(".kpi,.day,.card.hov",".b,.slots button,.day,.seg button,.x");
 addEventListener("resize",()=>pills(true));
 draw();pills(true);
 // entrada inicial (como en el vídeo: tarjetas escalonadas y cifras que se enfocan)

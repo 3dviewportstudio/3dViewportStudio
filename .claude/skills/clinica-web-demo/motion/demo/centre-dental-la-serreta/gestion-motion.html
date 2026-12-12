@@ -4,7 +4,7 @@
 <style>
 :root{ --ink:#061a1f;--ink-rgb:6,26,31;--ink2:#2e3f43;--acc:#7fe3c8;--on-acc:#061a1f;--acc-soft:#cef4ea;--acc-soft2:#e5f9f4;--acc-ink:#407a70;--acc-ink2:#366a63;--paper:#f4f5f5;--paper2:#e9eaeb;--page:#e6e8e9;--mut:#606d70;--sand:#f4ead3;--sand-ink:#845b11;--rose:#f8e3df;--rose-ink:#ab382a;--stage:radial-gradient(120% 90% at 70% 20%,#14525a 0%,#0a2e35 45%,#061a1f 100%);--font:'Geist',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;--fonth:'Geist',-apple-system,sans-serif ;color-scheme:light;--line:rgba(var(--ink-rgb),.09);--line2:rgba(var(--ink-rgb),.16);--card:#fff;--r:22px;--rs:16px;
  --sh:0 1px 2px rgba(var(--ink-rgb),.04),0 6px 20px rgba(var(--ink-rgb),.06);--sh2:0 2px 4px rgba(var(--ink-rgb),.05),0 16px 36px rgba(var(--ink-rgb),.12);--side:76px;--gap:18px}
-*{box-sizing:border-box}[hidden]{display:none!important}html{background:var(--page)}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}html{background:var(--page)}body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:var(--fonth);font-weight:600;margin:0;letter-spacing:-.025em;line-height:1.12}h2{font-size:34px}h3{font-size:18px;letter-spacing:-.015em}
 svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -13,8 +13,8 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .side{position:fixed;left:16px;top:16px;bottom:16px;width:var(--side);background:var(--ink);border-radius:40px;display:flex;flex-direction:column;align-items:center;padding:18px 0;z-index:10;box-shadow:0 18px 40px rgba(var(--ink-rgb),.28)}
 .logo{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--acc);border:1px solid rgba(255,255,255,.14);margin-bottom:26px}.logo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
 nav{position:relative;display:flex;flex-direction:column;gap:10px}
-nav button{--tip-side:right;position:relative;z-index:1;width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:rgba(255,255,255,.74);display:grid;place-items:center;cursor:pointer;padding:0;transition:color .15s}
-nav button:hover{color:#fff}nav button[aria-selected=true]{color:var(--on-acc);background:var(--acc)}nav.moving button[aria-selected=true]{background:transparent}
+nav button{--tip-side:right;position:relative;z-index:1;-webkit-appearance:none;appearance:none;outline:none;width:48px;height:48px;border-radius:50%;border:0;background:transparent;color:rgba(255,255,255,.74);display:grid;place-items:center;cursor:pointer;padding:0;transition:color .15s}
+nav button:hover{color:#fff}nav button:focus-visible{outline:2px solid var(--acc);outline-offset:3px}nav button::-moz-focus-inner{border:0}nav button[aria-selected=true]{color:var(--on-acc);background:var(--acc)}nav.moving button[aria-selected=true]{background:transparent}
 nav .pill,.seg .pill{position:absolute;left:0;top:0;background:var(--acc);border-radius:99px;z-index:0;opacity:0;pointer-events:none}nav.moving .pill,.seg.moving .pill{opacity:1}
 nav button .lbl{display:none}
 .side .foot{margin-top:auto;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);writing-mode:vertical-rl;transform:rotate(180deg)}
@@ -316,12 +316,16 @@ const MX = (() => {
   const { animate, stagger, spring } = window.Motion;
   const mq = matchMedia("(prefers-reduced-motion: reduce)");
   let RM = mq.matches; mq.addEventListener("change", e => (RM = e.matches));
+  // blur solo en escritorio con ratón (en móvil cuesta y se ve borroso en gamas normales); máximo 2px
+  const mqB = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 761px)");
+  const mqSlide = matchMedia("(hover: hover) and (pointer: fine)");  // deslizar el indicador solo con ratón
+  const BL = n => (mqB.matches ? { filter: [`blur(${Math.min(n, 2)}px)`, "blur(0px)"] } : {});
   // ---- tokens ----
   const T = {
     dur: { fast: 0.15, base: 0.25, slow: 0.4 },
     ease: { out: [0.22, 1, 0.36, 1], inOut: [0.65, 0, 0.35, 1], in: [0.4, 0, 1, 1] },
     spring: { snappy: { type: spring, stiffness: 520, damping: 38, mass: 1 }, soft: { type: spring, stiffness: 260, damping: 30, mass: 1 }, pill: { type: spring, stiffness: 420, damping: 34, mass: 1 } },
-    stagger: 0.05, staggerMax: 16, blur: 6, rise: 14, skeleton: 170,
+    stagger: 0.035, staggerMax: 8, rise: 8, page: 0.22, skeletonAfter: 150, skeleton: 120,
   };
   const reduced = () => RM;
   const PROPS = ["opacity", "transform", "filter"];
@@ -341,30 +345,28 @@ const MX = (() => {
     els = els.filter(e => e && e.offsetParent !== null);
     const now = els.slice(0, T.staggerMax), rest = els.slice(T.staggerMax);
     if (RM) return fade(els);
-    run(rest, { opacity: [0, 1] }, { duration: T.dur.base, delay: T.stagger * now.length }, true);
-    return run(now, { opacity: [0, 1], transform: [`translateY(${T.rise}px)`, "none"], filter: [`blur(${T.blur}px)`, "blur(0px)"] },
-      { duration: T.dur.slow, ease: T.ease.out, delay: stagger(T.stagger) }, true);
+    run(rest, { opacity: [0, 1] }, { duration: T.page, delay: T.stagger * now.length }, true);
+    return run(now, { opacity: [0, 1], transform: [`translateY(${T.rise}px)`, "none"], ...BL(2) },
+      { duration: T.page, ease: T.ease.out, delay: stagger(T.stagger) }, true);
   }
   // salida de una vista: se desvanece con ligero blur y desplazamiento
   const viewOut = el => RM ? run(el, { opacity: [1, 0] }, { duration: T.dur.fast })
-    : run(el, { opacity: [1, 0], transform: ["none", "translateY(-8px)"], filter: ["blur(0px)", "blur(4px)"] }, { duration: T.dur.fast, ease: T.ease.in });
+    : run(el, { opacity: [1, 0], transform: ["none", "translateY(-6px)"] }, { duration: T.dur.fast, ease: T.ease.in });
 
-  // transición de página: out -> esqueleto breve -> switchFn() -> stagger in. Interrumpible.
-  let tok = 0;
+  // transición de página: el indicador y la sección cambian A LA VEZ (sin fase de salida que retrase el contenido).
+  // La vista nueva entra con opacity + translateY corto (220 ms). Esqueleto solo si montar la vista tarda > 150 ms.
+  // Una transición nueva limpia la anterior: nunca queda contenido a medias.
+  let tok = 0, last = [];
   async function pageTransition(from, switchFn, getItems, skel) {
-    const my = ++tok;
-    if (from) await viewOut(from);
-    if (my !== tok) return false;
-    if (from) clean([from]);
-    switchFn();
-    if (!RM && skel) {
-      skel.hidden = false; run(skel, { opacity: [0, 1] }, { duration: 0.12 }, true);
-      await new Promise(r => setTimeout(r, T.skeleton));
-      skel.hidden = true;
+    const my = ++tok; clean(last); if (from) clean([from]);
+    const t0 = performance.now(); switchFn();
+    if (!RM && skel && performance.now() - t0 > T.skeletonAfter) {
+      skel.hidden = false; await new Promise(r => setTimeout(r, T.skeleton)); skel.hidden = true;
       if (my !== tok) return false;
     }
-    await staggerIn(getItems());
-    return true;
+    last = getItems();
+    await staggerIn(last);
+    return my === tok;
   }
 
   // cifras: cuenta hasta el valor y se "enfocan" (blur -> nítido)
@@ -376,7 +378,7 @@ const MX = (() => {
     const tick = t => { if (el._cu !== t0) return; const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
       el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(tick) };
     requestAnimationFrame(tick);
-    run(el, { filter: ["blur(5px)", "blur(0px)"], opacity: [0.35, 1], transform: ["translateY(4px)", "none"] }, { duration: T.dur.slow, ease: T.ease.out }, true);
+    run(el, { opacity: [0.35, 1], transform: ["translateY(4px)", "none"], ...BL(2) }, { duration: T.dur.slow, ease: T.ease.out }, true);
   }
 
   // indicador activo deslizante (solo translate). container .moving oculta el fondo estático durante el viaje
@@ -385,10 +387,14 @@ const MX = (() => {
     const x = target.offsetLeft, y = target.offsetTop, last = pill._xy, to = `translate(${x}px,${y}px)`;
     pill.style.width = target.offsetWidth + "px"; pill.style.height = target.offsetHeight + "px";
     pill._xy = to;
-    if (instant || RM || !last || last === to || !container.offsetParent) { container._pt = (container._pt || 0) + 1; container.classList.remove("moving"); pill.getAnimations().forEach(a => a.cancel()); pill.style.transform = to; return }
+    const jump = instant || RM || !last || last === to || !container.offsetParent || !mqSlide.matches;
+    if (jump) { container._pt = (container._pt || 0) + 1; container.classList.remove("moving"); pill.getAnimations().forEach(a => a.cancel()); pill.style.transform = to;
+      // móvil/táctil: el indicador salta en el mismo fotograma que cambia la sección, con un "pop" corto (solo transform)
+      if (!instant && !RM && last && last !== to) run(target, { transform: ["scale(.9)", "none"] }, { duration: T.dur.fast + 0.03, ease: T.ease.out }, true);
+      return }
     const my = (container._pt = (container._pt || 0) + 1);
     container.classList.add("moving");
-    run(pill, { transform: [last, to] }, T.spring.pill).then(() => { if (container._pt === my) container.classList.remove("moving") });
+    run(pill, { transform: [last, to] }, { duration: 0.18, ease: T.ease.out }).then(() => { if (container._pt === my) container.classList.remove("moving") });
   }
 
   // tooltip oscuro con flecha, accesible: aparece con hover y con foco de teclado (Esc lo cierra)
@@ -410,7 +416,7 @@ const MX = (() => {
     document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); if (el && el.matches(":focus-visible")) show(el); else hide() });
     document.addEventListener("focusout", hide);
     document.addEventListener("keydown", e => { if (e.key === "Escape") hide() });
-    document.addEventListener("pointerdown", e => { const el = e.target.closest("[data-tip]"); if (el && e.pointerType === "touch") { show(el); clearTimeout(hideT); hideT = setTimeout(hide, 900) } else hide() });
+    document.addEventListener("pointerdown", hide);
     addEventListener("scroll", hide, { passive: true });
   }
 
@@ -420,7 +426,7 @@ const MX = (() => {
     HTMLDialogElement.prototype.showModal = function () {
       open.call(this); if (!list.includes(this)) return;
       this.classList.remove("closing");
-      run(this, RM ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(14px) scale(.97)", "none"], filter: ["blur(4px)", "blur(0px)"] },
+      run(this, RM ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(14px) scale(.97)", "none"], ...BL(2) },
         RM ? { duration: T.dur.fast } : { ...T.spring.soft }, true);
     };
     const close = d => {
@@ -444,7 +450,7 @@ const MX = (() => {
     const seen = new Set();
     rows.forEach((r, i) => {
       const k = key(r); if (!k) return; seen.add(k); const b = before.get(k);
-      if (!b) { if (animateNew && !RM) run(r, { opacity: [0, 1], transform: ["translateY(10px) scale(.98)", "none"], filter: ["blur(4px)", "blur(0px)"] }, { ...T.spring.soft, delay: Math.min(i, 6) * 0.03 }, true); else if (animateNew) fade([r]); return }
+      if (!b) { if (animateNew && !RM) run(r, { opacity: [0, 1], transform: ["translateY(10px) scale(.98)", "none"], ...BL(2) }, { ...T.spring.soft, delay: Math.min(i, 6) * 0.03 }, true); else if (animateNew) fade([r]); return }
       const n = r.getBoundingClientRect(), dy = b.rect.top - n.top, dx = b.rect.left - n.left;
       if (!RM && (Math.abs(dy) > 1 || Math.abs(dx) > 1) && b.rect.height) run(r, { transform: [`translate(${dx}px,${dy}px)`, "none"] }, { ...T.spring.soft, delay: 0.07 }, true);
       const t = r.querySelector(".tag"); if (t && b.tag !== undefined && t.textContent !== b.tag) run(t, RM ? { opacity: [0.3, 1] } : { transform: ["scale(.82)", "none"], opacity: [0.4, 1] }, RM ? { duration: T.dur.fast } : T.spring.snappy, true);
@@ -454,7 +460,7 @@ const MX = (() => {
       const g = b.el; g.removeAttribute("id"); g.setAttribute("aria-hidden", "true"); g.classList.add("ghost");
       Object.assign(g.style, { position: "fixed", left: b.rect.left + "px", top: b.rect.top + "px", width: b.rect.width + "px", height: b.rect.height + "px", margin: 0 });
       ghostLayer.append(g);
-      run(g, { opacity: [1, 0], transform: ["none", "translateX(-16px) scale(.95)"], filter: ["blur(0px)", "blur(4px)"] }, { duration: T.dur.fast, ease: T.ease.in }).then(() => g.remove());
+      run(g, { opacity: [1, 0], transform: ["none", "translateX(-16px) scale(.95)"] }, { duration: T.dur.fast, ease: T.ease.in }).then(() => g.remove());
     }
   }
 
@@ -540,9 +546,9 @@ tab=function(id){const cur=document.querySelector("main section.on");
  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-selected",x.dataset.t===id));pills();
  if(!cur||cur.id===id){if(cur)MX.clean([cur]);_tab(id);return}
  inTransition=true;
- MX.pageTransition(cur,()=>{_tab(id);document.getElementById(id).style.opacity=0;MX.slidingPill(seg,segPill,seg.querySelector("[aria-pressed=true]"),true)},()=>{const s=document.getElementById(id);s.style.removeProperty("opacity");enter(s);return items(s)},document.getElementById("skel")).then(()=>{inTransition=false})};
+ MX.pageTransition(cur,()=>{_tab(id);MX.slidingPill(seg,segPill,seg.querySelector("[aria-pressed=true]"),true)},()=>{const s=document.getElementById(id);enter(s);return items(s)},document.getElementById("skel")).then(()=>{inTransition=false})};
 MX.dialogs([...document.querySelectorAll("dialog")]);MX.toast(document.getElementById("toast"));MX.tooltip(document.getElementById("tip"));
-MX.hoverTap(".kpi,.day,.card.hov",".b,nav button,.slots button,.day,.seg button,.x");
+MX.hoverTap(".kpi,.day,.card.hov",".b,.slots button,.day,.seg button,.x");
 addEventListener("resize",()=>pills(true));
 draw();pills(true);
 // entrada inicial (como en el vídeo: tarjetas escalonadas y cifras que se enfocan)

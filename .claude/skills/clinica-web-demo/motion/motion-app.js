@@ -5,12 +5,16 @@ const MX = (() => {
   const { animate, stagger, spring } = window.Motion;
   const mq = matchMedia("(prefers-reduced-motion: reduce)");
   let RM = mq.matches; mq.addEventListener("change", e => (RM = e.matches));
+  // blur solo en escritorio con ratón (en móvil cuesta y se ve borroso en gamas normales); máximo 2px
+  const mqB = matchMedia("(hover: hover) and (pointer: fine) and (min-width: 761px)");
+  const mqSlide = matchMedia("(hover: hover) and (pointer: fine)");  // deslizar el indicador solo con ratón
+  const BL = n => (mqB.matches ? { filter: [`blur(${Math.min(n, 2)}px)`, "blur(0px)"] } : {});
   // ---- tokens ----
   const T = {
     dur: { fast: 0.15, base: 0.25, slow: 0.4 },
     ease: { out: [0.22, 1, 0.36, 1], inOut: [0.65, 0, 0.35, 1], in: [0.4, 0, 1, 1] },
     spring: { snappy: { type: spring, stiffness: 520, damping: 38, mass: 1 }, soft: { type: spring, stiffness: 260, damping: 30, mass: 1 }, pill: { type: spring, stiffness: 420, damping: 34, mass: 1 } },
-    stagger: 0.05, staggerMax: 16, blur: 6, rise: 14, skeleton: 170,
+    stagger: 0.035, staggerMax: 8, rise: 8, page: 0.22, skeletonAfter: 150, skeleton: 120,
   };
   const reduced = () => RM;
   const PROPS = ["opacity", "transform", "filter"];
@@ -30,30 +34,28 @@ const MX = (() => {
     els = els.filter(e => e && e.offsetParent !== null);
     const now = els.slice(0, T.staggerMax), rest = els.slice(T.staggerMax);
     if (RM) return fade(els);
-    run(rest, { opacity: [0, 1] }, { duration: T.dur.base, delay: T.stagger * now.length }, true);
-    return run(now, { opacity: [0, 1], transform: [`translateY(${T.rise}px)`, "none"], filter: [`blur(${T.blur}px)`, "blur(0px)"] },
-      { duration: T.dur.slow, ease: T.ease.out, delay: stagger(T.stagger) }, true);
+    run(rest, { opacity: [0, 1] }, { duration: T.page, delay: T.stagger * now.length }, true);
+    return run(now, { opacity: [0, 1], transform: [`translateY(${T.rise}px)`, "none"], ...BL(2) },
+      { duration: T.page, ease: T.ease.out, delay: stagger(T.stagger) }, true);
   }
   // salida de una vista: se desvanece con ligero blur y desplazamiento
   const viewOut = el => RM ? run(el, { opacity: [1, 0] }, { duration: T.dur.fast })
-    : run(el, { opacity: [1, 0], transform: ["none", "translateY(-8px)"], filter: ["blur(0px)", "blur(4px)"] }, { duration: T.dur.fast, ease: T.ease.in });
+    : run(el, { opacity: [1, 0], transform: ["none", "translateY(-6px)"] }, { duration: T.dur.fast, ease: T.ease.in });
 
-  // transición de página: out -> esqueleto breve -> switchFn() -> stagger in. Interrumpible.
-  let tok = 0;
+  // transición de página: el indicador y la sección cambian A LA VEZ (sin fase de salida que retrase el contenido).
+  // La vista nueva entra con opacity + translateY corto (220 ms). Esqueleto solo si montar la vista tarda > 150 ms.
+  // Una transición nueva limpia la anterior: nunca queda contenido a medias.
+  let tok = 0, last = [];
   async function pageTransition(from, switchFn, getItems, skel) {
-    const my = ++tok;
-    if (from) await viewOut(from);
-    if (my !== tok) return false;
-    if (from) clean([from]);
-    switchFn();
-    if (!RM && skel) {
-      skel.hidden = false; run(skel, { opacity: [0, 1] }, { duration: 0.12 }, true);
-      await new Promise(r => setTimeout(r, T.skeleton));
-      skel.hidden = true;
+    const my = ++tok; clean(last); if (from) clean([from]);
+    const t0 = performance.now(); switchFn();
+    if (!RM && skel && performance.now() - t0 > T.skeletonAfter) {
+      skel.hidden = false; await new Promise(r => setTimeout(r, T.skeleton)); skel.hidden = true;
       if (my !== tok) return false;
     }
-    await staggerIn(getItems());
-    return true;
+    last = getItems();
+    await staggerIn(last);
+    return my === tok;
   }
 
   // cifras: cuenta hasta el valor y se "enfocan" (blur -> nítido)
@@ -65,7 +67,7 @@ const MX = (() => {
     const tick = t => { if (el._cu !== t0) return; const k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
       el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(tick) };
     requestAnimationFrame(tick);
-    run(el, { filter: ["blur(5px)", "blur(0px)"], opacity: [0.35, 1], transform: ["translateY(4px)", "none"] }, { duration: T.dur.slow, ease: T.ease.out }, true);
+    run(el, { opacity: [0.35, 1], transform: ["translateY(4px)", "none"], ...BL(2) }, { duration: T.dur.slow, ease: T.ease.out }, true);
   }
 
   // indicador activo deslizante (solo translate). container .moving oculta el fondo estático durante el viaje
@@ -74,10 +76,14 @@ const MX = (() => {
     const x = target.offsetLeft, y = target.offsetTop, last = pill._xy, to = `translate(${x}px,${y}px)`;
     pill.style.width = target.offsetWidth + "px"; pill.style.height = target.offsetHeight + "px";
     pill._xy = to;
-    if (instant || RM || !last || last === to || !container.offsetParent) { container._pt = (container._pt || 0) + 1; container.classList.remove("moving"); pill.getAnimations().forEach(a => a.cancel()); pill.style.transform = to; return }
+    const jump = instant || RM || !last || last === to || !container.offsetParent || !mqSlide.matches;
+    if (jump) { container._pt = (container._pt || 0) + 1; container.classList.remove("moving"); pill.getAnimations().forEach(a => a.cancel()); pill.style.transform = to;
+      // móvil/táctil: el indicador salta en el mismo fotograma que cambia la sección, con un "pop" corto (solo transform)
+      if (!instant && !RM && last && last !== to) run(target, { transform: ["scale(.9)", "none"] }, { duration: T.dur.fast + 0.03, ease: T.ease.out }, true);
+      return }
     const my = (container._pt = (container._pt || 0) + 1);
     container.classList.add("moving");
-    run(pill, { transform: [last, to] }, T.spring.pill).then(() => { if (container._pt === my) container.classList.remove("moving") });
+    run(pill, { transform: [last, to] }, { duration: 0.18, ease: T.ease.out }).then(() => { if (container._pt === my) container.classList.remove("moving") });
   }
 
   // tooltip oscuro con flecha, accesible: aparece con hover y con foco de teclado (Esc lo cierra)
@@ -99,7 +105,7 @@ const MX = (() => {
     document.addEventListener("focusin", e => { const el = e.target.closest("[data-tip]"); if (el && el.matches(":focus-visible")) show(el); else hide() });
     document.addEventListener("focusout", hide);
     document.addEventListener("keydown", e => { if (e.key === "Escape") hide() });
-    document.addEventListener("pointerdown", e => { const el = e.target.closest("[data-tip]"); if (el && e.pointerType === "touch") { show(el); clearTimeout(hideT); hideT = setTimeout(hide, 900) } else hide() });
+    document.addEventListener("pointerdown", hide);
     addEventListener("scroll", hide, { passive: true });
   }
 
@@ -109,7 +115,7 @@ const MX = (() => {
     HTMLDialogElement.prototype.showModal = function () {
       open.call(this); if (!list.includes(this)) return;
       this.classList.remove("closing");
-      run(this, RM ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(14px) scale(.97)", "none"], filter: ["blur(4px)", "blur(0px)"] },
+      run(this, RM ? { opacity: [0, 1] } : { opacity: [0, 1], transform: ["translateY(14px) scale(.97)", "none"], ...BL(2) },
         RM ? { duration: T.dur.fast } : { ...T.spring.soft }, true);
     };
     const close = d => {
@@ -133,7 +139,7 @@ const MX = (() => {
     const seen = new Set();
     rows.forEach((r, i) => {
       const k = key(r); if (!k) return; seen.add(k); const b = before.get(k);
-      if (!b) { if (animateNew && !RM) run(r, { opacity: [0, 1], transform: ["translateY(10px) scale(.98)", "none"], filter: ["blur(4px)", "blur(0px)"] }, { ...T.spring.soft, delay: Math.min(i, 6) * 0.03 }, true); else if (animateNew) fade([r]); return }
+      if (!b) { if (animateNew && !RM) run(r, { opacity: [0, 1], transform: ["translateY(10px) scale(.98)", "none"], ...BL(2) }, { ...T.spring.soft, delay: Math.min(i, 6) * 0.03 }, true); else if (animateNew) fade([r]); return }
       const n = r.getBoundingClientRect(), dy = b.rect.top - n.top, dx = b.rect.left - n.left;
       if (!RM && (Math.abs(dy) > 1 || Math.abs(dx) > 1) && b.rect.height) run(r, { transform: [`translate(${dx}px,${dy}px)`, "none"] }, { ...T.spring.soft, delay: 0.07 }, true);
       const t = r.querySelector(".tag"); if (t && b.tag !== undefined && t.textContent !== b.tag) run(t, RM ? { opacity: [0.3, 1] } : { transform: ["scale(.82)", "none"], opacity: [0.4, 1] }, RM ? { duration: T.dur.fast } : T.spring.snappy, true);
@@ -143,7 +149,7 @@ const MX = (() => {
       const g = b.el; g.removeAttribute("id"); g.setAttribute("aria-hidden", "true"); g.classList.add("ghost");
       Object.assign(g.style, { position: "fixed", left: b.rect.left + "px", top: b.rect.top + "px", width: b.rect.width + "px", height: b.rect.height + "px", margin: 0 });
       ghostLayer.append(g);
-      run(g, { opacity: [1, 0], transform: ["none", "translateX(-16px) scale(.95)"], filter: ["blur(0px)", "blur(4px)"] }, { duration: T.dur.fast, ease: T.ease.in }).then(() => g.remove());
+      run(g, { opacity: [1, 0], transform: ["none", "translateX(-16px) scale(.95)"] }, { duration: T.dur.fast, ease: T.ease.in }).then(() => g.remove());
     }
   }
 
