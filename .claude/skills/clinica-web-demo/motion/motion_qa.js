@@ -128,7 +128,7 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     for (let i = 0; i < 50; i++) { try { await fetch(API + '/health'); break } catch { await new Promise(r => setTimeout(r, 100)) } }
     const adm = async (m, pth, b) => { const r = await fetch(`${API}/api/${c.slug}/admin${pth}`, { method: m, headers: { Authorization: 'Bearer ' + TOKEN, ...(b ? { 'Content-Type': 'application/json' } : {}) }, body: b ? JSON.stringify(b) : undefined }); return [r.status, await r.json()] };
     await adm('PUT', '/horario', { m1: '09:00', m2: '14:00', a1: '16:00', a2: '20:00', paso: 30, dias: [0, 1, 2, 3, 4, 5, 6] });
-    const HOY = (await (await fetch(`${API}/api/${c.slug}/config`)).json()).hoy;
+    const CFG = await (await fetch(`${API}/api/${c.slug}/config`)).json(), HOY = CFG.hoy, MOT = (CFG.motivos || [])[0] || 'Revisión';
     const D1 = new Date(HOY + 'T12:00:00Z'); D1.setUTCDate(D1.getUTCDate() + 1); const d1 = D1.toISOString().slice(0, 10);
     const [ctx, p] = await mk({ width: 1440, height: 900 }, 'srv');
     await p.goto(WEB + '/gestion-motion.html'); await p.waitForTimeout(600);
@@ -136,7 +136,7 @@ const freePort = () => new Promise(r => { const s = net.createServer().listen(0,
     await p.waitForFunction(() => /Conectado a/.test(document.querySelector('#srvst').textContent));
     ok(/Conectado al servidor/.test(await p.textContent('#dwarn')) && /Conectado al servidor/.test(await p.textContent('#mode')), 'servidor: conecta y lo indica (aviso y chip)');
     await p.waitForTimeout(500); await p.shot('1-conectado', 'Servidor conectado');
-    const r = await fetch(`${API}/api/${c.slug}/citas`, { method: 'POST', headers: { Origin: WEB, 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: 'Reserva Web', telefono: '655777888', motivo: 'Revisión', consentimiento: true, fecha: d1, hora: '16:00' }) });
+    const r = await fetch(`${API}/api/${c.slug}/citas`, { method: 'POST', headers: { Origin: WEB, 'Content-Type': 'application/json' }, body: JSON.stringify({ nombre: 'Reserva Web', telefono: '655777888', motivo: MOT, consentimiento: true, fecha: d1, hora: '16:00' }) });
     ok(r.status === 201, 'servidor: entra una reserva desde la web');
     await p.evaluate(() => pollNow()); await p.waitForSelector('#webnew.on'); await p.waitForTimeout(400); await p.shot('2-aviso', 'Aviso de reserva web');
     await p.click('#webver'); await p.waitForSelector('#lag .tag.w'); await p.waitForTimeout(1100); await p.shot('3-agenda-web', 'Pendiente (web)');
