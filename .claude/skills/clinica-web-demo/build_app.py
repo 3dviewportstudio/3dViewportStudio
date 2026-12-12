@@ -61,8 +61,10 @@ def motion_page(app):
     sand, sand_ink = "#f4ead3", _toward("#9a6a14", "#000000", "#f4ead3", 5)
     rose, rose_ink = "#f8e3df", _toward("#b23a2c", "#000000", "#f8e3df", 5)
     stage = vars_.get("stage") if dark_theme else f"radial-gradient(120% 90% at 70% 20%,{_mix(ink, acc, .35)} 0%,{_mix(ink, acc, .12)} 45%,{ink} 100%)"
+    hero_bg = _mix(ink, acc, .35) if not dark_theme else "#14525a"  # parte más clara del banner
+    kick = next((k for k in (acc, _mix(acc, "#ffffff", .45), _mix(acc, "#ffffff", .7), "#ffffff") if _cr(k, hero_bg) >= 4.5 and _cr(k, ink) >= 4.5), "#ffffff")
     r, g, b = _rgb(ink)
-    mv = {"ink": ink, "ink-rgb": f"{r},{g},{b}", "ink2": _mix(ink, "#ffffff", .16), "acc": acc, "on-acc": on_acc, "acc-soft": acc_soft, "acc-soft2": _mix(acc, "#ffffff", .8),
+    mv = {"ink": ink, "ink-rgb": f"{r},{g},{b}", "ink2": _mix(ink, "#ffffff", .16), "acc": acc, "on-acc": on_acc, "kick": kick, "acc-soft": acc_soft, "acc-soft2": _mix(acc, "#ffffff", .8),
           "acc-ink": acc_ink, "acc-ink2": acc_ink2, "paper": paper, "paper2": paper2, "page": page, "mut": mut, "sand": sand, "sand-ink": sand_ink,
           "rose": rose, "rose-ink": rose_ink, "stage": stage, "font": vars_["font"], "fonth": vars_["fonth"]}
     logo = ('<path d="M4 9c3 9 13 9 16 0"/><path d="M8 5.5c1.5 1 6.5 1 8 0"/>' if c.get("type", "dentista") == "dentista"
