@@ -122,6 +122,34 @@ const c = JSON.parse(fs.readFileSync(cjson, 'utf8'));
     srv.kill(); stat.close();
   }
 
+  // servidor caído o inaccesible (api_url que el móvil no ve): pasa solo al modo de respaldo y «Volver a intentarlo» recupera
+  { const TMP = fs.mkdtempSync(path.join(os.tmpdir(), 'web-down-')), DEAD = 'http://127.0.0.1:9';
+    const cj = path.join(TMP, c.slug + '.json'); fs.writeFileSync(cj, JSON.stringify({ ...c, api_url: DEAD, api_retention_days: 365 }));
+    execFileSync('python3', [path.join(SK, 'build.py'), cj, TMP], { cwd: SK }); execFileSync('python3', [path.join(SK, 'build.py'), cj, TMP, '--motion'], { cwd: SK });
+    for (const [file, how] of [['index.html', 'rechaza'], ['index-motion.html', 'rechaza'], ['index-motion.html', 'no contesta']]) {
+      const tag = `down-${file === 'index.html' ? 'normal' : 'motion'}-${how === 'rechaza' ? 'rechaza' : 'timeout'}`;
+      const [ctx, p] = await mk(tag, { ...devices['Pixel 7'] });
+      let live = false;
+      await p.route(/127\.0\.0\.1:9\//, r => { const u = r.request().url();
+        if (live && u.endsWith('/config')) return r.fulfill({ json: { abierto: true, dias: [0, 1, 2, 3, 4, 5, 6], max_dias: 14, hoy: '2026-12-14', motivos: ['Revisión', 'Otro'], paso: 30 } });
+        if (live && u.includes('/slots')) return r.fulfill({ json: { slots: ['10:00', '10:30'] } });
+        if (how === 'no contesta') return; return r.abort('connectionrefused') });
+      await p.goto('file://' + path.join(TMP, file)); await p.waitForTimeout(1200);
+      const t0 = Date.now(); await p.tap2('.hero [data-cita]');
+      await p.waitForSelector('#fbnote:not([hidden])', { timeout: 7000 }); const ms = Date.now() - t0;
+      ok(how === 'rechaza' || ms < 6000, `${tag}: pasa al respaldo (${ms} ms)`);
+      ok(await p.evaluate(() => document.querySelector('#fdays').hidden && document.querySelector('#fslots').hidden && !document.querySelector('#fpref').hidden && document.querySelector('#motivo').options.length > 0 && /Preparar mensaje/.test(document.querySelector('#send').textContent)), `${tag}: formulario usable sin día/hora`);
+      await p.waitForTimeout(400); await p.shot('1-respaldo', 'Servidor caído · respaldo');
+      await p.tap2('#send'); ok(/nombre/.test(await p.textContent('#ferr')), `${tag}: validación sin servidor`);
+      await p.fill('#n', 'Ana Prueba'); await p.fill('#t', '600123456'); await p.tap2('#send'); await p.waitForSelector('#out.show');
+      ok(/Ana Prueba/.test(await p.textContent('#msg')) && /no se ha enviado/.test(await p.textContent('#msg')) && !(await p.$eval('#copyfb', b => b.hidden)), `${tag}: mensaje preparado con «Copiar mensaje»`);
+      await p.waitForTimeout(400); await p.shot('2-mensaje', 'Servidor caído · mensaje'); await p.ovf('respaldo');
+      await p.tap2('#cita [data-close]'); await p.waitForTimeout(500); live = true;
+      await p.tap2('.hero [data-cita]'); await p.waitForSelector('#days button[data-d]', { timeout: 7000 });
+      ok(await p.evaluate(() => document.querySelector('#fbnote').hidden && !document.querySelector('#fdays').hidden && document.querySelector('#copyfb').hidden), `${tag}: al volver el servidor, vuelve el modo normal`);
+      await ctx.close() }
+  }
+
   // hoja de fotogramas
   const groups = {}; for (const f of frames) (groups[f.tag + ' · ' + f.label.split(' · ')[0]] ||= []).push(f);
   fs.writeFileSync(path.join(OUT, 'hoja-web.html'), `<!doctype html><meta charset=utf-8><style>body{font:14px system-ui;margin:24px;background:#eef1f1;color:#061a1f}h2{font-size:15px;margin:20px 0 8px}.g{display:flex;gap:10px;flex-wrap:wrap}.f{background:#fff;border-radius:10px;padding:6px}.f img{display:block;border-radius:6px;height:300px}.f span{display:block;font-size:12px;margin-top:4px;color:#555}</style><h1>${c.name} · web con motion · fotogramas</h1>` +

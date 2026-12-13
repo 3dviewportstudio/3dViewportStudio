@@ -7,10 +7,13 @@ const fdate=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString('es-ES',{timeZone
 const addD=(s,n)=>{const d=new Date(s+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
 const sinRed=`No hay conexión con el sistema de citas. Revisa tu conexión y vuelve a intentarlo, o llama al <a href="tel:{{PHONE_TEL}}">${TEL}</a>.`;
 const err=(h)=>{ferr.innerHTML=h;if(h)ferr.scrollIntoView({block:'nearest'})};
-async function call(path,opt){let r;try{r=await fetch(API+path,{cache:'no-store',...opt})}catch(e){const x=new Error('red');x.red=1;throw x}
+// si el sistema de citas no responde en 4 s (o no hay red), se pasa al modo de respaldo: mensaje preparado y la clínica llama
+async function call(path,opt,ms=4000){let r;const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),ms);
+  try{r=await fetch(API+path,{cache:'no-store',signal:ac.signal,...opt})}catch(e){const x=new Error('red');x.red=1;throw x}finally{clearTimeout(tm)}
   let j={};try{j=await r.json()}catch(e){}if(!r.ok){const x=new Error(j.mensaje||'Error '+r.status);x.status=r.status;throw x}return j}
 async function loadCfg(){daysEl.innerHTML='<p>Cargando días…</p>';slotsEl.innerHTML='';err('');
-  try{CFG=await call('/config')}catch(e){CFG=null;daysEl.innerHTML=`<p>${e.red?sinRed:esc(e.message)}</p>`;slotsEl.innerHTML='<p><button type="button" class="lglink" id="retry">Volver a intentarlo</button></p>';$('#retry').onclick=loadCfg;return}
+  try{CFG=await call('/config')}catch(e){CFG=null;daysEl.innerHTML='';fallback(true);return}
+  fallback(false);
   $('#motivo').innerHTML=CFG.motivos.map(m=>`<option>${esc(m)}</option>`).join('');
   if(!CFG.abierto){daysEl.innerHTML=`<p>La reserva online aún no está disponible. Llama al <a href="tel:{{PHONE_TEL}}">${TEL}</a>.</p>`;return}
   const ds=[];for(let i=0;i<=CFG.max_dias&&ds.length<14;i++){const d=addD(CFG.hoy,i);if(CFG.dias.includes(new Date(d+'T12:00:00Z').getUTCDay()))ds.push(d)}
@@ -23,12 +26,24 @@ async function pickDay(d){selD=d;selH='';$$('#days button').forEach(b=>b.setAttr
   catch(e){slotsEl.innerHTML=`<p>${e.red?sinRed:esc(e.message)}</p>`}}
 daysEl.addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(b){err('');pickDay(b.dataset.d)}});
 slotsEl.addEventListener('click',e=>{const b=e.target.closest('button[data-h]');if(!b)return;selH=b.dataset.h;err('');$$('#slots button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
-const openCita=()=>{lastFocus=document.activeElement;closeMenu();if(done){f.reset();done=false;selH=''}f.style.display='';$('#privn').style.display='';out.classList.remove('show');err('');dlg.showModal();loadCfg()};
+// modo de respaldo (servidor caído o inaccesible): sin día/hora; se prepara el mensaje para llamar
+let FB=false,FBMSG='';
+const INTRO=$('#intro').innerHTML;
+function fallback(on){FB=on;$('#intro').innerHTML=on?'Deja tu nombre y teléfono y te preparamos el mensaje. <strong style="color:var(--fgc);font-weight:600">La clínica te llamará para darte día y hora.</strong>':INTRO;$('#fem').hidden=on;$('#fbnote').hidden=!on;$('#fdays').hidden=on;$('#fslots').hidden=on;$('#fpref').hidden=!on;$('#okl').hidden=on;$('#ok').required=!on;
+  send.textContent=on?'Preparar mensaje':'Pedir esta cita'}
+$('#fbretry').addEventListener('click',()=>{$('#fbretry').textContent='Comprobando…';loadCfg().finally(()=>{$('#fbretry').textContent='Volver a intentarlo'})});
+$('#copyfb').addEventListener('click',()=>copy(FBMSG,'Mensaje copiado'));
+ferr.addEventListener('click',e=>{if(e.target.id==='gofb'){err('');fallback(true);$('#n').focus()}});
+const openCita=()=>{lastFocus=document.activeElement;closeMenu();$('#copyfb').hidden=true;if(done){f.reset();done=false;selH=''}f.style.display='';$('#privn').style.display='';out.classList.remove('show');err('');dlg.showModal();loadCfg()};
 $$('[data-cita]').forEach(b=>b.addEventListener('click',openCita));
 $$('#cita [data-close]').forEach(b=>b.addEventListener('click',()=>dlg.close()));
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{if(lastFocus&&lastFocus.focus)lastFocus.focus()});
 f.addEventListener('submit',async e=>{e.preventDefault();err('');
+  if(FB){const bad=[['#n','Escribe tu nombre.'],['#t','Escribe un teléfono válido (9 cifras).']].find(([q])=>!$(q).checkValidity());if(bad){$(bad[0]).focus();return err(bad[1])}
+    done=true;f.style.display='none';$('#privn').style.display='none';$('#copyfb').hidden=false;
+    FBMSG=`Hola, soy ${$('#n').value.trim()}. Quisiera pedir cita en {{NAME}} (${$('#motivo').value.toLowerCase()}), preferiblemente por la ${$('#hp').value==='Me da igual'?'mañana o la tarde':$('#hp').value.toLowerCase()}. Mi teléfono: ${$('#t').value.trim()}. Gracias.`;
+    msg.innerHTML='<b>Mensaje preparado (no se ha enviado)</b>'+esc(FBMSG)+'<br>Cópialo o llama a la clínica para pedir la cita.';out.classList.add('show');msg.focus();return}
   if(!CFG)return err(sinRed);
   if(!selD||!selH)return err('Elige un día y una hora libres.');
   const bad=[['#n','Escribe tu nombre.'],['#t','Escribe un teléfono válido (9 cifras).'],['#em','Revisa el email o déjalo vacío.']].find(([q])=>!$(q).checkValidity());
@@ -40,9 +55,9 @@ f.addEventListener('submit',async e=>{e.preventDefault();err('');
     done=true;f.style.display='none';$('#privn').style.display='none';
     msg.innerHTML=`<b>¡Solicitud enviada!</b>${esc(fdate(selD,{weekday:'long',day:'numeric',month:'long'}))} a las ${esc(selH)}.<br>La clínica te contactará para confirmar la cita.${j.email?' Te hemos enviado un resumen por email.':''} Si no puedes venir, llama al ${TEL}.`;
     out.classList.add('show');msg.focus()}
-  catch(x){if(x.red)err(sinRed+' <b>Tu cita no se ha enviado.</b>');
+  catch(x){if(x.red)err(sinRed+' <b>Tu cita no se ha enviado.</b> <button type="button" class="lglink" id="gofb">Preparar el mensaje para llamar</button>');
     else if(x.status===409){err('Ese hueco se acaba de ocupar. Elige otra hora.');pickDay(selD)}
     else if(x.status===429)err(`Has hecho demasiados intentos. Espera unos minutos o llama al <a href="tel:{{PHONE_TEL}}">${TEL}</a>.`);
     else err(esc(x.message))}
-  finally{send.disabled=false;send.textContent='Pedir esta cita'}});
+  finally{send.disabled=false;send.textContent=FB?'Preparar mensaje':'Pedir esta cita'}});
 const lg=$('#legal');$$('[data-legal]').forEach(b=>b.addEventListener('click',()=>lg.showModal()));lg.addEventListener('click',e=>{if(e.target===lg||e.target.closest('[data-close]'))lg.close()});

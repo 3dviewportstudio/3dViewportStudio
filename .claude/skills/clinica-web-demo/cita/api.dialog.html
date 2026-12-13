@@ -19,28 +19,32 @@
 #cita .okbox{font-size:16px;line-height:1.55;margin:0 0 16px;border-left:3px solid var(--accent);padding:12px 14px;border-radius:10px;background:rgba(var(--fg),.06)}
 #cita .okbox b{display:block;font-size:20px;margin-bottom:4px}
 #cita button[disabled]{opacity:.6;cursor:wait}
+#cita .fbnote{margin:0 0 16px;font-size:14px;line-height:1.5;border-left:3px solid var(--accent);padding:10px 12px;border-radius:10px;background:rgba(var(--fg),.06)}
+#cita [hidden]{display:none!important}
 </style>
 <dialog id="cita" aria-labelledby="citat"><div class="dlg glass">
   <button class="xbtn" type="button" aria-label="Cerrar" data-close>×</button>
   <h3 id="citat">Pedir cita</h3>
-  <p>Elige un hueco libre y deja tus datos. <strong style="color:var(--fgc);font-weight:600">La clínica te contactará para confirmar la cita.</strong></p>
+  <p id="intro">Elige un hueco libre y deja tus datos. <strong style="color:var(--fgc);font-weight:600">La clínica te contactará para confirmar la cita.</strong></p>
   <form id="f" novalidate>
-    <div class="fld"><span class="lbl" id="dlab">Día</span><div class="dsel" id="days" role="group" aria-labelledby="dlab"><p>Cargando días…</p></div></div>
-    <div class="fld"><span class="lbl" id="hlab">Hora</span><div class="ssel" id="slots" role="group" aria-labelledby="hlab" aria-live="polite"></div></div>
+    <div class="fbnote" id="fbnote" role="status" hidden>El sistema de citas no responde ahora mismo. Puedes dejar tu petición igualmente: preparamos el mensaje y la clínica te llama para darte día y hora. <button type="button" class="lglink" id="fbretry">Volver a intentarlo</button></div>
+    <div class="fld" id="fdays"><span class="lbl" id="dlab">Día</span><div class="dsel" id="days" role="group" aria-labelledby="dlab"><p>Cargando días…</p></div></div>
+    <div class="fld" id="fslots"><span class="lbl" id="hlab">Hora</span><div class="ssel" id="slots" role="group" aria-labelledby="hlab" aria-live="polite"></div></div>
     <div class="fld"><label for="n">Nombre</label><input id="n" name="nombre" autocomplete="name" required minlength="2" maxlength="80"></div>
     <div class="two">
       <div class="fld"><label for="t">Teléfono</label><input id="t" name="telefono" type="tel" inputmode="tel" autocomplete="tel" required pattern="[0-9 +]{9,15}" maxlength="18"></div>
-      <div class="fld"><label for="em">Email (opcional)</label><input id="em" name="email" type="email" autocomplete="email" maxlength="120"></div>
+      <div class="fld" id="fem"><label for="em">Email (opcional)</label><input id="em" name="email" type="email" autocomplete="email" maxlength="120"></div>
     </div>
-    <div class="fld"><label for="motivo">Motivo</label><select id="motivo" required></select></div>
+    <div class="fld"><label for="motivo">Motivo</label><select id="motivo" required>{{MOTIVOS}}</select></div>
+    <div class="fld" id="fpref" hidden><label for="hp">Preferencia</label><select id="hp"><option>Mañana</option><option>Tarde</option><option>Me da igual</option></select></div>
     <div class="hp" aria-hidden="true"><label for="website">No rellenes este campo</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
-    <label class="chk" for="ok"><input type="checkbox" id="ok" required><span>He leído la <button type="button" class="lglink" data-legal>información sobre privacidad</button> y acepto que {{NAME}} use estos datos para gestionar mi cita.</span></label>
+    <label class="chk" for="ok" id="okl"><input type="checkbox" id="ok" required><span>He leído la <button type="button" class="lglink" data-legal>información sobre privacidad</button> y acepto que {{NAME}} use estos datos para gestionar mi cita.</span></label>
     <p class="ferr" id="ferr" role="alert"></p>
     <button class="btn w" type="submit" id="send" style="border:0;cursor:pointer;font-family:inherit;width:100%">Pedir esta cita</button>
   </form>
   <p class="priv" id="privn">Solo pedimos lo necesario para darte cita. No escribas datos de salud: basta con el motivo general. <button type="button" class="lglink" data-legal>Información legal</button></p>
   <div class="out" id="out">
     <div class="okbox" id="msg" role="status" tabindex="-1"></div>
-    <div class="row"><button class="btn w" type="button" data-close style="border:0;cursor:pointer;font-family:inherit">Cerrar</button><a class="btn g glass" href="tel:{{PHONE_TEL}}">Llamar</a></div>
+    <div class="row"><button class="btn w" type="button" id="copyfb" hidden style="border:0;cursor:pointer;font-family:inherit">Copiar mensaje</button><button class="btn w" type="button" data-close style="border:0;cursor:pointer;font-family:inherit">Cerrar</button><a class="btn g glass" href="tel:{{PHONE_TEL}}">Llamar</a></div>
   </div>
 </div></dialog>
