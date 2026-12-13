@@ -16,6 +16,13 @@ PORT=8787 node server.js                                  # en otra terminal
 3. Abre `http://127.0.0.1:5500/gestion.html` → Ajustes → Conectar (`http://127.0.0.1:8787` + token) → pon el horario.
 4. Abre `http://127.0.0.1:5500/` → «Pedir cita» → reserva. Aparece en la app como «Pendiente (web)».
 
+## Demo en vivo desde el móvil (misma wifi)
+`node backend/demo-lunes.js [carpeta]` arranca la API (8787) y las webs (5500) **también en la IP local del PC** e imprime la dirección para el móvil, p. ej. `http://192.168.1.34:5500/`.
+- En el móvil abre **esa dirección** (no los `.html` sueltos): la web usa sola el mismo host para la API (`IP:8787`), así que los huecos y las reservas son reales.
+- Si abres un `.html` suelto en el móvil (o el PC no responde), «Pedir cita» pasa en 4 s al modo sin servidor: prepara el mensaje para llamar, y «Volver a intentarlo» recupera el modo normal.
+- App de gestión en el móvil: Ajustes → Conectar con servidor → `http://IP-del-PC:8787` + token (se aceptan `http://` con IP privada solo para estas pruebas).
+- Si el móvil no carga: PC y móvil en la misma wifi (no la de invitados) y permitir Node en el cortafuegos para redes privadas. Todo es local y con datos de prueba; al cerrar (Ctrl+C) deja de verse.
+
 ## Prueba automática
 
 ```bash

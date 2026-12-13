@@ -1,5 +1,7 @@
 // diálogo de cita (versión automática: huecos reales y reserva en el servidor de la clínica)
-const API={{API_URL_JS}}+'/api/'+{{SLUG_JS}},TEL='{{PHONE_DISPLAY}}';
+// demo en local: si api_url es localhost y la web se abre por http desde otro equipo (móvil por wifi), la API está en ese mismo host
+const API_BASE=(()=>{const u={{API_URL_JS}};try{const x=new URL(u);if(/^(127\.0\.0\.1|localhost)$/.test(x.hostname)&&/^https?:$/.test(location.protocol)&&location.hostname&&!/^(127\.0\.0\.1|localhost)$/.test(location.hostname))return x.protocol+'//'+location.hostname+(x.port?':'+x.port:'')}catch(e){}return u})();
+const API=API_BASE+'/api/'+{{SLUG_JS}},TEL='{{PHONE_DISPLAY}}';
 const dlg=$('#cita'),f=$('#f'),out=$('#out'),msg=$('#msg'),ferr=$('#ferr'),daysEl=$('#days'),slotsEl=$('#slots'),send=$('#send');
 let lastFocus=null,CFG=null,selD='',selH='',done=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

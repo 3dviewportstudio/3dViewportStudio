@@ -123,7 +123,7 @@ function estado(ok,err){const on=!!SRV;$("#dwarn").innerHTML=on?(ok?"<b>Conectad
  $("#srvst").className="srvst"+(on?" on":"");$("#srvst").textContent=on?(ok?"Conectado a "+SRV.url+". Los datos locales de este navegador no se mezclan con los del servidor.":"No se pudo conectar con "+SRV.url+(err?": "+err:"")):"";
  $("#sdis").hidden=!on;$("#sconn").textContent=on?"Volver a conectar":"Conectar";$("#localops").hidden=on;$("#implbl").hidden=on;if(on){$("#su").value=SRV.url}}
 $("#fsrv").onsubmit=async e=>{e.preventDefault();const url=$("#su").value.trim().replace(/\/+$/,""),token=$("#stk").value.trim()||(SRV&&SRV.token)||"";
- if(!/^https:\/\/[^/]+$/.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(url)){$("#srvst").textContent="La dirección debe empezar por https:// (sin nada detrás del dominio).";return}
+ if(!/^https:\/\/[^/]+$/.test(url)&&!/^http:\/\/(localhost|127\.0\.0\.1|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)(:\d+)?$/.test(url)){$("#srvst").textContent="La dirección debe empezar por https:// (sin nada detrás del dominio). Solo para pruebas en tu red: http:// con la IP del ordenador.";return}
  if(!token){$("#srvst").textContent="Falta el token.";return}
  const prev=SRV;SRV={url,token};seenW=null;try{await pull();localStorage.setItem(SK,JSON.stringify(SRV));$("#stk").value="";toast("Conectado al servidor")}
  catch(er){SRV=prev;if(!prev){S=load();B=null;fillCfg();draw()}estado(!!prev);$("#srvst").className="srvst on";$("#srvst").textContent="No se pudo conectar: "+er.message}};
