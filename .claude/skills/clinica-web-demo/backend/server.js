@@ -180,7 +180,8 @@ const fechaLarga = (d) => new Date(d + 'T12:00:00Z').toLocaleDateString('es-ES',
 
 // ---------- HTTP ----------
 function clientIp(req) {
-  if (CONF.trustProxy) { const f = String(req.headers['fly-client-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim(); if (f) return f; }
+  // Detrás de un proxy fiable: fly-client-ip, o la ÚLTIMA entrada de X-Forwarded-For (la añade el proxy; la primera la puede inventar el cliente y saltarse los límites).
+  if (CONF.trustProxy) { const f = String(req.headers['fly-client-ip'] || String(req.headers['x-forwarded-for'] || '').split(',').pop()).trim(); if (f) return f; }
   return req.socket.remoteAddress || '?';
 }
 function send(res, status, body, extra = {}) {
@@ -278,6 +279,7 @@ function putCita(db, c, id, b) {
   if (typeof b.h !== 'string' || !reTime.test(b.h)) bad('h', 'Hora no válida.');
   const ok = b.ok == null ? '' : b.ok; if (!['', 'w', 'c', 'x', 'n'].includes(ok)) bad('ok', 'Estado no válido.');
   const n = txt(b.n, 500), t = b.t || '';
+  if (typeof t !== 'string' || (t && !reId.test(t))) bad('t', 'Tratamiento no válido.');
   if (n === null) bad('n', 'Notas demasiado largas.');
   const tr = t ? db.prepare('SELECT m FROM treatments WHERE slug=? AND id=?').get(c.slug, t) : null;
   if (t && !tr) bad('t', 'Tratamiento no encontrado.');
@@ -380,6 +382,8 @@ function makeHandler(db) {
       }
       const route = ROUTES.find(([m, re]) => m === req.method && re.test(u.pathname));
       if (!route) return done(404, { error: 'ruta', mensaje: 'No existe.' }, cors);
+      const rid = u.pathname.match(route[1])[2]; // identificador en la ruta: solo caracteres seguros
+      if (rid !== undefined && !reId.test(rid)) return done(400, { error: 'id', mensaje: 'Identificador no válido.' }, cors);
       const ip = clientIp(req);
       if (isAdm) {
         const tk = String(req.headers.authorization || '').replace(/^Bearer\s+/i, '');

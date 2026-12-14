@@ -46,7 +46,7 @@ try {
   } else if (cmd === 'backup') {
     const dest = args._[0]; if (!dest || /'/.test(dest)) die('uso: backup <archivo.db>');
     if (require('node:fs').existsSync(dest)) die('ese archivo ya existe');
-    db.exec(`VACUUM INTO '${dest}'`); console.log('Copia creada: ' + dest + ' (cífrala antes de sacarla del servidor: contiene datos personales).');
+    db.exec(`VACUUM INTO '${dest}'`); require('node:fs').chmodSync(dest, 0o600); console.log('Copia creada: ' + dest + ' (cífrala antes de sacarla del servidor: contiene datos personales).');
   } else if (cmd === 'purge') {
     console.log(S.purge(db));
   } else {
