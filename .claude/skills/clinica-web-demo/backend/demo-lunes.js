@@ -22,7 +22,7 @@ for (const slug of SLUGS) {
   const cj = path.join(W, 'json', slug + '.json'); fs.writeFileSync(cj, JSON.stringify(c));
   const out = path.join(W, 'out', slug);
   execFileSync('python3', [path.join(SK, 'build.py'), cj, out], { cwd: SK, stdio: 'pipe' });
-  execFileSync('python3', [path.join(SK, 'build_app.py'), cj, out], { cwd: SK, stdio: 'pipe' });
+  execFileSync('python3', [path.join(SK, 'build_app.py'), cj, out, '--motion'], { cwd: SK, stdio: 'pipe' });
   let o = '';
   try { o = execFileSync('node', [path.join(BK, 'cli.js'), 'add-clinic', slug, '--name', c.name, '--email', 'demo@example.test', '--origin', WEB, ...LAN.flatMap((ip) => ['--origin', `http://${ip}:${WEB_PORT}`]), '--allow-http', '--type', ({dentista:1,fisio:1,psico:1,medico:1})[c.type] ? c.type : 'dentista'], { env: ENV, stdio: 'pipe' }).toString(); }
   catch (e) { o = execFileSync('node', [path.join(BK, 'cli.js'), 'rotate-token', slug], { env: ENV, stdio: 'pipe' }).toString();
@@ -33,7 +33,7 @@ for (const slug of SLUGS) {
 const srv = spawn('node', [path.join(BK, 'server.js')], { env: { ...ENV, PORT: String(API_PORT), HOST: '0.0.0.0', RATE_POST_MAX: '200' }, stdio: 'inherit' });
 const stat = http.createServer((q, s) => {
   const m = q.url.split('?')[0].match(/^\/([\w-]+)\/(gestion)?/);
-  const f = m && SLUGS.includes(m[1]) ? path.join(W, 'out', m[1], m[2] ? 'gestion.html' : 'index.html') : null;
+  const f = m && SLUGS.includes(m[1]) ? path.join(W, 'out', m[1], m[2] ? 'gestion-motion.html' : 'index.html') : null;
   if (!f) { s.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); return s.end('<meta charset=utf-8><h1>Demo</h1>' + SLUGS.map((x) => `<p>${tokens[x].name}: <a href="/${x}/">web</a> · <a href="/${x}/gestion">gestión</a></p>`).join('')); }
   s.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); s.end(fs.readFileSync(f));
 }).listen(WEB_PORT, '0.0.0.0'); // también en la red local: el móvil entra por http://IP-del-PC:5500
