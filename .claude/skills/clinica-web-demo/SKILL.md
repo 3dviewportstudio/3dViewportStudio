@@ -71,6 +71,12 @@ Reserva real desde la web + recepción en la app. **Preparada, no desplegada.** 
 - **Límites (díselos)**: un solo gabinete (una cita por hora exacta), la clínica confirma por teléfono, sin recordatorios automáticos ni WhatsApp, un token por clínica (sin usuarios), emails solo si se configura Resend (empresa de EE. UU.: revisar transferencia), textos legales orientativos (abogado/gestoría).
 - **QA**: `node backend/test/e2e.js` (servidor local en puerto libre y BD temporal, Playwright 1440 y 390) → `errores de consola [] fallos []`; mira las capturas de `backend/docs/capturas/` con Read. No envía emails ni llama a servicios externos.
 
+## Netlify + Supabase + n8n + Cloudflare (preparado, no desplegado)
+- `backend-netlify/`: la misma API que `backend/server.js` como Netlify Function con Postgres de Supabase (RLS activada sin políticas; solo las funciones acceden con `DATABASE_URL` en las variables de Netlify). `cli.mjs` da de alta clínicas. Guía para el usuario: `backend-netlify/GUIA-PASO-A-PASO.md`; técnica y RGPD: `backend-netlify/LEEME.md`.
+- `backend-netlify/n8n/`: flujo de ejemplo (aviso a la clínica y recordatorio 24 h antes, firmado con HMAC, emails desactivados).
+- `netlify-web/publicar.py clinics/<slug>.json [salida] --api https://… [--motion]`: carpeta publicable por clínica (web + `/gestion/` + `netlify.toml` con CSP, noindex y cabeceras de seguridad). Dominio: `netlify-web/CLOUDFLARE.md` (a nombre de la clínica).
+- QA (Postgres 16 local temporal, sin Supabase ni Netlify reales): `bash backend-netlify/test/run-tests.sh` (pruebas propias + el e2e completo de `backend/test/e2e.js` con `E2E_IMPL=netlify`) y `node netlify-web/test_publicar.js` (con `DATABASE_URL` de `backend-netlify/test/pg-local.sh`). Deben dar 0 fallos.
+
 ## Respuesta al usuario (CLAUDE.md)
 Corta (≤3 frases): fallos primero, y cierra con el siguiente paso para hoy y el dato que falta (normalmente horario/tratamientos y email o WhatsApp de la clínica). Tarjeta/resumen y archivos con `SendUserFile`.
 

@@ -1,0 +1,12 @@
+{
+  "name": "citas-netlify-supabase",
+  "private": true,
+  "type": "module",
+  "description": "Servidor de citas (mismo contrato que backend/server.js) como Netlify Function + Postgres de Supabase",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "test": "bash test/run-tests.sh"
+  },
+  "dependencies": { "postgres": "3.4.5" }
+}

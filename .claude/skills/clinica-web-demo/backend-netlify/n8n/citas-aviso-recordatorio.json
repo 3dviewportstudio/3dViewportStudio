@@ -1,0 +1,371 @@
+{
+ "name": "Citas · aviso a la clínica y recordatorio 24 h",
+ "nodes": [
+  {
+   "parameters": {
+    "httpMethod": "POST",
+    "path": "citas-aviso",
+    "responseMode": "onReceived",
+    "options": {}
+   },
+   "id": "197a0863-77d2-5f72-bfcb-221cdd11d457",
+   "name": "Webhook citas",
+   "type": "n8n-nodes-base.webhook",
+   "typeVersion": 2,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "action": "hmac",
+    "type": "SHA256",
+    "value": "={{ $json.headers['x-citas-ts'] + '.' + JSON.stringify($json.body) }}",
+    "dataPropertyName": "firma",
+    "secret": "PEGA_AQUI_N8N_HMAC_SECRET",
+    "encoding": "hex"
+   },
+   "id": "7e753b04-6656-5fc0-8e2b-81cd5a7df026",
+   "name": "Calcular firma",
+   "type": "n8n-nodes-base.crypto",
+   "typeVersion": 1,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "f1",
+       "leftValue": "={{ 'sha256=' + $json.firma }}",
+       "rightValue": "={{ $json.headers['x-citas-firma'] }}",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      },
+      {
+       "id": "f2",
+       "leftValue": "={{ Math.abs(Date.now()/1000 - Number($json.headers['x-citas-ts'])) }}",
+       "rightValue": 300,
+       "operator": {
+        "type": "number",
+        "operation": "lt"
+       }
+      },
+      {
+       "id": "f3",
+       "leftValue": "={{ $json.body.evento }}",
+       "rightValue": "cita.creada",
+       "operator": {
+        "type": "string",
+        "operation": "equals"
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "54298f02-2e62-5dc3-a3d1-d5f90a4babdb",
+   "name": "¿Firma válida y reciente?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "citas@TU-DOMINIO",
+    "toEmail": "={{ $('Webhook citas').item.json.body.clinica.email }}",
+    "subject": "={{ 'Nueva reserva web: ' + $('Webhook citas').item.json.body.cita.fecha + ' ' + $('Webhook citas').item.json.body.cita.hora }}",
+    "emailFormat": "text",
+    "text": "={{ 'Hay una nueva solicitud de cita desde la web para el ' + $('Webhook citas').item.json.body.cita.fecha + ' a las ' + $('Webhook citas').item.json.body.cita.hora + '.\\nÁbrela en el panel de gestión para ver los datos y confirmarla.' }}",
+    "options": {}
+   },
+   "id": "dd2063eb-8dc3-5d79-8e1b-81fae1014584",
+   "name": "Email a la clínica (desactivado)",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    680,
+    -120
+   ],
+   "disabled": true
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "r1",
+       "leftValue": "={{ DateTime.fromISO($('Webhook citas').item.json.body.cita.fecha + 'T' + $('Webhook citas').item.json.body.cita.hora, {zone:'Europe/Madrid'}).diffNow('hours').hours }}",
+       "rightValue": 26,
+       "operator": {
+        "type": "number",
+        "operation": "gt"
+       }
+      },
+      {
+       "id": "r2",
+       "leftValue": "={{ $('Webhook citas').item.json.body.paciente.email }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "bd4ce231-e44f-514e-bedd-b1b1c08ff040",
+   "name": "¿Faltan más de 26 h y hay email?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    680,
+    80
+   ]
+  },
+  {
+   "parameters": {
+    "resume": "specificTime",
+    "dateTime": "={{ DateTime.fromISO($('Webhook citas').item.json.body.cita.fecha + 'T' + $('Webhook citas').item.json.body.cita.hora, {zone:'Europe/Madrid'}).minus({hours:24}).toISO() }}"
+   },
+   "id": "8d77b851-1cb4-51ba-8006-b2a7a77c1d20",
+   "name": "Esperar hasta 24 h antes",
+   "type": "n8n-nodes-base.wait",
+   "typeVersion": 1.1,
+   "position": [
+    900,
+    80
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "// Firma de la comprobación: HMAC(secret, ts + '.' + 'GET ' + ruta). Requiere NODE_FUNCTION_ALLOW_BUILTIN=crypto en n8n autoalojado.\nconst crypto = require('crypto');\nconst SECRET = 'PEGA_AQUI_N8N_HMAC_SECRET';\nconst b = $('Webhook citas').item.json.body;\nconst ruta = `/api/${b.slug}/hook/citas/${b.cita.id}`;\nconst ts = String(Math.floor(Date.now() / 1000));\nconst firma = 'sha256=' + crypto.createHmac('sha256', SECRET).update(ts + '.GET ' + ruta).digest('hex');\nreturn [{ json: { ruta, ts, firma } }];"
+   },
+   "id": "379f3a82-5337-5999-9b03-96b236c1c91d",
+   "name": "Firmar comprobación",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    1120,
+    80
+   ]
+  },
+  {
+   "parameters": {
+    "method": "GET",
+    "url": "={{ 'https://TU-API.netlify.app' + $json.ruta }}",
+    "sendHeaders": true,
+    "headerParameters": {
+     "parameters": [
+      {
+       "name": "X-Citas-Ts",
+       "value": "={{ $json.ts }}"
+      },
+      {
+       "name": "X-Citas-Firma",
+       "value": "={{ $json.firma }}"
+      }
+     ]
+    },
+    "options": {
+     "timeout": 10000
+    }
+   },
+   "id": "47b0123e-bb85-5e66-ad0b-bc2045d4f7c1",
+   "name": "¿Sigue la cita?",
+   "type": "n8n-nodes-base.httpRequest",
+   "typeVersion": 4.2,
+   "position": [
+    1340,
+    80
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "caseSensitive": true,
+      "typeValidation": "loose"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "a1",
+       "leftValue": "={{ $json.activa }}",
+       "rightValue": true,
+       "operator": {
+        "type": "boolean",
+        "operation": "true",
+        "singleValue": true
+       }
+      },
+      {
+       "id": "a2",
+       "leftValue": "={{ $json.paciente.email }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "349e0d8e-cb0c-5655-a856-f056e47d9981",
+   "name": "¿Activa?",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2,
+   "position": [
+    1560,
+    80
+   ]
+  },
+  {
+   "parameters": {
+    "fromEmail": "citas@TU-DOMINIO",
+    "toEmail": "={{ $json.paciente.email }}",
+    "subject": "={{ 'Recordatorio de tu cita en ' + $json.clinica.nombre }}",
+    "emailFormat": "text",
+    "text": "={{ 'Hola ' + $json.paciente.nombre.split(' ')[0] + ':\\n\\nTe recordamos tu cita en ' + $json.clinica.nombre + ' mañana ' + $json.fecha + ' a las ' + $json.hora + '.\\nSi no puedes venir, avísanos llamando a la clínica.\\n\\n' + $json.clinica.nombre }}",
+    "options": {}
+   },
+   "id": "a5e09aa4-3772-5630-a9be-eec5259e53ba",
+   "name": "Recordatorio al paciente (desactivado)",
+   "type": "n8n-nodes-base.emailSend",
+   "typeVersion": 2.1,
+   "position": [
+    1780,
+    80
+   ],
+   "disabled": true
+  }
+ ],
+ "connections": {
+  "Webhook citas": {
+   "main": [
+    [
+     {
+      "node": "Calcular firma",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Calcular firma": {
+   "main": [
+    [
+     {
+      "node": "¿Firma válida y reciente?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Firma válida y reciente?": {
+   "main": [
+    [
+     {
+      "node": "Email a la clínica (desactivado)",
+      "type": "main",
+      "index": 0
+     },
+     {
+      "node": "¿Faltan más de 26 h y hay email?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Faltan más de 26 h y hay email?": {
+   "main": [
+    [
+     {
+      "node": "Esperar hasta 24 h antes",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Esperar hasta 24 h antes": {
+   "main": [
+    [
+     {
+      "node": "Firmar comprobación",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Firmar comprobación": {
+   "main": [
+    [
+     {
+      "node": "¿Sigue la cita?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Sigue la cita?": {
+   "main": [
+    [
+     {
+      "node": "¿Activa?",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "¿Activa?": {
+   "main": [
+    [
+     {
+      "node": "Recordatorio al paciente (desactivado)",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "active": false,
+ "settings": {
+  "executionOrder": "v1",
+  "timezone": "Europe/Madrid",
+  "saveDataSuccessExecution": "none",
+  "saveDataErrorExecution": "all"
+ },
+ "meta": {
+  "nota": "Plantilla de ejemplo. Los nodos de email están DESACTIVADOS: no envía nada hasta que los actives con tu cuenta SMTP. Cambia PEGA_AQUI_N8N_HMAC_SECRET y TU-API."
+ }
+}

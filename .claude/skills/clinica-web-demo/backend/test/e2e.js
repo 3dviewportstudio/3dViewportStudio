@@ -18,7 +18,11 @@ const fails = [], errs = [], shots = [];
 const ok = (c, m) => { if (!c) { fails.push(m); console.log('  FALLO:', m); } else console.log('  ok:', m); };
 const freePort = () => new Promise((r) => { const s = net.createServer().listen(0, '127.0.0.1', () => { const p = s.address().port; s.close(() => r(p)); }); });
 const addD = (s, n) => { const d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-const NODE_ENV = { ...process.env, NODE_OPTIONS: '--disable-warning=ExperimentalWarning', DB_PATH: path.join(TMP, 'citas.db'), RESEND_API_KEY: '', MAIL_FROM: '' };
+const NODE_ENV = { ...process.env, NODE_OPTIONS: '--disable-warning=ExperimentalWarning', DB_PATH: path.join(TMP, 'citas.db'), RESEND_API_KEY: '', MAIL_FROM: '', N8N_WEBHOOK_URL: '', N8N_HMAC_SECRET: '' };
+// E2E_IMPL=netlify: prueba la versión Netlify Functions + Postgres (backend-netlify/) con el MISMO recorrido.
+// Necesita DATABASE_URL de una base vacía con el esquema aplicado (lo hace backend-netlify/test/run-tests.sh).
+const NETLIFY = process.env.E2E_IMPL === 'netlify', BN = path.join(SK, 'backend-netlify');
+const CLI = NETLIFY ? path.join(BN, 'cli.mjs') : path.join(BK, 'cli.js'), SERVER = NETLIFY ? path.join(BN, 'dev-server.mjs') : path.join(BK, 'server.js');
 
 (async () => {
   fs.mkdirSync(SHOTS, { recursive: true });
@@ -36,10 +40,10 @@ const NODE_ENV = { ...process.env, NODE_OPTIONS: '--disable-warning=Experimental
   // 2) servidor estático (web y app) y servidor de citas
   const stat = http.createServer((q, s) => { const f = q.url.startsWith('/gestion') ? 'gestion.html' : 'index.html';
     s.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }); s.end(fs.readFileSync(path.join(out, f))); }).listen(webPort, '127.0.0.1');
-  const tokOut = execFileSync('node', [path.join(BK, 'cli.js'), 'add-clinic', SLUG, '--name', c.name, '--email', 'clinica@example.test', '--origin', WEB, '--allow-http', '--type', 'dentista'], { env: NODE_ENV }).toString();
+  const tokOut = execFileSync('node', [CLI, 'add-clinic', SLUG, '--name', c.name, '--email', 'clinica@example.test', '--origin', WEB, '--allow-http', '--type', 'dentista'], { env: NODE_ENV }).toString();
   const TOKEN = tokOut.match(/^ {2}(\S{40,})$/m)[1];
   const logs = [];
-  const srv = spawn('node', [path.join(BK, 'server.js')], { env: { ...NODE_ENV, PORT: String(apiPort), HOST: '127.0.0.1', RATE_POST_MAX: '12' } });
+  const srv = spawn('node', [SERVER], { env: { ...NODE_ENV, PORT: String(apiPort), HOST: '127.0.0.1', RATE_POST_MAX: '12' } });
   srv.stdout.on('data', (d) => logs.push(d.toString())); srv.stderr.on('data', (d) => logs.push(d.toString()));
   for (let i = 0; i < 50; i++) { try { await fetch(API + '/health'); break; } catch { await new Promise((r) => setTimeout(r, 100)); } }
   const adm = async (m, p, b) => { const r = await fetch(`${API}/api/${SLUG}/admin${p}`, { method: m, headers: { Authorization: 'Bearer ' + TOKEN, ...(b ? { 'Content-Type': 'application/json' } : {}) }, body: b ? JSON.stringify(b) : undefined }); return [r.status, await r.json()]; };
@@ -189,13 +193,14 @@ const NODE_ENV = { ...process.env, NODE_OPTIONS: '--disable-warning=Experimental
   const vieja = addD(HOY, -800);
   const otro = st.pac[0];
   ok((await adm('PUT', '/citas/vieja1', { p: otro.id, d: vieja, h: '10:00' }))[0] === 200, 'cita antigua creada para probar el borrado');
-  execFileSync('node', [path.join(BK, 'cli.js'), 'purge'], { env: NODE_ENV });
+  execFileSync('node', [CLI, 'purge'], { env: NODE_ENV });
   st = (await adm('GET', '/state'))[1];
   ok(!st.cit.some((x) => x.id === 'vieja1'), 'borrado automático de citas antiguas (365 días)');
   ok((await fetch(`${API}/api/${SLUG}/admin/state`, { headers: { Authorization: 'Bearer malo' } })).status === 401, 'token incorrecto = 401');
-  const db = new (require('node:sqlite').DatabaseSync)(NODE_ENV.DB_PATH);
-  ok(!db.prepare('SELECT token_hash FROM clinics').get().token_hash.includes(TOKEN) && db.prepare('SELECT token_hash FROM clinics').get().token_hash.length === 64, 'el token se guarda hasheado (sha-256), no en claro');
-  db.close();
+  let th;
+  if (NETLIFY) th = execFileSync('node', [CLI, 'token-hash', SLUG], { env: NODE_ENV }).toString().trim();
+  else { const db = new (require('node:sqlite').DatabaseSync)(NODE_ENV.DB_PATH); th = db.prepare('SELECT token_hash FROM clinics').get().token_hash; db.close(); }
+  ok(!th.includes(TOKEN) && th.length === 64, 'el token se guarda hasheado (sha-256), no en claro');
 
   // ---------- límite de peticiones (al final: bloquea la IP local) ----------
   console.log('Límite de peticiones');
@@ -215,8 +220,8 @@ const NODE_ENV = { ...process.env, NODE_OPTIONS: '--disable-warning=Experimental
   const L = logs.join('');
   ok(/email_omitido/.test(L) && !/email_enviado/.test(L), 'sin RESEND_API_KEY: emails solo se registran, no se envían');
   ok(!/Ana|Prueba|600123456|600 123 456|example\.test|127\.0\.0\.1/.test(L.replace(/"ev":"arranque".*\n/, '')), 'logs sin nombres, teléfonos, emails ni IP');
-  const bk = path.join(TMP, 'copia.db'); execFileSync('node', [path.join(BK, 'cli.js'), 'backup', bk], { env: NODE_ENV });
-  ok(new (require('node:sqlite').DatabaseSync)(bk).prepare('SELECT count(*) n FROM citas').get().n > 0, 'copia de seguridad con «cli.js backup»');
+  const bk = path.join(TMP, NETLIFY ? 'copia.json' : 'copia.db'); execFileSync('node', [CLI, 'backup', bk], { env: NODE_ENV });
+  ok((NETLIFY ? JSON.parse(fs.readFileSync(bk, 'utf8')).citas.length : new (require('node:sqlite').DatabaseSync)(bk).prepare('SELECT count(*) n FROM citas').get().n) > 0, 'copia de seguridad con «cli backup»');
   srv.kill(); stat.close();
   fs.rmSync(TMP, { recursive: true, force: true });
   try { // PNG pequeños (si hay Python + Pillow)
