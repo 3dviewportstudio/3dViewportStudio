@@ -16,3 +16,15 @@ rerun.txt
 
 # Netlify CLI
 .netlify
+
+# Seguridad: nunca subir secretos ni datos reales
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+demo-lunes/
+CONECTAR.md
+*.pem
+*.key
