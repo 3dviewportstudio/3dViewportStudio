@@ -391,7 +391,7 @@ def web(c):
 <div class="head"><div><p class="eyebrow" data-reveal>{e(w["label"])}</p><h2 id="web-title" class="h2" style="margin-top:22px" data-reveal>{title}</h2></div>
 <div data-reveal style="--d:1"><p class="lead">{e(w["lead"])}</p></div></div>
 <ul class="ai-grid">{items}</ul>
-<div class="ai-note glass" data-reveal><p><span class="q">“</span>{e(w["note"])}</p><a class="btn btn-primary" href="#{c["contact_id"]}">{e(w["cta"])}<span class="chip">{ARROW}</span></a></div>
+<div class="ai-note glass" data-reveal><p><span class="q">“</span>{e(w["note"])}<span class="q q-end">”</span></p><a class="btn btn-primary" href="#{c["contact_id"]}">{e(w["cta"])}<span class="chip">{ARROW}</span></a></div>
 </div></section>'''
 
 
@@ -405,7 +405,7 @@ def ai(c):
 <div class="head"><div><p class="eyebrow" data-reveal>{e(a["label"])}</p><h2 id="ai-title" class="h2" style="margin-top:22px" data-reveal>{title}</h2></div>
 <div data-reveal style="--d:1"><p class="lead">{e(a["lead"])}</p><ol class="flow">{flow}</ol></div></div>
 <ul class="ai-grid">{items}</ul>
-<div class="ai-note glass" data-reveal><p><span class="q">“</span>{e(a["note"])}</p><a class="btn btn-primary" href="#{c["contact_id"]}">{e(a["cta"])}<span class="chip">{ARROW}</span></a></div>
+<div class="ai-note glass" data-reveal><p><span class="q">“</span>{e(a["note"])}<span class="q q-end">”</span></p><a class="btn btn-primary" href="#{c["contact_id"]}">{e(a["cta"])}<span class="chip">{ARROW}</span></a></div>
 </div></section>'''
 
 

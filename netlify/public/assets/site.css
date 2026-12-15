@@ -245,6 +245,7 @@ body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .ai-note{margin-top:12px;border-radius:28px;padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:20px}
 .ai-note p{font-size:clamp(1.0625rem,1.4vw,1.25rem);line-height:1.5;max-width:46rem}
 .ai-note .q{font-family:var(--serif);font-style:italic;color:var(--accent2);font-size:1.4em;margin-right:4px}
+.ai-note .q-end{margin:0 0 0 4px}
 @media (min-width:900px){.ai-note{flex-direction:row;align-items:center;justify-content:space-between;padding:30px 34px}}
 
 /* ── Detalle: carril horizontal ── */
