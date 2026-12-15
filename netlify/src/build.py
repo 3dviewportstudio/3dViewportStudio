@@ -81,6 +81,10 @@ COPY = {
                 ('Web nueva', 'Diseño y construyo tu web desde cero, pensada para que tus clientes encuentren y compren fácil.'),
                 ('3D interactivo', 'Añado 3D a la web para que el visitante gire y explore el producto en lugar de mirar una foto.'),
             ],
+            shots=[('/webs/clinica-home.webp', 1440, 900, 'Web de ejemplo de una clínica dental ficticia, versión de escritorio'),
+                   ('/webs/clinica-3d.webp', 1440, 900, 'Página de ejemplo con un modelo 3D interactivo de una muela'),
+                   ('/webs/clinica-movil.webp', 390, 844, 'Web de ejemplo de la clínica ficticia en el móvil')],
+            caption='Ejemplos de diseño con una clínica ficticia (Orvalia): escritorio, 3D interactivo y móvil.',
             note='Estoy abierto a nuevos proyectos. Si necesitas una web nueva o mejorar la que tienes, escríbeme.',
             cta='Hablemos de tu web',
         ),
@@ -160,6 +164,10 @@ COPY = {
                 ('New website', 'I design and build your site from scratch, so your customers can find and buy easily.'),
                 ('Interactive 3D', 'I add 3D to websites so visitors can spin and explore the product instead of looking at a photo.'),
             ],
+            shots=[('/webs/clinica-home.webp', 1440, 900, 'Sample website for a fictional dental clinic, desktop version'),
+                   ('/webs/clinica-3d.webp', 1440, 900, 'Sample page with an interactive 3D tooth model'),
+                   ('/webs/clinica-movil.webp', 390, 844, 'Sample website for the fictional clinic on mobile')],
+            caption='Design samples using a fictional clinic (Orvalia): desktop, interactive 3D and mobile.',
             note='I’m open to new projects. If you need a new website or want to improve the one you have, get in touch.',
             cta='Let’s talk about your site',
         ),
@@ -387,10 +395,12 @@ def web(c):
     title = ''.join(f'<span style="display:block{";color:var(--fg2)" if i else ""}">{rich(t)}</span>' for i, t in enumerate(w['title']))
     items = ''.join(f'''<li class="ai-card glass" data-reveal style="--d:{i}"><div class="top"><span class="ai-ico">{AI_ICONS[i]}</span><span class="mono">{i + 1:02d}</span></div>
 <h3>{e(t)}</h3><p>{e(x)}</p></li>''' for i, (t, x) in enumerate(w['items']))
+    shots = ''.join(f'<img class="shot s{i}" src="{src}" alt="{e(alt)}" width="{wd}" height="{h}" loading="lazy" decoding="async">' for i, (src, wd, h, alt) in enumerate(w['shots']))
     return f'''<section id="web" class="section" aria-labelledby="web-title"><div class="wrap">
 <div class="head"><div><p class="eyebrow" data-reveal>{e(w["label"])}</p><h2 id="web-title" class="h2" style="margin-top:22px" data-reveal>{title}</h2></div>
 <div data-reveal style="--d:1"><p class="lead">{e(w["lead"])}</p></div></div>
 <ul class="ai-grid">{items}</ul>
+<figure class="web-shots" data-reveal>{shots}<figcaption class="mono">{e(w["caption"])}</figcaption></figure>
 <div class="ai-note glass" data-reveal><p><span class="q">“</span>{e(w["note"])}<span class="q q-end">”</span></p><a class="btn btn-primary" href="#{c["contact_id"]}">{e(w["cta"])}<span class="chip">{ARROW}</span></a></div>
 </div></section>'''
 

@@ -348,3 +348,9 @@ body::after{content:'';position:fixed;inset:0;z-index:90;pointer-events:none;opa
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .manifesto .mw{opacity:1}
 }
+
+.web-shots{margin-top:12px;display:grid;gap:12px;align-items:end}
+.web-shots .shot{width:100%;height:auto;border-radius:20px;border:1px solid var(--line2);background:#000}
+.web-shots .s2{max-width:240px;justify-self:center}
+.web-shots figcaption{grid-column:1/-1;color:var(--fg3);font-size:11px;letter-spacing:.12em;margin-top:4px}
+@media (min-width:900px){.web-shots{grid-template-columns:2fr 2fr 1fr;gap:16px}.web-shots .s2{max-width:none}}
