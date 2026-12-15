@@ -54,7 +54,7 @@ COPY = {
         locale='es_ES', other='en', title='Viewport Studio 3D | Renders y animaciones 3D de producto',
         description='Renders, vídeos y animaciones 3D de producto hechos en Blender, también con IA. Para marcas y agencias que quieren destacar.',
         skip='Saltar al contenido', menu='Menú',
-        nav=[('proyectos', 'Proyectos'), ('servicios', 'Servicios'), ('ia', 'IA'), ('proceso', 'Proceso'), ('sobre', 'Estudio')],
+        nav=[('proyectos', 'Proyectos'), ('servicios', '3D'), ('web', 'Páginas web'), ('ia', 'IA'), ('proceso', 'Proceso'), ('sobre', 'Estudio')],
         contact_id='contacto', cta='Pedir presupuesto',
         legal=[('Aviso legal', '/es/aviso-legal/'), ('Política de privacidad', '/es/privacidad/'), ('Política de cookies', '/es/cookies/')],
         hero=dict(
@@ -68,12 +68,22 @@ COPY = {
         marquee=['Renders de producto', 'Animación 3D', 'Packaging y campañas', 'CGI publicitario', 'Contenido con IA', 'Líquidos y materiales', 'Diseño web'],
         work=dict(label='Nuestro trabajo', title='Proyectos *seleccionados*.', lead='Algunos de mis trabajos. Pulsa en uno para verlo a pantalla completa.', open='Ampliar'),
         manifesto='Modelo, ilumino y animo tu producto yo solo, en Blender, de principio a fin. Materiales que parecen reales, líquidos que se mueven bien y respuestas rápidas.',
-        services=dict(label='Servicios', title='Qué hago, *de principio a fin*.', lead='', items=[
+        services=dict(label='Servicios 3D', title='3D: qué hago, *de principio a fin*.', lead='', items=[
             ('Renders de producto', 'Imágenes fotorrealistas de tu producto, listas para tienda online, catálogo o redes.', '/stills/renders.webp', 'Render 3D del pPhone 17 en sus cinco colores'),
             ('Animación 3D', 'Piezas de vídeo cortas que enseñan el producto en movimiento, pensadas para lanzamientos y anuncios.', '/stills/animacion-g435.webp', 'Fotograma de la animación de los auriculares Logitech G435'),
             ('Visuales para packaging y campañas', 'Tu packaging en 3D antes de imprimirlo y visuales de campaña sin necesidad de sesión de fotos.', '/stills/packaging.webp', 'Bolsa blanca de Matcha de Fine Nipona en 3D'),
-            ('Diseño web con 3D interactivo', 'Diseño y mejoro webs para que se vean bien y se sientan rápidas. Puedo añadir 3D interactivo: tu cliente gira y explora el producto en lugar de ver una foto.', '/stills/web.webp', 'Maqueta de una web con el pPhone 17 en 3D interactivo'),
         ]),
+        web=dict(
+            label='Páginas web', title=['Soy diseñador web.', 'Tu web, *bonita y rápida*.'],
+            lead='Lo que más me gusta de mi trabajo: coger una web que funciona y hacer que, además, se vea bien y se sienta rápida.',
+            items=[
+                ('Rediseño de tu web', 'Si ya tienes una web, la mejoro: orden, estética y velocidad, sin empezar de cero.'),
+                ('Web nueva', 'Diseño y construyo tu web desde cero, pensada para que tus clientes encuentren y compren fácil.'),
+                ('3D interactivo', 'Añado 3D a la web para que el visitante gire y explore el producto en lugar de mirar una foto.'),
+            ],
+            note='Estoy abierto a nuevos proyectos. Si necesitas una web nueva o mejorar la que tienes, escríbeme.',
+            cta='Hablemos de tu web',
+        ),
         ai=dict(
             label='IA + 3D', title=['Tu producto, siempre exacto.', 'La IA hace *el resto*.'],
             lead='Primero modelo tu producto en Blender, con su envase, logo y proporciones. Después uso IA para lo que va alrededor: fondos, variantes y pruebas. El producto nunca sale de la IA.',
@@ -123,7 +133,7 @@ COPY = {
         locale='en_US', other='es', title='Viewport Studio 3D | 3D product renders and animations',
         description='3D product renders, videos and animations made in Blender, with AI where it helps. For brands and agencies that want to stand out.',
         skip='Skip to content', menu='Menu',
-        nav=[('proyectos', 'Projects'), ('servicios', 'Services'), ('ia', 'AI'), ('proceso', 'Process'), ('sobre', 'Studio')],
+        nav=[('proyectos', 'Projects'), ('servicios', '3D'), ('web', 'Web pages'), ('ia', 'AI'), ('proceso', 'Process'), ('sobre', 'Studio')],
         contact_id='contacto', cta='Get a quote',
         legal=[('Legal notice', '/en/legal-notice/'), ('Privacy policy', '/en/privacy/'), ('Cookie policy', '/en/cookies/')],
         hero=dict(
@@ -137,12 +147,22 @@ COPY = {
         marquee=['Product renders', '3D animation', 'Packaging & campaigns', 'Advertising CGI', 'AI content', 'Liquids & materials', 'Web design'],
         work=dict(label='Our work', title='Selected *projects*.', lead='Some of my recent work. Click one to watch it full screen.', open='Expand'),
         manifesto='I model, light and animate your product myself, in Blender, from start to finish. Materials that look real, liquids that move properly, and quick replies.',
-        services=dict(label='Services', title='What I do, *start to finish*.', lead='', items=[
+        services=dict(label='3D services', title='3D: what I do, *start to finish*.', lead='', items=[
             ('Product renders', 'Photoreal images of your product, ready for your online store, catalogue or social feeds.', '/stills/renders.webp', '3D render of the pPhone 17 in its five colours'),
             ('3D animation', 'Short videos that show the product in motion, made for launches and ads.', '/stills/animacion-g435.webp', 'Frame from the Logitech G435 headset animation'),
             ('Packaging and campaign visuals', 'See your packaging in 3D before it goes to print, and get campaign visuals without a photo shoot.', '/stills/packaging.webp', 'White Fine Nipona Matcha pouch in 3D'),
-            ('Web design with interactive 3D', 'I design and improve websites so they look good and feel fast. I can add interactive 3D: visitors spin and explore the product instead of looking at a photo.', '/stills/web.webp', 'Website mockup with the pPhone 17 as an interactive 3D model'),
         ]),
+        web=dict(
+            label='Web pages', title=['I’m a web designer.', 'Your site, *good-looking and fast*.'],
+            lead='What I enjoy most about my work: taking a website that works and making it look good and feel fast too.',
+            items=[
+                ('Website redesign', 'Already have a site? I improve it: layout, looks and speed, without starting from scratch.'),
+                ('New website', 'I design and build your site from scratch, so your customers can find and buy easily.'),
+                ('Interactive 3D', 'I add 3D to websites so visitors can spin and explore the product instead of looking at a photo.'),
+            ],
+            note='I’m open to new projects. If you need a new website or want to improve the one you have, get in touch.',
+            cta='Let’s talk about your site',
+        ),
         ai=dict(
             label='AI + 3D', title=['Your product, always exact.', 'AI does *the rest*.'],
             lead='First I model your product in Blender, with its packaging, logo and proportions. Then I use AI for what goes around it: backdrops, variants and tests. The product itself never comes from AI.',
@@ -362,6 +382,19 @@ def services(c):
 <div class="services">{items}</div></div></section>'''
 
 
+def web(c):
+    w = c['web']
+    title = ''.join(f'<span style="display:block{";color:var(--fg2)" if i else ""}">{rich(t)}</span>' for i, t in enumerate(w['title']))
+    items = ''.join(f'''<li class="ai-card glass" data-reveal style="--d:{i}"><div class="top"><span class="ai-ico">{AI_ICONS[i]}</span><span class="mono">{i + 1:02d}</span></div>
+<h3>{e(t)}</h3><p>{e(x)}</p></li>''' for i, (t, x) in enumerate(w['items']))
+    return f'''<section id="web" class="section" aria-labelledby="web-title"><div class="wrap">
+<div class="head"><div><p class="eyebrow" data-reveal>{e(w["label"])}</p><h2 id="web-title" class="h2" style="margin-top:22px" data-reveal>{title}</h2></div>
+<div data-reveal style="--d:1"><p class="lead">{e(w["lead"])}</p></div></div>
+<ul class="ai-grid">{items}</ul>
+<div class="ai-note glass" data-reveal><p><span class="q">“</span>{e(w["note"])}</p><a class="btn btn-primary" href="#{c["contact_id"]}">{e(w["cta"])}<span class="chip">{ARROW}</span></a></div>
+</div></section>'''
+
+
 def ai(c):
     a = c['ai']
     flow = ''.join(f'<li><span class="step glass"><b>0{i + 1}</b>{e(t)}</span>{"<span class=\"arr\" aria-hidden=\"true\">→</span>" if i < len(a["flow"]) - 1 else ""}</li>' for i, t in enumerate(a['flow']))
@@ -464,7 +497,7 @@ def overlays(lang, c):
 def page(lang):
     c = COPY[lang]
     body = ''.join([
-        hero(lang, c), marquee(c), work(lang, c), manifesto(c), services(c), ai(c),
+        hero(lang, c), marquee(c), work(lang, c), manifesto(c), services(c), web(c), ai(c),
         detail(lang, c), process(c), studio(c), faq(c), contact(c),
     ])
     return f'''{head(lang, c)}
