@@ -77,15 +77,17 @@ COPY = {
             label='Páginas web', title=['Soy diseñador web.', 'Tu web, *bonita y rápida*.'],
             lead='Lo que más me gusta de mi trabajo: coger una web que funciona y hacer que, además, se vea bien y se sienta rápida.',
             items=[
-                ('Rediseño de tu web', 'Si ya tienes una web, la mejoro: orden, estética y velocidad, sin empezar de cero.'),
-                ('Web nueva', 'Diseño y construyo tu web desde cero, pensada para que tus clientes encuentren y compren fácil.'),
-                ('3D interactivo', 'Añado 3D a la web para que el visitante gire y explore el producto en lugar de mirar una foto.'),
+                ('Rediseño de tu web', 'Si ya tienes una web, la mejoro: orden, estética y velocidad, sin empezar de cero.', ['Orden', 'Estética', 'Velocidad']),
+                ('Web nueva', 'Diseño y construyo tu web desde cero, pensada para que tus clientes encuentren y compren fácil.', ['Diseño', 'Desarrollo', 'Móvil']),
+                ('3D interactivo', 'Añado 3D a la web para que el visitante gire y explore el producto en lugar de mirar una foto.', ['Blender', 'Visor 3D', 'Ligero']),
             ],
             shots=[('/webs/clinica-home.webp', 1440, 900, 'Web de ejemplo de una clínica dental ficticia, versión de escritorio'),
                    ('/webs/clinica-3d.webp', 1440, 900, 'Página de ejemplo con un modelo 3D interactivo de una muela'),
                    ('/webs/clinica-movil.webp', 390, 844, 'Web de ejemplo de la clínica ficticia en el móvil')],
+            url='orvalia.example', tag3d='3D interactivo',
             caption='Ejemplos de diseño con una clínica ficticia (Orvalia): escritorio, 3D interactivo y móvil.',
-            note='Estoy abierto a nuevos proyectos. Si necesitas una web nueva o mejorar la que tienes, escríbeme.',
+            avail='Abierto a nuevos proyectos',
+            note='Si necesitas una web nueva o mejorar la que tienes, escríbeme.',
             cta='Hablemos de tu web',
         ),
         ai=dict(
@@ -160,15 +162,17 @@ COPY = {
             label='Web pages', title=['I’m a web designer.', 'Your site, *good-looking and fast*.'],
             lead='What I enjoy most about my work: taking a website that works and making it look good and feel fast too.',
             items=[
-                ('Website redesign', 'Already have a site? I improve it: layout, looks and speed, without starting from scratch.'),
-                ('New website', 'I design and build your site from scratch, so your customers can find and buy easily.'),
-                ('Interactive 3D', 'I add 3D to websites so visitors can spin and explore the product instead of looking at a photo.'),
+                ('Website redesign', 'Already have a site? I improve it: layout, looks and speed, without starting from scratch.', ['Layout', 'Looks', 'Speed']),
+                ('New website', 'I design and build your site from scratch, so your customers can find and buy easily.', ['Design', 'Build', 'Mobile']),
+                ('Interactive 3D', 'I add 3D to websites so visitors can spin and explore the product instead of looking at a photo.', ['Blender', '3D viewer', 'Lightweight']),
             ],
             shots=[('/webs/clinica-home.webp', 1440, 900, 'Sample website for a fictional dental clinic, desktop version'),
                    ('/webs/clinica-3d.webp', 1440, 900, 'Sample page with an interactive 3D tooth model'),
                    ('/webs/clinica-movil.webp', 390, 844, 'Sample website for the fictional clinic on mobile')],
+            url='orvalia.example', tag3d='Interactive 3D',
             caption='Design samples using a fictional clinic (Orvalia): desktop, interactive 3D and mobile.',
-            note='I’m open to new projects. If you need a new website or want to improve the one you have, get in touch.',
+            avail='Open to new projects',
+            note='If you need a new website or want to improve the one you have, get in touch.',
             cta='Let’s talk about your site',
         ),
         ai=dict(
@@ -393,15 +397,21 @@ def services(c):
 def web(c):
     w = c['web']
     title = ''.join(f'<span style="display:block{";color:var(--fg2)" if i else ""}">{rich(t)}</span>' for i, t in enumerate(w['title']))
-    items = ''.join(f'''<li class="ai-card glass" data-reveal style="--d:{i}"><div class="top"><span class="ai-ico">{AI_ICONS[i]}</span><span class="mono">{i + 1:02d}</span></div>
-<h3>{e(t)}</h3><p>{e(x)}</p></li>''' for i, (t, x) in enumerate(w['items']))
-    shots = ''.join(f'<img class="shot s{i}" src="{src}" alt="{e(alt)}" width="{wd}" height="{h}" loading="lazy" decoding="async">' for i, (src, wd, h, alt) in enumerate(w['shots']))
-    return f'''<section id="web" class="section" aria-labelledby="web-title"><div class="wrap">
+    items = ''.join(f'''<li data-reveal style="--d:{i}"><span class="n">{i + 1:02d}</span><div><h3>{e(t)}</h3><p>{e(x)}</p>
+<ul class="chips" aria-label="{e(t)}">{"".join(f"<li>{e(g)}</li>" for g in tags)}</ul></div></li>''' for i, (t, x, tags) in enumerate(w['items']))
+    (home, hw, hh, halt), (d3, dw, dh, dalt), (mob, mw, mh, malt) = w['shots']
+    return f'''<section id="web" class="section web" aria-labelledby="web-title"><div class="wrap">
 <div class="head"><div><p class="eyebrow" data-reveal>{e(w["label"])}</p><h2 id="web-title" class="h2" style="margin-top:22px" data-reveal>{title}</h2></div>
 <div data-reveal style="--d:1"><p class="lead">{e(w["lead"])}</p></div></div>
-<ul class="ai-grid">{items}</ul>
-<figure class="web-shots" data-reveal>{shots}<figcaption class="mono">{e(w["caption"])}</figcaption></figure>
-<div class="ai-note glass" data-reveal><p><span class="q">“</span>{e(w["note"])}<span class="q q-end">”</span></p><a class="btn btn-primary" href="#{c["contact_id"]}">{e(w["cta"])}<span class="chip">{ARROW}</span></a></div>
+<div class="web-grid">
+<figure class="web-stage" data-reveal><div class="stage">
+<div class="browser glass"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span class="url">{e(w["url"])}</span></div><img src="{home}" alt="{e(halt)}" width="{hw}" height="{hh}" loading="lazy" decoding="async"></div>
+<div class="float-3d glass"><div class="crop"><img src="{d3}" alt="{e(dalt)}" width="{dw}" height="{dh}" loading="lazy" decoding="async"></div><span class="tag">{e(w["tag3d"])}</span></div>
+<img class="phone" src="{mob}" alt="{e(malt)}" width="{mw}" height="{mh}" loading="lazy" decoding="async">
+</div><figcaption class="mono">{e(w["caption"])}</figcaption></figure>
+<div class="web-side"><ol class="web-list">{items}</ol>
+<div class="web-cta glass" data-reveal><p class="avail"><span class="dot" aria-hidden="true"></span>{e(w["avail"])}</p><p class="note">{e(w["note"])}</p><a class="btn btn-primary" href="#{c["contact_id"]}">{e(w["cta"])}<span class="chip">{ARROW}</span></a></div>
+</div></div>
 </div></section>'''
 
 
