@@ -1,0 +1,13 @@
+{
+  "extraKnownMarketplaces": {
+    "nim": {
+      "source": {
+        "source": "github",
+        "repo": "nim-video/skills"
+      }
+    }
+  },
+  "enabledPlugins": {
+    "nim@nim": true
+  }
+}
