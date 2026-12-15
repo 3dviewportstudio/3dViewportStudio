@@ -68,7 +68,7 @@ COPY = {
         marquee=['Renders de producto', 'Animación 3D', 'Packaging y campañas', 'CGI publicitario', 'Contenido con IA', 'Líquidos y materiales', 'Diseño web'],
         work=dict(label='Nuestro trabajo', title='Proyectos *seleccionados*.', lead='Algunos de mis trabajos. Pulsa en uno para verlo a pantalla completa.', open='Ampliar'),
         manifesto='Modelo, ilumino y animo tu producto yo solo, en Blender, de principio a fin. Materiales que parecen reales, líquidos que se mueven bien y respuestas rápidas.',
-        services=dict(label='Servicios', title='Qué hago, *de principio a fin*.', lead='Cuatro cosas que hago más a menudo.', items=[
+        services=dict(label='Servicios', title='Qué hago, *de principio a fin*.', lead='', items=[
             ('Renders de producto', 'Imágenes fotorrealistas de tu producto, listas para tienda online, catálogo o redes.', '/stills/renders.webp', 'Render 3D del pPhone 17 en sus cinco colores'),
             ('Animación 3D', 'Piezas de vídeo cortas que enseñan el producto en movimiento, pensadas para lanzamientos y anuncios.', '/stills/animacion-g435.webp', 'Fotograma de la animación de los auriculares Logitech G435'),
             ('Visuales para packaging y campañas', 'Tu packaging en 3D antes de imprimirlo y visuales de campaña sin necesidad de sesión de fotos.', '/stills/packaging.webp', 'Bolsa blanca de Matcha de Fine Nipona en 3D'),
@@ -137,7 +137,7 @@ COPY = {
         marquee=['Product renders', '3D animation', 'Packaging & campaigns', 'Advertising CGI', 'AI content', 'Liquids & materials', 'Web design'],
         work=dict(label='Our work', title='Selected *projects*.', lead='Some of my recent work. Click one to watch it full screen.', open='Expand'),
         manifesto='I model, light and animate your product myself, in Blender, from start to finish. Materials that look real, liquids that move properly, and quick replies.',
-        services=dict(label='Services', title='What I do, *start to finish*.', lead='Four things I do most often.', items=[
+        services=dict(label='Services', title='What I do, *start to finish*.', lead='', items=[
             ('Product renders', 'Photoreal images of your product, ready for your online store, catalogue or social feeds.', '/stills/renders.webp', '3D render of the pPhone 17 in its five colours'),
             ('3D animation', 'Short videos that show the product in motion, made for launches and ads.', '/stills/animacion-g435.webp', 'Frame from the Logitech G435 headset animation'),
             ('Packaging and campaign visuals', 'See your packaging in 3D before it goes to print, and get campaign visuals without a photo shoot.', '/stills/packaging.webp', 'White Fine Nipona Matcha pouch in 3D'),
@@ -325,7 +325,7 @@ def marquee(c):
 
 def section_head(label, title, lead, hid, extra=''):
     return f'''<div class="head"><div><p class="eyebrow" data-reveal>{e(label)}</p><h2 id="{hid}" class="h2" style="margin-top:22px" data-reveal>{rich(title)}</h2></div>
-<div data-reveal style="--d:1"><p class="lead">{e(lead)}</p>{extra}</div></div>'''
+<div data-reveal style="--d:1">{f'<p class="lead">{e(lead)}</p>' if lead else ""}{extra}</div></div>'''
 
 
 def card(lang, c, p, idx):
