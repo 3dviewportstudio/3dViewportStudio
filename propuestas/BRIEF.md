@@ -28,8 +28,14 @@ Otros sin web encontrados (reserva): Taller Alama (Bolívia 181, 933 07 27 19, 5
 - Camino elegido: **fondo fotográfico real con HDRI** proyectado al suelo (`GroundedSkybox` de three.js) + el mismo HDRI como luz (PMREM), pintura con clearcoat, cristal con transmisión, ACES, sombra de contacto bajo el modelo.
   - Taller: HDRI `autoshop_01` de Poly Haven (CC0): https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/autoshop_01_2k.hdr (también `garage`, `industrial_workshop_foundry`). El usuario quiere el fondo **como un garaje**.
   - Buscar HDRI equivalentes de Poly Haven para clínica, veterinaria y carpintería.
-- Higgsfield no sirve: 0 créditos (plan gratuito).
-- **Nim Video** (plugin `nim@nim`, activado en `.claude/settings.json`): úsalo para imágenes o vídeos fotorrealistas (portadas, b-roll de cada negocio). Requiere iniciar sesión en nim.video la primera vez y gasta créditos de la cuenta de Nim del usuario: avisa del coste antes de generar en serie.
+- Higgsfield no sirve: 0 créditos (plan gratuito). **Nim Video descartado por el usuario: no usarlo.**
+
+## Estilo: plantillas gratuitas de MotionSites (decisión del usuario, 15/12/2026)
+Referencias elegidas por el usuario (motionsites.ai/templates/free): Honey Lab (`honey-lab`, prompt completo en `.claude/skills/motionsites-web-builder/examples/hiveform-nectar.md`), Mint Tin (`mint-tin`), Stone Mill Matcha (`stone-mill-matcha`), Pendant Lamp (`pendant-lamp`), Protein Snap Shop (`protein-snap-shop`), Puffle (`plush-shelf`), Emberbun (`burger-stack`), Seoul (`seoul-street-menu`), Alpine Tower Ride (`alpine-tower-ride`), Lantern Glow Store (`lantern-glow-store`), Casebook (`casebook`), Abyssal Ink Reveal (`abyssal-ink-reveal`), Cherry Float (`cherry-float-build`), Vineyard Ops (`vineyard-ops`). Del sector, también: `car-configurator`, `superbike-showroom`, `cozypaws`, `health-portal`, `prosthetics-hero`, `custom-spaces`.
+- Patrón común: portada de una pantalla con **un objeto fotorrealista protagonista** en el centro, tipografía enorme partida por detrás, interfaz mínima tipo HUD y una entrada escalonada al cargar.
+- Los prompts son gratis, pero solo aparecen al pulsar «Copy Prompt» en `https://motionsites.ai/design/<slug>`. Cópialos con Playwright (pulsa el botón y lee el portapapeles o el texto) y guárdalos en `examples/` con una fila nueva en `examples/INDEX.md`. Si alguno pide cuenta o es de pago, sáltalo.
+- Úsalos como plantilla de estructura y precisión. Adapta textos, colores y objeto a cada negocio, sin marcas ajenas. **No enlaces los vídeos del CDN de los autores** (miel, latas…): no encajan con estos negocios y no son nuestros.
+- El objeto protagonista de cada negocio tiene que ser real: un coche o un motor en el taller, un perro o un gato en la veterinaria, un modelo anatómico o material de fisio en Clinisport, un mueble de madera en la carpintería. Sácalo de vídeos o fotos de bancos gratuitos con licencia comercial (archivos directos de Pexels o Pixabay; la web bloquea, el CDN de vídeo suele funcionar) o de modelos GLB CC0 con HDRI de Poly Haven.
 - Autoalojar modelos, HDRI y vídeos en `propuestas/<slug>/assets/` (licencia libre, con atribución). Para web, HDRI de 2k o convertidos a formato ligero.
 
 ## Entregables
