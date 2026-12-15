@@ -1,0 +1,8 @@
+Créditos de los recursos de esta demo (autoalojados, licencia libre)
+
+- env.hdr, bg_6k.jpg, bg_4k.jpg: HDRI «crossfit_gym» de Poly Haven, https://polyhaven.com/a/crossfit_gym — CC0.
+  bg_*.jpg es la versión «tonemapped» reducida; env.hdr es el HDR de 1k/2k para la luz.
+- Fondo HDRI «Crossfit Gym» de Poly Haven (CC0). Columna vertebral «Human Spine» de Grab3D (CC0). Cinta de vendaje «Medical Tape» de Poly Haven (CC0).
+- Enlaces: Poly Haven https://polyhaven.com (CC0) · Grab3D https://grab3d.com (CC0) ·
+  glTF Sample Assets https://github.com/KhronosGroup/glTF-Sample-Assets (CarConcept: CC BY 4.0, Eric Chadwick / Darmstadt Graphics Group).
+Modelos optimizados con gltf-transform (texturas WebP, geometría meshopt).

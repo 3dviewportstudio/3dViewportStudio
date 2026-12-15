@@ -1,6 +1,4 @@
-<!-- Prosthetics Hero · Hero · 419 likes · free MotionSites prompt -->
-<!-- Preview: https://motionsites.ai/?prompt=prosthetics-hero · Source: https://motionsites.ai/?prompt=prosthetics-hero -->
-<!-- Free sample. 500+ premium prompts like this: https://motionsites.ai/unlimited?utm_source=claude-skill&utm_medium=skill&utm_campaign=web-builder&utm_content=example-file -->
+<!-- Fuente: motionsites.ai/design/prosthetics-hero (plantilla gratuita, «Copy Prompt»). Copiado con Playwright el 15/12/2026. -->
 
 Build a React + TypeScript + Tailwind CSS single-page hero section using Vite. The entire page lives in `src/App.tsx`. No extra libraries beyond `react`, `react-dom`, `lucide-react`, and Tailwind.
 

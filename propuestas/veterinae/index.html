@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Veterinae Clínica Veterinària · propuesta de web</title>
+<meta name="description" content="Clínica veterinaria en Les Corts. Reserva la visita desde el móvil.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f4f5f0">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/env.hdr" as="fetch" crossorigin>
+<link rel="stylesheet" href="../_shared/demo.css">
+<link rel="stylesheet" href="../_shared/hud.css">
+<style>:root{--bg:#f4f5f0;--ink:#17211e;--muted:#5c6a65;--card:#ffffff;--input-bg:#f6f7f3;--line:rgba(23,33,30,.09);--line-strong:rgba(23,33,30,.2);--accent:#1d7a68;--accent-ink:#ffffff;--accent-soft:#e0eee8;--aside-bg:linear-gradient(160deg,#1a3d33,#12302a);--aside-ink:#eef6f2;--hero-bg:#dfe6ea;--shadow:0 24px 50px -36px rgba(23,33,30,.35);--font-head:'Bricolage Grotesque', system-ui, sans-serif;--font-body:'Inter', system-ui, sans-serif;--font-giant:'Bricolage Grotesque', sans-serif;--font-hud:'Bricolage Grotesque', sans-serif;--font-mono:'DM Mono', monospace;--gw-weight:800;--gw-track:-.045em;--gw-case:none;--title-weight:700;--hud-ink:#10302a;--hud-ink-inv:#f4f5f0;--hud-accent:#1d7a68;--hud-accent-ink:#ffffff;--gw-color:rgba(16,48,42,.9);--gw-size:230px;--gw1-x:210px;--gw1-y:130px;--gw2-x:760px;--gw2-y:400px;--gw-size-p:170px;--gw1-px:330px;--gw1-py:-250px;--gw2-px:330px;--gw2-py:520px;--tag-x:880px;--tag-y:600px;--tag-px:900px;--tag-py:330px;--tag-bg:rgba(255,255,255,.3);--tag-ink:rgba(16,48,42,.85);--dim:linear-gradient(180deg, rgba(240,244,243,.55), rgba(240,244,243,.1) 30%, rgba(240,244,243,0) 65%, rgba(16,48,42,.18));--bg-blur:2px;--bg-bright:1.02;--bg-sat:.85;--cta-bg:#10302a;--cta-ink:#eef6f2;--cta-bg-hover:#164236;--h2-weight:700;--radius:22px;--notice-bg:#10302a;--notice-ink:#eef6f2;--scrim:linear-gradient(90deg,rgba(0,0,0,.74) 0%,rgba(0,0,0,.42) 34%,rgba(0,0,0,0) 60%),linear-gradient(0deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 38%),linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 20%);}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<div class="notice" role="note"><strong>Propuesta de diseño de ViewportStudio3D</strong> · no es la web oficial de Veterinae Clínica Veterinària</div>
+
+<main>
+<section class="hero" aria-label="Portada">
+  <canvas id="bg3d" aria-hidden="true"></canvas>
+  <div class="bg-dim"></div>
+  <div class="stage" aria-hidden="true"><span class="gw gw1 wd" style="--d:.15s">Vete</span><span class="gw gw2 wd" style="--d:.3s">rinae</span></div>
+  <canvas id="fg3d" role="img" aria-label="Un golden retriever en la sala de una clínica, en 3D. Arrastra para girar."></canvas>
+  <div class="stage stage-front" aria-hidden="true"><div class="tag wd" style="--d:.5s"><b>4,6</b><span>GOOGLE · 502</span></div></div>
+  <div class="ui">
+    <a class="logo rv" style="--d:.1s" href="#" aria-label="Veterinae Clínica Veterinària, inicio"><span class="mark">V</span><span class="word">Veterinae</span></a>
+    <div class="title rv" style="--d:.2s"><h1>Clínica<br>veterinària</h1><div class="date">LES CORTS · BCN</div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></div>
+    <div class="social rv" style="--d:.25s">
+      <a href="tel:+34931870320" aria-label="Llamar al 931 87 03 20"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></a>
+      <a href="#cita" aria-label="Pedir cita" ><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Veterinae%20Cl%C3%ADnica%20Veterin%C3%A0ria%2C%20Carrer%20de%20Galileu%2C%20314%2C%2008028%20Barcelona%2C%20Barcelona" target="_blank" rel="noopener" aria-label="Ver en Google Maps"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></a>
+    </div>
+    <ul class="menu" aria-label="Secciones">
+      <li class="rv" style="--d:.30s"><a class="on" href="#">Inicio</a></li>
+      <li class="rv" style="--d:.36s"><a href="#servicios">Servicios</a></li>
+      <li class="rv" style="--d:.42s"><a href="#cita">Cita previa</a></li>
+      <li class="rv" style="--d:.48s"><a href="#donde">Dónde estamos</a></li>
+      <li class="rv" style="--d:.54s"><a href="#contacto">Contacto</a></li>
+    </ul>
+    <div class="rail rail-l rv" style="--d:.6s" aria-hidden="true"><span>001</span><i></i><b></b><i></i><span>004</span></div>
+    <div class="rail rail-r rv" style="--d:.6s" aria-hidden="true"><i></i><span class="en">ES</span><i></i></div>
+    <div class="info rv" style="--d:.7s"><span class="bar"></span><div><span class="name">Galileu, 314</span><span class="role">Clínica veterinaria</span><span class="l">Carrer de Galileu, 314</span><span class="l">08028 Barcelona</span><span class="l">Les Corts</span><span class="l">Tel. 931 87 03 20</span><span class="l">4,6 en Google</span><span class="l">502 reseñas</span></div></div>
+    <a class="scroll rv" style="--d:.8s" href="#servicios"><svg viewBox="0 0 14 16" aria-hidden="true"><path d="M7 1v13M2 9l5 5 5-5"/></svg>Desliza</a>
+    <span class="drag-hint rv" style="--d:1s">Arrastra para girar</span>
+    <a class="cta-card rv" style="--d:.9s" href="#cita"><span class="strip"><span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 0l8 5-8 5z"/></svg>Cita</span></span><span class="body"><b>Reserva<br>la visita</b><small><span>Te llamamos para confirmar</span><span aria-hidden="true">→</span></small></span></a>
+  </div>
+</section>
+<section class="block" id="servicios">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Visitas</span>
+      <h2>Lo que más nos pedís.</h2>
+      <p>Si no sabes qué tipo de visita elegir, pide una consulta general y lo vemos.</p>
+    </div>
+    <div class="cards"><article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2"/><circle cx="9.5" cy="6" r="2"/><circle cx="14.5" cy="6" r="2"/><circle cx="18" cy="10" r="2"/><path d="M12 11c-3 0-6 4.5-6 7a2.5 2.5 0 0 0 3.5 2.2c1.6-.6 3.4-.6 5 0A2.5 2.5 0 0 0 18 18c0-2.5-3-7-6-7z"/></svg></div><h3>Consulta general</h3><p>Para cuando algo no va bien o tienes dudas sobre su salud.</p></article><article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 2 4 4M17 7l3-3M14 4l6 6M9 9l6 6M4.5 15.5 13 7l4 4-8.5 8.5H4.5z"/></svg></div><h3>Vacunas y revisiones</h3><p>El calendario de vacunas y los chequeos de cada año.</p></article><article class="card reveal"><div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18a9 9 0 0 1-18 0zM8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg></div><h3>Dudas de cuidados</h3><p>Alimentación, peso, hábitos y lo que te preocupe del día a día.</p></article></div>
+  </div>
+</section>
+
+<section class="block" id="cita">
+  <div class="wrap">
+    <div class="panel reveal" id="booking">
+      <aside class="panel-aside">
+        <span class="kicker" style="color:inherit;opacity:.8">Cita previa</span>
+        <h2>Reserva la visita.</h2>
+        <p>Elige el motivo, el día y la franja que te va mejor. Te llamamos para confirmar la hora.</p>
+        <div class="spacer"></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Carrer de Galileu, 314, 08028 Barcelona</span></div>
+        <div class="contact-line"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:+34931870320">931 87 03 20</a></div>
+      </aside>
+      <div class="panel-form">
+        <form novalidate>
+          <div style="display:grid;gap:22px">
+            <div class="field"><span class="label" id="l-svc">Servicio</span><div class="chips" data-g="service" role="group" aria-labelledby="l-svc"><button type="button" class="chip" aria-pressed="false" data-value="Consulta general">Consulta general</button><button type="button" class="chip" aria-pressed="false" data-value="Vacunas y revisiones">Vacunas y revisiones</button><button type="button" class="chip" aria-pressed="false" data-value="Dudas de cuidados">Dudas de cuidados</button></div></div>
+            <div class="field"><span class="label" id="l-day">Día · próximas dos semanas</span><div class="dates" data-g="day" role="group" aria-labelledby="l-day"></div></div>
+            <div class="field"><span class="label" id="l-slot">Franja preferida</span><div class="chips" data-g="slot" role="group" aria-labelledby="l-slot"><button type="button" class="chip" aria-pressed="false" data-value="Mañana">Mañana</button><button type="button" class="chip" aria-pressed="false" data-value="Mediodía">Mediodía</button><button type="button" class="chip" aria-pressed="false" data-value="Tarde">Tarde</button></div></div>
+            <div class="row2">
+              <div class="field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre"></div>
+              <div class="field"><label for="f-tel">Teléfono</label><input id="f-tel" name="telefono" type="tel" autocomplete="tel" inputmode="tel" placeholder="600 000 000"></div>
+            </div>
+            <p class="err" role="alert" aria-live="polite"></p>
+            <button class="btn btn-primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Solicitar cita</button>
+            <p class="small">La clínica te confirma la hora exacta por teléfono.</p>
+          </div>
+        </form>
+        <div class="confirm" aria-live="polite">
+          <div class="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+          <h3 tabindex="-1">Solicitud lista</h3>
+          <dl class="summary"></dl>
+          <div class="actions">
+            <a class="btn btn-primary btn-sm" data-act="wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>Enviar por WhatsApp</a>
+            <a class="btn btn-line btn-sm" data-act="mail"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Enviar por correo</a>
+            <a class="btn btn-line btn-sm" href="tel:+34931870320"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Llamar</a>
+          </div>
+          <p class="small">Esto es una demo: en la web real la solicitud llegaría directamente a la clínica. <button type="button" class="chip" data-act="edit" style="padding:4px 10px;font-size:13px">Cambiar datos</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="block" id="donde" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal"><span class="kicker">Dónde estamos</span><h2>En Les Corts, en Carrer de Galileu.</h2></div>
+    <div class="where">
+      <div class="card reveal">
+        <p class="big">Carrer de Galileu, 314, 08028 Barcelona</p>
+        <p class="small">Les Corts</p>
+        <div class="hero-ctas" style="margin-top:6px">
+          <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/search/?api=1&query=Veterinae%20Cl%C3%ADnica%20Veterin%C3%A0ria%2C%20Carrer%20de%20Galileu%2C%20314%2C%2008028%20Barcelona%2C%20Barcelona" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Cómo llegar</a>
+          <a class="btn btn-line btn-sm" href="tel:+34931870320"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>931 87 03 20</a>
+        </div>
+      </div>
+      <div class="card reveal">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg></div>
+        <p class="big">4,6 de 5</p>
+        <p class="small">Valoración media en Google Maps con 502 reseñas (diciembre de 2026).</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div class="foot-top">
+      <strong style="color:var(--ink)">Veterinae Clínica Veterinària</strong>
+      <span>Carrer de Galileu, 314, 08028 Barcelona · <a href="tel:+34931870320">931 87 03 20</a></span>
+    </div>
+    <p class="disclaimer">Propuesta de diseño de ViewportStudio3D · no es la web oficial de Veterinae Clínica Veterinària. Diseño y 3D: Lucas, Viewport Studio 3D · <a href="mailto:3dviewportstudio@gmail.com">3dviewportstudio@gmail.com</a>. Fondo HDRI «Hospital Room 2» de Poly Haven (CC0). Perro «Golden Retriever» de Grab3D (CC0).</p>
+  </div>
+</footer>
+
+<script type="module">
+import { initHero } from '../_shared/hero3d.js';
+import { booking, reveal } from '../_shared/forms.js';
+booking(document.querySelector("#booking"), {"business": "Veterinae Cl\u00ednica Veterin\u00e0ria"});
+reveal();
+// Escala del escenario 1440x900 (como en las plantillas MotionSites).
+const hero = document.querySelector('.hero');
+function fit() {
+  const W = hero.clientWidth, H = hero.clientHeight, portrait = W / H < 1;
+  document.body.classList.toggle('portrait', portrait);
+  const s = portrait ? Math.min(W / 800, H * 0.62 / 900) * 1 : Math.min(W / 1440, H / 900);
+  document.documentElement.style.setProperty('--s', s.toFixed(4));
+}
+fit(); addEventListener('resize', fit);
+Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 1200))]).then(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+initHero({"bgCenter": 0.6, "groundHeight": 1.7, "groundRadius": 40, "exposure": 1.0, "models": [{"file": "dog.glb", "recenter": true, "pos": [0, 0, 0], "rot": [0, -38, 0]}], "shadows": [{"size": 1.8, "height": 0.12, "blur": 1.3, "opacity": 0.95, "darkness": 2.2}, {"size": 3, "height": 0.8, "blur": 4.5, "opacity": 0.6, "darkness": 1.2}], "desktop": {"pos": [0.75, 0.6, 2.55], "target": [0, 0.36, 0], "fov": 30}, "mobile": {"pos": [1.3, 0.8, 4.5], "target": [0, 0.4, 0], "fov": 36}}).then((h) => (window.__h = h)).catch((err) => { console.warn('3D no disponible:', err && err.message); hero.classList.add('is-ready', 'no-webgl'); });
+</script>
+</body>
+</html>
