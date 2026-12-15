@@ -46,3 +46,4 @@ The 40 most-liked free prompts on motionsites.ai (refreshed by refresh_examples.
 | intelligent-operations.md | Intelligent Operations | Agency | video, images, react | 10k | Exact recreation prompt — NovaAI landing page  Recreate this page pixel-faithfully. |
 | network-hero.md | Network Hero | Hero | images, react | 7k | Create a single-page React + Vite landing page for "Marketeam" -- a marketing talent platform. |
 | halo-usd-landing.md | USD Halo | Landing Page | video, images, react | 8k | Build a premium, fintech-style landing page for a stablecoin product called "Halo / USD Halo" using React + TypeScript + Vite + Tailwind CSS, with lucide-react for icons. |
+| hiveform-nectar.md | Honey Lab (Hiveform) | 3D Product Hero | video, webgl, single-html | 13k | Build one full-screen landing-page hero (a single viewport, no scrolling) for a fictional honey-science studio called HIVEFORM. |
