@@ -79,14 +79,15 @@ export function quote(root, cfg) {
     if (extra) rows.push([cfg.extraTitle || 'Datos', extra]);
     rows.push(['Detalle', detail], ['Nombre', name]);
     const text = `Hola, os escribo desde la web. Quería pedir presupuesto.\n` + rows.map(([k, v]) => `${k}: ${v}`).join('\n');
-    const url = `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}`;
+    const url = cfg.whatsapp ? `https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(text)}` : (cfg.tel || '#');
     $('.summary', confirm).innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${escapeHtml(v)}</dd>`).join('');
-    $('[data-act="wa"]', confirm).href = url;
+    const waBtn = $('[data-act="wa"]', confirm); waBtn.href = url;
+    if (!cfg.whatsapp) waBtn.lastChild.textContent = 'Llamar y contárselo';
     form.hidden = true;
     confirm.classList.add('show');
     root.dataset.state = 'confirmed';
     window.__lastWhatsApp = url;
-    if (!cfg.noAutoOpen) window.open(url, '_blank', 'noopener');
+    if (cfg.whatsapp && !cfg.noAutoOpen) window.open(url, '_blank', 'noopener');
     $('h3', confirm).focus();
   });
   $('[data-act="edit"]', confirm).addEventListener('click', () => {

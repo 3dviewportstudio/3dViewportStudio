@@ -1,53 +1,64 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Propuestas web 3D</title>
-<meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Propuestas de web · ViewportStudio3D</title><meta name="robots" content="noindex">
 <style>
-:root { --bg:#f3f2ef; --card:#ffffff; --ink:#17181a; --muted:#686b70; --line:rgba(0,0,0,.08); --shadow:0 18px 40px -28px rgba(0,0,0,.35); --chip:#eceae5; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#111214; --card:#1a1b1e; --ink:#f1f1ef; --muted:#9a9ca1; --line:rgba(255,255,255,.08); --shadow:0 18px 40px -28px rgba(0,0,0,.9); --chip:#26272b; } }
-:root[data-theme="dark"] { --bg:#111214; --card:#1a1b1e; --ink:#f1f1ef; --muted:#9a9ca1; --line:rgba(255,255,255,.08); --shadow:0 18px 40px -28px rgba(0,0,0,.9); --chip:#26272b; }
-html, body { background: var(--bg); margin: 0; }
-* { box-sizing: border-box; }
-body { color: var(--ink); font: 400 16px/1.5 Inter, system-ui, sans-serif; padding: clamp(28px, 5vw, 64px) 16px 64px; }
-.wrap { max-width: 1180px; margin: 0 auto; }
-header { margin-bottom: 36px; display: grid; gap: 10px; }
-.kicker { font: 400 12px/1 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.05; letter-spacing: -.02em; margin: 0; }
-header p { margin: 0; color: var(--muted); max-width: 62ch; }
-.grid { display: grid; gap: 22px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); text-decoration: none; color: inherit; display: flex; flex-direction: column; transition: transform .25s ease; }
-.card:hover { transform: translateY(-3px); }
-.card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; background: var(--chip); }
-.body { padding: 18px 20px 20px; display: grid; gap: 10px; }
-.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
-h2 { font-size: 19px; margin: 0; letter-spacing: -.01em; }
-.rating { font-size: 13px; color: var(--muted); white-space: nowrap; }
-.meta { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip { font-size: 12px; padding: 4px 9px; border-radius: 999px; background: var(--chip); color: var(--muted); }
-.body p { margin: 0; color: var(--muted); font-size: 14px; }
-footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
-footer a { color: var(--ink); }
-</style>
-</head>
-<body>
-<div class="wrap">
-  <header>
-    <span class="kicker">Viewport Studio 3D · Barcelona · diciembre 2026</span>
-    <h1>Cuatro propuestas de web con 3D realista</h1>
-    <p>Demos de una página para negocios de Barcelona que no tienen web. Fondos fotográficos HDRI reales, modelos 3D a escala y citas o presupuesto por WhatsApp. No son las webs oficiales de estos negocios.</p>
-  </header>
-  <div class="grid">
-    <a class="card" href="clinisport-barcelona/"><img src="clinisport-barcelona/preview-desktop.png" alt="Portada de la demo de Clinisport Barcelona" loading="lazy"><div class="body"><div class="top"><h2>Clinisport Barcelona</h2><span class="rating">5,0 · 102 reseñas</span></div><div class="meta"><span class="chip">Fisioterapia</span><span class="chip">Eixample</span><span class="chip">Citas online</span></div><p>Columna vertebral anatómica en un gimnasio real.</p></div></a>
-    <a class="card" href="veterinae/"><img src="veterinae/preview-desktop.png" alt="Portada de la demo de Veterinae" loading="lazy"><div class="body"><div class="top"><h2>Veterinae</h2><span class="rating">4,6 · 502 reseñas</span></div><div class="meta"><span class="chip">Veterinaria</span><span class="chip">Les Corts</span><span class="chip">Citas online</span></div><p>Golden retriever en la sala de una clínica.</p></div></a>
-    <a class="card" href="tallers-angel/"><img src="tallers-angel/preview-desktop.png" alt="Portada de la demo de Tallers Àngel" loading="lazy"><div class="body"><div class="top"><h2>Tallers Àngel</h2><span class="rating">4,9 · 209 reseñas</span></div><div class="meta"><span class="chip">Taller mecánico</span><span class="chip">Gràcia</span><span class="chip">Presupuesto WhatsApp</span></div><p>Coche en un garaje real, con sombra y reflejos del propio taller.</p></div></a>
-    <a class="card" href="carpinteria-el-madero/"><img src="carpinteria-el-madero/preview-desktop.png" alt="Portada de la demo de Carpintería El Madero" loading="lazy"><div class="body"><div class="top"><h2>Carpintería El Madero</h2><span class="rating">4,8 · 12 reseñas</span></div><div class="meta"><span class="chip">Carpintería</span><span class="chip">Eixample</span><span class="chip">Presupuesto WhatsApp</span></div><p>Cajonera de madera fotoescaneada en un taller de carpintería.</p></div></a>
-  </div>
-  <footer>Lucas · Viewport Studio 3D · <a href="mailto:3dviewportstudio@gmail.com">3dviewportstudio@gmail.com</a> · Recursos: Poly Haven (CC0), Grab3D (CC0), glTF Sample Assets (CC BY 4.0).</footer>
-</div>
-</body>
-</html>
+:root{color-scheme:light dark;--bg:#f6f4f0;--ink:#16181c;--muted:#5d636b;--card:#fff;--line:rgba(0,0,0,.08)}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1114;--ink:#eef0f3;--muted:#98a0aa;--card:#171a1f;--line:rgba(255,255,255,.09)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,Inter,sans-serif}
+header{padding:48px 24px 8px;max-width:1200px;margin:auto}h1{font-size:clamp(28px,4vw,44px);margin:0 0 8px;letter-spacing:-.02em}header p{color:var(--muted);max-width:60ch;margin:0}
+main{max-width:1200px;margin:auto;padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:20px}
+.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 14px 34px -26px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 22px 40px -24px rgba(0,0,0,.5)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:#222}
+.body{padding:16px 18px 18px}.body h2{font-size:18px;margin:8px 0 2px}.body p{margin:0;color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--a);color:var(--ai)}
+footer{max-width:1200px;margin:auto;padding:8px 24px 48px;color:var(--muted);font-size:13px}
+</style></head><body>
+<header><h1>Propuestas de web · 15 oficios de Barcelona</h1><p>Diseños de ejemplo de ViewportStudio3D para negocios que, en Google Maps, no muestran web propia. Ninguna es la web oficial del negocio. Cita previa solo en clínicas.</p></header>
+<main><a class="card" href="tallers-angel/index.html" style="--a:#ff5a1f;--ai:#ffffff">
+  <img src="tallers-angel/preview-desktop.png" alt="Captura de la propuesta para Tallers Àngel" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Tallers Àngel</h2><p>Taller mecánico · Gràcia</p></div>
+</a><a class="card" href="clinisport-barcelona/index.html" style="--a:#c6f432;--ai:#0b0f14">
+  <img src="clinisport-barcelona/preview-desktop.png" alt="Captura de la propuesta para Clinisport Barcelona" loading="lazy">
+  <div class="body"><span class="chip">Cita previa</span><h2>Clinisport Barcelona</h2><p>Fisio y readaptación · Eixample</p></div>
+</a><a class="card" href="veterinae/index.html" style="--a:#1d7a68;--ai:#ffffff">
+  <img src="veterinae/preview-desktop.png" alt="Captura de la propuesta para Veterinae Clínica Veterinària" loading="lazy">
+  <div class="body"><span class="chip">Cita previa</span><h2>Veterinae Clínica Veterinària</h2><p>Clínica veterinaria · Les Corts</p></div>
+</a><a class="card" href="carpinteria-el-madero/index.html" style="--a:#d9a066;--ai:#1a120c">
+  <img src="carpinteria-el-madero/preview-desktop.png" alt="Captura de la propuesta para Carpintería El Madero" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Carpintería El Madero</h2><p>Carpintería · Eixample</p></div>
+</a><a class="card" href="podologia-condal/index.html" style="--a:#0f8b8d;--ai:#ffffff">
+  <img src="podologia-condal/preview-desktop.png" alt="Captura de la propuesta para Centro Podológico Condal" loading="lazy">
+  <div class="body"><span class="chip">Cita previa</span><h2>Centro Podológico Condal</h2><p>Podología · Sant Martí</p></div>
+</a><a class="card" href="osteopatia-santiago-gil/index.html" style="--a:#b4532a;--ai:#ffffff">
+  <img src="osteopatia-santiago-gil/preview-desktop.png" alt="Captura de la propuesta para Osteopatía Barcelona · Santiago Gil" loading="lazy">
+  <div class="body"><span class="chip">Cita previa</span><h2>Osteopatía Barcelona · Santiago Gil</h2><p>Osteopatía · Eixample</p></div>
+</a><a class="card" href="fontanero-oliva/index.html" style="--a:#2fb4ff;--ai:#041018">
+  <img src="fontanero-oliva/preview-desktop.png" alt="Captura de la propuesta para Luis Fernando Oliva · Fontanero" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Luis Fernando Oliva · Fontanero</h2><p>Fontanería · Gràcia</p></div>
+</a><a class="card" href="electricista-marco-antonio/index.html" style="--a:#ffc928;--ai:#1a1400">
+  <img src="electricista-marco-antonio/preview-desktop.png" alt="Captura de la propuesta para Marco Antonio · Fontanero y electricista" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Marco Antonio · Fontanero y electricista</h2><p>Electricidad · Barcelona</p></div>
+</a><a class="card" href="tapiceria-lo-ar/index.html" style="--a:#4a6b2f;--ai:#ffffff">
+  <img src="tapiceria-lo-ar/preview-desktop.png" alt="Captura de la propuesta para Tapisseria y Decoración Lo Ar" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Tapisseria y Decoración Lo Ar</h2><p>Tapicería · Horta-Guinardó</p></div>
+</a><a class="card" href="movil-i-care/index.html" style="--a:#8b6cff;--ai:#ffffff">
+  <img src="movil-i-care/preview-desktop.png" alt="Captura de la propuesta para I Care · Reparación de móviles" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>I Care · Reparación de móviles</h2><p>Reparación de móviles · Ciutat Vella</p></div>
+</a><a class="card" href="zapateria-rapido-mancha/index.html" style="--a:#9a4a1f;--ai:#ffffff">
+  <img src="zapateria-rapido-mancha/preview-desktop.png" alt="Captura de la propuesta para Rápido Mancha · Calzado y llaves" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Rápido Mancha · Calzado y llaves</h2><p>Reparación de calzado · Sant Martí</p></div>
+</a><a class="card" href="pintura-arts-kromia/index.html" style="--a:#e5473d;--ai:#ffffff">
+  <img src="pintura-arts-kromia/preview-desktop.png" alt="Captura de la propuesta para Arts-kromia Pintores" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Arts-kromia Pintores</h2><p>Pintura · Gràcia</p></div>
+</a><a class="card" href="cerrajeria-rapido-cesar/index.html" style="--a:#ff9f1c;--ai:#1a1000">
+  <img src="cerrajeria-rapido-cesar/preview-desktop.png" alt="Captura de la propuesta para Rápido César · Llaves y calzado" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Rápido César · Llaves y calzado</h2><p>Cerrajería · Ciutat Vella</p></div>
+</a><a class="card" href="afilado-servi-rapit/index.html" style="--a:#d92d20;--ai:#ffffff">
+  <img src="afilado-servi-rapit/preview-desktop.png" alt="Captura de la propuesta para Servi Rapit · Calzado, llaves y afilado" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Servi Rapit · Calzado, llaves y afilado</h2><p>Afilado · Eixample</p></div>
+</a><a class="card" href="tapiceria-bh/index.html" style="--a:#e03a3e;--ai:#ffffff">
+  <img src="tapiceria-bh/preview-desktop.png" alt="Captura de la propuesta para Tapisseria B&amp;H" loading="lazy">
+  <div class="body"><span class="chip">Presupuesto</span><h2>Tapisseria B&amp;H</h2><p>Tapicería de coche y cortinas · Horta-Guinardó</p></div>
+</a></main>
+<footer>Datos: Google Maps (15/12/2026). 3D: modelos de BlenderKit y Poly Haven, renderizados en Blender. Contacto: 3dviewportstudio@gmail.com</footer>
+</body></html>

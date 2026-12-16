@@ -92,3 +92,15 @@ body.portrait .logo { top: 18px; left: 16px; }
 body.portrait .social { right: 16px; top: 16px; }
 body.portrait .cta-card { left: 0; width: auto; height: 96px; min-height: 0; border-top-right-radius: 18px; border-top-left-radius: 18px; }
 body.portrait .cta-card .body { padding: 14px 18px; }
+
+/* Héroe renderizado (build2): imágenes a pantalla completa */
+.hero img.still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; will-change: transform; }
+.hero img#bg3d { opacity: 0; transition: opacity 1.2s ease; }
+.hero img#fg3d { z-index: 3; opacity: 0; transition: opacity 1.2s ease .2s; }
+.hero.is-ready img#bg3d, .hero.is-ready img#fg3d { opacity: 1; }
+
+/* Retrato (móvil): el encuadre 16:9 se recorta en el centro y el resto se rellena con el mismo fondo desenfocado */
+.hero::before { content: ""; position: absolute; inset: -30px; background: var(--bgimg) center / cover; filter: blur(26px) saturate(1.05); z-index: 0; opacity: 0; }
+body.portrait .hero::before { opacity: 1; }
+body.portrait .hero img.still { top: 50%; bottom: auto; height: 120vw; max-height: 92%; transform: translateY(-50%) !important; object-position: 50% 50%; }
+body.portrait .hero img.still { -webkit-mask-image: linear-gradient(transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(transparent 0, #000 14%, #000 86%, transparent 100%); }
