@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arts-kromia Pintores · propuesta de web</title>
+<meta name="description" content="Pintores en Gràcia. Pide presupuesto por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1c1c1c">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Caveat:wght@600&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;padding:10px 14px;background:#000;color:#fff;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--focus,#1a5cff);outline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{cursor:pointer}
+.f-field{display:grid;gap:6px}
+.f-field input,.f-field textarea{width:100%}
+.f-err:empty{display:none}
+.f-ok[hidden],form[hidden]{display:none!important}
+.f-sum{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0}
+.f-sum dt{opacity:.7}
+.f-sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.f-acts{display:flex;flex-wrap:wrap;gap:10px}
+.f-act{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.days .chip{display:grid;justify-items:center;line-height:1.1}
+.days .chip b{font-size:1.15em}
+.days .chip span{font-size:.72em;text-transform:uppercase;letter-spacing:.06em}
+.f-tips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.f-call{text-decoration:none;display:inline-flex}
+/* revelado al hacer scroll (solo con JS) */
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .loop{animation:none!important}
+  html.js .rv{opacity:1;transform:none}
+}
+
+
+:root{--white:#fbfaf7;--ink:#1c1c1c;--mut:#5e5b55;--blue:#2a6f97;--ochre:#e3a72f;--focus:#e3a72f}
+body{background:var(--white);color:var(--ink);font:400 17px/1.6 'Archivo',system-ui,sans-serif}
+.notice{background:var(--ink);color:#fff;text-align:center;padding:9px 20px;font-size:13.5px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,56px)}
+.logo{font:800 24px/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.01em;display:grid;gap:4px}.logo small{font:400 13px 'Archivo',sans-serif;font-stretch:100%;color:var(--mut)}
+.top-cta{text-decoration:none;font-weight:700;background:var(--ochre);padding:10px 16px;border-radius:40px 40px 40px 6px}
+.hand{font:600 24px/1.1 'Caveat',cursive;color:var(--mut);margin:0 0 14px}
+.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:30px;align-items:center;padding:clamp(30px,5vw,60px) clamp(16px,4vw,56px)}
+.hero-t{position:relative}
+h1{font:800 clamp(52px,8vw,124px)/.92 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.04em;margin:0}
+h1 span{display:block}
+.band{position:relative;width:max-content;max-width:100%;padding:0 .12em;margin-left:-.12em}
+.band::before{content:"";position:absolute;inset:.08em 0 .02em;background:var(--wall);border-radius:6px 30px 10px 24px;transform-origin:left;transform:scaleX(0);animation:roll 1.3s .5s cubic-bezier(.6,0,.3,1) forwards;transition:background .8s}
+.paint{position:relative;color:var(--wt);transition:color .8s}
+@keyframes roll{to{transform:scaleX(1)}}
+.roller{position:absolute;width:clamp(60px,7vw,100px);top:clamp(30px,7vw,110px);left:0;animation:rollmove 1.3s .5s cubic-bezier(.6,0,.3,1) forwards;opacity:0}
+.roller .rl{fill:var(--wall);stroke:var(--ink);stroke-width:4;transition:fill .8s}.roller .hd{fill:none;stroke:var(--ink);stroke-width:5;stroke-linejoin:round}.roller .gr{fill:var(--ink)}
+@keyframes rollmove{0%{opacity:1;transform:translateX(0)}90%{opacity:1}100%{opacity:0;transform:translateX(min(70vw,900px))}}
+.lead{max-width:40ch;color:var(--mut);margin:24px 0 28px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{text-decoration:none;background:var(--ink);color:#fff;font-weight:700;padding:16px 24px;border-radius:40px 40px 40px 8px;transition:background .3s,transform .2s}
+.btn:hover{background:var(--wall,var(--blue));transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.ghost:hover{color:#fff}
+.fan-w{justify-self:center}
+.small{font-size:22px;text-align:center}
+.fan{position:relative;width:200px;height:300px}
+.chipc{position:absolute;left:40px;top:0;width:120px;height:260px;border:0;border-radius:10px;background:var(--c);transform-origin:50% 92%;cursor:pointer;
+  transform:rotate(calc((var(--k) - 2)*var(--p,1)*16deg));transition:transform .5s cubic-bezier(.3,1.4,.5,1),box-shadow .2s;box-shadow:0 10px 20px -12px rgba(0,0,0,.5),inset 0 -52px 0 #fff;display:flex;align-items:flex-end;padding:0 10px 12px}
+.chipc span{font:600 12px/1.2 'Archivo',sans-serif;color:var(--ink);text-align:left}
+.chipc:hover{transform:rotate(calc((var(--k) - 2)*var(--p,1)*16deg)) translateY(-14px)}
+.chipc[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink),inset 0 -52px 0 #fff}
+.drips{position:relative;height:26px;background:var(--wall-c,#2a6f97);transition:background .8s}
+.drips i{position:absolute;left:var(--x);top:20px;width:16px;height:0;border-radius:0 0 10px 10px;background:inherit;background:var(--wall-c,#2a6f97);animation:drip 2.6s var(--dl) cubic-bezier(.5,0,.2,1) forwards;transition:background .8s}
+.drips i::after{content:"";position:absolute;left:-1px;bottom:-12px;width:18px;height:18px;border-radius:50%;background:inherit}
+@keyframes drip{to{height:var(--h)}}
+.svc{padding:clamp(120px,14vw,190px) clamp(16px,4vw,56px) clamp(50px,7vw,90px)}
+h2{font:800 clamp(40px,5.6vw,80px)/.95 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.04em;margin:0 0 12px}
+.s-h p{color:var(--mut)}
+.svs{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sv{border:2px solid var(--ink);border-radius:10px;padding:0 0 24px;overflow:hidden;background:#fff}
+.sw{display:block;height:120px;background:var(--c);margin-bottom:20px;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.6,0,.3,1) .3s}
+.sv.in .sw{clip-path:inset(0 0 0 0)}
+.sv h3{font:800 24px/1.1 'Archivo',sans-serif;font-stretch:115%;margin:0 22px 6px}.sv p{margin:0 22px;color:var(--mut)}
+.note{margin-top:30px;font-size:24px}
+.quote{padding:clamp(40px,6vw,80px) clamp(16px,4vw,56px)}
+.q{max-width:880px;margin:0 auto;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:clamp(22px,4vw,46px);box-shadow:12px 12px 0 var(--wall-c,#2a6f97);transition:box-shadow .8s}
+.f-title{font:800 clamp(34px,4.6vw,56px)/1 'Archivo',sans-serif;font-stretch:125%;letter-spacing:-.04em;margin:0 0 10px}
+.f-text{color:var(--mut);margin:0 0 24px}
+.f form{display:grid;gap:20px}
+.f legend,.f-field>span{font-weight:700;margin-bottom:10px;display:block}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:40px 40px 40px 6px;padding:10px 16px;font-weight:600;transition:background .2s,color .2s}
+.chip[aria-pressed="true"]{background:var(--ochre)}
+.chip:hover{background:#f6efe0}
+.f-field input,.f-field textarea{border:2px solid #d4d0c6;border-radius:10px;padding:13px 14px;font-size:17px}
+.f-field input:focus,.f-field textarea:focus{outline:none;border-color:var(--ink)}
+.f-err{color:#b3261e;font-weight:700;margin:0}
+.f-send{justify-self:start;border:0;background:var(--ink);color:#fff;font:700 17px 'Archivo',sans-serif;padding:17px 26px;border-radius:40px 40px 40px 8px;cursor:pointer;background-image:linear-gradient(var(--ochre),var(--ochre));background-size:0 100%;background-repeat:no-repeat;transition:background-size .5s,color .3s}
+.f-send:hover{background-size:100% 100%;color:var(--ink)}
+.f-small{font-size:14px;color:var(--mut);margin:0}
+.f-ok h3{font:800 34px 'Archivo',sans-serif;font-stretch:125%;margin:0}
+.f-act{border:2px solid var(--ink);border-radius:40px;padding:12px 18px;font-weight:700;background:#fff}
+.f-main{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.where{padding:0 clamp(16px,4vw,56px) clamp(60px,8vw,100px)}
+.where p{color:var(--mut)}
+.foot{background:var(--ink);color:#c9c5bb;padding:24px clamp(16px,4vw,56px);font-size:14px}.foot a{color:#fff}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.svs{grid-template-columns:1fr}.fan{transform:scale(.8);margin:-20px auto -40px}.band{width:auto}}
+@media (prefers-reduced-motion:reduce){.band::before{transform:none}.roller{display:none}.drips i{height:var(--h)}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="notice" role="note"><strong>Propuesta de diseño de ViewportStudio3D</strong> · no es la web oficial de Arts-kromia Pintores</div>
+<header class="top"><span class="logo">ARTS-KROMIA<small>Pintores · Gràcia</small></span><a class="top-cta" href="#presupuesto">Presupuesto</a></header>
+<main id="main">
+<section class="hero" id="wall" style="--wall:#2a6f97;--wt:#fff">
+  <div class="hero-t">
+    <p class="hand">Carrer del Progrés, 17 ✎</p>
+    <h1><span class="l1">Paredes limpias</span><span class="band"><span class="paint">y con color.</span></span></h1>
+    <svg class="roller" viewBox="0 0 120 160" aria-hidden="true"><rect x="10" y="10" width="100" height="40" rx="18" class="rl"/><path d="M110 30 h6 v40 h-56 v20" class="hd"/><rect x="52" y="90" width="16" height="64" rx="6" class="gr"/></svg>
+    <p class="lead">Pintura de pisos y locales, con la pared bien preparada antes. Cuéntanos qué quieres pintar.</p>
+    <div class="ctas"><a class="btn" href="#presupuesto">Pedir presupuesto</a><a class="btn ghost" href="tel:+34609325577">609 32 55 77</a></div>
+  </div>
+  <div class="fan-w">
+    <p class="hand small">Prueba un color en la pared ↓</p>
+    <div class="fan" data-scroll role="group" aria-label="Muestras de color: pulsa una para pintar la portada"><button type="button" class="chipc" style="--c:#2a6f97;--t:#fff;--k:0" data-c="#2a6f97" data-t="#fff" aria-pressed="true"><span>Azul Mediterráneo</span></button><button type="button" class="chipc" style="--c:#e3a72f;--t:#1c1c1c;--k:1" data-c="#e3a72f" data-t="#1c1c1c" aria-pressed="false"><span>Ocre</span></button><button type="button" class="chipc" style="--c:#8fa88a;--t:#1c1c1c;--k:2" data-c="#8fa88a" data-t="#1c1c1c" aria-pressed="false"><span>Salvia</span></button><button type="button" class="chipc" style="--c:#e7a6a1;--t:#1c1c1c;--k:3" data-c="#e7a6a1" data-t="#1c1c1c" aria-pressed="false"><span>Rosa empolvado</span></button><button type="button" class="chipc" style="--c:#f3eee3;--t:#1c1c1c;--k:4" data-c="#f3eee3" data-t="#1c1c1c" aria-pressed="false"><span>Blanco roto</span></button></div>
+  </div>
+</section>
+<div class="drips" aria-hidden="true"><i style="--x:8%;--h:60px;--dl:0.2s"></i><i style="--x:19%;--h:110px;--dl:0.6s"></i><i style="--x:33%;--h:40px;--dl:1.1s"></i><i style="--x:51%;--h:90px;--dl:0.4s"></i><i style="--x:64%;--h:140px;--dl:0.9s"></i><i style="--x:79%;--h:70px;--dl:0.1s"></i><i style="--x:91%;--h:100px;--dl:0.7s"></i></div>
+<section class="svc">
+  <div class="s-h rv"><h2>De la pared al último repaso.</h2><p>Cuéntanos qué quieres pintar y te dicen qué hace falta.</p></div>
+  <ul class="svs"><li class="sv rv" style="--d:0.0s;--c:#2a6f97"><span class="sw" aria-hidden="true"></span><h3>Pintura de interiores</h3><p>Paredes y techos de pisos y locales.</p></li><li class="sv rv" style="--d:0.1s;--c:#e3a72f"><span class="sw" aria-hidden="true"></span><h3>Preparación de paredes</h3><p>Arreglar y dejar la pared lista antes de pintar.</p></li><li class="sv rv" style="--d:0.2s;--c:#8fa88a"><span class="sw" aria-hidden="true"></span><h3>Acabados</h3><p>Que quede bien rematado, sin prisas.</p></li></ul>
+  <p class="hand note rv">Nota de diseño: aún no tienen reseñas en Google; aquí irían cuando las haya.</p>
+</section>
+<section class="quote" id="presupuesto"><div class="q rv"><div class="f" data-form="quote" data-wa="34609325577" data-biz="Arts-kromia Pintores"
+  data-kind-title="Necesito" data-kind-err="qué necesitas" data-extra-title="Metros">
+  <h2 class="f-title" id="pre-t">Presupuesto por WhatsApp.</h2>
+  <p class="f-text">Marca qué quieres pintar y escribe los detalles. Se abre WhatsApp con el mensaje listo.</p>
+  <form novalidate aria-labelledby="pre-t">
+    <fieldset class="f-g"><legend>Qué necesitas</legend><div class="chips" data-g="kind"><button type="button" class="chip" aria-pressed="false" data-value="Salón o habitación">Salón o habitación</button><button type="button" class="chip" aria-pressed="false" data-value="Cocina o baño">Cocina o baño</button><button type="button" class="chip" aria-pressed="false" data-value="Fachada o portal">Fachada o portal</button><button type="button" class="chip" aria-pressed="false" data-value="Local">Local</button><button type="button" class="chip" aria-pressed="false" data-value="Otra cosa">Otra cosa</button></div></fieldset>
+    <label class="f-field"><span>Metros</span><input name="extra" placeholder="Aprox. (opcional)"></label>
+    <label class="f-field"><span>Cuéntanos qué pasa</span><textarea name="detalle" rows="3" required placeholder="Ej.: pintar un piso de 60 m² antes de mudarnos"></textarea></label>
+    <label class="f-field"><span>Nombre</span><input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+    <p class="f-err" role="alert" aria-live="assertive"></p>
+    <button class="f-send" type="submit"><span>Preparar mensaje</span></button>
+    <p class="f-small">No se envía nada solo: revisas el mensaje y lo mandas tú por WhatsApp.</p>
+  </form>
+  <div class="f-ok" hidden>
+    <h3 tabindex="-1">Mensaje listo.</h3>
+    <dl class="f-sum"></dl>
+    <div class="f-acts"><a class="f-act f-main" data-act="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" class="f-act f-ghost" data-act="edit">Cambiar algo</button></div>
+  </div>
+</div></div></section>
+<section class="where"><div class="rv"><h2>En Gràcia, en Carrer del Progrés.</h2><p>Carrer del Progrés, 17, 08012 Barcelona · <a href="tel:+34609325577">609 32 55 77</a></p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Arts-kromia%20Pintores%2C%20Carrer%20del%20Progr%C3%A9s%2C%2017%2C%2008012%20Barcelona" target="_blank" rel="noopener">Cómo llegar</a></div></section>
+</main>
+<footer class="foot"><p>Propuesta de diseño de ViewportStudio3D · no es la web oficial de Arts-kromia Pintores. Diseño y animación: Lucas, Viewport Studio 3D · <a href="mailto:3dviewportstudio@gmail.com">3dviewportstudio@gmail.com</a>. Datos de contacto y valoración tomados de Google Maps (15/12/2026).</p></footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.RM=RM;
+const DAYS=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const LONG=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const single=g=>g&&g.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;$$('.chip',g).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));});
+const picked=g=>($('.chip[aria-pressed="true"]',g)||{}).dataset?.value||'';
+const okPhone=v=>/^(\+?34)?[6789]\d{8}$/.test(v.replace(/[\s().-]/g,''));
+function done(root,rows,form){
+  const ok=$('.f-ok',root);
+  $('.f-sum',ok).innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  form.hidden=true;ok.hidden=false;root.dataset.state='ok';
+  $('h3',ok).focus();
+  root.dispatchEvent(new CustomEvent('formdone',{bubbles:true}));
+}
+function wire(root){
+  const kind=root.dataset.form, form=$('form',root); if(!form)return;
+  const err=$('.f-err',root), ok=$('.f-ok',root), wa=root.dataset.wa, biz=root.dataset.biz;
+  $$('.chips',root).forEach(single);
+  if(kind==='booking'){
+    const days=$('[data-g="day"]',root), t=new Date(); t.setHours(12,0,0,0);
+    for(let i=1;i<=14;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(d.getDay()===0)continue;
+      const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
+      b.dataset.value=LONG.format(d);b.setAttribute('aria-label',b.dataset.value);
+      b.innerHTML=`<span>${DAYS[d.getDay()]}</span><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span>`;days.appendChild(b);}
+  }
+  form.addEventListener('submit',ev=>{
+    ev.preventDefault();const miss=[];let rows=[],text='';
+    const name=form.nombre.value.trim();
+    if(kind==='booking'){
+      const g=n=>picked($(`[data-g="${n}"]`,root)), tel=form.telefono.value.trim();
+      if(!g('service'))miss.push('el motivo');if(!g('day'))miss.push('el día');if(!g('slot'))miss.push('la franja');
+      if(name.length<2)miss.push('tu nombre');if(!okPhone(tel))miss.push('un teléfono válido');
+      rows=[['Motivo',g('service')],['Día',g('day')],['Franja',g('slot')],['Nombre',name],['Teléfono',tel]];
+      text=`Hola, quiero pedir cita en ${biz}.\n`+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+    }else{
+      const k=picked($('[data-g="kind"]',root)), det=form.detalle.value.trim(), ex=form.extra.value.trim();
+      if(!k)miss.push(root.dataset.kindErr);if(det.length<6)miss.push('una frase de lo que pasa');if(name.length<2)miss.push('tu nombre');
+      rows=[[root.dataset.kindTitle,k]];if(ex)rows.push([root.dataset.extraTitle,ex]);rows.push(['Detalle',det],['Nombre',name]);
+      text=`Hola, os escribo desde la web. Quería pedir presupuesto.\n`+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+    }
+    if(miss.length){err.textContent='Falta '+miss.join(', ')+'.';root.classList.remove('shake');void root.offsetWidth;root.classList.add('shake');return;}
+    err.textContent='';
+    const w=$('[data-act="wa"]',ok); if(w&&wa)w.href=`https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+    root.dataset.msg=text;
+    done(root,rows,form);
+  });
+  const cp=$('[data-act="copy"]',root);
+  cp&&cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(root.dataset.msg);$('.f-copied',root).textContent='Copiado.';}catch(e){$('.f-copied',root).textContent='No se ha podido copiar; apúntalo a mano.';}});
+  $('[data-act="edit"]',root).addEventListener('click',()=>{ok.hidden=true;form.hidden=false;root.dataset.state='';$('button,input',form).focus();});
+}
+$$('[data-form]').forEach(wire);
+// revelados
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+// contadores: <span data-count="4,9"> o "209"
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
+  const el=x.target,raw=el.dataset.count,dec=raw.includes(',')?raw.split(',')[1].length:0,to=parseFloat(raw.replace(',','.'));
+  if(RM){el.textContent=raw;return;}const t0=performance.now(),dur=+(el.dataset.dur||1400);
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(step);else el.textContent=raw;};
+  requestAnimationFrame(step);}),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+// progreso de scroll por elemento: --p de 0 a 1 mientras cruza la pantalla
+const sp=$$('[data-scroll]');
+if(sp.length&&!RM){let tick=false;const upd=()=>{tick=false;const h=innerHeight;sp.forEach(el=>{const r=el.getBoundingClientRect();const p=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));el.style.setProperty('--p',p.toFixed(4));});};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();}
+else sp.forEach(el=>el.style.setProperty('--p',1));
+})();
+</script>
+<script>
+(()=>{const w=document.getElementById('wall'),btns=[...document.querySelectorAll('.chipc')];
+btns.forEach(b=>b.addEventListener('click',()=>{w.style.setProperty('--wall',b.dataset.c);w.style.setProperty('--wt',b.dataset.t);
+document.documentElement.style.setProperty('--wall-c',b.dataset.c);btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}));})();
+</script>
+</body>
+</html>

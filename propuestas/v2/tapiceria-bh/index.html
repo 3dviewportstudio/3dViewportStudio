@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tapisseria B&amp;H · propuesta de web</title>
+<meta name="description" content="Tapicería de coche, cortinas y gomaespuma en Horta-Guinardó. Pide presupuesto por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#5b1a1e">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Manrope:wght@400;500;700;800&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;padding:10px 14px;background:#000;color:#fff;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--focus,#1a5cff);outline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{cursor:pointer}
+.f-field{display:grid;gap:6px}
+.f-field input,.f-field textarea{width:100%}
+.f-err:empty{display:none}
+.f-ok[hidden],form[hidden]{display:none!important}
+.f-sum{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0}
+.f-sum dt{opacity:.7}
+.f-sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.f-acts{display:flex;flex-wrap:wrap;gap:10px}
+.f-act{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.days .chip{display:grid;justify-items:center;line-height:1.1}
+.days .chip b{font-size:1.15em}
+.days .chip span{font-size:.72em;text-transform:uppercase;letter-spacing:.06em}
+.f-tips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.f-call{text-decoration:none;display:inline-flex}
+/* revelado al hacer scroll (solo con JS) */
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .loop{animation:none!important}
+  html.js .rv{opacity:1;transform:none}
+}
+
+
+:root{--ox:#5b1a1e;--ox2:#7a2629;--thr:#efe3cf;--ink:#141111;--chr:#c9ccd0;--mut:#6a5f58;--cream:#f7f1e7;--focus:#e0b25a}
+body{background:var(--cream);color:var(--ink);font:400 17px/1.6 'Manrope',system-ui,sans-serif}
+.notice{background:var(--ink);color:var(--thr);text-align:center;padding:9px 20px;font-size:13.5px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,56px);background:var(--ink);color:var(--thr)}
+.logo{font:700 30px/1 'Oswald',sans-serif;letter-spacing:.02em;display:grid;gap:4px}.logo small{font:500 12px 'Manrope',sans-serif;color:#b9ada0;letter-spacing:.06em;text-transform:uppercase}
+.top-cta{color:var(--thr);text-decoration:none;font-weight:700;border:1.5px dashed var(--thr);padding:9px 14px;border-radius:8px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:clamp(30px,5vw,70px) clamp(16px,4vw,56px);color:var(--thr);
+  background-color:var(--ox);background-image:radial-gradient(circle,#2a0b0d 3px,rgba(0,0,0,.25) 4px,transparent 6px),radial-gradient(circle at 50% 50%,rgba(255,255,255,.08),transparent 60%),linear-gradient(45deg,transparent 48.5%,rgba(0,0,0,.35) 49.5% 50.5%,transparent 51.5%),linear-gradient(-45deg,transparent 48.5%,rgba(0,0,0,.35) 49.5% 50.5%,transparent 51.5%);
+  background-size:70px 70px;background-position:35px 35px,0 0,0 0,0 0}
+.k{font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:13px;color:#e8b9a6;margin:0 0 16px}
+h1{font:700 clamp(50px,6.6vw,108px)/.92 'Oswald',sans-serif;text-transform:uppercase;margin:0;letter-spacing:-.01em}
+h1 span{display:block;transform:scaleY(.2);transform-origin:bottom;opacity:0;animation:puff .9s cubic-bezier(.3,1.7,.5,1) forwards}
+h1 span:nth-child(2){animation-delay:.15s}h1 span:nth-child(3){animation-delay:.3s}
+@keyframes puff{to{transform:none;opacity:1}}
+h1 .th{color:var(--ox);-webkit-text-stroke:2px var(--thr);text-shadow:0 0 0 transparent}
+.lead{max-width:40ch;margin:24px 0 28px;color:#f0dcd2}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{text-decoration:none;background:var(--thr);color:var(--ox);font-weight:800;padding:16px 24px;border-radius:12px;outline:2px dashed var(--ox);outline-offset:-6px;transition:transform .12s}
+.btn:active{transform:scale(.94,.88)}
+.btn:hover{background:#fff}
+.btn.ghost{background:transparent;color:var(--thr);outline-color:var(--thr)}
+.seat{width:min(360px,100%);justify-self:center;overflow:visible;filter:drop-shadow(0 30px 30px rgba(0,0,0,.4))}
+.hr,.back,.cush{fill:#2a1012;stroke:#140607;stroke-width:3}
+.bol{fill:none;stroke:#140607;stroke-width:3}
+.chrome{stroke:var(--chr);stroke-width:7;stroke-linecap:round;fill:none}
+.stitch path{fill:none;stroke:var(--thr);stroke-width:2.4;stroke-dasharray:6 6;clip-path:inset(0 100% 0 0);animation:sew .7s linear forwards;animation-delay:calc(.6s + var(--i)*.35s)}
+@keyframes sew{to{clip-path:inset(0 0 0 0)}}
+.stitchline{height:20px;background:var(--ink);background-image:linear-gradient(90deg,var(--thr) 50%,transparent 50%);background-size:24px 3px;background-repeat:repeat-x;background-position:0 50%;animation:thread 1.5s linear infinite}
+@keyframes thread{to{background-position:24px 50%}}
+.svc{padding:clamp(56px,8vw,100px) clamp(16px,4vw,56px)}
+h2{font:700 clamp(40px,5.4vw,78px)/.95 'Oswald',sans-serif;text-transform:uppercase;margin:0 0 12px}
+.s-h p{color:var(--mut)}
+.svs{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sv{background:var(--ink);color:var(--thr);border-radius:20px;padding:28px;position:relative;
+  background-image:radial-gradient(circle,rgba(255,255,255,.07) 1.5px,transparent 2px);background-size:12px 12px}
+.sv::before{content:"";position:absolute;inset:10px;border:2px dashed rgba(239,227,207,.45);border-radius:14px;pointer-events:none;transition:border-color .3s}
+.sv:hover::before{border-color:var(--thr)}
+.n{font:700 46px/1 'Oswald',sans-serif;color:#c7524f}
+.sv h3{font:700 26px/1.1 'Oswald',sans-serif;text-transform:uppercase;margin:14px 0 8px}.sv p{margin:0;color:#cbbfb0}
+.foam-s{display:flex;flex-wrap:wrap;align-items:center;gap:clamp(30px,6vw,80px);padding:0 clamp(16px,4vw,56px) clamp(56px,8vw,90px)}
+.foam{width:220px;height:150px;border:0;border-radius:20px;background:#f2d36b;background-image:radial-gradient(circle,rgba(0,0,0,.09) 2px,transparent 3px),radial-gradient(circle,rgba(0,0,0,.06) 1.5px,transparent 2.5px);background-size:14px 14px,9px 9px;background-position:0 0,4px 6px;
+  box-shadow:inset 0 -12px 0 rgba(0,0,0,.08),0 20px 30px -20px rgba(0,0,0,.5);cursor:pointer;transform-origin:bottom;transition:transform .5s cubic-bezier(.3,1.9,.4,1);font:700 18px 'Oswald',sans-serif;text-transform:uppercase;color:#6b5414}
+.foam:active,.foam.sq{transform:scale(1.12,.6);transition:transform .12s ease-out}
+.foam-s p{color:var(--mut);max-width:40ch}
+.rate{background:var(--ox);color:var(--thr);padding:clamp(56px,7vw,90px) clamp(16px,4vw,56px)}
+.big{font:700 clamp(120px,18vw,250px)/.8 'Oswald',sans-serif;margin:0 0 .2em}
+.rate a{color:var(--thr)}
+.quote{padding:clamp(56px,8vw,100px) clamp(16px,4vw,56px)}
+.q{max-width:880px;margin:0 auto;background:#fff;border-radius:24px;padding:clamp(24px,4vw,48px);position:relative;box-shadow:0 30px 60px -40px rgba(91,26,30,.6)}
+.q::before{content:"";position:absolute;inset:12px;border:2px dashed #e3d6c4;border-radius:16px;pointer-events:none}
+.f{position:relative}
+.f-title{font:700 clamp(34px,4.6vw,56px)/1 'Oswald',sans-serif;text-transform:uppercase;margin:0 0 10px}
+.f-text{color:var(--mut);margin:0 0 24px}
+.f form{display:grid;gap:20px}
+.f legend,.f-field>span{font-weight:800;margin-bottom:10px;display:block}
+.chip{border:2px solid var(--ox);background:#fff;border-radius:12px;padding:10px 16px;font-weight:700;color:var(--ox);transition:transform .12s,background .2s,color .2s}
+.chip:active{transform:scale(.92,.85)}
+.chip[aria-pressed="true"]{background:var(--ox);color:var(--thr)}
+.f-field input,.f-field textarea{border:2px solid #e3d6c4;border-radius:12px;padding:13px 14px;font-size:17px;background:var(--cream)}
+.f-field input:focus,.f-field textarea:focus{outline:none;border-color:var(--ox);background:#fff}
+.f-err{color:#a3261b;font-weight:800;margin:0}
+.f-send{justify-self:start;border:0;background:var(--ox);color:var(--thr);font:700 20px 'Oswald',sans-serif;text-transform:uppercase;padding:16px 30px;border-radius:12px;cursor:pointer;outline:2px dashed rgba(239,227,207,.7);outline-offset:-6px;transition:transform .12s,background .2s}
+.f-send:hover{background:var(--ox2)}.f-send:active{transform:scale(.95,.88)}
+.f-small{font-size:14px;color:var(--mut);margin:0}
+.f-ok h3{font:700 36px 'Oswald',sans-serif;text-transform:uppercase;margin:0}
+.f-act{border:2px solid var(--ox);border-radius:12px;padding:12px 18px;font-weight:800;background:#fff;color:var(--ox)}
+.f-main{background:#1f8a4c;border-color:#1f8a4c;color:#fff}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.where{padding:0 clamp(16px,4vw,56px) clamp(60px,8vw,100px)}
+.where p{color:var(--mut)}
+.foot{background:var(--ink);color:#b9ada0;padding:24px clamp(16px,4vw,56px);font-size:14px}.foot a{color:var(--thr)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.seat{width:220px}.svs{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){h1 span{transform:none;opacity:1}.stitch path{clip-path:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="notice" role="note"><strong>Propuesta de diseño de ViewportStudio3D</strong> · no es la web oficial de Tapisseria B&amp;H</div>
+<header class="top"><span class="logo">B&amp;H<small>Tapisseria · Horta-Guinardó</small></span><a class="top-cta" href="#presupuesto">Presupuesto</a></header>
+<main id="main">
+<section class="hero">
+  <div class="hero-t">
+    <p class="k">Carrer de Garriga i Roca, 4-6</p>
+    <h1><span>Asientos,</span><span>cortinas</span><span class="th">y gomaespuma.</span></h1>
+    <p class="lead">Tapicería de coche, cortinas y relleno a medida. Cuéntanos qué quieres renovar y de qué material.</p>
+    <div class="ctas"><a class="btn" href="#presupuesto">Presupuesto por WhatsApp</a><a class="btn ghost" href="tel:+34625593643">625 59 36 43</a></div>
+  </div>
+  <div class="hero-i"><svg class="seat" viewBox="0 0 320 420" role="img" aria-label="Asiento de coche dibujado; sus costuras se cosen fila a fila">
+  <rect x="120" y="14" width="80" height="44" rx="18" class="hr"/><path d="M140 58v14M180 58v14" class="chrome"/>
+  <path d="M84 70 Q80 62 92 62 H228 Q240 62 236 70 L220 280 H100 Z" class="back"/>
+  <path d="M100 76 L114 270 M220 76 L206 270" class="bol"/>
+  <path d="M46 300 Q50 286 70 284 H250 Q270 286 274 300 L280 372 Q280 388 262 388 H58 Q40 388 40 372 Z" class="cush"/>
+  <g class="stitch"><path style="--i:0" d="M96 80 H204"/><path style="--i:1" d="M96 120 H204"/><path style="--i:2" d="M96 160 H204"/><path style="--i:3" d="M96 200 H204"/><path style="--i:4" d="M96 240 H204"/><path style="--i:5" d="M70 330 H250"/><path style="--i:6" d="M70 356 H250"/></g>
+  <path d="M60 396 L40 412 M260 396 L280 412" class="chrome"/>
+</svg></div>
+</section>
+<div class="stitchline" aria-hidden="true"></div>
+<section class="svc">
+  <div class="s-h rv"><h2>Qué se tapiza en el taller.</h2><p>Cuéntanos qué quieres renovar y de qué material.</p></div>
+  <ul class="svs"><li class="sv rv" style="--d:0.0s"><span class="n">01</span><h3>Tapicería de automóvil</h3><p>Asientos y revestimientos del coche.</p></li><li class="sv rv" style="--d:0.1s"><span class="n">02</span><h3>Gomaespuma</h3><p>Relleno a medida para asientos y cojines.</p></li><li class="sv rv" style="--d:0.2s"><span class="n">03</span><h3>Cortinas</h3><p>Confección de cortinas.</p></li></ul>
+</section>
+<section class="foam-s">
+  <button type="button" class="foam" aria-label="Bloque de gomaespuma: púlsalo para aplastarlo"><span>Púlsame</span></button>
+  <div class="rv"><h2>Relleno a medida.</h2><p>Gomaespuma para asientos y cojines, cortada a la medida de cada uno.</p></div>
+</section>
+<section class="rate"><div class="rv"><p class="big"><span data-count="5,0">5,0</span></p><p>de media en Google, en 33 reseñas. <a href="https://www.google.com/maps/search/?api=1&amp;query=Tapisseria%20B%26H%2C%20Carrer%20de%20Garriga%20i%20Roca%2C%204-6%2C%2008041%20Barcelona" target="_blank" rel="noopener">Leerlas</a></p></div></section>
+<section class="quote" id="presupuesto"><div class="q rv"><div class="f" data-form="quote" data-wa="34625593643" data-biz="Tapisseria B&amp;H"
+  data-kind-title="Necesito" data-kind-err="qué necesitas" data-extra-title="Qué coche o medidas">
+  <h2 class="f-title" id="pre-t">Presupuesto por WhatsApp.</h2>
+  <p class="f-text">Marca qué quieres renovar y escribe los detalles. Se abre WhatsApp con el mensaje listo.</p>
+  <form novalidate aria-labelledby="pre-t">
+    <fieldset class="f-g"><legend>Qué necesitas</legend><div class="chips" data-g="kind"><button type="button" class="chip" aria-pressed="false" data-value="Asientos de coche">Asientos de coche</button><button type="button" class="chip" aria-pressed="false" data-value="Gomaespuma">Gomaespuma</button><button type="button" class="chip" aria-pressed="false" data-value="Cortinas">Cortinas</button><button type="button" class="chip" aria-pressed="false" data-value="Otra cosa">Otra cosa</button></div></fieldset>
+    <label class="f-field"><span>Qué coche o medidas</span><input name="extra" placeholder="(opcional)"></label>
+    <label class="f-field"><span>Cuéntanos qué pasa</span><textarea name="detalle" rows="3" required placeholder="Ej.: tapizar los asientos delanteros"></textarea></label>
+    <label class="f-field"><span>Nombre</span><input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+    <p class="f-err" role="alert" aria-live="assertive"></p>
+    <button class="f-send" type="submit"><span>Preparar mensaje</span></button>
+    <p class="f-small">No se envía nada solo: revisas el mensaje y lo mandas tú por WhatsApp.</p>
+  </form>
+  <div class="f-ok" hidden>
+    <h3 tabindex="-1">Mensaje listo.</h3>
+    <dl class="f-sum"></dl>
+    <div class="f-acts"><a class="f-act f-main" data-act="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" class="f-act f-ghost" data-act="edit">Cambiar algo</button></div>
+  </div>
+</div></div></section>
+<section class="where"><div class="rv"><h2>En Horta-Guinardó, en Garriga i Roca.</h2><p>Carrer de Garriga i Roca, 4-6, 08041 Barcelona · <a href="tel:+34625593643">625 59 36 43</a></p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Tapisseria%20B%26H%2C%20Carrer%20de%20Garriga%20i%20Roca%2C%204-6%2C%2008041%20Barcelona" target="_blank" rel="noopener">Cómo llegar</a></div></section>
+</main>
+<footer class="foot"><p>Propuesta de diseño de ViewportStudio3D · no es la web oficial de Tapisseria B&amp;H. Diseño y animación: Lucas, Viewport Studio 3D · <a href="mailto:3dviewportstudio@gmail.com">3dviewportstudio@gmail.com</a>. Datos de contacto y valoración tomados de Google Maps (15/12/2026).</p></footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.RM=RM;
+const DAYS=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const LONG=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const single=g=>g&&g.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;$$('.chip',g).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));});
+const picked=g=>($('.chip[aria-pressed="true"]',g)||{}).dataset?.value||'';
+const okPhone=v=>/^(\+?34)?[6789]\d{8}$/.test(v.replace(/[\s().-]/g,''));
+function done(root,rows,form){
+  const ok=$('.f-ok',root);
+  $('.f-sum',ok).innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  form.hidden=true;ok.hidden=false;root.dataset.state='ok';
+  $('h3',ok).focus();
+  root.dispatchEvent(new CustomEvent('formdone',{bubbles:true}));
+}
+function wire(root){
+  const kind=root.dataset.form, form=$('form',root); if(!form)return;
+  const err=$('.f-err',root), ok=$('.f-ok',root), wa=root.dataset.wa, biz=root.dataset.biz;
+  $$('.chips',root).forEach(single);
+  if(kind==='booking'){
+    const days=$('[data-g="day"]',root), t=new Date(); t.setHours(12,0,0,0);
+    for(let i=1;i<=14;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(d.getDay()===0)continue;
+      const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
+      b.dataset.value=LONG.format(d);b.setAttribute('aria-label',b.dataset.value);
+      b.innerHTML=`<span>${DAYS[d.getDay()]}</span><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span>`;days.appendChild(b);}
+  }
+  form.addEventListener('submit',ev=>{
+    ev.preventDefault();const miss=[];let rows=[],text='';
+    const name=form.nombre.value.trim();
+    if(kind==='booking'){
+      const g=n=>picked($(`[data-g="${n}"]`,root)), tel=form.telefono.value.trim();
+      if(!g('service'))miss.push('el motivo');if(!g('day'))miss.push('el día');if(!g('slot'))miss.push('la franja');
+      if(name.length<2)miss.push('tu nombre');if(!okPhone(tel))miss.push('un teléfono válido');
+      rows=[['Motivo',g('service')],['Día',g('day')],['Franja',g('slot')],['Nombre',name],['Teléfono',tel]];
+      text=`Hola, quiero pedir cita en ${biz}.\n`+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+    }else{
+      const k=picked($('[data-g="kind"]',root)), det=form.detalle.value.trim(), ex=form.extra.value.trim();
+      if(!k)miss.push(root.dataset.kindErr);if(det.length<6)miss.push('una frase de lo que pasa');if(name.length<2)miss.push('tu nombre');
+      rows=[[root.dataset.kindTitle,k]];if(ex)rows.push([root.dataset.extraTitle,ex]);rows.push(['Detalle',det],['Nombre',name]);
+      text=`Hola, os escribo desde la web. Quería pedir presupuesto.\n`+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+    }
+    if(miss.length){err.textContent='Falta '+miss.join(', ')+'.';root.classList.remove('shake');void root.offsetWidth;root.classList.add('shake');return;}
+    err.textContent='';
+    const w=$('[data-act="wa"]',ok); if(w&&wa)w.href=`https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+    root.dataset.msg=text;
+    done(root,rows,form);
+  });
+  const cp=$('[data-act="copy"]',root);
+  cp&&cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(root.dataset.msg);$('.f-copied',root).textContent='Copiado.';}catch(e){$('.f-copied',root).textContent='No se ha podido copiar; apúntalo a mano.';}});
+  $('[data-act="edit"]',root).addEventListener('click',()=>{ok.hidden=true;form.hidden=false;root.dataset.state='';$('button,input',form).focus();});
+}
+$$('[data-form]').forEach(wire);
+// revelados
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+// contadores: <span data-count="4,9"> o "209"
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
+  const el=x.target,raw=el.dataset.count,dec=raw.includes(',')?raw.split(',')[1].length:0,to=parseFloat(raw.replace(',','.'));
+  if(RM){el.textContent=raw;return;}const t0=performance.now(),dur=+(el.dataset.dur||1400);
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(step);else el.textContent=raw;};
+  requestAnimationFrame(step);}),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+// progreso de scroll por elemento: --p de 0 a 1 mientras cruza la pantalla
+const sp=$$('[data-scroll]');
+if(sp.length&&!RM){let tick=false;const upd=()=>{tick=false;const h=innerHeight;sp.forEach(el=>{const r=el.getBoundingClientRect();const p=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));el.style.setProperty('--p',p.toFixed(4));});};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();}
+else sp.forEach(el=>el.style.setProperty('--p',1));
+})();
+</script>
+<script>
+(()=>{const f=document.querySelector('.foam');if(!f)return;f.addEventListener('click',()=>{f.classList.add('sq');setTimeout(()=>f.classList.remove('sq'),160);});})();
+</script>
+</body>
+</html>

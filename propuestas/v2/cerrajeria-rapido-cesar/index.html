@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rápido César · Llaves y calzado · propuesta de web</title>
+<meta name="description" content="Cerrajero, duplicado de llaves y calzado en Ciutat Vella. Pide presupuesto por llamada.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0f1d18">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inconsolata:wght@400;700&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;padding:10px 14px;background:#000;color:#fff;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--focus,#1a5cff);outline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{cursor:pointer}
+.f-field{display:grid;gap:6px}
+.f-field input,.f-field textarea{width:100%}
+.f-err:empty{display:none}
+.f-ok[hidden],form[hidden]{display:none!important}
+.f-sum{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0}
+.f-sum dt{opacity:.7}
+.f-sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.f-acts{display:flex;flex-wrap:wrap;gap:10px}
+.f-act{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.days .chip{display:grid;justify-items:center;line-height:1.1}
+.days .chip b{font-size:1.15em}
+.days .chip span{font-size:.72em;text-transform:uppercase;letter-spacing:.06em}
+.f-tips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.f-call{text-decoration:none;display:inline-flex}
+/* revelado al hacer scroll (solo con JS) */
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .loop{animation:none!important}
+  html.js .rv{opacity:1;transform:none}
+}
+
+
+:root{--bg:#0f1d18;--bg2:#16281f;--brass:#c9a14a;--brass2:#e2c27a;--cream:#efe7d3;--mut:#a7b0a4;--steel:#9aa3a0;--focus:#e2c27a}
+body{background:var(--bg);color:var(--cream);font:400 18px/1.6 'Inconsolata',monospace}
+.notice{background:var(--brass);color:#14130c;text-align:center;padding:9px 20px;font-size:14.5px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,56px);border-bottom:1px solid #26402f}
+.logo{font:400 26px/1 'Alfa Slab One',serif;color:var(--brass2);display:grid;gap:6px}.logo small{font:400 14px 'Inconsolata',monospace;color:var(--mut)}
+.top-cta{background:var(--brass);color:#14130c;text-decoration:none;font-weight:700;padding:10px 18px;border-radius:4px}
+.mono{color:var(--brass2);font-size:15px;letter-spacing:.06em;margin:0 0 18px}
+.hero{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;padding:clamp(30px,5vw,70px) clamp(16px,4vw,56px)}
+h1{font:400 clamp(48px,6.6vw,100px)/1 'Alfa Slab One',serif;margin:0;letter-spacing:-.01em}
+h1 span{color:var(--brass2);display:inline-block;animation:click .5s 2.2s cubic-bezier(.3,1.8,.5,1) both}
+@keyframes click{from{transform:rotate(-8deg) scale(.9);opacity:0}}
+.lead{color:var(--mut);max-width:40ch;margin:22px 0 28px}
+.btn{display:inline-block;text-decoration:none;background:var(--brass);color:#14130c;font:700 19px 'Inconsolata',monospace;padding:16px 26px;border-radius:4px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25);transition:background .2s,transform .2s}
+.btn:hover{background:var(--brass2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--brass2);box-shadow:inset 0 0 0 2px var(--brass)}
+.lock{width:100%;overflow:visible}
+.house{fill:var(--bg2);stroke:var(--brass);stroke-width:3}
+.plug{fill:#2c4a3a}.way{fill:#0a1410}
+.drv{fill:var(--steel)}.kp{fill:var(--brass)}
+.spring{fill:none;stroke:var(--mut);stroke-width:2.2;transform-box:fill-box;transform-origin:top}
+.shear{stroke:var(--cream);stroke-width:1.4;stroke-dasharray:6 6;opacity:.5}
+.key{animation:key 6s cubic-bezier(.6,0,.3,1) infinite}
+.key polygon,.key rect{fill:var(--brass2)}.key .hole{fill:var(--bg)}
+@keyframes key{0%,6%{transform:translateX(330px)}30%,70%{transform:translateX(0)}92%,100%{transform:translateX(330px)}}
+.pin .drv,.pin .kp{animation:lift 6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes lift{0%,22%{transform:translateY(0)}32%,72%{transform:translateY(var(--s))}82%,100%{transform:translateY(0)}}
+.pin .spring{animation:squash 6s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes squash{0%,22%{transform:scaleY(1)}32%,72%{transform:scaleY(var(--k))}82%,100%{transform:scaleY(1)}}
+.shear{animation:shear 6s infinite}
+@keyframes shear{0%,33%{stroke:var(--cream);opacity:.5}38%,70%{stroke:#7ee2a0;opacity:1}76%,100%{stroke:var(--cream);opacity:.5}}
+.open{font:400 16px 'Alfa Slab One',serif;fill:#7ee2a0;text-anchor:middle;opacity:0;animation:opn 6s infinite}
+@keyframes opn{0%,36%{opacity:0}40%,68%{opacity:1}72%,100%{opacity:0}}
+.svc{padding:clamp(56px,8vw,100px) clamp(16px,4vw,56px)}
+h2{font:400 clamp(36px,4.6vw,62px)/1.05 'Alfa Slab One',serif;margin:0 0 12px}
+.tags{list-style:none;padding:0;margin:50px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tag{display:grid;justify-items:center}
+.ring{width:54px;height:54px;border-radius:50%;border:6px solid var(--steel);margin-bottom:-14px;position:relative;z-index:1}
+.plate{background:var(--cream);color:#1a1a12;border-radius:16px 16px 40px 40px;padding:30px 24px 32px;text-align:center;transform-origin:50% -20px;transition:transform .3s}
+.tag:hover .plate,.tag.in .plate{animation:swing 2.4s cubic-bezier(.3,0,.3,1)}
+@keyframes swing{15%{transform:rotate(9deg)}35%{transform:rotate(-6deg)}55%{transform:rotate(3.5deg)}75%{transform:rotate(-1.5deg)}100%{transform:none}}
+.no{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--bg);color:var(--brass2);font:400 20px 'Alfa Slab One',serif}
+.plate h3{font:400 24px/1.15 'Alfa Slab One',serif;margin:14px 0 6px}.plate p{margin:0;color:#4f5348}
+.brass-s{display:grid;justify-items:center;gap:16px;padding:clamp(40px,6vw,80px) 16px}
+.brass{position:relative;background:linear-gradient(135deg,#a77f2e,#e9cf8c 45%,#b48a35 60%,#d9b766);color:#2a1f08;border-radius:10px;padding:26px 70px;text-align:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 20px 40px -20px #000}
+.brass .big{font:400 clamp(90px,12vw,150px)/.9 'Alfa Slab One',serif;margin:0}
+.brass p{margin:0;font-weight:700}
+.screw{position:absolute;top:50%;left:18px;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle,#d9b766,#8a6a28);box-shadow:inset 0 0 0 1px rgba(0,0,0,.3)}
+.screw::after{content:"";position:absolute;left:3px;right:3px;top:9px;height:2px;background:#5a4517;transform:rotate(35deg)}
+.screw.r{left:auto;right:18px}
+.lnk{color:var(--brass2)}
+.call{padding:clamp(40px,6vw,80px) clamp(16px,4vw,56px)}
+.cc{max-width:760px;margin:0 auto;background:var(--bg2);border:2px solid var(--brass);border-radius:14px;padding:clamp(24px,5vw,50px);text-align:center}
+.f-title{font:400 clamp(32px,4.4vw,50px)/1.05 'Alfa Slab One',serif;margin:0 0 12px}
+.f-text{color:var(--mut);margin:0 0 20px}
+.f-tips{justify-content:center}.f-tips li{border:1px solid var(--brass);border-radius:99px;padding:6px 14px;color:var(--brass2)}
+.f-call{background:var(--brass);color:#14130c;padding:18px 30px;font:700 22px 'Inconsolata',monospace;border-radius:4px;margin-bottom:14px;transition:background .2s}
+.f-call:hover{background:var(--brass2)}
+.f-small{color:var(--mut);font-size:15px;margin:0}
+.where{padding:0 clamp(16px,4vw,56px) clamp(60px,8vw,100px);text-align:center}
+.where p{color:var(--mut)}
+.foot{border-top:1px solid #26402f;padding:24px clamp(16px,4vw,56px);font-size:14px;color:var(--mut)}.foot a{color:var(--cream)}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.hero-i{order:-1}.tags{grid-template-columns:1fr;gap:10px}.logo small{display:none}}
+@media (prefers-reduced-motion:reduce){.key{transform:none}.pin .drv,.pin .kp{transform:translateY(var(--s))}.open{opacity:1}.shear{stroke:#7ee2a0;opacity:1}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="notice" role="note"><strong>Propuesta de diseño de ViewportStudio3D</strong> · no es la web oficial de Rápido César · Llaves y calzado</div>
+<header class="top"><span class="logo">Rápido César<small>Llaves, cerrajería y calzado · Ciutat Vella</small></span><a class="top-cta" href="tel:+34931814950">Llamar</a></header>
+<main id="main">
+<section class="hero">
+  <div class="hero-t">
+    <p class="mono">Carrer de l'Hospital, 65 · baixos</p>
+    <h1>Una llave que abre, <span>y bien.</span></h1>
+    <p class="lead">Duplicado de llaves, cerraduras y puertas que no cierran bien. También arreglan calzado.</p>
+    <a class="btn" href="tel:+34931814950">Llamar al 931 81 49 50</a>
+  </div>
+  <div class="hero-i"><svg class="lock" viewBox="30 20 470 200" role="img" aria-label="Corte de una cerradura de pines: entra la llave, los pines se alinean con la línea de corte y la cerradura abre">
+  <rect x="50" y="30" width="300" height="180" rx="18" class="house"/>
+  <rect x="70" y="120" width="260" height="76" rx="38" class="plug"/>
+  <rect x="80" y="160" width="250" height="28" rx="4" class="way"/>
+  <g class="pin" style="--s:-23px;--k:0.657">
+  <path class="spring" d="M110 36 L104 36.0 L116 42.7 L104 49.4 L116 56.1 L104 62.8 L116 69.5 L104 76.2 L116 82.9 L104 89.6 L116 96.3 L104 103.0"/>
+  <rect class="drv" x="101" y="103" width="18" height="40" rx="3"/>
+  <rect class="kp" x="101" y="143" width="18" height="22" rx="3"/>
+</g><g class="pin" style="--s:-9px;--k:0.830">
+  <path class="spring" d="M160 36 L154 36.0 L166 41.3 L154 46.6 L166 51.9 L154 57.2 L166 62.5 L154 67.8 L166 73.1 L154 78.4 L166 83.7 L154 89.0"/>
+  <rect class="drv" x="151" y="89" width="18" height="40" rx="3"/>
+  <rect class="kp" x="151" y="129" width="18" height="36" rx="3"/>
+</g><g class="pin" style="--s:-17px;--k:0.721">
+  <path class="spring" d="M210 36 L204 36.0 L216 42.1 L204 48.2 L216 54.3 L204 60.4 L216 66.5 L204 72.6 L216 78.7 L204 84.8 L216 90.9 L204 97.0"/>
+  <rect class="drv" x="201" y="97" width="18" height="40" rx="3"/>
+  <rect class="kp" x="201" y="137" width="18" height="28" rx="3"/>
+</g><g class="pin" style="--s:-5px;--k:0.898">
+  <path class="spring" d="M260 36 L254 36.0 L266 40.9 L254 45.8 L266 50.7 L254 55.6 L266 60.5 L254 65.4 L266 70.3 L254 75.2 L266 80.1 L254 85.0"/>
+  <rect class="drv" x="251" y="85" width="18" height="40" rx="3"/>
+  <rect class="kp" x="251" y="125" width="18" height="40" rx="3"/>
+</g><g class="pin" style="--s:-27px;--k:0.620">
+  <path class="spring" d="M310 36 L304 36.0 L316 43.1 L304 50.2 L316 57.3 L304 64.4 L316 71.5 L304 78.6 L316 85.7 L304 92.8 L316 99.9 L304 107.0"/>
+  <rect class="drv" x="301" y="107" width="18" height="40" rx="3"/>
+  <rect class="kp" x="301" y="147" width="18" height="18" rx="3"/>
+</g>
+  <line x1="60" y1="120" x2="340" y2="120" class="shear"/>
+  <g class="key"><polygon points="400,186 92,186 92,170 96,150 106,142 114,142 124,150 146,164 156,156 164,156 174,164 196,156 206,148 214,148 224,156 246,168 256,160 264,160 274,168 296,146 306,138 314,138 324,146 340,170 400,170"/><rect x="398" y="150" width="90" height="56" rx="20"/><circle cx="460" cy="178" r="11" class="hole"/></g>
+  <text x="200" y="210" class="open">ABIERTO</text>
+</svg></div>
+</section>
+<section class="svc">
+  <div class="s-h rv"><p class="mono">Cerrajería</p><h2>Cuéntanos qué necesitas y te dicen cómo lo hacen.</h2></div>
+  <ul class="tags"><li class="tag rv" style="--d:0.0s"><span class="ring" aria-hidden="true"></span><div class="plate"><span class="no">A</span><h3>Duplicado de llaves</h3><p>Copias de llaves.</p></div></li><li class="tag rv" style="--d:0.12s"><span class="ring" aria-hidden="true"></span><div class="plate"><span class="no">B</span><h3>Cerrajería</h3><p>Cerraduras y puertas que no cierran bien.</p></div></li><li class="tag rv" style="--d:0.24s"><span class="ring" aria-hidden="true"></span><div class="plate"><span class="no">C</span><h3>Reparación de calzado</h3><p>También arreglan calzado.</p></div></li></ul>
+</section>
+<section class="brass-s"><div class="brass rv"><span class="screw" aria-hidden="true"></span><span class="screw r" aria-hidden="true"></span><p class="big"><span data-count="4,7">4,7</span></p><p>en Google · 157 reseñas</p></div><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%A1pido%20C%C3%A9sar%20%C2%B7%20Llaves%20y%20calzado%2C%20Carrer%20de%20l%27Hospital%2C%2065%2C%20baixos%2C%2008001%20Barcelona" target="_blank" rel="noopener">Leer las reseñas en Google Maps</a></section>
+<section class="call" id="presupuesto"><div class="cc rv"><div class="f f-callcard" data-form="call">
+  <h2 class="f-title">Llama y te dicen cómo lo hacen.</h2>
+  <p class="f-text">Es teléfono fijo: lo más rápido es llamar al local. Puede ser, por ejemplo:</p>
+  <ul class="f-tips" aria-label="Ejemplos"><li>Llaves</li><li>Cerradura</li><li>Puerta</li><li>Calzado</li></ul>
+  <a class="f-send f-call" href="tel:+34931814950"><span>Llamar al 931 81 49 50</span></a>
+  <p class="f-small">Dirección: Carrer de l&#x27;Hospital, 65, baixos, 08001 Barcelona</p>
+</div></div></section>
+<section class="where"><div class="rv"><h2>En Ciutat Vella, en Carrer de l&#x27;Hospital.</h2><p>Carrer de l&#x27;Hospital, 65, baixos, 08001 Barcelona</p><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=R%C3%A1pido%20C%C3%A9sar%20%C2%B7%20Llaves%20y%20calzado%2C%20Carrer%20de%20l%27Hospital%2C%2065%2C%20baixos%2C%2008001%20Barcelona" target="_blank" rel="noopener">Cómo llegar</a></div></section>
+</main>
+<footer class="foot"><p>Propuesta de diseño de ViewportStudio3D · no es la web oficial de Rápido César · Llaves y calzado. Diseño y animación: Lucas, Viewport Studio 3D · <a href="mailto:3dviewportstudio@gmail.com">3dviewportstudio@gmail.com</a>. Datos de contacto y valoración tomados de Google Maps (15/12/2026).</p></footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.RM=RM;
+const DAYS=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const LONG=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const single=g=>g&&g.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;$$('.chip',g).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));});
+const picked=g=>($('.chip[aria-pressed="true"]',g)||{}).dataset?.value||'';
+const okPhone=v=>/^(\+?34)?[6789]\d{8}$/.test(v.replace(/[\s().-]/g,''));
+function done(root,rows,form){
+  const ok=$('.f-ok',root);
+  $('.f-sum',ok).innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  form.hidden=true;ok.hidden=false;root.dataset.state='ok';
+  $('h3',ok).focus();
+  root.dispatchEvent(new CustomEvent('formdone',{bubbles:true}));
+}
+function wire(root){
+  const kind=root.dataset.form, form=$('form',root); if(!form)return;
+  const err=$('.f-err',root), ok=$('.f-ok',root), wa=root.dataset.wa, biz=root.dataset.biz;
+  $$('.chips',root).forEach(single);
+  if(kind==='booking'){
+    const days=$('[data-g="day"]',root), t=new Date(); t.setHours(12,0,0,0);
+    for(let i=1;i<=14;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(d.getDay()===0)continue;
+      const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
+      b.dataset.value=LONG.format(d);b.setAttribute('aria-label',b.dataset.value);
+      b.innerHTML=`<span>${DAYS[d.getDay()]}</span><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span>`;days.appendChild(b);}
+  }
+  form.addEventListener('submit',ev=>{
+    ev.preventDefault();const miss=[];let rows=[],text='';
+    const name=form.nombre.value.trim();
+    if(kind==='booking'){
+      const g=n=>picked($(`[data-g="${n}"]`,root)), tel=form.telefono.value.trim();
+      if(!g('service'))miss.push('el motivo');if(!g('day'))miss.push('el día');if(!g('slot'))miss.push('la franja');
+      if(name.length<2)miss.push('tu nombre');if(!okPhone(tel))miss.push('un teléfono válido');
+      rows=[['Motivo',g('service')],['Día',g('day')],['Franja',g('slot')],['Nombre',name],['Teléfono',tel]];
+      text=`Hola, quiero pedir cita en ${biz}.\n`+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+    }else{
+      const k=picked($('[data-g="kind"]',root)), det=form.detalle.value.trim(), ex=form.extra.value.trim();
+      if(!k)miss.push(root.dataset.kindErr);if(det.length<6)miss.push('una frase de lo que pasa');if(name.length<2)miss.push('tu nombre');
+      rows=[[root.dataset.kindTitle,k]];if(ex)rows.push([root.dataset.extraTitle,ex]);rows.push(['Detalle',det],['Nombre',name]);
+      text=`Hola, os escribo desde la web. Quería pedir presupuesto.\n`+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+    }
+    if(miss.length){err.textContent='Falta '+miss.join(', ')+'.';root.classList.remove('shake');void root.offsetWidth;root.classList.add('shake');return;}
+    err.textContent='';
+    const w=$('[data-act="wa"]',ok); if(w&&wa)w.href=`https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+    root.dataset.msg=text;
+    done(root,rows,form);
+  });
+  const cp=$('[data-act="copy"]',root);
+  cp&&cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(root.dataset.msg);$('.f-copied',root).textContent='Copiado.';}catch(e){$('.f-copied',root).textContent='No se ha podido copiar; apúntalo a mano.';}});
+  $('[data-act="edit"]',root).addEventListener('click',()=>{ok.hidden=true;form.hidden=false;root.dataset.state='';$('button,input',form).focus();});
+}
+$$('[data-form]').forEach(wire);
+// revelados
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+// contadores: <span data-count="4,9"> o "209"
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
+  const el=x.target,raw=el.dataset.count,dec=raw.includes(',')?raw.split(',')[1].length:0,to=parseFloat(raw.replace(',','.'));
+  if(RM){el.textContent=raw;return;}const t0=performance.now(),dur=+(el.dataset.dur||1400);
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(step);else el.textContent=raw;};
+  requestAnimationFrame(step);}),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+// progreso de scroll por elemento: --p de 0 a 1 mientras cruza la pantalla
+const sp=$$('[data-scroll]');
+if(sp.length&&!RM){let tick=false;const upd=()=>{tick=false;const h=innerHeight;sp.forEach(el=>{const r=el.getBoundingClientRect();const p=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));el.style.setProperty('--p',p.toFixed(4));});};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();}
+else sp.forEach(el=>el.style.setProperty('--p',1));
+})();
+</script>
+<script></script>
+</body>
+</html>

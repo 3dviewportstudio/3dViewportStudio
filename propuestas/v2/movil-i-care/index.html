@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I Care · Reparación de móviles · propuesta de web</title>
+<meta name="description" content="Reparación de móviles en Ciutat Vella. Pide presupuesto por WhatsApp.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#101010">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&display=swap">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:99;padding:10px 14px;background:#000;color:#fff;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--focus,#1a5cff);outline-offset:3px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{cursor:pointer}
+.f-field{display:grid;gap:6px}
+.f-field input,.f-field textarea{width:100%}
+.f-err:empty{display:none}
+.f-ok[hidden],form[hidden]{display:none!important}
+.f-sum{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0}
+.f-sum dt{opacity:.7}
+.f-sum dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.f-acts{display:flex;flex-wrap:wrap;gap:10px}
+.f-act{cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.days .chip{display:grid;justify-items:center;line-height:1.1}
+.days .chip b{font-size:1.15em}
+.days .chip span{font-size:.72em;text-transform:uppercase;letter-spacing:.06em}
+.f-tips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 20px}
+.f-call{text-decoration:none;display:inline-flex}
+/* revelado al hacer scroll (solo con JS) */
+html.js .rv{opacity:0;transform:translateY(24px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}
+  .loop{animation:none!important}
+  html.js .rv{opacity:1;transform:none}
+}
+
+
+:root{--bg:#faf7f2;--ink:#101010;--cor:#ff4d2e;--grn:#1fb862;--mut:#636058;--card:#fff;--focus:#ff4d2e}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.6 'Sora',system-ui,sans-serif}
+.notice{background:var(--ink);color:#fff;text-align:center;padding:9px 20px;font-size:13px}.notice strong{color:#ff8b75}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px clamp(16px,4vw,56px)}
+.logo{font:800 28px/1 'Sora',sans-serif;letter-spacing:-.04em;display:grid;gap:4px}.logo small{font:400 12px 'Sora',sans-serif;letter-spacing:0;color:var(--mut)}
+.top-cta{background:var(--ink);color:#fff;text-decoration:none;padding:12px 18px;border-radius:99px;font-weight:600;font-size:15px}
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;padding:clamp(20px,4vw,50px) clamp(16px,4vw,56px) clamp(40px,6vw,80px)}
+.pill{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font-size:14px;margin:0 0 20px}
+h1{font:800 clamp(54px,8vw,124px)/.92 'Sora',sans-serif;letter-spacing:-.055em;margin:0}
+h1 span{display:block}
+h1 .b{color:var(--cor);position:relative;width:max-content;max-width:100%}
+.lead{max-width:40ch;color:var(--mut);margin:24px 0 28px;font-size:clamp(16px,1.3vw,19px)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.btn{text-decoration:none;background:var(--cor);color:#fff;font-weight:700;padding:16px 24px;border-radius:99px;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.btn:hover{transform:scale(1.05)}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.phone{justify-self:center;width:min(280px,100%);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px) rotate(1.5deg)}}
+.phone svg{width:100%;filter:drop-shadow(0 30px 30px rgba(16,16,16,.25))}
+.frame{fill:var(--ink)}.isl{fill:#000}
+.screen{fill:#2a2a2a;animation:on .8s 2s forwards}
+@keyframes on{to{fill:#f4fff8}}
+.cracks path{fill:none;stroke:#fff;stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:200;stroke-dashoffset:0;animation:heal 1.4s cubic-bezier(.6,0,.3,1) forwards;animation-delay:calc(.6s + var(--i)*40ms)}
+@keyframes heal{to{stroke-dashoffset:200;opacity:0}}
+.ui{opacity:0;animation:fade .6s 2.3s forwards}
+@keyframes fade{to{opacity:1}}
+.ok{font:800 24px 'Sora',sans-serif;text-anchor:middle;fill:var(--ink);letter-spacing:-.03em}
+.bat{fill:none;stroke:var(--ink);stroke-width:3}.bat-t{fill:var(--ink)}
+.lvl{fill:var(--grn);transform-box:fill-box;transform-origin:left;transform:scaleX(0);animation:charge 2.6s 2.6s cubic-bezier(.3,0,.2,1) forwards}
+@keyframes charge{to{transform:scaleX(1)}}
+.pct{font:600 16px 'Sora',sans-serif;text-anchor:middle;fill:var(--mut)}
+.tape-w{overflow:hidden;padding:10px 0}
+.tape{display:flex;width:max-content;background:var(--cor);color:#fff;padding:16px 0;animation:mq 22s linear infinite;transform:rotate(-1.2deg);margin:0 -20px}
+.tape span{font:800 34px/1 'Sora',sans-serif;letter-spacing:-.03em;white-space:pre}
+@keyframes mq{to{translate:-50% 0}}
+.svc{padding:clamp(56px,8vw,100px) clamp(16px,4vw,56px)}
+h2{font:800 clamp(38px,5vw,70px)/1 'Sora',sans-serif;letter-spacing:-.05em;margin:0 0 12px}
+.s-h p{color:var(--mut)}
+.scrs{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.scr{background:var(--ink);color:#fff;border-radius:38px;padding:44px 28px 30px;position:relative;min-height:340px;display:flex;flex-direction:column;justify-content:flex-end;border:8px solid #2b2b2b;transition:transform .3s cubic-bezier(.3,1.5,.5,1),background .3s}
+.scr:hover{transform:translateY(-8px);background:#1d1d1d}
+.notch{position:absolute;top:14px;left:50%;width:70px;height:18px;margin-left:-35px;background:#000;border-radius:10px}
+.scr svg{width:64px;margin-bottom:auto}
+.scr svg *{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.scr svg .cr{stroke:var(--cor)}
+.scr:hover svg .cr{stroke:var(--grn);transition:stroke .3s}
+.scr h3{font:700 24px/1.15 'Sora',sans-serif;letter-spacing:-.03em;margin:0 0 6px}.scr p{margin:0;color:#bdb9b0;font-size:15px}
+.rev{padding:clamp(40px,6vw,80px) clamp(16px,4vw,56px);background:#fff;border-block:1.5px solid var(--ink)}
+.huge{font:800 clamp(130px,22vw,320px)/.9 'Sora',sans-serif;letter-spacing:-.07em;margin:0}
+.charge{height:20px;border:2.5px solid var(--ink);border-radius:8px;margin:20px 0;padding:3px;max-width:520px}
+.charge i{display:block;height:100%;background:var(--grn);border-radius:4px;width:0;transition:width 2.2s cubic-bezier(.3,0,.2,1) .3s}
+.rev .in .charge i,.rv.in .charge i{width:98%}
+.rev a{color:var(--ink);font-weight:700}
+.quote{padding:clamp(56px,8vw,100px) clamp(16px,4vw,56px)}
+.q{max-width:860px;margin:0 auto;background:var(--card);border-radius:36px;padding:clamp(24px,4vw,48px);border:1.5px solid var(--ink);box-shadow:10px 10px 0 var(--cor)}
+.f-title{font:800 clamp(34px,4.6vw,56px)/1 'Sora',sans-serif;letter-spacing:-.05em;margin:0 0 10px}
+.f-text{color:var(--mut);margin:0 0 24px}
+.f form{display:grid;gap:20px}
+.f legend,.f-field>span{font-weight:700;margin-bottom:10px;display:block;font-size:15px}
+.chip{border:1.5px solid var(--ink);background:#fff;border-radius:99px;padding:10px 16px;font-weight:600;font-size:15px;transition:transform .2s cubic-bezier(.3,1.6,.5,1),background .2s,color .2s}
+.chip:hover{transform:scale(1.05)}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.f-field input,.f-field textarea{border:1.5px solid #cbc6bb;border-radius:18px;padding:14px 16px;font-size:16px;background:var(--bg)}
+.f-field input:focus,.f-field textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.f-err{color:#c22b10;font-weight:700;margin:0}
+.f-send{justify-self:start;border:0;background:var(--cor);color:#fff;font:700 17px 'Sora',sans-serif;padding:17px 28px;border-radius:99px;cursor:pointer;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.f-send:hover{transform:scale(1.05)}
+.f-small{font-size:13.5px;color:var(--mut);margin:0}
+.f-ok h3{font:800 36px 'Sora',sans-serif;letter-spacing:-.04em;margin:0}
+.f-act{border:1.5px solid var(--ink);border-radius:99px;padding:12px 18px;font-weight:700;background:#fff}
+.f-main{background:var(--grn);border-color:var(--grn);color:#fff}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.where{padding:0 clamp(16px,4vw,56px) clamp(60px,8vw,100px)}
+.where p{color:var(--mut)}
+.foot{background:var(--ink);color:#bdb9b0;padding:24px clamp(16px,4vw,56px);font-size:13.5px}.foot a{color:#fff}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.phone{width:min(200px,60%);order:-1}.scrs{grid-template-columns:1fr}.scr{min-height:0}.scr svg{margin-bottom:18px}.tape span{font-size:24px}.top-cta{display:none}}
+@media (prefers-reduced-motion:reduce){.screen{fill:#f4fff8}.cracks{display:none}.ui{opacity:1}.lvl{transform:none}.charge i{width:98%}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Saltar al contenido</a>
+
+<div class="notice" role="note"><strong>Propuesta de diseño de ViewportStudio3D</strong> · no es la web oficial de I Care · Reparación de móviles</div>
+<header class="top"><span class="logo">I&nbsp;Care<small>Reparación de móviles · Ciutat Vella</small></span><a class="top-cta" href="#presupuesto">Pedir presupuesto</a></header>
+<main id="main">
+<section class="hero">
+  <div class="hero-t">
+    <p class="pill">Carrer del Carme, 39</p>
+    <h1><span class="a">Tu móvil,</span> <span class="b">otra vez</span> <span class="c">como nuevo.</span></h1>
+    <p class="lead">Pantallas rotas, baterías que no aguantan y móviles que no cargan. Dinos el modelo y qué le pasa.</p>
+    <div class="ctas"><a class="btn" href="#presupuesto">Presupuesto por WhatsApp</a><a class="btn ghost" href="tel:+34674275521">674 27 55 21</a></div>
+  </div>
+  <div class="phone" role="img" aria-label="Animación: un móvil con la pantalla rota se arregla y empieza a cargar">
+    <svg viewBox="0 0 240 480" aria-hidden="true">
+      <rect x="6" y="6" width="228" height="468" rx="40" class="frame"/>
+      <rect x="18" y="18" width="204" height="444" rx="30" class="screen"/>
+      <rect x="92" y="30" width="56" height="16" rx="8" class="isl"/>
+      <g class="ui"><text x="120" y="210" class="ok">Como nuevo</text>
+        <rect x="70" y="236" width="100" height="40" rx="9" class="bat"/><rect x="170" y="249" width="6" height="14" rx="2" class="bat-t"/>
+        <rect x="76" y="242" width="88" height="28" rx="5" class="lvl"/><text x="120" y="306" class="pct"><tspan id="pct">0</tspan> %</text></g>
+      <g class="cracks"><path d="M120 150 L92 108 L70 96 L40 60" style="--i:0"/><path d="M120 150 L150 120 L176 70 L190 30" style="--i:1"/><path d="M120 150 L160 170 L200 168" style="--i:2"/><path d="M120 150 L100 196 L106 250 L86 300" style="--i:3"/><path d="M120 150 L72 160 L40 190" style="--i:4"/><path d="M92 108 L96 70 L84 40" style="--i:5"/><path d="M160 170 L172 220 L198 250" style="--i:6"/><path d="M100 196 L60 220" style="--i:7"/><path d="M150 120 L200 112" style="--i:8"/></g>
+    </svg>
+  </div>
+</section>
+<div class="tape-w" aria-hidden="true"><div class="tape loop"><span>Pantalla · Batería · No carga · Cámara · Otras averías · </span><span>Pantalla · Batería · No carga · Cámara · Otras averías · </span></div></div>
+<section class="svc">
+  <div class="s-h rv"><h2>¿Qué le pasa a tu móvil?</h2><p>Dinos el modelo y qué le pasa; te dicen qué se puede hacer.</p></div>
+  <ul class="scrs"><li class="scr rv" style="--d:0.0s"><div class="notch" aria-hidden="true"></div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6"/><path d="M26 20l8 10-6 6 8 10" class="cr"/></svg><h3>Pantalla rota</h3><p>Cambiar el cristal o la pantalla que se ha roto.</p></li><li class="scr rv" style="--d:0.1s"><div class="notch" aria-hidden="true"></div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="20" width="40" height="24" rx="4"/><path d="M50 28h4v8h-4"/><path d="M30 24l-6 9h8l-6 9" class="cr"/></svg><h3>Batería y carga</h3><p>Cuando dura poco o no carga bien.</p></li><li class="scr rv" style="--d:0.2s"><div class="notch" aria-hidden="true"></div><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="18" y="6" width="28" height="52" rx="6"/><circle cx="32" cy="30" r="8"/><path d="M38 36l6 6"/></svg><h3>Otras averías</h3><p>Cuéntanos qué le pasa y lo miramos.</p></li></ul>
+</section>
+<section class="rev">
+  <div class="rv"><p class="huge" data-count="522" data-dur="1800">522</p>
+  <div class="charge" aria-hidden="true"><i></i></div>
+  <p>reseñas en Google, con una media de <b>4,9</b> sobre 5. <a href="https://www.google.com/maps/search/?api=1&amp;query=I%20Care%20%C2%B7%20Reparaci%C3%B3n%20de%20m%C3%B3viles%2C%20Carrer%20del%20Carme%2C%2039%2C%2008001%20Barcelona" target="_blank" rel="noopener">Leerlas</a></p></div>
+</section>
+<section class="quote" id="presupuesto"><div class="q rv"><div class="f" data-form="quote" data-wa="34674275521" data-biz="I Care · Reparación de móviles"
+  data-kind-title="Necesito" data-kind-err="qué necesitas" data-extra-title="Modelo">
+  <h2 class="f-title" id="pre-t">Presupuesto por WhatsApp.</h2>
+  <p class="f-text">Marca qué le pasa e indica el modelo. Se abre WhatsApp con el mensaje listo.</p>
+  <form novalidate aria-labelledby="pre-t">
+    <fieldset class="f-g"><legend>Qué necesitas</legend><div class="chips" data-g="kind"><button type="button" class="chip" aria-pressed="false" data-value="Pantalla">Pantalla</button><button type="button" class="chip" aria-pressed="false" data-value="Batería">Batería</button><button type="button" class="chip" aria-pressed="false" data-value="No carga">No carga</button><button type="button" class="chip" aria-pressed="false" data-value="Cámara">Cámara</button><button type="button" class="chip" aria-pressed="false" data-value="Otra cosa">Otra cosa</button></div></fieldset>
+    <label class="f-field"><span>Modelo</span><input name="extra" placeholder="Ej.: iPhone 13 (opcional)"></label>
+    <label class="f-field"><span>Cuéntanos qué pasa</span><textarea name="detalle" rows="3" required placeholder="Ej.: se me cayó y la pantalla está rota"></textarea></label>
+    <label class="f-field"><span>Nombre</span><input name="nombre" autocomplete="name" required placeholder="Tu nombre"></label>
+    <p class="f-err" role="alert" aria-live="assertive"></p>
+    <button class="f-send" type="submit"><span>Preparar WhatsApp</span></button>
+    <p class="f-small">No se envía nada solo: revisas el mensaje y lo mandas tú por WhatsApp.</p>
+  </form>
+  <div class="f-ok" hidden>
+    <h3 tabindex="-1">Mensaje listo.</h3>
+    <dl class="f-sum"></dl>
+    <div class="f-acts"><a class="f-act f-main" data-act="wa" href="#" target="_blank" rel="noopener">Abrir WhatsApp</a><button type="button" class="f-act f-ghost" data-act="edit">Cambiar algo</button></div>
+  </div>
+</div></div></section>
+<section class="where"><div class="rv"><h2>En Ciutat Vella, en Carrer del Carme.</h2><p>Carrer del Carme, 39, 08001 Barcelona · <a href="tel:+34674275521">674 27 55 21</a></p><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=I%20Care%20%C2%B7%20Reparaci%C3%B3n%20de%20m%C3%B3viles%2C%20Carrer%20del%20Carme%2C%2039%2C%2008001%20Barcelona" target="_blank" rel="noopener">Cómo llegar</a></div></section>
+</main>
+<footer class="foot"><p>Propuesta de diseño de ViewportStudio3D · no es la web oficial de I Care · Reparación de móviles. Diseño y animación: Lucas, Viewport Studio 3D · <a href="mailto:3dviewportstudio@gmail.com">3dviewportstudio@gmail.com</a>. Datos de contacto y valoración tomados de Google Maps (15/12/2026).</p></footer>
+
+<script>
+(()=>{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+window.RM=RM;
+const DAYS=['dom','lun','mar','mié','jue','vie','sáb'],MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const LONG=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'});
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const single=g=>g&&g.addEventListener('click',ev=>{const b=ev.target.closest('.chip');if(!b)return;$$('.chip',g).forEach(c=>c.setAttribute('aria-pressed',String(c===b)));});
+const picked=g=>($('.chip[aria-pressed="true"]',g)||{}).dataset?.value||'';
+const okPhone=v=>/^(\+?34)?[6789]\d{8}$/.test(v.replace(/[\s().-]/g,''));
+function done(root,rows,form){
+  const ok=$('.f-ok',root);
+  $('.f-sum',ok).innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('');
+  form.hidden=true;ok.hidden=false;root.dataset.state='ok';
+  $('h3',ok).focus();
+  root.dispatchEvent(new CustomEvent('formdone',{bubbles:true}));
+}
+function wire(root){
+  const kind=root.dataset.form, form=$('form',root); if(!form)return;
+  const err=$('.f-err',root), ok=$('.f-ok',root), wa=root.dataset.wa, biz=root.dataset.biz;
+  $$('.chips',root).forEach(single);
+  if(kind==='booking'){
+    const days=$('[data-g="day"]',root), t=new Date(); t.setHours(12,0,0,0);
+    for(let i=1;i<=14;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(d.getDay()===0)continue;
+      const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');
+      b.dataset.value=LONG.format(d);b.setAttribute('aria-label',b.dataset.value);
+      b.innerHTML=`<span>${DAYS[d.getDay()]}</span><b>${d.getDate()}</b><span>${MON[d.getMonth()]}</span>`;days.appendChild(b);}
+  }
+  form.addEventListener('submit',ev=>{
+    ev.preventDefault();const miss=[];let rows=[],text='';
+    const name=form.nombre.value.trim();
+    if(kind==='booking'){
+      const g=n=>picked($(`[data-g="${n}"]`,root)), tel=form.telefono.value.trim();
+      if(!g('service'))miss.push('el motivo');if(!g('day'))miss.push('el día');if(!g('slot'))miss.push('la franja');
+      if(name.length<2)miss.push('tu nombre');if(!okPhone(tel))miss.push('un teléfono válido');
+      rows=[['Motivo',g('service')],['Día',g('day')],['Franja',g('slot')],['Nombre',name],['Teléfono',tel]];
+      text=`Hola, quiero pedir cita en ${biz}.\n`+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+    }else{
+      const k=picked($('[data-g="kind"]',root)), det=form.detalle.value.trim(), ex=form.extra.value.trim();
+      if(!k)miss.push(root.dataset.kindErr);if(det.length<6)miss.push('una frase de lo que pasa');if(name.length<2)miss.push('tu nombre');
+      rows=[[root.dataset.kindTitle,k]];if(ex)rows.push([root.dataset.extraTitle,ex]);rows.push(['Detalle',det],['Nombre',name]);
+      text=`Hola, os escribo desde la web. Quería pedir presupuesto.\n`+rows.map(([k,v])=>`${k}: ${v}`).join('\n');
+    }
+    if(miss.length){err.textContent='Falta '+miss.join(', ')+'.';root.classList.remove('shake');void root.offsetWidth;root.classList.add('shake');return;}
+    err.textContent='';
+    const w=$('[data-act="wa"]',ok); if(w&&wa)w.href=`https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+    root.dataset.msg=text;
+    done(root,rows,form);
+  });
+  const cp=$('[data-act="copy"]',root);
+  cp&&cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(root.dataset.msg);$('.f-copied',root).textContent='Copiado.';}catch(e){$('.f-copied',root).textContent='No se ha podido copiar; apúntalo a mano.';}});
+  $('[data-act="edit"]',root).addEventListener('click',()=>{ok.hidden=true;form.hidden=false;root.dataset.state='';$('button,input',form).focus();});
+}
+$$('[data-form]').forEach(wire);
+// revelados
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{rootMargin:'0px 0px -8% 0px'});
+$$('.rv').forEach(el=>io.observe(el));
+// contadores: <span data-count="4,9"> o "209"
+const cio=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;cio.unobserve(x.target);
+  const el=x.target,raw=el.dataset.count,dec=raw.includes(',')?raw.split(',')[1].length:0,to=parseFloat(raw.replace(',','.'));
+  if(RM){el.textContent=raw;return;}const t0=performance.now(),dur=+(el.dataset.dur||1400);
+  const step=t=>{const p=Math.min(1,(t-t0)/dur),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(dec).replace('.',',');if(p<1)requestAnimationFrame(step);else el.textContent=raw;};
+  requestAnimationFrame(step);}),{threshold:.6});
+$$('[data-count]').forEach(el=>cio.observe(el));
+// progreso de scroll por elemento: --p de 0 a 1 mientras cruza la pantalla
+const sp=$$('[data-scroll]');
+if(sp.length&&!RM){let tick=false;const upd=()=>{tick=false;const h=innerHeight;sp.forEach(el=>{const r=el.getBoundingClientRect();const p=Math.min(1,Math.max(0,(h-r.top)/(h+r.height)));el.style.setProperty('--p',p.toFixed(4));});};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd);}},{passive:true});addEventListener('resize',upd);upd();}
+else sp.forEach(el=>el.style.setProperty('--p',1));
+})();
+</script>
+<script>
+(()=>{const p=document.getElementById('pct');if(!p)return;if(window.RM){p.textContent='100';return;}
+setTimeout(()=>{const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/2600);p.textContent=Math.round(100*(1-Math.pow(1-k,2.2)));if(k<1)requestAnimationFrame(f);})(t0)},2600);})();
+</script>
+</body>
+</html>
