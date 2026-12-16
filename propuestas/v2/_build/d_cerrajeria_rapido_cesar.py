@@ -36,7 +36,7 @@ def lock():
   {"".join(pins)}
   <line x1="60" y1="120" x2="340" y2="120" class="shear"/>
   {key}
-  <text x="200" y="210" class="open">ABIERTO</text>
+  <text x="200" y="203" class="open">ABIERTO</text>
 </svg>'''
 
 
@@ -49,7 +49,7 @@ def build(b):
 <section class="hero">
   <div class="hero-t">
     <p class="mono">Carrer de l'Hospital, 65 · baixos</p>
-    <h1>Una llave que abre, <span>y bien.</span></h1>
+    <h1>Cerrajería y&nbsp;llaves <span>en el Raval.</span></h1>
     <p class="lead">Duplicado de llaves, cerraduras y puertas que no cierran bien. También arreglan calzado.</p>
     <a class="btn" href="tel:{b["tel"]}">Llamar al {e(b["phone"])}</a>
   </div>
