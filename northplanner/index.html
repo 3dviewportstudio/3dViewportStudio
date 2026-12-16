@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NorthPlanner — Planners, journals & tools made with soul</title>
+<meta name="description" content="Premium paper planners, journals, notebooks and digital tools to organize your life. Build an unforgettable 2027 with NorthPlanner.">
+<meta name="theme-color" content="#161513">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+html,body{background:#f3eee4;margin:0}
+:root{--bg:#f3eee4;--card:#fbf8f2;--ink:#161513;--mut:#6b655b;--line:#ddd5c6;--acc:#c2512b;--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+body{font:16px/1.6 Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:6px}
+.serif{font-family:'Instrument Serif',serif;font-weight:400}
+em{font-style:italic;color:var(--acc)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:500}
+h1,h2,h3{font-family:'Instrument Serif',serif;font-weight:400;margin:0;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(2.4rem,5.5vw,4.4rem)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:500;font-size:15px;transition:transform .4s var(--ease),background .3s,color .3s;border:1px solid var(--ink)}
+.btn.solid{background:var(--ink);color:#f3eee4}
+.btn.solid:hover{background:var(--acc);border-color:var(--acc);transform:translateY(-2px)}
+.btn.ghost:hover{background:var(--ink);color:#f3eee4;transform:translateY(-2px)}
+.bar{background:var(--ink);color:#f3eee4;text-align:center;font-size:13px;padding:9px 16px}
+.bar a{text-decoration:underline;text-underline-offset:3px;margin-left:8px;color:#f0b49c}
+nav{position:sticky;top:0;z-index:50;background:rgba(243,238,228,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-color:var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:'Instrument Serif',serif;font-size:28px;letter-spacing:-.01em}
+.logo i{color:var(--acc)}
+.links{display:flex;gap:32px;font-size:14px;font-weight:500}
+.links a{position:relative;padding:4px 0}
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.links a:hover::after{transform:scaleX(1)}
+.nav-cta{padding:10px 20px;font-size:14px}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:50%;width:42px;height:42px;cursor:pointer;font-size:0}
+.burger span{display:block;width:16px;height:1.5px;background:var(--ink);margin:4px auto}
+/* hero */
+.hero{padding:clamp(40px,7vw,96px) 0 clamp(48px,6vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(24px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(3.4rem,9vw,8rem);margin:18px 0 24px}
+.hero p{font-size:clamp(1.05rem,1.4vw,1.25rem);color:var(--mut);max-width:30em;margin:0 0 34px}
+.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
+.proof{display:flex;gap:36px;margin-top:48px;padding-top:28px;border-top:1px solid var(--line)}
+.proof b{display:block;font:400 2.2rem/1 'Instrument Serif',serif}
+.proof span{font-size:13px;color:var(--mut)}
+.stage{position:relative;aspect-ratio:4/5;perspective:1200px}
+.stage .frame{position:absolute;inset:0;border-radius:28px;overflow:hidden;background:#e8e0d0;transform-style:preserve-3d;transition:transform .25s ease-out;box-shadow:0 40px 80px -30px rgba(22,21,19,.45)}
+.stage img{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:-18px;bottom:36px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:0 20px 40px -20px rgba(0,0,0,.35);animation:bob 5s ease-in-out infinite}
+.tag small{display:block;color:var(--mut);font-size:12px}
+.tag b{font:400 1.7rem/1.1 'Instrument Serif',serif}
+.tag s{color:var(--mut);font-size:14px;margin-left:6px}
+@keyframes bob{50%{transform:translateY(-8px)}}
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--card)}
+.marq div{display:flex;gap:56px;white-space:nowrap;width:max-content;animation:slide 38s linear infinite;font:400 2rem 'Instrument Serif',serif}
+.marq span::after{content:"✦";color:var(--acc);margin-left:56px;font-size:1rem;vertical-align:middle}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* sections */
+section{padding:clamp(64px,10vw,140px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:48px;flex-wrap:wrap}
+.head p{max-width:26em;color:var(--mut);margin:0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.card:hover{transform:translateY(-6px);box-shadow:0 30px 50px -28px rgba(22,21,19,.4)}
+.card .ph{aspect-ratio:1/1;background:#ebe4d5;overflow:hidden;position:relative}
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover .ph img{transform:scale(1.05)}
+.card .badge{position:absolute;top:14px;left:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px}
+.card .body{padding:22px 24px 26px;display:flex;justify-content:space-between;align-items:end;gap:12px;flex:1}
+.card h3{font-size:1.65rem;line-height:1.1}
+.card .price{font-size:15px;white-space:nowrap}
+.card .price s{color:var(--mut);margin-right:6px}
+.card .arrow{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.3s}
+.card:hover .arrow{background:var(--ink);color:#f3eee4;transform:rotate(-45deg)}
+/* year dots */
+.dark{background:var(--ink);color:#f3eee4;border-radius:36px;margin:0 clamp(8px,2vw,24px)}
+.dark .eyebrow{color:#a79f90}
+.dots-sec .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.dots-sec p{color:#bdb5a6;max-width:28em}
+.list{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px}
+.list li{display:flex;gap:14px;align-items:baseline;border-top:1px solid #34312c;padding-top:14px}
+.list li b{font:400 1.4rem 'Instrument Serif',serif;color:#f3eee4;min-width:10.5em}
+.list li span{color:#a79f90;font-size:14px}
+.dots{display:grid;grid-template-columns:repeat(30,1fr);gap:clamp(4px,.7vw,9px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:#2d2a26;transition:background .5s,transform .5s var(--ease)}
+.dots i.on{background:var(--acc);transform:scale(1.15)}
+.count{font:400 clamp(4rem,10vw,8rem)/1 'Instrument Serif',serif;margin-bottom:6px}
+.count small{font:500 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:#a79f90;margin-left:12px}
+/* tangible */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.split .imgs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.split .imgs img{border-radius:22px;width:100%;height:100%;object-fit:cover;aspect-ratio:3/4}
+.split .imgs img:last-child{margin-top:48px}
+.split p{color:var(--mut);max-width:30em;margin:22px 0 32px}
+/* digital */
+.digital{position:relative;border-radius:36px;overflow:hidden;min-height:520px;display:flex;align-items:flex-end;color:#fff;margin:0 clamp(8px,2vw,24px)}
+.digital img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.digital::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(22,21,19,.05) 20%,rgba(22,21,19,.78));z-index:1}
+.digital .in{position:relative;z-index:2;padding:clamp(28px,5vw,64px);max-width:720px}
+.digital h2{margin:12px 0 24px}.digital h2 em{color:#f0b49c}
+.digital .btn{background:#f3eee4;color:var(--ink);border-color:#f3eee4}
+.digital .btn:hover{background:var(--acc);color:#fff;border-color:var(--acc)}
+/* team */
+.team .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,6vw,90px);align-items:center}
+.team img{border-radius:28px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.team p{color:var(--mut);margin:20px 0}
+.team .row{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+/* newsletter */
+.news{background:var(--acc);color:#fff;border-radius:36px;margin:0 clamp(8px,2vw,24px);text-align:center}
+.news h2{max-width:12em;margin:14px auto 18px}
+.news p{max-width:30em;margin:0 auto 32px;opacity:.9}
+.form{display:flex;gap:8px;max-width:480px;margin:0 auto;background:#fff;border-radius:999px;padding:6px}
+.form input{flex:1;border:0;background:none;padding:0 20px;font:inherit;color:var(--ink);min-width:0}
+.form input:focus{outline:none}
+.form button{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:14px 24px;font:500 15px Inter;cursor:pointer;transition:.3s}
+.form button:hover{background:#000;transform:scale(1.03)}
+.ok{margin-top:14px;min-height:1.4em;font-size:14px}
+/* footer */
+footer{padding:80px 0 36px}
+footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px;padding-bottom:48px;border-bottom:1px solid var(--line)}
+footer h4{margin:0 0 14px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);font-weight:500}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px;font-size:15px}
+footer ul a:hover{color:var(--acc)}
+footer .logo{font-size:44px}
+footer .base{display:flex;justify-content:space-between;padding-top:24px;color:var(--mut);font-size:13px;flex-wrap:wrap;gap:8px}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:900px){
+ .links,.nav-cta{display:none}.burger{display:block}
+ nav.open .links{display:flex;flex-direction:column;position:absolute;top:68px;left:0;right:0;background:var(--bg);padding:20px 24px 28px;gap:18px;border-bottom:1px solid var(--line);font-size:18px}
+ .hero .wrap,.dots-sec .wrap,.split,.team .wrap{grid-template-columns:1fr}
+ .grid{grid-template-columns:1fr 1fr}
+ .tag{left:12px}
+ footer .cols{grid-template-columns:1fr 1fr}
+ .split .imgs img:last-child{margin-top:24px}
+ .list li{flex-direction:column;gap:2px}.list li b{min-width:0}
+}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.proof{gap:20px}.dots{grid-template-columns:repeat(20,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="bar">Reservations open for the 2027 planner — $40.90 <a href="https://www.northplanner.com/en-us/products/agenda-2027-northplanner">Pre-order</a></div>
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#top" aria-label="NorthPlanner home">North<i>Planner</i></a>
+  <div class="links">
+    <a href="#shop">Shop</a><a href="#method">The method</a><a href="#digital">Digital</a><a href="#story">Our story</a>
+    <a href="https://blog.northplanner.com/">Blog</a>
+  </div>
+  <a class="btn solid nav-cta" href="https://www.northplanner.com/en-us/products/agenda-2027-northplanner">Get the 2027 planner</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+</div></nav>
+
+<main id="top">
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Planners · Journals · Tools</span>
+    <h1>Build an unforgettable <em>2027.</em></h1>
+    <p>Premium paper planners and tools designed with soul — to turn the year ahead into the one you actually wanted. Less screen, more intention.</p>
+    <div class="cta">
+      <a class="btn solid" href="https://www.northplanner.com/en-us/products/agenda-2027-northplanner">Pre-order the planner →</a>
+      <a class="btn ghost" href="#shop">Explore the shop</a>
+    </div>
+    <div class="proof">
+      <div><b data-n="18000">0</b><span>planners sold per year</span></div>
+      <div><b data-n="5">0</b><span>years, one family team</span></div>
+      <div><b data-n="12">0</b><span>months to real change</span></div>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="frame" id="frame"><img src="https://www.northplanner.com/cdn/shop/files/NPJ2025467_con_cafe_647d2346-d904-436d-a665-2c344db9c137.jpg?v=1757852246&width=1400" alt="NorthPlanner planner on a desk with a coffee" fetchpriority="high"></div>
+    <div class="tag"><small>2027 Planner · Pre-order</small><b>$40.90<s>$45.90</s></b></div>
+  </div>
+</div></header>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Organization</span><span>Productivity</span><span>Finances</span><span>Sports</span><span>Studies</span><span>Travel</span><span>Gratitude</span>
+  <span>Organization</span><span>Productivity</span><span>Finances</span><span>Sports</span><span>Studies</span><span>Travel</span><span>Gratitude</span>
+</div></div>
+
+<section id="shop"><div class="wrap">
+  <div class="head rv"><div><span class="eyebrow">The collection</span><h2>Products designed<br>with <em>soul</em></h2></div>
+  <p>Minimal, elegant and made to be used every single day.</p></div>
+  <div class="grid">
+    <a class="card rv" href="https://www.northplanner.com/en-us/products/agenda-2027-northplanner"><div class="ph"><span class="badge">Pre-order</span><img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/Agenda_2026_negro_fondo_blanco_northplanner.jpg?v=1758365435&width=900" alt="NorthPlanner 2027 Planner"></div><div class="body"><div><h3>2027 Planner</h3><span class="price"><s>$45.90</s>$40.90</span></div><span class="arrow">→</span></div></a>
+    <a class="card rv" href="https://www.northplanner.com/en-us/products/journal"><div class="ph"><img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/Diariominiaturacuadrado3_9e66fb90-3721-4b53-9e6f-7bb7c4bb1842.png?v=1774708338&width=900" alt="Gratitude and Mental Calm Journal"></div><div class="body"><div><h3>Gratitude &amp; Mental Calm Journal</h3><span class="price">From $33.00</span></div><span class="arrow">→</span></div></a>
+    <a class="card rv" href="https://www.northplanner.com/en-us/products/tarjetas-de-productividad"><div class="ph"><img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/portadatarjetas_8513bc4f-d522-4cb3-893e-bb8aa155d059.png?v=1774711510&width=900" alt="Productivity Cards"></div><div class="body"><div><h3>Productivity Cards</h3><span class="price">From $38.00</span></div><span class="arrow">→</span></div></a>
+    <a class="card rv" href="https://www.northplanner.com/en-us/products/libretas-premium-a5-northplanner"><div class="ph"><img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/libretasfondoblanco.jpg?v=1774109041&width=900" alt="A5 Premium Notebooks"></div><div class="body"><div><h3>A5 Premium Notebooks</h3><span class="price">$17.00</span></div><span class="arrow">→</span></div></a>
+    <a class="card rv" href="https://www.northplanner.com/en-us/products/boligrafo-metalico-negro-premium-northplanner"><div class="ph"><img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/Boli_pequeno_cuadrado.png?v=1758365509&width=900" alt="Premium black metallic pen"></div><div class="body"><div><h3>Premium Pen</h3><span class="price">$19.90</span></div><span class="arrow">→</span></div></a>
+    <a class="card rv" href="https://www.northplanner.com/en-us/products/bolsa-de-tela-algodon"><div class="ph"><img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/Bolsa_cuadrado_pequeno_en_tamano_grande_1f0327eb-9e49-4389-8312-b89a29ba90c3.jpg?v=1758365517&width=900" alt="Cotton tote bag"></div><div class="body"><div><h3>Cotton Tote Bag</h3><span class="price">$11.00</span></div><span class="arrow">→</span></div></a>
+  </div>
+</div></section>
+
+<section class="dark dots-sec" id="method"><div class="wrap">
+  <div class="rv">
+    <span class="eyebrow">The method</span>
+    <h2 style="margin:14px 0 20px">365 days.<br>One <em>intention</em> each.</h2>
+    <p>A year isn't lost in big failures — it slips away in unplanned days. NorthPlanner gives every day a place to land, so change adds up quietly.</p>
+    <ul class="list">
+      <li><b>Plan the year</b><span>Goals, quarters and habits on one page.</span></li>
+      <li><b>Live the week</b><span>Priorities first, everything else second.</span></li>
+      <li><b>Close the day</b><span>A calm ritual of reflection and gratitude.</span></li>
+    </ul>
+  </div>
+  <div class="rv">
+    <div class="count"><span id="cnt">0</span><small>days planned</small></div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+</div></section>
+
+<section><div class="wrap split">
+  <div class="imgs rv">
+    <img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/NPJ2025253_editada.jpg?v=1758491298&width=900" alt="Hands writing in a NorthPlanner">
+    <img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/NPJ2025506.jpg?v=1758475675&width=900" alt="NorthPlanner on a table">
+  </div>
+  <div class="rv">
+    <span class="eyebrow">Paper over pixels</span>
+    <h2 style="margin:14px 0 0">The joy of reconnecting with the <em>tangible</em></h2>
+    <p>Pen on paper slows you down in the best way. No notifications, no tabs, no feed — just you and what matters this week.</p>
+    <a class="btn ghost" href="https://www.northplanner.com/en-us/products/agenda-2026-a5-northplanner-productividad">Discover the planner →</a>
+  </div>
+</div></section>
+
+<div class="digital rv" id="digital">
+  <img loading="lazy" src="https://www.northplanner.com/cdn/shop/files/NPJ2025518_editada.jpg?v=1758489705&width=2000" alt="NorthPlanner digital tools on a tablet">
+  <div class="in"><span class="eyebrow" style="color:#e6dccb">Digital packs</span><h2>Discover our <em>digital</em> tools</h2>
+  <a class="btn" href="https://www.northplanner.com/en-us/collections/productos-digitales">Explore digital packs →</a></div>
+</div>
+
+<section class="team" id="story"><div class="wrap">
+  <img class="rv" loading="lazy" src="https://www.northplanner.com/cdn/shop/files/IMG_8031.jpg?v=1762618871&width=1200" alt="The NorthPlanner team">
+  <div class="rv">
+    <span class="eyebrow">Our story</span>
+    <h2 style="margin:14px 0 0">A <em>family</em> team</h2>
+    <p>Five years ago, <b>Arnau, Joel and Eric</b> — two brothers and a cousin — came together to build the planner that would change the lives of thousands of people.</p>
+    <p>The team grew with <b>Euge Oller</b>, with one goal: to put a NorthPlanner in the hands of anyone who wants real change in their life in just 12 months.</p>
+    <div class="row">
+      <a class="btn solid" href="https://blog.northplanner.com/">Behind the scenes</a>
+      <a class="btn ghost" href="https://www.lavanguardia.com/empresas-de-vanguardia/historias-de-exito/20251217/11257031/papel-pantalla-ofrece-hay-distracciones-tus-objetivos-agenda-fisica-revoluciona-mercado-vende-18-000-unidades-ano.html">As seen in La Vanguardia</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="news" id="free"><div class="wrap rv">
+  <span class="eyebrow" style="color:#ffd9c9">Free gift</span>
+  <h2>Get our productivity pack for <em style="color:#161513">free</em></h2>
+  <p>Printable templates to plan your week, track habits and clear your head. Straight to your inbox.</p>
+  <form class="form" id="form"><input type="email" required placeholder="Your best email" aria-label="Email address"><button type="submit">Send me the pack</button></form>
+  <div class="ok" id="ok" role="status"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="#top">North<i>Planner</i></a><p style="color:var(--mut);max-width:22em">Organize your life with products designed with soul.</p></div>
+    <div><h4>Shop</h4><ul><li><a href="https://www.northplanner.com/en-us/products/agenda-2027-northplanner">2027 Planner</a></li><li><a href="https://www.northplanner.com/en-us/products/journal">Journal</a></li><li><a href="https://www.northplanner.com/en-us/products/tarjetas-de-productividad">Cards</a></li><li><a href="https://www.northplanner.com/en-us/collections/productos-digitales">Digital packs</a></li></ul></div>
+    <div><h4>Brand</h4><ul><li><a href="#story">Our story</a></li><li><a href="https://blog.northplanner.com/">Blog</a></li><li><a href="mailto:contacto@northplannershop.com">Contact</a></li></ul></div>
+    <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/northplanner/">Instagram</a></li><li><a href="https://www.tiktok.com/@northplanner">TikTok</a></li><li><a href="https://www.youtube.com/@northplanner1/videos">YouTube</a></li><li><a href="https://es.pinterest.com/NorthPlannerShop/">Pinterest</a></li></ul></div>
+  </div>
+  <div class="base"><span>© 2026 NorthPlanner. All rights reserved.</span><span>Made with soul, on paper.</span></div>
+</div></footer>
+
+<script>
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('scroll',()=>$('#nav').classList.toggle('scrolled',scrollY>8),{passive:true});
+$('#burger').onclick=e=>{const o=$('#nav').classList.toggle('open');e.currentTarget.setAttribute('aria-expanded',o)};
+document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>$('#nav').classList.remove('open'));
+// tilt
+const st=$('#stage'),fr=$('#frame');
+if(!rm&&matchMedia('(hover:hover)').matches){st.addEventListener('mousemove',e=>{const r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;fr.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});st.addEventListener('mouseleave',()=>fr.style.transform='')}
+// counters
+const count=(el,to,d=1600)=>{if(rm){el.textContent=to.toLocaleString();return}const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/d);el.textContent=Math.round(to*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0)};
+// dots
+const dots=$('#dots');for(let i=0;i<365;i++)dots.appendChild(document.createElement('i'));
+const D=[...dots.children];
+function fillDots(){if(rm){D.forEach(d=>d.classList.add('on'));$('#cnt').textContent=365;return}
+ let n=0;const t=setInterval(()=>{for(let k=0;k<5&&n<365;k++)D[n++].classList.add('on');$('#cnt').textContent=n;if(n>=365)clearInterval(t)},16)}
+// observers
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);
+ if(e.target.contains(dots))fillDots()}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target,+e.target.dataset.n);io2.unobserve(e.target)}}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>io2.observe(el));
+// form (front-end demo: connect to your Shopify/Klaviyo endpoint)
+$('#form').onsubmit=e=>{e.preventDefault();$('#ok').textContent='Thank you! Check your inbox to confirm your subscription.';e.target.reset()};
+</script>
+</body>
+</html>
