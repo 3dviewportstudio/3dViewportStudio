@@ -1,0 +1,334 @@
+{
+ "afilado-servi-rapit": {
+  "d": {
+   "size": 250.1,
+   "left": 202.9,
+   "top": 639.6,
+   "align": "left",
+   "brk": [],
+   "rail": "left/bottom",
+   "cover": 0.0,
+   "worst": 0.0
+  },
+  "m": {
+   "size": 203.5,
+   "left": 361.6,
+   "top": -301.9,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "carpinteria-el-madero": {
+  "d": {
+   "size": 182.0,
+   "left": 344.3,
+   "top": 695.8,
+   "align": "left",
+   "brk": [],
+   "rail": "center/bottom",
+   "cover": 0.4,
+   "worst": 1.4
+  },
+  "m": {
+   "size": 173.0,
+   "left": 362.2,
+   "top": 485.6,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "cerrajeria-rapido-cesar": {
+  "d": {
+   "size": 105.8,
+   "left": 183.3,
+   "top": 206.4,
+   "align": "left",
+   "brk": [
+    0
+   ],
+   "rail": "left/top",
+   "cover": 0.0,
+   "worst": 0.0
+  },
+  "m": {
+   "size": 127.2,
+   "left": 363.0,
+   "top": 509.8,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "clinisport-barcelona": {
+  "d": {
+   "size": 115.6,
+   "left": 199.3,
+   "top": 504.1,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 2.0,
+   "worst": 2.3
+  },
+  "m": {
+   "size": 97.0,
+   "left": 363.5,
+   "top": 513.7,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.7
+  }
+ },
+ "electricista-marco-antonio": {
+  "d": {
+   "size": 142.1,
+   "left": 204.1,
+   "top": 754.6,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.3,
+   "worst": 1.5
+  },
+  "m": {
+   "size": 143.2,
+   "left": 362.7,
+   "top": 516.7,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "fontanero-oliva": {
+  "d": {
+   "size": 144.2,
+   "left": 237.8,
+   "top": 730.0,
+   "align": "left",
+   "brk": [],
+   "rail": "left/bottom",
+   "cover": 0.0,
+   "worst": 0.0
+  },
+  "m": {
+   "size": 121.4,
+   "left": 358.9,
+   "top": -295.6,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "movil-i-care": {
+  "d": {
+   "size": 268.3,
+   "left": 166.4,
+   "top": 635.7,
+   "align": "left",
+   "brk": [],
+   "rail": "left/bottom",
+   "cover": 0.0,
+   "worst": 0.0
+  },
+  "m": {
+   "size": 243.0,
+   "left": 352.7,
+   "top": -325.3,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "osteopatia-santiago-gil": {
+  "d": {
+   "size": 132.6,
+   "left": 222.0,
+   "top": 713.2,
+   "align": "left",
+   "brk": [],
+   "rail": "left/bottom",
+   "cover": 0.3,
+   "worst": 0.3
+  },
+  "m": {
+   "size": 149.6,
+   "left": 357.5,
+   "top": 480.7,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.8
+  }
+ },
+ "pintura-arts-kromia": {
+  "d": {
+   "size": 139.9,
+   "left": 222.7,
+   "top": 701.5,
+   "align": "left",
+   "brk": [],
+   "rail": "left/bottom",
+   "cover": 0.0,
+   "worst": 0.0
+  },
+  "m": {
+   "size": 114.1,
+   "left": 367.1,
+   "top": -333.6,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "podologia-condal": {
+  "d": {
+   "size": 260.3,
+   "left": 384.4,
+   "top": 644.7,
+   "align": "left",
+   "brk": [],
+   "rail": "center/bottom",
+   "cover": 0.6,
+   "worst": 1.5
+  },
+  "m": {
+   "size": 243.0,
+   "left": 352.7,
+   "top": -325.3,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "tallers-angel": {
+  "d": {
+   "size": 142.2,
+   "left": 295.6,
+   "top": 716.8,
+   "align": "left",
+   "brk": [],
+   "rail": "left/bottom",
+   "cover": 0.0,
+   "worst": 0.0
+  },
+  "m": {
+   "size": 126.6,
+   "left": 367.3,
+   "top": -290.1,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "tapiceria-bh": {
+  "m": {
+   "size": 94.8,
+   "left": 360.3,
+   "top": 513.8,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 12.6
+  },
+  "d": {
+   "size": 116.2,
+   "left": 161.9,
+   "top": 182.7,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 36.6,
+   "worst": 41.3
+  }
+ },
+ "tapiceria-lo-ar": {
+  "d": {
+   "size": 128.2,
+   "left": 170.4,
+   "top": 181.0,
+   "align": "left",
+   "brk": [],
+   "rail": "left/top",
+   "cover": 0.0,
+   "worst": 0.0
+  },
+  "m": {
+   "size": 144.0,
+   "left": 352.8,
+   "top": 482.3,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "veterinae": {
+  "d": {
+   "size": 187.5,
+   "left": 191.8,
+   "top": 176.8,
+   "align": "left",
+   "brk": [],
+   "rail": "left/top",
+   "cover": 0.5,
+   "worst": 0.5
+  },
+  "m": {
+   "size": 179.0,
+   "left": 362.1,
+   "top": 452.8,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ },
+ "zapateria-rapido-mancha": {
+  "d": {
+   "size": 151.4,
+   "left": 230.6,
+   "top": 717.9,
+   "align": "left",
+   "brk": [],
+   "rail": "left/bottom",
+   "cover": 0.0,
+   "worst": 1.2
+  },
+  "m": {
+   "size": 127.4,
+   "left": 363.0,
+   "top": -307.3,
+   "align": "left",
+   "brk": [],
+   "rail": "left/free",
+   "cover": 0.0,
+   "worst": 0.0
+  }
+ }
+}

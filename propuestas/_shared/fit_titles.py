@@ -4,13 +4,15 @@
 Sistema común: el título (tinta real) se apoya en un raíl alto (bajo el titular del HUD) o bajo
 (sobre "Desliza"/CTA), alineado al margen de la rejilla o centrado. Se busca el mayor tamaño que:
   - no toca ninguna caja del HUD,
-  - deja tapado por el objeto 3D como mucho un 3 % de la tinta (solape mínimo) en el viewport principal
-    y un 7 % en los demás tamaños de pantalla comprobados,
+  - deja tapado por el objeto 3D como mucho un 0,8 % de la tinta (solape mínimo) en el viewport principal
+    y un 4 % en los demás tamaños de pantalla comprobados,
   - no se sale de la portada.
 Uso: python3 fit_titles.py <carpeta de medidas> [slug...]   → escribe title_layout.json
 """
 import json, sys, pathlib
 import numpy as np
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from titles import TITLES
 from PIL import Image
 
 HERE = pathlib.Path(__file__).parent
@@ -85,7 +87,7 @@ def fit(slug, mode):
             if multi and ((xa == "left") != (ink["align"] == "left")): continue
             yopts = [(ya, yp, 1.0) for ya, yp in ys]
             # alternativa: columna libre a cualquier altura (penalizada frente a los raíles)
-            yopts += [("free", yp, 0.8) for yp in np.arange(title_b + 30, hy1 - 40, 14)]
+            yopts += [("free", yp, 0.6) for yp in np.arange(title_b + 30, hy1 - 40, 14)]
             for ya, yp, pen in yopts:
                 f = fmax
                 while f >= fmin:
@@ -97,7 +99,8 @@ def fit(slug, mode):
                     ok = True; covs = []
                     for i, v in enumerate(vs):
                         r = check(v, fgs[i], huds[i], ink, f, L, T, margin if i == 0 else 4)
-                        lim_c, lim_h = (0.03, 0.0) if i == 0 else (0.08, 0.01)
+                        lim_c, lim_h = (TITLES[slug]['cover'], 0.0) if i == 0 else (TITLES[slug]['cover'] * 5, 0.01)
+                        if TITLES[slug]['front']: lim_c = 1.0
                         if r is None or r[0] > lim_c or r[1] > lim_h: ok = False; break
                         covs.append(r[0])
                     if ok:

@@ -6,7 +6,9 @@ import build
 from build import page, ICON, ROOT, DARK_SCRIM
 from data import BUSINESSES
 import data2
-from titles import TITLES, JOIN
+from titles import TITLES, JOIN, base_css
+_LAY = pathlib.Path(__file__).parent / 'title_layout.json'
+LAYOUT = json.loads(_LAY.read_text(encoding='utf-8')) if _LAY.exists() else {}
 ICON.update(data2.EXTRA_ICONS)
 ALL = {}
 ALL.update(BUSINESSES)
@@ -52,17 +54,39 @@ def layout(b):
                 else "linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 26%, rgba(255,255,255,0) 70%, rgba(0,0,0,.1))")
     tv = TITLES.get(b["_slug"])
     if tv:
-        t.update(tv["tok"]); t["font-giant"] = f"'{tv['font']}', sans-serif"
+        t["gw-case"] = tv["case"]; t["gw-weight"] = str(tv["weight"]); t["font-giant"] = f"'{tv['font']}', sans-serif"
         fam = tv["font"].replace(" ", "+") + (":" + tv["spec"] if tv["spec"] else "")
         b["fonts"] += "&family=" + fam
-        return tv["css"]
+        return base_css(b["_slug"]) + title_pos(LAYOUT.get(b["_slug"], {}))
     return f".gw2{{left:auto;right:{b.get('gw2_r', '120px')};top:{b.get('gw2_y', '415px')}}}"
+
+def title_pos(L):
+    """Posición calculada por fit_titles.py: escritorio (d) y retrato/móvil (m), en px del escenario 1440x900."""
+    css = ""
+    for key, sel, cls in (("d", "body:not(.portrait) .stage .gw1", "bd"), ("m", "body.portrait .stage .gw1", "bm")):
+        v = L.get(key)
+        if not v: continue
+        css += f"{sel}{{left:{v['left']:.1f}px;top:{v['top']:.1f}px;font-size:{v['size']:.1f}px;text-align:{v['align']}}}"
+        css += f"{sel} .sp.{cls}{{display:block}}"
+    return css
+
+def title_html(slug, joined):
+    """Nombre en una sola pieza; los cortes posibles (tras espacio o guion) quedan marcados para escritorio/móvil."""
+    L = LAYOUT.get(slug, {}); bd = set(L.get("d", {}).get("brk", [])); bm = set(L.get("m", {}).get("brk", []))
+    parts = re.split(r"(?<=[ -])", joined); out = []
+    for i, p in enumerate(parts):
+        word = p.rstrip(" "); sp = " " if p.endswith(" ") else ""
+        out.append(word.replace("&", "&amp;"))
+        if i < len(parts) - 1:
+            c = " ".join(x for x, on in (("bd", i in bd), ("bm", i in bm)) if on)
+            out.append(f'<span class="sp{(" " + c) if c else ""}">{sp}</span>')
+    return "".join(out)
 
 def still(b):
     css2 = layout(b)
     h = page(b)
     w = b["words"]; joined = w[0] + JOIN.get(b["_slug"], "") + w[1]
-    h = re.sub(r'(<span class="gw gw1 wd"[^>]*>).*?(</span>)<span class="gw gw2 wd"[^>]*>.*?</span>', lambda m: m.group(1) + joined.replace("&", "&amp;") + m.group(2), h, count=1, flags=re.S)
+    h = re.sub(r'(<span class="gw gw1 wd"[^>]*>).*?(</span>)<span class="gw gw2 wd"[^>]*>.*?</span>', lambda m: m.group(1) + title_html(b["_slug"], joined) + m.group(2), h, count=1, flags=re.S)
     h = h.replace('<link rel="preload" href="assets/env.hdr" as="fetch" crossorigin>\n', '')
     h = re.sub(r'<script type="importmap">.*?</script>\n', '', h, flags=re.S)
     h = h.replace('<canvas id="bg3d" aria-hidden="true"></canvas>', '<img id="bg3d" class="still" src="assets/bg.webp" alt="" fetchpriority="high" decoding="async">')
