@@ -48,8 +48,8 @@ body{background:var(--lin);color:var(--ink);font:400 17px/1.6 'Work Sans',system
 .hero{position:relative;min-height:min(78vh,700px);display:grid;place-items:center;overflow:hidden;background:var(--lin2);text-align:center;padding:60px 16px}
 .stage{max-width:920px;position:relative}
 .over{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin:0 0 18px;font-weight:600}
-h1{font:400 clamp(50px,7.6vw,118px)/.98 'Bodoni Moda',serif;margin:0;letter-spacing:-.02em}
-h1 em{color:var(--teal);font-style:italic}
+h1{font:500 clamp(50px,7.6vw,118px)/.98 'Bodoni Moda',serif;font-variation-settings:'opsz' 28;margin:0;letter-spacing:-.02em}
+h1 em{color:var(--teal);font-style:italic;font-weight:500}
 .lead{color:var(--mut);margin:22px auto 28px;max-width:40ch;font-size:clamp(17px,1.4vw,20px)}
 .btn{display:inline-block;text-decoration:none;background:var(--teal);color:var(--lin);padding:16px 30px;border-radius:2px;font-weight:600;letter-spacing:.02em;transition:background .3s;outline:2px dashed transparent;outline-offset:-7px}
 .btn:hover{background:var(--teal2);outline-color:rgba(241,235,224,.6)}
@@ -98,5 +98,5 @@ h2{font:400 clamp(40px,5.4vw,76px)/1 'Bodoni Moda',serif;margin:0 0 12px;letter-
 @media (max-width:860px){.sws{grid-template-columns:1fr}.top-cta{font-size:14px}.logo small{display:none}}
 @media (prefers-reduced-motion:reduce){.curtain{transform:translateX(var(--x)) scaleX(.9)}.thread{clip-path:none}.needle{display:none}}
 """
-    fonts = "family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,700;1,6..96,400;1,6..96,700&family=Work+Sans:wght@400;500;600"
+    fonts = "family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;1,6..96,400;1,6..96,500;1,6..96,700&family=Work+Sans:wght@400;500;600"
     return dict(fonts=fonts, css=css, body=body, theme="#1d4a4a")
