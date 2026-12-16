@@ -33,7 +33,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(243,238,228,.82);backdrop-f
 nav.scrolled{border-color:var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
 .logo{font-family:'Instrument Serif',serif;font-size:28px;letter-spacing:-.01em}
-.logo i{color:var(--acc)}
+.logo .lg{height:30px;width:auto;mix-blend-mode:multiply}footer .logo .lg{height:44px}
 .links{display:flex;gap:32px;font-size:14px;font-weight:500}
 .links a{position:relative;padding:4px 0}
 .links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
@@ -151,7 +151,7 @@ footer .base{display:flex;justify-content:space-between;padding-top:24px;color:v
 <body>
 <div class="bar">Reservations open for the 2027 planner — $40.90 <a href="https://www.northplanner.com/en-us/products/agenda-2027-northplanner">Pre-order</a></div>
 <nav id="nav"><div class="wrap">
-  <a class="logo" href="#top" aria-label="NorthPlanner home">North<i>Planner</i></a>
+  <a class="logo" href="#top" aria-label="NorthPlanner home"><img src="logo.jpg" alt="NorthPlanner" class="lg"></a>
   <div class="links">
     <a href="#shop">Shop</a><a href="#method">The method</a><a href="#digital">Digital</a><a href="#story">Our story</a>
     <a href="https://blog.northplanner.com/">Blog</a>
@@ -261,7 +261,7 @@ footer .base{display:flex;justify-content:space-between;padding-top:24px;color:v
 
 <footer><div class="wrap">
   <div class="cols">
-    <div><a class="logo" href="#top">North<i>Planner</i></a><p style="color:var(--mut);max-width:22em">Organize your life with products designed with soul.</p></div>
+    <div><a class="logo" href="#top" aria-label="NorthPlanner"><img src="logo.jpg" alt="NorthPlanner" class="lg"></a><p style="color:var(--mut);max-width:22em">Organize your life with products designed with soul.</p></div>
     <div><h4>Shop</h4><ul><li><a href="https://www.northplanner.com/en-us/products/agenda-2027-northplanner">2027 Planner</a></li><li><a href="https://www.northplanner.com/en-us/products/journal">Journal</a></li><li><a href="https://www.northplanner.com/en-us/products/tarjetas-de-productividad">Cards</a></li><li><a href="https://www.northplanner.com/en-us/collections/productos-digitales">Digital packs</a></li></ul></div>
     <div><h4>Brand</h4><ul><li><a href="#story">Our story</a></li><li><a href="https://blog.northplanner.com/">Blog</a></li><li><a href="mailto:contacto@northplannershop.com">Contact</a></li></ul></div>
     <div><h4>Follow</h4><ul><li><a href="https://www.instagram.com/northplanner/">Instagram</a></li><li><a href="https://www.tiktok.com/@northplanner">TikTok</a></li><li><a href="https://www.youtube.com/@northplanner1/videos">YouTube</a></li><li><a href="https://es.pinterest.com/NorthPlannerShop/">Pinterest</a></li></ul></div>
