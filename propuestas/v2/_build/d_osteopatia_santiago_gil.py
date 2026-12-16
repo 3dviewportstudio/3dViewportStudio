@@ -76,7 +76,7 @@ body{background:var(--bone);color:var(--char);font:400 17px/1.7 'Karla',system-u
 .top a{font-size:15px;text-underline-offset:5px}
 .hero{display:grid;grid-template-columns:1.4fr .6fr;gap:40px;align-items:center;padding:clamp(30px,5vw,60px) clamp(16px,5vw,80px) clamp(40px,6vw,80px);min-height:calc(100vh - 120px)}
 .sm{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--oli);margin:0 0 22px}
-h1{font:400 clamp(56px,8.6vw,136px)/.95 'Cormorant Garamond',serif;margin:0;letter-spacing:-.02em}
+h1{font:500 clamp(56px,8.6vw,136px)/.95 'Cormorant Garamond',serif;margin:0;letter-spacing:-.02em}
 h1 span,h1 em{display:inline-block;opacity:0;filter:blur(8px);animation:focus 1.8s cubic-bezier(.2,.6,.2,1) forwards}
 h1 span:nth-child(2){animation-delay:.35s}
 h1 em{display:block;color:var(--clay);animation-delay:.8s}
@@ -147,5 +147,5 @@ h2{font:400 clamp(40px,5vw,72px)/1 'Cormorant Garamond',serif;margin:0 0 12px;le
 }
 @media (prefers-reduced-motion:reduce){h1 span,h1 em{opacity:1;filter:none}.cord{stroke-dashoffset:0}.vt line,.spine text{opacity:1}.circle{transform:scale(.85)}.circle .out{opacity:0}.say span{opacity:1}}
 """
-    fonts = "family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Karla:wght@400;500;700"
+    fonts = "family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400;1,500&family=Karla:wght@400;500;700"
     return dict(fonts=fonts, css=css, body=body, theme="#232220")

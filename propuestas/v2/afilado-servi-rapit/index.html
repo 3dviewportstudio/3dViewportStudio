@@ -60,16 +60,17 @@ body{background:var(--steel);color:var(--ink);font:400 17px/1.55 'Inter Tight',s
 .top-cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;padding:10px 16px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
 .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:center;padding:clamp(20px,4vw,50px) clamp(16px,4vw,56px) clamp(70px,9vw,120px);background:var(--ink);color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 70px),0 100%)}
 .k{color:var(--sp2);font-weight:600;margin:0 0 14px}
-h1{margin:0;font:900 italic clamp(70px,12vw,190px)/.85 'Inter Tight',sans-serif;letter-spacing:-.06em}
+h1{margin:0;font:900 italic clamp(70px,12vw,190px)/.85 'Inter Tight',sans-serif;letter-spacing:-.025em}
 .cut{display:grid;position:relative}
 .cut span{grid-area:1/1}
 .cut .a{clip-path:polygon(0 0,100% 0,100% 38%,0 62%);animation:slA 1.4s .3s cubic-bezier(.7,0,.2,1) both}
-.cut .b{clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%);color:var(--sp);animation:slB 1.4s .3s cubic-bezier(.7,0,.2,1) both}
+.cut .b{clip-path:polygon(0 62%,100% 38%,100% 100%,0 100%);color:#fff;animation:slB 1.4s .3s cubic-bezier(.7,0,.2,1) both}
 @keyframes slA{0%{transform:translate(-.2em,-.05em)}40%{transform:translate(-.2em,-.05em)}100%{transform:none}}
 @keyframes slB{0%{transform:translate(.2em,.05em)}40%{transform:translate(.2em,.05em)}100%{transform:none}}
 .cut::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:3px;background:#fff;transform:rotate(-7deg) scaleX(0);animation:slash .5s .1s cubic-bezier(.7,0,.2,1),gone .4s 1.3s forwards;transform-origin:left}
 @keyframes slash{to{transform:rotate(-7deg) scaleX(1)}}@keyframes gone{from{transform:rotate(-7deg) scaleX(1)}to{transform:rotate(-7deg) scaleX(1);opacity:0}}
-.sub{display:block;font-size:.36em;letter-spacing:-.04em;color:#c9cdd1;margin-top:.12em}
+.cut::before{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.07em;background:var(--sp);transform:skewX(-20deg)}
+.sub{display:block;font-size:.36em;letter-spacing:-.01em;color:#c9cdd1;margin-top:.12em}
 .lead{max-width:42ch;color:#c9cdd1;margin:24px 0 28px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
 .btn{text-decoration:none;background:var(--sp);color:#0d0d0d;font-weight:800;padding:16px 26px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%);transition:background .2s,transform .2s}
@@ -84,7 +85,7 @@ h1{margin:0;font:900 italic clamp(70px,12vw,190px)/.85 'Inter Tight',sans-serif;
 .sparks i{position:absolute;width:3px;height:16px;border-radius:2px;background:linear-gradient(var(--sp2),var(--sp));transform:rotate(var(--a)) translateY(0);opacity:0;animation:spark .7s var(--d) linear infinite}
 @keyframes spark{0%{opacity:1;transform:rotate(var(--a)) translateY(0)}100%{opacity:0;transform:rotate(var(--a)) translateY(var(--l))}}
 .svc{padding:clamp(30px,5vw,60px) clamp(16px,4vw,56px) clamp(56px,8vw,100px)}
-h2{font:900 italic clamp(40px,5.6vw,82px)/.92 'Inter Tight',sans-serif;letter-spacing:-.05em;margin:0 0 12px}
+h2{font:900 italic clamp(40px,5.6vw,82px)/.92 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 0 12px}
 .s-h p{color:var(--mut)}
 .svs{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
 .sv{background:#fff;padding:30px 30px 34px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-left:2px solid var(--ink);transition:background .25s,color .25s}
@@ -96,13 +97,13 @@ h2{font:900 italic clamp(40px,5.6vw,82px)/.92 'Inter Tight',sans-serif;letter-sp
 .sv:hover .ic-scissors .bl1,.sv.in .ic-scissors .bl1{animation:snip1 .5s 2}
 .sv:hover .ic-scissors .bl2,.sv.in .ic-scissors .bl2{animation:snip2 .5s 2}
 @keyframes snip1{50%{transform:rotate(14deg)}}@keyframes snip2{50%{transform:rotate(-14deg)}}
-.sv h3{font:900 italic 28px/1 'Inter Tight',sans-serif;letter-spacing:-.04em;margin:0 0 8px}.sv p{margin:0;color:var(--mut)}
+.sv h3{font:900 italic 28px/1 'Inter Tight',sans-serif;letter-spacing:-.015em;margin:0 0 8px}.sv p{margin:0;color:var(--mut)}
 .rate{background:var(--sp);padding:clamp(70px,9vw,120px) clamp(16px,4vw,56px) clamp(100px,12vw,160px);clip-path:polygon(0 50px,100% 0,100% calc(100% - 50px),0 100%)}
 .big{font:900 italic clamp(120px,19vw,260px)/.8 'Inter Tight',sans-serif;letter-spacing:-.07em;margin:0 0 .15em}.big small{font-size:.25em;letter-spacing:-.02em}
 .rate a{color:var(--ink);font-weight:800}
 .quote{padding:clamp(40px,6vw,80px) clamp(16px,4vw,56px)}
 .q{max-width:880px;margin:0 auto;background:#fff;padding:clamp(24px,4vw,48px);clip-path:polygon(0 0,calc(100% - 40px) 0,100% 40px,100% 100%,40px 100%,0 calc(100% - 40px))}
-.f-title{font:900 italic clamp(34px,4.6vw,56px)/.95 'Inter Tight',sans-serif;letter-spacing:-.05em;margin:0 0 10px}
+.f-title{font:900 italic clamp(34px,4.6vw,56px)/.95 'Inter Tight',sans-serif;letter-spacing:-.02em;margin:0 0 10px}
 .f-text{color:var(--mut);margin:0 0 24px}
 .f form{display:grid;gap:20px}
 .f legend,.f-field>span{font-weight:800;margin-bottom:10px;display:block}

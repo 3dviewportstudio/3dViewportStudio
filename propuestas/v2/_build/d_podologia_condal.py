@@ -77,7 +77,7 @@ body{background:var(--ice);color:var(--navy);font:400 17px/1.6 'DM Sans',system-
 .top-cta{background:var(--navy);color:#fff;text-decoration:none;padding:11px 18px;border-radius:12px;font-weight:600}
 .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:clamp(20px,4vw,50px) clamp(16px,4vw,56px) clamp(40px,6vw,70px)}
 .eyebrow{font-weight:600;font-size:14px;color:var(--cor);margin:0 0 14px;letter-spacing:.02em}
-h1{font:400 clamp(80px,13vw,200px)/.86 'DM Serif Display',serif;margin:0;letter-spacing:-.035em}
+h1{font:400 clamp(80px,13vw,200px)/.86 'DM Serif Display',serif;margin:0;letter-spacing:-.02em}
 h1 span{display:block;opacity:0;animation:walkin 1s cubic-bezier(.2,.7,.2,1) forwards}
 h1 span:nth-child(2){animation-delay:.25s;padding-left:.6em;font-style:italic;color:var(--cor)}
 @keyframes walkin{from{opacity:0;transform:translateX(-.3em)}to{opacity:1;transform:none}}

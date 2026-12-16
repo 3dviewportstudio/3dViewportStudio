@@ -66,7 +66,7 @@ body{background:var(--bg);color:var(--ink);font:400 17px/1.6 'Sora',system-ui,sa
 .top-cta{background:var(--ink);color:#fff;text-decoration:none;padding:12px 18px;border-radius:99px;font-weight:600;font-size:15px}
 .hero{display:grid;grid-template-columns:1.3fr .7fr;gap:30px;align-items:center;padding:clamp(20px,4vw,50px) clamp(16px,4vw,56px) clamp(40px,6vw,80px)}
 .pill{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:6px 14px;font-size:14px;margin:0 0 20px}
-h1{font:800 clamp(54px,8vw,124px)/.92 'Sora',sans-serif;letter-spacing:-.055em;margin:0}
+h1{font:800 clamp(54px,8vw,124px)/.92 'Sora',sans-serif;letter-spacing:-.03em;margin:0}
 h1 span{display:block}
 h1 .b{color:var(--cor);position:relative;width:max-content;max-width:100%}
 .lead{max-width:40ch;color:var(--mut);margin:24px 0 28px;font-size:clamp(16px,1.3vw,19px)}
