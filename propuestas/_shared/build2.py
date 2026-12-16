@@ -6,6 +6,7 @@ import build
 from build import page, ICON, ROOT, DARK_SCRIM
 from data import BUSINESSES
 import data2
+from titles import TITLES, JOIN
 ICON.update(data2.EXTRA_ICONS)
 ALL = {}
 ALL.update(BUSINESSES)
@@ -45,15 +46,23 @@ def layout(b):
     t["gw-size-p"] = f"{int(size * .72)}px"
     t["tag-x"] = "1150px"; t["tag-y"] = "640px"
     dark = b.get("hero_dark", lum(t["bg"]) < 110)
-    t["hud-ink-inv"] = t["bg"] if lum(t["bg"]) < 110 else "#141414"
+    t["hud-ink-inv"] = "#f7f4ee" if lum(t["hud-ink"]) < 140 else "#101010"
     t["bg-blur"] = "0px"; t["bg-bright"] = "1"; t["bg-sat"] = "1"
     t["dim"] = ("linear-gradient(180deg, rgba(0,0,0,.4), rgba(0,0,0,0) 26%, rgba(0,0,0,0) 70%, rgba(0,0,0,.42))" if dark
                 else "linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 26%, rgba(255,255,255,0) 70%, rgba(0,0,0,.1))")
+    tv = TITLES.get(b["_slug"])
+    if tv:
+        t.update(tv["tok"]); t["font-giant"] = f"'{tv['font']}', sans-serif"
+        fam = tv["font"].replace(" ", "+") + (":" + tv["spec"] if tv["spec"] else "")
+        b["fonts"] += "&family=" + fam
+        return tv["css"]
     return f".gw2{{left:auto;right:{b.get('gw2_r', '120px')};top:{b.get('gw2_y', '415px')}}}"
 
 def still(b):
     css2 = layout(b)
     h = page(b)
+    w = b["words"]; joined = w[0] + JOIN.get(b["_slug"], "") + w[1]
+    h = re.sub(r'(<span class="gw gw1 wd"[^>]*>).*?(</span>)<span class="gw gw2 wd"[^>]*>.*?</span>', lambda m: m.group(1) + joined.replace("&", "&amp;") + m.group(2), h, count=1, flags=re.S)
     h = h.replace('<link rel="preload" href="assets/env.hdr" as="fetch" crossorigin>\n', '')
     h = re.sub(r'<script type="importmap">.*?</script>\n', '', h, flags=re.S)
     h = h.replace('<canvas id="bg3d" aria-hidden="true"></canvas>', '<img id="bg3d" class="still" src="assets/bg.webp" alt="" fetchpriority="high" decoding="async">')
@@ -79,6 +88,8 @@ if __name__ == "__main__":
     only = sys.argv[1:]
     for slug, b in ALL.items():
         if only and slug not in only: continue
+        b["_slug"] = slug
+        b.setdefault('_fonts0', b['fonts']); b['fonts'] = b['_fonts0']
         b["tokens"].setdefault("scrim", DARK_SCRIM)
         if not b["reviews"]:
             b["rating"] = b["rating"] or ""
