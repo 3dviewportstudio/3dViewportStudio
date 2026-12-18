@@ -10,7 +10,7 @@
 ## Skills
 
 - Tareas largas (más de 3 subpasos: refactors, migraciones, investigaciones amplias, muchos archivos): empieza con la skill Frugal (`routing`). Si no está disponible, sigue sin ella y avísalo una sola vez por sesión.
-- Por defecto usa la skill autonomo (`.claude/skills/autonomo`): actuar sin preguntar y con pocos tokens. No la uses si el usuario pide que le preguntes algo.
+- Por defecto usa la skill autonomo (`.claude/skills/autonomo`): actuar sin preguntar y con pocos tokens. No la uses si el usuario pide que le preguntes algo; y cede ante la regla 4 de los mods (preguntar si es irreversible o sale al exterior).
 
 ## Mods de respuesta (todas las sesiones)
 
@@ -31,9 +31,9 @@ Excepciones: las tarjetas, las listas de código o archivos y los textos que el 
 
 No aplican a informes entre agentes: el subagente devuelve el resultado a quien lo lanzó y la tarjeta la pone el agente principal.
 
-Usa tarjeta en estos casos y las tareas triviales (un solo cambio pequeño o una respuesta corta) van solo en texto, aunque tengan cambios o PR, salvo los entregables, las comparativas, checklists, estados de despliegue y resultados de PR/CI, que van en tarjeta aunque sean cortos. Si no se indica medio, la tarjeta es un bloque con estructura propia (tabla o lista breve) dentro del mensaje:
+Usa tarjeta en estos casos y las tareas triviales (un solo cambio pequeño o una respuesta corta) van solo en texto, aunque tengan cambios o PR, salvo los entregables, las comparativas, checklists, estados de despliegue y resultados de PR/CI, que van en tarjeta aunque sean cortos. Si el usuario no pide otro formato, la tarjeta es un bloque con estructura propia (tabla o lista breve) dentro del mensaje:
 
-- **Entregable** (informe, captura, diseño, archivo generado; un informe en archivo es entregable y una página visual o interactiva es artifact; va siempre con tarjeta aunque la tarea sea trivial; el código escrito en el chat o editado en el repositorio no es entregable): envíalo con `SendUserFile` y un `caption` de una línea libre (el mensaje que acompaña al envío sí sigue las 3 frases con cierre).
+- **Entregable** (informe, captura, diseño en imagen o archivo, archivo generado; un diseño como página HTML es artifact y se publica, no se envía; un informe en archivo es entregable y una página visual o interactiva es artifact; va siempre con tarjeta aunque la tarea sea trivial; el código escrito en el chat o editado en el repositorio no es entregable): envíalo con `SendUserFile` y un `caption` de una línea libre (el mensaje que acompaña al envío sí sigue las 3 frases con cierre).
 - **Resumen final** de una tarea con cambios o PR: qué se hizo, archivos tocados, enlaces, siguiente paso.
 - **Comparativas, checklists, estados de despliegue, resultados de PR/CI** (también el resumen que el usuario pida de un PR existente): en tarjeta, sin pedir permiso.
 - **Paneles y dashboards**: rejillas de tarjetas en artifacts (se publican como artifact y no se envían con `SendUserFile`); si la skill `artifact-design` no existe, sigue la guía del servidor claude-artifacts.
