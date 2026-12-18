@@ -5,6 +5,12 @@
   var lang = root.lang === 'en' ? 'en' : 'es';
   try { localStorage.setItem('vs3d-locale', lang); } catch (e) {}
 
+  /* Barra de progreso de scroll */
+  var bar = d.createElement('div'); bar.className = 'progress'; bar.setAttribute('aria-hidden', 'true'); d.body.appendChild(bar);
+  var pt = false;
+  function prog() { pt = false; var h = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; }
+  addEventListener('scroll', function () { if (!pt) { pt = true; requestAnimationFrame(prog); } }, { passive: true });
+
   /* Menú móvil: bloquea el scroll, se cierra con Esc, al elegir enlace o al pasar a escritorio */
   var burger = d.querySelector('.burger');
   function setMenu(open) {

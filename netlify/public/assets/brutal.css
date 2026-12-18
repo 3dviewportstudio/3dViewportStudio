@@ -1,0 +1,171 @@
+/* Viewport Studio 3D — capa visual "brutal": cargada después de site.css */
+:root{
+  --bg:#070707;--bg2:#101010;--card:#0d0d0d;
+  --fg:#f4f1ea;--fg2:rgba(244,241,234,.72);--fg3:rgba(244,241,234,.5);
+  --line:rgba(244,241,234,.14);--line2:rgba(244,241,234,.3);
+  --accent:#c6ff00;--accent2:#c6ff00;--paper:#f4f1ea;--ink:#0a0a0a;
+}
+html,body{background:var(--bg)}
+::selection{background:var(--accent);color:#000}
+:focus-visible{outline:3px solid var(--accent);border-radius:0}
+body::after{opacity:.1}
+
+/* Barra de progreso de scroll */
+.progress{position:fixed;left:0;top:0;height:4px;width:100%;z-index:120;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
+
+/* Tipografía: más grande, más dura */
+h1,h2,h3{font-family:'Space Grotesk',var(--sans);font-weight:700}
+.h2{font-size:clamp(2.8rem,8vw,8.5rem);line-height:.88;letter-spacing:-.06em;text-transform:uppercase}
+.h2 .serif,.hero h1 .serif{text-transform:none;color:var(--accent);font-size:1.08em}
+.eyebrow{color:var(--ink);background:var(--accent);padding:6px 12px;letter-spacing:.14em;font-weight:700}
+.eyebrow::before{display:none}
+.mono{color:var(--fg3)}
+
+/* Cristal -> bloques sólidos con borde duro */
+.glass{background:#0d0d0d;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none;border:2px solid var(--line2);border-radius:0}
+.glass::before{display:none}
+
+/* Botones */
+.btn{border-radius:0;min-height:58px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:14px;border:2px solid var(--fg);transition:transform .15s ease,box-shadow .15s ease,background-color .15s}
+.btn-primary{background:var(--accent);color:#000;border-color:#000;box-shadow:6px 6px 0 var(--fg);padding-right:6px}
+.btn-primary .chip{border-radius:0;background:#000;color:var(--accent)}
+.btn-ghost{background:transparent;border-color:var(--fg)}
+@media (hover:hover) and (pointer:fine){
+  .btn-primary:hover{background:var(--accent);transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--fg)}
+  .btn-ghost:hover{background:var(--fg);color:#000}
+}
+.btn:active{transform:translate(4px,4px);box-shadow:2px 2px 0 var(--fg)}
+
+/* Navegación */
+.nav-shell{border-radius:0;background:rgba(7,7,7,.92);border:2px solid var(--fg);height:56px}
+.nav-links a{border-radius:0;text-transform:uppercase;font-size:12px;font-weight:600;letter-spacing:.08em}
+.nav-links a:hover,.nav-links a[aria-current]{background:var(--accent);color:#000}
+.lang a{border-radius:0}.lang a[aria-current]{background:var(--fg);color:#000}
+.burger{border-radius:0}
+.menu{background:#070707}
+.menu a.big{text-transform:uppercase;letter-spacing:-.05em;border-bottom:2px solid var(--line2)}
+
+/* ── Hero ── */
+.hero{padding:0}
+.hero-frame{border-radius:0;background:var(--bg);display:block;padding:132px var(--gutter) 40px;min-height:100svh;height:auto}
+.hero-light{background:radial-gradient(45% 50% at 80% 30%,rgba(198,255,0,.14),transparent 70%)}
+.hero-grid{opacity:.7;background-size:80px 80px;
+  background-image:linear-gradient(rgba(244,241,234,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,.06) 1px,transparent 1px);
+  -webkit-mask-image:linear-gradient(180deg,#000,transparent 85%);mask-image:linear-gradient(180deg,#000,transparent 85%)}
+.hero-top{position:static;margin-bottom:20px;padding-top:0}
+.live{border-radius:0;color:var(--fg)}
+.dot{background:var(--accent)}
+.hero h1{font-size:clamp(3.4rem,15.5vw,6rem);line-height:.84;letter-spacing:-.065em;text-transform:uppercase;word-spacing:0;font-weight:700}
+.hero h1 .line:first-child{color:transparent;-webkit-text-stroke:2px var(--fg)}
+.hero h1 .line:first-child .w{color:transparent}
+.hero-copy{display:block}
+.hero-lead{font-size:clamp(16px,1.3vw,19px);max-width:30rem;color:var(--fg);margin-top:26px}
+.who img{border-radius:0;border:2px solid var(--accent)}
+.hero-ctas{margin-top:28px}
+.reel{border-radius:0;border:3px solid var(--fg);box-shadow:12px 12px 0 var(--accent);margin-top:48px;transform:rotate(1.5deg);max-width:420px}
+.reel-cap{border-radius:0}
+.reel-bars i{border-radius:0;height:4px;background:rgba(255,255,255,.3)}
+.reel-bars i b{background:var(--accent)}
+@media (min-width:1024px){
+  .hero-frame{padding:128px 56px 56px}
+  .hero h1{font-size:clamp(5rem,9.4vw,14rem)}
+  .hero-copy{display:grid;grid-template-columns:minmax(0,34rem) auto;gap:40px;align-items:end;margin-top:40px}
+  .hero-copy .who{margin-top:0;grid-column:2;grid-row:1}
+  .hero-copy .hero-lead{grid-column:1}
+  .hero-copy .hero-ctas{grid-column:1}
+  .reel{position:absolute;right:56px;top:150px;width:min(23vw,380px);height:auto;aspect-ratio:4/5;margin:0;max-height:none}
+}
+@media (min-width:1024px) and (max-height:820px){.hero h1{font-size:clamp(4.5rem,8.6vw,12rem)}.reel{height:auto}}
+
+/* Marquee: banda ácida inclinada */
+.marquee{background:var(--accent);border:0;padding:18px 0;margin:clamp(56px,7vw,96px) -4vw 0;transform:rotate(-2.2deg);-webkit-mask-image:none;mask-image:none;box-shadow:0 0 0 3px #000}
+.marquee li{color:#000;text-transform:uppercase;font-weight:700;font-size:clamp(1.6rem,4vw,3.6rem);letter-spacing:-.05em}
+.marquee svg{color:#000}
+
+/* Cabeceras y espacio */
+.section{padding-top:clamp(96px,12vw,170px)}
+.head .lead{color:var(--fg)}
+
+/* ── Proyectos ── */
+.card{border-radius:0;border:3px solid var(--fg);background:#000;transition:transform .2s ease,box-shadow .2s ease}
+.card .media::after{background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%)}
+.card-tag{border-radius:0;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:11px}
+.card-tag.client{background:var(--accent);color:#000}
+.card-open{border-radius:0}
+.card-info{border-top:3px solid var(--fg);background:var(--bg)}
+.card-info h3{text-transform:uppercase;letter-spacing:-.05em;font-size:clamp(1.6rem,2.6vw,2.4rem)}
+.card-info p{color:var(--fg2)}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translate(-6px,-6px);box-shadow:12px 12px 0 var(--accent)}}
+
+/* ── Manifiesto: enorme ── */
+.manifesto{font-size:clamp(2.2rem,6.4vw,6.4rem);line-height:.98;letter-spacing:-.055em;max-width:none;font-weight:700;text-transform:uppercase}
+.manifesto .mw{opacity:.14}
+.manifesto .mw.lit{opacity:1}
+.manifesto .mw:nth-child(3n).lit{color:var(--accent)}
+
+/* ── Secciones en papel (inversión total) ── */
+#servicios,#faq{--bg:var(--paper);--fg:var(--ink);--fg2:rgba(10,10,10,.76);--fg3:rgba(10,10,10,.56);--line:rgba(10,10,10,.2);--line2:rgba(10,10,10,.9);
+  background:var(--paper);color:var(--ink);padding-bottom:clamp(96px,12vw,170px);margin-top:clamp(96px,12vw,170px);position:relative}
+#servicios .eyebrow,#faq .eyebrow{background:var(--ink);color:var(--accent)}
+#servicios .h2 .serif,#faq .h2 .serif{color:var(--ink);background:var(--accent);padding:0 .12em}
+#servicios .glass{background:#fff;border:3px solid var(--ink)}
+.svc{border-radius:0;box-shadow:10px 10px 0 var(--ink);transition:transform .2s ease,box-shadow .2s ease}
+.svc .ph{border-bottom:3px solid var(--ink)}
+.svc h3{text-transform:uppercase;letter-spacing:-.05em;font-size:1.7rem}
+.svc .num{background:var(--ink);color:var(--accent);padding:3px 8px;font-weight:700}
+@media (hover:hover) and (pointer:fine){.svc:hover{transform:translate(-5px,-5px);box-shadow:15px 15px 0 var(--ink)}}
+#faq .faq summary{font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+#faq .faq summary .pm{border-radius:0;border:2px solid var(--ink)}
+#faq .faq details[open] summary .pm{background:var(--accent)}
+#faq .faq details{border-top:2px solid var(--ink)}
+#faq .faq details:last-child{border-bottom:2px solid var(--ink)}
+
+/* ── IA ── */
+.ai::before{background:radial-gradient(55% 60% at 50% 0%,rgba(198,255,0,.1),transparent 70%)}
+.ai-card{border-radius:0;transition:transform .2s ease,box-shadow .2s ease,background-color .2s}
+.ai-ico{border-radius:0;border:2px solid var(--accent);color:var(--accent)}
+.ai-card h3{text-transform:uppercase;letter-spacing:-.04em}
+@media (hover:hover) and (pointer:fine){.ai-card:hover{transform:translate(-5px,-5px);background:#0d0d0d;box-shadow:10px 10px 0 var(--accent)}.ai-card:hover .ai-ico{background:var(--accent);color:#000}}
+.ai-note{border-radius:0;border-color:var(--accent)}
+.flow .step{border-radius:0;font-weight:600}
+.flow .step b{color:var(--accent)}
+.ai-note .q{color:var(--accent)}
+
+/* Detalle y proceso */
+.rail figure{border-radius:0;border:3px solid var(--fg)}
+.steps li{border-top:2px solid var(--line2)}
+.steps li:last-child{border-bottom:2px solid var(--line2)}
+.steps .n{color:#000;background:var(--accent);align-self:start;padding:4px 8px;font-weight:700;width:max-content}
+.steps h3{text-transform:uppercase;letter-spacing:-.05em}
+.process-img{border-radius:0;border:3px solid var(--fg)}
+
+/* Estudio */
+.avatar{border-radius:0;aspect-ratio:4/5;max-width:460px;border:3px solid var(--fg);box-shadow:14px 14px 0 var(--accent);transform:rotate(-2deg)}
+.avatar img{border-radius:0}
+.avatar::before{display:none}
+.fact{border-radius:0}
+.fact strong{color:var(--accent)}
+.human::before{border-radius:0;background:var(--accent)}
+.tools li{border-radius:0;border:2px solid var(--fg);color:var(--fg);font-weight:600;text-transform:uppercase;font-size:12px;letter-spacing:.06em}
+
+/* Contacto */
+.contact::before{background:radial-gradient(50% 50% at 30% 30%,rgba(198,255,0,.1),transparent 70%)}
+.mail{font-weight:700;border-bottom:3px solid var(--accent)}
+.mail:hover{background:var(--accent);color:#000}
+.socials a{border-radius:0;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.06em}
+.socials a:hover{background:var(--accent);color:#000;border-color:#000}
+.price{border-radius:0}
+.form{border-radius:0;border-color:var(--accent);box-shadow:12px 12px 0 var(--accent)}
+.form h3{text-transform:uppercase;font-size:1.5rem;letter-spacing:-.04em}
+.field input,.field textarea{border-radius:0;border:2px solid var(--line2);background:#000}
+.field input:focus,.field textarea:focus{border-color:var(--accent);box-shadow:4px 4px 0 var(--accent)}
+
+/* Pie */
+.footer{border-top:3px solid var(--accent)}
+.wordmark{background:none;-webkit-background-clip:initial;background-clip:initial;color:transparent;-webkit-text-stroke:2px rgba(244,241,234,.28);text-transform:uppercase;font-weight:700}
+
+/* Visor y cookies */
+.lb{background:rgba(0,0,0,.96)}
+.lb video{border-radius:0;border:3px solid var(--fg)}
+.icon-btn{border-radius:0}
+.cookies{border-radius:0;border-color:var(--accent);background:#0d0d0d;box-shadow:8px 8px 0 var(--accent)}

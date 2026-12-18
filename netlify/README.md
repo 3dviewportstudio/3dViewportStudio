@@ -1,5 +1,6 @@
 # Web publicada (viewportstudio3d.netlify.app)
 
+- Cabeceras de seguridad en `public/_headers` y redirección `/` → `/es/` en `public/_redirects` (valen con arrastrar y soltar o CLI).
 - `public/` es la carpeta que se sube a Netlify (arrastrar y soltar en el panel del proyecto, o `netlify deploy --dir netlify/public --prod`).
 - `src/build.py` genera `public/es/index.html` y `public/en/index.html`. Los textos están en ese archivo (`COPY`, `PROJECTS`).
   Tras cambiar textos: `python3 netlify/src/build.py`.

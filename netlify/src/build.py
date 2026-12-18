@@ -247,7 +247,8 @@ def head(lang, c):
 <link rel="apple-touch-icon" href="/apple-icon.png">
 <link rel="preload" href="/fonts/InterTight.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/InstrumentSerif-Italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=2">
+<link rel="stylesheet" href="/assets/site.css?v=3">
+<link rel="stylesheet" href="/assets/brutal.css?v=3">
 <script>(function(){{var d=document.documentElement;d.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'r':'m')}})();
 window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}window.gtag=gtag;gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'}});window.vsLoadGTM=function(){{if(window.vsGTM)return;window.vsGTM=1;var w=window,d=document;w.dataLayer.push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var j=d.createElement('script');j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id=GTM-THP7D9FL';d.head.appendChild(j);}};</script>
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"ProfessionalService","name":"Viewport Studio 3D","url":"{url}","logo":"{SITE}/brand/logo-vs.webp","image":"{SITE}/og.jpg","description":{json.dumps(c["description"], ensure_ascii=False)},"email":"{EMAIL}","inLanguage":"{lang}","priceRange":"€€","sameAs":[{",".join('"%s"' % u for _, u in SOCIALS)}]}}</script>
@@ -299,8 +300,8 @@ def hero(lang, c):
     return f'''<section class="hero" aria-labelledby="hero-title"><div class="hero-frame">
   <div class="hero-light"></div><div class="hero-grid"></div>
   <div class="hero-top"><p class="live glass fade" style="--d:0"><span class="dot" aria-hidden="true"></span>{e(h["live"])}</p><p class="mono fade" style="--d:1">{e(h["tags"])}</p></div>
-  <div>
-    <h1 id="hero-title"><span class="sr-only">Viewport Studio 3D — {e(plain)}</span><span aria-hidden="true">{"".join(lines)}</span></h1>
+  <h1 id="hero-title"><span class="sr-only">Viewport Studio 3D — {e(plain)}</span><span aria-hidden="true">{"".join(lines)}</span></h1>
+  <div class="hero-copy">
     <p class="hero-lead fade" style="--d:3">{e(h["lead"])}</p>
     <div class="hero-ctas fade" style="--d:4">
       <a class="btn btn-primary" href="#{c["contact_id"]}">{e(h["primary"])}<span class="chip">{ARROW}</span></a>
@@ -415,7 +416,7 @@ def faq(c):
 
 def contact(c):
     k = c['contact']
-    socials = ''.join(f'<a class="glass" href="{u}" target="_blank" rel="noopener">{e(n)} ↗</a>' for n, u in SOCIALS)
+    socials = ''.join(f'<a class="glass" href="{u}" target="_blank" rel="noopener noreferrer">{e(n)} ↗</a>' for n, u in SOCIALS)
     return f'''<section id="contacto" class="section" aria-labelledby="contact-title"><div class="wrap contact">
 <div><p class="eyebrow" data-reveal>{e(k["label"])}</p><h2 id="contact-title" class="h2" style="margin-top:22px" data-reveal>{rich(k["title"])}</h2>
 <p class="lead" style="margin-top:24px;max-width:34rem" data-reveal>{e(k["lead"])}</p>
@@ -436,7 +437,7 @@ def footer(lang, c):
     f = c['footer']
     navl = ''.join(f'<li><a href="#{i}">{e(t)}</a></li>' for i, t in c['nav'] + [(c['contact_id'], c['contact']['label'])])
     legal = ''.join(f'<li><a href="{u}">{e(t)}</a></li>' for t, u in c['legal']) + f'<li><button type="button" data-cookie-settings>{e(f["cookies"])}</button></li>'
-    soc = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{e(n)}</a></li>' for n, u in SOCIALS)
+    soc = ''.join(f'<li><a href="{u}" target="_blank" rel="noopener noreferrer">{e(n)}</a></li>' for n, u in SOCIALS)
     return f'''<footer class="footer"><div class="wrap">
 <div class="footer-top"><div><a class="brand" href="/{lang}/"><img src="/brand/logo-vs.webp" alt="" width="34" height="23">Viewport Studio 3D</a>
 <p style="margin-top:14px;max-width:26rem;color:var(--fg2);font-size:14px">{e(c["description"])}</p><a class="mail" style="font-size:1.125rem" href="mailto:{EMAIL}">{EMAIL}</a></div>
@@ -471,7 +472,7 @@ def page(lang):
 <main id="main">{body}</main>
 {footer(lang, c)}
 {overlays(lang, c)}
-<script src="/assets/site.js?v=2" defer></script>
+<script src="/assets/site.js?v=3" defer></script>
 </body>
 </html>
 '''
