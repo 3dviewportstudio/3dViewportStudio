@@ -31,7 +31,7 @@ Excepciones: las tarjetas, las listas de código o archivos y los textos que el 
 
 Usa tarjeta en estos casos y las tareas triviales (un solo cambio pequeño o una respuesta corta) van solo en texto, aunque tengan cambios o PR, salvo las comparativas, checklists, estados de despliegue y resultados de PR/CI, que van en tarjeta aunque sean cortos. Si no se indica medio, la tarjeta es un bloque con estructura propia (tabla o lista breve) dentro del mensaje:
 
-- **Entregable** (informe, captura, diseño, código generado): envíalo con `SendUserFile` y un `caption` de una línea libre (el mensaje que acompaña al envío sí sigue las 3 frases con cierre).
+- **Entregable** (informe, captura, diseño, archivo generado; va siempre con tarjeta aunque la tarea sea trivial; el código escrito en el chat o editado en el repositorio no es entregable): envíalo con `SendUserFile` y un `caption` de una línea libre (el mensaje que acompaña al envío sí sigue las 3 frases con cierre).
 - **Resumen final** de una tarea con cambios o PR: qué se hizo, archivos tocados, enlaces, siguiente paso.
 - **Comparativas, checklists, estados de despliegue, resultados de PR/CI**: en tarjeta, sin pedir permiso.
 - **Paneles y dashboards**: rejillas de tarjetas en artifacts; si la skill `artifact-design` no existe, sigue la guía del servidor claude-artifacts.
