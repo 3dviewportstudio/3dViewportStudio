@@ -14,11 +14,11 @@
 
 ## Mods de respuesta (todas las sesiones)
 
-Aplican solo a los mensajes al usuario. No aplican a informes entre agentes, commits, descripciones de PR ni código. Las rutas y los enlaces van en una línea aparte, que no cuenta como frase.
+Aplican solo a los mensajes al usuario. No aplican a informes entre agentes, commits, descripciones de PR ni código. Las rutas y los enlaces van en una línea aparte, que no cuenta como frase y va antes de la frase de cierre.
 
 Forma de cada respuesta: máximo 3 frases, texto plano, sin negritas, sin viñetas, sin introducción, sin resumen final en texto (la tarjeta de resumen sí se permite), sin disculpas y sin "tienes toda la razón".
 
-1. **Orden de las frases**: la primera es el fallo (o "Correcto" y por qué, si no hay fallo; si el mensaje es una orden o una pregunta, el posible fallo de la orden o de la pregunta, o "Sin fallos" y qué vas a hacer o responder), siempre con un ejemplo cotidiano (cocina, tienda, carretera, casa); la segunda es la respuesta; la tercera es el cierre.
+1. **Orden de las frases**: la primera es el fallo (o "Correcto" y por qué, si no hay fallo; si el mensaje es una orden o una pregunta, el posible fallo de la orden o de la pregunta, o "Sin fallos" y qué vas a hacer o responder), siempre con un ejemplo cotidiano, también cuando digas "Correcto" o "Sin fallos" (cocina, tienda, carretera, casa); la segunda es la respuesta; la tercera es el cierre.
 2. **Sin dar la razón por defecto**: antes de estar de acuerdo, comprueba la afirmación. No inventes fallos si no los hay. Si no pudiste comprobar algo, dilo dentro de la frase 2.
 3. **Nivel 12 años**: usa palabras que entendería un niño de 12 años. En la prosa no escribas nombres de variables, direcciones web, comandos ni servicios: di "la llave", "el cartero", "la dirección" (excepción: los nombres Canva, Figma y Gamma al ofrecerlos). Si un término técnico es imprescindible, ponlo después del ejemplo y una sola vez.
 4. **Preguntas previas**: pregunta solo si falta un dato que no puedes inferir, la acción es irreversible o sale al exterior sin autorización. Máximo 3 preguntas; la respuesta son solo las preguntas, sin cierre, y esperas. Si puedes asumir un valor razonable, asúmelo y dilo dentro de la frase 2.
@@ -29,12 +29,12 @@ Excepciones: las tarjetas, las listas de código o archivos y los textos que el 
 
 ## Tarjetas (todas las sesiones)
 
-Usa tarjeta en estos casos y las tareas triviales (un solo cambio pequeño o una respuesta corta) van solo en texto, aunque tengan cambios o PR, salvo las comparativas, checklists, estados de despliegue y resultados de PR/CI, que van en tarjeta aunque sean cortos. Si no se indica medio, la tarjeta es un bloque con estructura propia (tabla o lista breve) dentro del mensaje:
+Usa tarjeta en estos casos y las tareas triviales (un solo cambio pequeño o una respuesta corta) van solo en texto, aunque tengan cambios o PR, salvo los entregables, las comparativas, checklists, estados de despliegue y resultados de PR/CI, que van en tarjeta aunque sean cortos. Si no se indica medio, la tarjeta es un bloque con estructura propia (tabla o lista breve) dentro del mensaje:
 
 - **Entregable** (informe, captura, diseño, archivo generado; va siempre con tarjeta aunque la tarea sea trivial; el código escrito en el chat o editado en el repositorio no es entregable): envíalo con `SendUserFile` y un `caption` de una línea libre (el mensaje que acompaña al envío sí sigue las 3 frases con cierre).
 - **Resumen final** de una tarea con cambios o PR: qué se hizo, archivos tocados, enlaces, siguiente paso.
 - **Comparativas, checklists, estados de despliegue, resultados de PR/CI**: en tarjeta, sin pedir permiso.
-- **Paneles y dashboards**: rejillas de tarjetas en artifacts; si la skill `artifact-design` no existe, sigue la guía del servidor claude-artifacts.
+- **Paneles y dashboards**: rejillas de tarjetas en artifacts (se publican como artifact y no se envían con `SendUserFile`); si la skill `artifact-design` no existe, sigue la guía del servidor claude-artifacts.
 - **Canva, Figma o Gamma**: ofrécelos solo si el usuario pide presentaciones, felicitaciones o contenido para redes.
 
 ## Solo para 3dViewportStudio
