@@ -30,7 +30,7 @@ function escapeHtml(s: string): string {
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const locale = formData.get('locale') === 'en' ? 'en' : 'es';
   const errorsCopy = copy[locale].contact.errors;
-  const get = (k: string) => String(formData.get(k) ?? '').trim();
+  const get = (k: string) => String(formData.get(k) ?? '').slice(0, 6000).replace(/[\u0000-\u0008\u000b-\u001f\u007f]+/g, ' ').trim();
 
   const values: ContactValues = {
     name: get('name'),
@@ -59,7 +59,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
   if (Object.keys(errors).length > 0) return { status: 'invalid', errors, values };
 
   const h = await headers();
-  const ip = h.get('x-forwarded-for')?.split(',')[0]?.trim() || h.get('x-real-ip') || 'unknown';
+  const ip = h.get('x-nf-client-connection-ip') || h.get('x-real-ip') || h.get('x-forwarded-for')?.split(',').pop()?.trim() || 'unknown';
   if (rateLimited(ip)) return { status: 'rate', values };
 
   const apiKey = process.env.RESEND_API_KEY;
@@ -79,7 +79,7 @@ export async function sendContact(_prev: ContactState, formData: FormData): Prom
     ['Presupuesto', budgetLabel],
     ['Idioma de la web', locale === 'es' ? 'Español' : 'Inglés'],
   ];
-  const subject = `Nueva consulta web · ${values.name}${values.company ? ` (${values.company})` : ''}`;
+  const subject = `Nueva consulta web · ${values.name}${values.company ? ` (${values.company})` : ''}`.replace(/[\r\n]+/g, ' ');
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join('\n')}\n\nMensaje:\n${values.message}\n`;
   const html = `<div style="font-family:system-ui,sans-serif;font-size:15px;line-height:1.55;color:#111">
 <h2 style="margin:0 0 16px;font-size:18px">${escapeHtml(subject)}</h2>

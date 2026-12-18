@@ -289,6 +289,9 @@ def hero(lang, c):
             for w in (part[1:-1] if accent else part).split(' '):
                 if not w:
                     continue
+                if not any(ch.isalnum() for ch in w) and out:
+                    out[-1] = out[-1][:-len('</span>')] + e(w) + '</span>'
+                    continue
                 out.append(f'<span class="w{" serif" if accent else ""}" style="--i:{i}">{e(w)}</span>')
                 i += 1
         lines.append(f'<span class="line">{" ".join(out)}</span>')

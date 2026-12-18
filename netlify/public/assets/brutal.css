@@ -73,7 +73,7 @@ h1,h2,h3{font-family:'Space Grotesk',var(--sans);font-weight:700}
   .hero-copy .who{margin-top:0;grid-column:2;grid-row:1}
   .hero-copy .hero-lead{grid-column:1}
   .hero-copy .hero-ctas{grid-column:1}
-  .reel{position:absolute;right:56px;top:150px;width:min(23vw,380px);height:auto;aspect-ratio:4/5;margin:0;max-height:none}
+  .reel{position:absolute;right:56px;top:150px;width:min(20vw,300px);height:auto;aspect-ratio:1/1;margin:0;max-height:none}
 }
 @media (min-width:1024px) and (max-height:820px){.hero h1{font-size:clamp(4.5rem,8.6vw,12rem)}.reel{height:auto}}
 
@@ -107,7 +107,7 @@ h1,h2,h3{font-family:'Space Grotesk',var(--sans);font-weight:700}
 #servicios,#faq{--bg:var(--paper);--fg:var(--ink);--fg2:rgba(10,10,10,.76);--fg3:rgba(10,10,10,.56);--line:rgba(10,10,10,.2);--line2:rgba(10,10,10,.9);
   background:var(--paper);color:var(--ink);padding-bottom:clamp(96px,12vw,170px);margin-top:clamp(96px,12vw,170px);position:relative}
 #servicios .eyebrow,#faq .eyebrow{background:var(--ink);color:var(--accent)}
-#servicios .h2 .serif,#faq .h2 .serif{color:var(--ink);background:var(--accent);padding:0 .12em}
+#servicios .h2 .serif,#faq .h2 .serif{color:var(--ink);text-decoration:underline;text-decoration-color:#c6ff00;text-decoration-thickness:.12em;text-underline-offset:.08em;text-decoration-skip-ink:none}
 #servicios .glass{background:#fff;border:3px solid var(--ink)}
 .svc{border-radius:0;box-shadow:10px 10px 0 var(--ink);transition:transform .2s ease,box-shadow .2s ease}
 .svc .ph{border-bottom:3px solid var(--ink)}
@@ -169,3 +169,5 @@ h1,h2,h3{font-family:'Space Grotesk',var(--sans);font-weight:700}
 .lb video{border-radius:0;border:3px solid var(--fg)}
 .icon-btn{border-radius:0}
 .cookies{border-radius:0;border-color:var(--accent);background:#0d0d0d;box-shadow:8px 8px 0 var(--accent)}
+
+.hero h1 .line{white-space:nowrap}
