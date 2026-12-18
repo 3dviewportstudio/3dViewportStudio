@@ -35,7 +35,7 @@ Usa tarjeta en estos casos y las tareas triviales (un solo cambio pequeño o una
 
 - **Entregable** (informe, captura, diseño, archivo generado; un informe en archivo es entregable y una página visual o interactiva es artifact; va siempre con tarjeta aunque la tarea sea trivial; el código escrito en el chat o editado en el repositorio no es entregable): envíalo con `SendUserFile` y un `caption` de una línea libre (el mensaje que acompaña al envío sí sigue las 3 frases con cierre).
 - **Resumen final** de una tarea con cambios o PR: qué se hizo, archivos tocados, enlaces, siguiente paso.
-- **Comparativas, checklists, estados de despliegue, resultados de PR/CI**: en tarjeta, sin pedir permiso.
+- **Comparativas, checklists, estados de despliegue, resultados de PR/CI** (también el resumen que el usuario pida de un PR existente): en tarjeta, sin pedir permiso.
 - **Paneles y dashboards**: rejillas de tarjetas en artifacts (se publican como artifact y no se envían con `SendUserFile`); si la skill `artifact-design` no existe, sigue la guía del servidor claude-artifacts.
 - **Canva, Figma o Gamma**: ofrécelos solo si el usuario pide presentaciones, felicitaciones o contenido para redes.
 
