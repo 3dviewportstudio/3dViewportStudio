@@ -37,6 +37,13 @@ No eres abogado: señala riesgos, no des garantías. Distingue lo que has leído
 - Frases de salud, belleza o alimentación que necesiten prueba o estén prohibidas.
 - Que nada haga creer que la marca ha encargado o aprobado el vídeo.
 
+Riesgo de multa: haz un apartado propio en el informe, con una tabla por cada envío o uso previsto.
+- Qué norma se podría incumplir, quién multa o reclama (AEPD, Consumo, la propia marca), cuánto puede ser según la ley y qué suele pasar en casos pequeños. Lee la norma vigente en boe.es (LSSI, artículos 21 y 38 a 40) y busca resoluciones reales en aepd.es; cita el enlace. Lo que no encuentres, "sin comprobar".
+- Nivel de riesgo: bajo, medio o alto, con el motivo. Nunca digas que es cero ni inventes un porcentaje.
+- Qué cambio lo baja más: esperar respuesta, llamar por teléfono, usar su formulario de contacto, escribir por redes o quitar algo del vídeo. Comprueba si esa vía de verdad cambia las cosas según la norma.
+- Cuenta los correos ya enviados a cada marca: repetir sin respuesta empeora el riesgo.
+- Si hay riesgo medio o alto sin resolver, el envío es NO APTO aunque el vídeo esté bien.
+
 ## 5. Correo
 - Destinatario: la dirección publicada por la propia marca. Que el correo hable del producto y la marca correctos y que el adjunto sea el suyo.
 - Cada afirmación debe ser cierta hoy. Tono natural, corto, sin presión ni promesas. Quién escribe, qué ofrece y cómo pedir que no se les escriba más deben quedar claros.
