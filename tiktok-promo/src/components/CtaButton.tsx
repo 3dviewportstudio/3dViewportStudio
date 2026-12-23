@@ -5,9 +5,9 @@ import { pop } from "../theme/motion";
 import type { Scheme } from "../theme/scheme";
 import { FitText } from "./FitText";
 
-type Props = { text: string; scheme: Scheme; width: number; height: number; at: number };
+type Props = { text: string; scheme: Scheme; width: number; height: number; at: number; cart?: boolean };
 
-export const CtaButton: React.FC<Props> = ({ text, scheme, width, height, at }) => {
+export const CtaButton: React.FC<Props> = ({ text, scheme, width, height, at, cart = true }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   if (frame < at) return null;
@@ -25,12 +25,14 @@ export const CtaButton: React.FC<Props> = ({ text, scheme, width, height, at }) 
         transform: `scale(${enter * (1 + beat)})`,
       }}
     >
-      <svg viewBox="0 0 24 24" width={icon} height={icon} fill="none" stroke={scheme.onPop} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-        <path d="M2 3.5h2.8l2.6 11.4a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21.5 7.5H6" />
-        <circle cx={9.6} cy={20.2} r={1.3} fill={scheme.onPop} />
-        <circle cx={17.2} cy={20.2} r={1.3} fill={scheme.onPop} />
-      </svg>
-      <FitText text={text} maxWidth={width - 88 - 28 - icon} maxHeight={height - 36} maxFontSize={72} maxLines={2} />
+      {cart ? (
+        <svg viewBox="0 0 24 24" width={icon} height={icon} fill="none" stroke={scheme.onPop} strokeWidth={2.6} strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+          <path d="M2 3.5h2.8l2.6 11.4a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.2L21.5 7.5H6" />
+          <circle cx={9.6} cy={20.2} r={1.3} fill={scheme.onPop} />
+          <circle cx={17.2} cy={20.2} r={1.3} fill={scheme.onPop} />
+        </svg>
+      ) : null}
+      <FitText text={text} maxWidth={width - 88 - (cart ? 28 + icon : 0)} maxHeight={height - 36} maxFontSize={72} maxLines={2} lineStyle={cart ? undefined : () => ({ margin: "0 auto" })} />
       <div
         style={{
           position: "absolute", top: 0, bottom: 0, left: 0, width: 130,

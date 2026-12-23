@@ -1,5 +1,6 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { DiscountBadge } from "../../components/DiscountBadge";
+import { EXAMPLE_SPACE } from "../../components/ExampleLabel";
 import { FitText } from "../../components/FitText";
 import { OfferBackground } from "../../components/OfferBackground";
 import { ProductShot } from "../../components/ProductShot";
@@ -11,11 +12,13 @@ import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
 import { HOOK } from "./timing";
 
-const PRODUCT = { size: 620, x: 540, y: 1068 };
+const BASE_PRODUCT = { size: 620, x: 540, y: 1068 };
 
 export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const space = product.exampleLabel ? EXAMPLE_SPACE : 0;
+  const PRODUCT = { ...BASE_PRODUCT, y: BASE_PRODUCT.y + space * 0.3 };
   // Empieza 3 fotogramas "antes" para que la portada (fotograma 0) ya enseñe el producto.
   const zoom = 0.55 + 0.45 * pop(frame, fps, -3);
   const shot = zoom + punch(frame, HOOK.badge + 2, 10) * 0.05 + pop(frame, fps, HOOK.flip) * 0.06 + frame * 0.0006;
@@ -33,11 +36,11 @@ export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ produc
               transform: `scale(${shot}) rotate(${(1 - zoom) * -18}deg)`,
             }}
           />
-          <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH, color: scheme.fg, transform: `scale(${settle})`, transformOrigin: "center top" }}>
+          <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top + space, width: CONTENT_WIDTH, color: scheme.fg, transform: `scale(${settle})`, transformOrigin: "center top" }}>
             <FitText
               text={product.hookText}
               maxWidth={CONTENT_WIDTH - 56}
-              maxHeight={480}
+              maxHeight={480 - space}
               maxFontSize={145}
               maxLines={4}
               lineHeight={1.14}

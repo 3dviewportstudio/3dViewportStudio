@@ -2,6 +2,7 @@ import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { CtaButton } from "../../components/CtaButton";
 import { DiscountBadge } from "../../components/DiscountBadge";
 import { DownArrows } from "../../components/DownArrows";
+import { EXAMPLE_SPACE } from "../../components/ExampleLabel";
 import { OfferBackground } from "../../components/OfferBackground";
 import { PriceCard } from "../../components/PriceCard";
 import { ProductShot } from "../../components/ProductShot";
@@ -12,11 +13,12 @@ import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
 import { CLOSE } from "./timing";
 
-const PRODUCT = { size: 570, x: 540, y: 505 };
+const BASE_PRODUCT = { size: 570, x: 540, y: 505 };
 
 export const CloseScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const PRODUCT = { ...BASE_PRODUCT, y: BASE_PRODUCT.y + (product.exampleLabel ? EXAMPLE_SPACE + 40 : 0) };
   const scale =
     0.5 + 0.5 * pop(frame, fps, 0) + punch(frame, CLOSE.price + 2) * 0.06 + pop(frame, fps, CLOSE.flip) * 0.08;
   return (
@@ -46,11 +48,13 @@ export const CloseScene: React.FC<{ product: Product; theme: Theme }> = ({ produ
               scheme={scheme} width={CONTENT_WIDTH} timing={{ ...CLOSE, pulse: CLOSE.flip }}
             />
             <div style={{ height: 160, marginTop: 26 }}>
-              <CtaButton text={product.ctaText} scheme={scheme} width={CONTENT_WIDTH} height={160} at={CLOSE.cta} />
+              <CtaButton text={product.ctaText} scheme={scheme} width={CONTENT_WIDTH} height={160} at={CLOSE.cta} cart={!product.exampleLabel} />
             </div>
-            <div style={{ height: 130, marginTop: 26, display: "flex", justifyContent: "center" }}>
-              <DownArrows scheme={scheme} at={CLOSE.arrows} width={146} />
-            </div>
+            {product.exampleLabel ? null : (
+              <div style={{ height: 130, marginTop: 26, display: "flex", justifyContent: "center" }}>
+                <DownArrows scheme={scheme} at={CLOSE.arrows} width={146} />
+              </div>
+            )}
           </div>
         </AbsoluteFill>
       )}

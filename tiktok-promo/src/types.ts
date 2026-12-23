@@ -14,6 +14,8 @@ export type Product = {
   imagePath: string;
   features: [string, string, string];
   watermarkText?: string;
+  /** Solo para marcas inventadas: aviso fijo todo el vídeo y cierre sin carrito ni flechas. */
+  exampleLabel?: string;
   /** Música: ruta relativa a public/ (o URL https). Si falta, suena la base propia. */
   musicPath?: string;
 };

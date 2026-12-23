@@ -1,4 +1,5 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { EXAMPLE_SPACE } from "../../components/ExampleLabel";
 import { FeatureRow } from "../../components/FeatureRow";
 import { FitText } from "../../components/FitText";
 import { OfferBackground } from "../../components/OfferBackground";
@@ -9,8 +10,7 @@ import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
 import { BENEFIT_STARTS, SCENES } from "./timing";
 
-const STAGE = 750;
-const STAGE_TOP = SAFE.top + 30;
+const BASE_STAGE = 750;
 const ROW = 186;
 const GAP = 20;
 /** Un encuadre por beneficio. El producto siempre cabe entero y no toca la etiqueta del nombre. */
@@ -24,6 +24,10 @@ export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ pr
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const { base, flip } = theme;
+  const space = product.exampleLabel ? EXAMPLE_SPACE : 0;
+  const STAGE = BASE_STAGE - space;
+  const STAGE_TOP = SAFE.top + 30 + space;
+  const shotSize = 630 - space;
   const moves = BENEFIT_STARTS.map((at, i) => (i === 0 ? 1 : pop(frame, fps, at, SMOOTH)));
   const camera = (key: "scale" | "x" | "y" | "rotate") =>
     SHOTS.reduce((value, shot, i) => value + (shot[key] - value) * (moves[i] as number), 0);
@@ -49,9 +53,9 @@ export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ pr
         })}
         <ProductShot
           imagePath={product.imagePath}
-          size={630}
+          size={shotSize}
           style={{
-            position: "absolute", left: (CONTENT_WIDTH - 630) / 2, top: (STAGE - 630) / 2,
+            position: "absolute", left: (CONTENT_WIDTH - shotSize) / 2, top: (STAGE - shotSize) / 2,
             transform: `translate(${camera("x")}px, ${camera("y")}px) scale(${camera("scale") + frame * 0.0001}) rotate(${camera("rotate")}deg)`,
           }}
         />

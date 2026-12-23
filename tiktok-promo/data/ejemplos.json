@@ -1,0 +1,41 @@
+[
+  {
+    "id": "ejemplo-lumbrika",
+    "hookText": "Luz cálida donde la pongas",
+    "name": "Lámpara de mesa recargable",
+    "brand": "Lumbrika",
+    "price": "29,90 €",
+    "ctaText": "¿Quieres un vídeo así para tu tienda?",
+    "accentColor": "#FFB54A",
+    "backgroundColor": "#2A1636",
+    "imagePath": "products/ejemplo-lumbrika.svg",
+    "features": ["Sin cables por la mesa", "Tres niveles de luz", "Se carga por USB-C"],
+    "exampleLabel": "EJEMPLO · Marca inventada"
+  },
+  {
+    "id": "ejemplo-tazuro",
+    "hookText": "Café caliente, sin prisas",
+    "name": "Taza térmica",
+    "brand": "Tazuro",
+    "price": "18,90 €",
+    "ctaText": "¿Quieres un vídeo así para tu tienda?",
+    "accentColor": "#FF5A3C",
+    "backgroundColor": "#DCEBFA",
+    "imagePath": "products/ejemplo-tazuro.svg",
+    "features": ["Doble pared de acero", "Tapa que no gotea", "Asa cómoda para llevarla"],
+    "exampleLabel": "EJEMPLO · Marca inventada"
+  },
+  {
+    "id": "ejemplo-mochilunga",
+    "hookText": "Todo tu día en una mochila",
+    "name": "Mochila urbana",
+    "brand": "Mochilunga",
+    "price": "39,90 €",
+    "ctaText": "¿Quieres un vídeo así para tu tienda?",
+    "accentColor": "#C9B6FF",
+    "backgroundColor": "#123F37",
+    "imagePath": "products/ejemplo-mochilunga.svg",
+    "features": ["Hueco para el portátil", "Bolsillo de media luna", "Tela que repele el agua"],
+    "exampleLabel": "EJEMPLO · Marca inventada"
+  }
+]
