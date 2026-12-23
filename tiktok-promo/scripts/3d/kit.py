@@ -84,7 +84,18 @@ def real(name, asset, color, scale, bump=0.3, rough=(0.0, 1.0), detail=0.8, shee
     mul.operation = "SCALE"
     mul.inputs[0].default_value = rgb(color)[:3]
     L(shade, mul.inputs["Scale"])
-    L(mul.outputs[0], p.inputs["Base Color"])
+    # Zonas algo mas claras y mas oscuras, como en un tejido usado.
+    big, span = N("ShaderNodeTexNoise"), N("ShaderNodeMapRange")
+    big.inputs["Scale"].default_value, big.inputs["Detail"].default_value = 1.8, 6
+    span.inputs["From Min"].default_value, span.inputs["From Max"].default_value = 0.3, 0.7
+    span.inputs["To Min"].default_value, span.inputs["To Max"].default_value = 0.82, 1.14
+    L(co.outputs["Object"], big.inputs["Vector"])
+    L(big.outputs[0], span.inputs["Value"])
+    worn = N("ShaderNodeVectorMath")
+    worn.operation = "SCALE"
+    L(mul.outputs[0], worn.inputs[0])
+    L(span.outputs[0], worn.inputs["Scale"])
+    L(worn.outputs[0], p.inputs["Base Color"])
     L(op("ADD", op("MULTIPLY", photo("rough").outputs[0], rough[1]), rough[0]), p.inputs["Roughness"])
     b = N("ShaderNodeBump")
     b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = bump, 0.02
