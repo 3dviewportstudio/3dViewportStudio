@@ -12,7 +12,7 @@
     "backgroundColor": "#14122B",
     "imagePath": "products/auriculares-nova.svg",
     "features": ["30 horas de batería", "Cancelan el ruido", "Resisten el agua"],
-    "watermarkText": "MUESTRA"
+    "watermarkText": "VIEWPORT STUDIO 3D"
   },
   {
     "id": "botella-aqua",
@@ -27,6 +27,6 @@
     "backgroundColor": "#06343D",
     "imagePath": "products/botella-aqua.svg",
     "features": ["Acero que no sabe a metal", "No gotea en la mochila", "750 ml para todo el día"],
-    "watermarkText": "MUESTRA"
+    "watermarkText": "VIEWPORT STUDIO 3D"
   }
 ]
