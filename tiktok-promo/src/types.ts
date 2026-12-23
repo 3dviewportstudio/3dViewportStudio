@@ -13,6 +13,8 @@ export type Product = {
   imagePath: string;
   features: [string, string, string];
   watermarkText?: string;
+  /** Música: ruta relativa a public/ (o URL https). Si falta, suena la base propia. */
+  musicPath?: string;
 };
 
 export type PromoProps = {

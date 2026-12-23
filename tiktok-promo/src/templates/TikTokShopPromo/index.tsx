@@ -1,4 +1,5 @@
 import { AbsoluteFill, Sequence } from "remotion";
+import { Music } from "../../components/Music";
 import { ProgressBar } from "../../components/ProgressBar";
 import { SlashTransition } from "../../components/SlashTransition";
 import { Watermark } from "../../components/Watermark";
@@ -27,6 +28,7 @@ export const TikTokShopPromo: React.FC<PromoProps> = ({ product, showWatermark }
       </Sequence>
       <SlashTransition cutAt={SCENES.benefits.from} colors={[theme.base.card, theme.base.bg]} />
       <SlashTransition cutAt={SCENES.close.from} colors={[theme.base.card, theme.base.pop]} />
+      <Music path={product.musicPath} />
       <ProgressBar />
       {showWatermark ? <Watermark text={product.watermarkText} /> : null}
     </AbsoluteFill>

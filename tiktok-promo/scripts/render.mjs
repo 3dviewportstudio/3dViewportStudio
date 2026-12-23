@@ -38,6 +38,9 @@ function validate(products) {
     if (!Array.isArray(p.features) || p.features.length !== 3 || p.features.some((f) => typeof f !== "string" || !f.trim())) {
       throw new Error(`${where}: "features" debe tener exactamente 3 textos.`);
     }
+    if (p.musicPath && !/^https?:\/\//.test(p.musicPath) && !existsSync(path.join(root, "public", p.musicPath))) {
+      throw new Error(`${where}: no existe la música public/${p.musicPath}.`);
+    }
     if (!/^https?:\/\//.test(p.imagePath) && !existsSync(path.join(root, "public", p.imagePath))) {
       throw new Error(`${where}: no existe la imagen public/${p.imagePath}.`);
     }

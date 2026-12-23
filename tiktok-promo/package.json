@@ -7,6 +7,7 @@
     "studio": "remotion studio",
     "build": "npm run typecheck && remotion bundle --out-dir=build",
     "typecheck": "tsc --noEmit",
+    "music": "node scripts/make-music.mjs",
     "render:all": "node scripts/render.mjs",
     "render:demo": "node scripts/render.mjs --demo"
   },
