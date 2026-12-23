@@ -1,4 +1,4 @@
-// Uso: node scripts/render.mjs [--demo] [--only=<id>]
+// Uso: node scripts/render.mjs [--demo] [--only=<id>] [--data=<archivo.json>]
 import { mkdir, readFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -10,6 +10,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const args = process.argv.slice(2);
 const demo = args.includes("--demo");
 const only = args.find((a) => a.startsWith("--only="))?.slice("--only=".length);
+const dataFile = args.find((a) => a.startsWith("--data="))?.slice("--data=".length) ?? "data/products.json";
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null;
 
 const REQUIRED = [
@@ -19,7 +20,7 @@ const REQUIRED = [
 
 function validate(products) {
   if (!Array.isArray(products) || products.length === 0) {
-    throw new Error("data/products.json debe ser una lista con al menos un producto.");
+    throw new Error(`${dataFile} debe ser una lista con al menos un producto.`);
   }
   const ids = new Set();
   for (const [i, p] of products.entries()) {
@@ -47,7 +48,7 @@ function validate(products) {
   }
 }
 
-const all = JSON.parse(await readFile(path.join(root, "data/products.json"), "utf8"));
+const all = JSON.parse(await readFile(path.resolve(root, dataFile), "utf8"));
 validate(all);
 const products = only ? all.filter((p) => p.id === only) : all;
 if (products.length === 0) throw new Error(`No hay ningún producto con id "${only}".`);

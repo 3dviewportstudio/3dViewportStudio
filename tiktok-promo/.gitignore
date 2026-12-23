@@ -1,3 +1,6 @@
 node_modules
 out
 build
+# Clientes y muestras: el repositorio es publico, sus fotos y datos no se suben
+data/*.local.json
+public/products/local/
