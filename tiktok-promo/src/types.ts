@@ -10,6 +10,8 @@ export type Product = {
   ctaText: string;
   accentColor: string;
   backgroundColor: string;
+  /** Fondo de los golpes de ritmo cuando el producto es del color de acento y se perdería sobre él. */
+  stageColor?: string;
   /** Ruta relativa a public/ (o URL https). */
   imagePath: string;
   /** Fotos de la cremallera abriéndose: `<imagePath sin .png>-00.png`, `-01.png`... Si falta, imagen fija. */

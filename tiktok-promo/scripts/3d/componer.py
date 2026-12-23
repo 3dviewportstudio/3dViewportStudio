@@ -16,13 +16,13 @@ def save(a, p):
     Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype(np.uint8)).save(p, optimize=True)
 
 
-# Halo cálido detrás de la lámpara, bajo la pantalla.
+# Halo azul alrededor de la lámpara.
 a = load(src / "lampara.png")
 n = len(a)
 y, x = np.mgrid[0:n, 0:n] / n
-halo = np.clip(1 - np.hypot((x - 0.5) / 0.48, (y - 0.52) / 0.42), 0, 1) ** 1.6 * 0.6
+halo = np.clip(1 - np.hypot((x - 0.5) / 0.48, (y - 0.48) / 0.49), 0, 1) ** 1.6 * 0.6
 al = a[..., 3] + halo * (1 - a[..., 3])
-rgb = (a[..., :3] * a[..., 3:] + np.array([1, 0.84, 0.52]) * (halo * (1 - a[..., 3]))[..., None]) / np.maximum(al, 1e-6)[..., None]
+rgb = (a[..., :3] * a[..., 3:] + np.array([0.25, 0.60, 1.0]) * (halo * (1 - a[..., 3]))[..., None]) / np.maximum(al, 1e-6)[..., None]
 save(np.dstack([rgb, al]), out / "ejemplo-lumbrika.png")
 Image.open(src / "taza.png").save(out / "ejemplo-tazuro.png", optimize=True)
 

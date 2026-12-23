@@ -14,7 +14,7 @@ import { SCENES } from "./timing";
 
 export const TikTokShopPromo: React.FC<PromoProps> = ({ product, showWatermark }) => {
   const fontReady = useFontReady();
-  const theme = createTheme(product.backgroundColor, product.accentColor);
+  const theme = createTheme(product.backgroundColor, product.accentColor, product.stageColor);
   if (!fontReady) return <AbsoluteFill style={{ backgroundColor: theme.base.bg }} />;
   return (
     <AbsoluteFill style={{ backgroundColor: theme.base.bg }}>

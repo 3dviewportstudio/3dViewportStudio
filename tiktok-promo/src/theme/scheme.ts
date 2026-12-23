@@ -43,8 +43,8 @@ const build = (bg: string, preferredPop: string, accent: string, base: string): 
 
 export type Theme = { base: Scheme; flip: Scheme };
 
-/** `base` usa el fondo del cliente; `flip` invierte: fondo de acento para los golpes de ritmo. */
-export const createTheme = (backgroundColor: string, accentColor: string): Theme => ({
+/** `base` usa el fondo del cliente; `flip` invierte: fondo de acento (o `stageColor`) para los golpes de ritmo. */
+export const createTheme = (backgroundColor: string, accentColor: string, stageColor = accentColor): Theme => ({
   base: build(backgroundColor, accentColor, accentColor, backgroundColor),
-  flip: build(accentColor, backgroundColor, accentColor, backgroundColor),
+  flip: build(stageColor, backgroundColor, accentColor, backgroundColor),
 });

@@ -36,7 +36,7 @@ function validate(products) {
     if (!/^[a-z0-9_-]+$/i.test(p.id)) throw new Error(`${where}: "id" solo admite letras, números, - y _.`);
     if (ids.has(p.id)) throw new Error(`${where}: "id" repetido.`);
     ids.add(p.id);
-    for (const key of ["accentColor", "backgroundColor"]) {
+    for (const key of ["accentColor", "backgroundColor", ...(p.stageColor ? ["stageColor"] : [])]) {
       if (!/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(p[key])) throw new Error(`${where}: "${key}" debe ser un color tipo #RRGGBB.`);
     }
     if (!Array.isArray(p.features) || p.features.length !== 3 || p.features.some((f) => typeof f !== "string" || !f.trim())) {
