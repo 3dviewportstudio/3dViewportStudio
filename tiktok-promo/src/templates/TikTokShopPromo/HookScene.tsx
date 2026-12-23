@@ -7,10 +7,10 @@ import { ProductShot } from "../../components/ProductShot";
 import { ProductTag } from "../../components/ProductTag";
 import { SchemeFlip } from "../../components/SchemeFlip";
 import { CONTENT_WIDTH, SAFE } from "../../theme/layout";
-import { pop, punch } from "../../theme/motion";
+import { openClose, pop, punch } from "../../theme/motion";
 import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
-import { HOOK } from "./timing";
+import { HOOK, ZIP } from "./timing";
 
 const BASE_PRODUCT = { size: 620, x: 540, y: 1068 };
 
@@ -30,6 +30,8 @@ export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ produc
           <OfferBackground scheme={scheme} marquee={product.discountBadge} focus={PRODUCT} />
           <ProductShot
             imagePath={product.imagePath}
+            openFrames={product.openFrames}
+            open={openClose(frame, ZIP.hook, ZIP.length)}
             size={PRODUCT.size}
             style={{
               position: "absolute", left: PRODUCT.x - PRODUCT.size / 2, top: PRODUCT.y - PRODUCT.size / 2,
@@ -43,10 +45,10 @@ export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ produc
               maxHeight={480 - space}
               maxFontSize={145}
               maxLines={4}
-              lineHeight={1.14}
+              lineHeight={1.2}
               lineStyle={(i, total) =>
                 i === total - 1
-                  ? { background: scheme.pop, color: scheme.onPop, padding: "0 28px", borderRadius: 28, rotate: "-1.5deg", margin: "0.08em auto 0" }
+                  ? { background: scheme.pop, color: scheme.onPop, padding: "0.01em 0.24em 0.07em", borderRadius: 30, rotate: "-1.5deg", margin: "0.06em auto 0" }
                   : { margin: "0 auto" }
               }
             />

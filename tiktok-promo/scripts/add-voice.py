@@ -1,22 +1,37 @@
 """Añade la locución de data/voces.json a los vídeos ya renderizados, bajando la música mientras habla.
 
-Uso: python scripts/add-voice.py <voz.onnx> <carpeta de salida> [id...]
-Necesita ffmpeg y piper-tts. Voz usada: es_ES-davefx-medium (datos CC0), de rhasspy/piper-voices.
+Uso: python scripts/add-voice.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <carpeta de salida> [id...]
+Necesita ffmpeg, kokoro-onnx, pyworld y soundfile. Voz: em_alex de Kokoro (licencia Apache 2.0),
+con pronunciación de España (idioma "es": distingue la z y la c de la s).
 """
 import json, subprocess, sys, tempfile, wave
 from pathlib import Path
 
-from piper_tts import PiperVoice, SynthesisConfig
+import numpy as np
+import pyworld
+import soundfile as sf
+from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent.parent
-voice = PiperVoice.load(sys.argv[1])
-out_dir = Path(sys.argv[2]).resolve()
+voice = Kokoro(sys.argv[1], sys.argv[2])
+out_dir = Path(sys.argv[3]).resolve()
 lines_by_id = json.loads((ROOT / "data/voces.json").read_text())
 
 
-def speak(text: str, path: Path, scale: float) -> float:
-    with wave.open(str(path), "wb") as w:
-        voice.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=scale))
+def cheer(audio: np.ndarray, rate: int, up: float = 1.0, range_: float = 1.3) -> np.ndarray:
+    """Sube un poco el tono (en semitonos) y exagera la entonación para que suene más alegre."""
+    x = audio.astype(np.float64)
+    f0, t = pyworld.harvest(x, rate, f0_floor=65, f0_ceil=400)
+    spectrum, noise = pyworld.cheaptrick(x, f0, t, rate), pyworld.d4c(x, f0, t, rate)
+    voiced = f0 > 0
+    middle = np.median(f0[voiced])
+    f0[voiced] = middle * (f0[voiced] / middle) ** range_ * 2 ** (up / 12)
+    return pyworld.synthesize(f0, spectrum, noise, rate)
+
+
+def speak(text: str, path: Path, speed: float) -> float:
+    audio, rate = voice.create(text, voice="em_alex", speed=speed, lang="es")
+    sf.write(path, cheer(audio, rate), rate, subtype="PCM_16")
     # Quita los silencios de los extremos para que cada frase entre en su sitio.
     trimmed = path.with_suffix(".t.wav")
     cut = "silenceremove=start_periods=1:start_threshold=-45dB"
@@ -26,16 +41,16 @@ def speak(text: str, path: Path, scale: float) -> float:
         return w.getnframes() / w.getframerate()
 
 
-for vid in sys.argv[3:] or lines_by_id:
+for vid in sys.argv[4:] or lines_by_id:
     with tempfile.TemporaryDirectory() as tmp:
         args, chains = ["-i", str(ROOT / f"out/{vid}.mp4")], []
         for i, line in enumerate(lines_by_id[vid], 1):
-            wav, scale = Path(tmp) / f"{i}.wav", 1.15
-            while (length := speak(line["text"], wav, scale)) > line["max"]:
-                scale -= 0.05
-                if scale < 0.75:
+            wav, speed = Path(tmp) / f"{i}.wav", 1.05
+            while (length := speak(line["text"], wav, speed)) > line["max"]:
+                speed += 0.05
+                if speed > 1.4:
                     raise SystemExit(f"{vid}: la frase {i} no cabe ({length:.2f} s): {line['text']}")
-            print(f"{vid} {line['at']:5.2f}-{line['at'] + length:5.2f} x{scale:.2f} {line['text']}")
+            print(f"{vid} {line['at']:5.2f}-{line['at'] + length:5.2f} x{speed:.2f} {line['text']}")
             args += ["-i", str(wav)]
             chains.append(f"[{i}:a]aresample=44100,adelay={int(line['at'] * 1000)}:all=1[l{i}]")
         n = len(chains)

@@ -19,8 +19,8 @@ export const ProductTag: React.FC<Props> = ({ brand, name, scheme, maxWidth, at 
         background: scheme.card, color: scheme.onCard, transform: `translateX(${(1 - p) * -1000}px)`,
       }}
     >
-      <FitText text={brand} maxWidth={inner} maxHeight={44} maxFontSize={36} weight={700} letterSpacing={0} style={{ opacity: 0.75 }} />
-      <FitText text={name} maxWidth={inner} maxHeight={110} maxFontSize={60} maxLines={2} />
+      <FitText text={brand} maxWidth={inner} maxHeight={44} maxFontSize={36} weight={700} letterSpacing={0} lineStyle={() => ({ margin: "0 auto" })} style={{ opacity: 0.8 }} />
+      <FitText text={name} maxWidth={inner} maxHeight={110} maxFontSize={56} maxLines={2} lineStyle={() => ({ margin: "0 auto" })} />
     </div>
   );
 };

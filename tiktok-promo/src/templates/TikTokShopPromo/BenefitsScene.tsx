@@ -1,14 +1,14 @@
 import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { EXAMPLE_SPACE } from "../../components/ExampleLabel";
-import { FeatureRow } from "../../components/FeatureRow";
+import { featureFontSize, FeatureRow } from "../../components/FeatureRow";
 import { FitText } from "../../components/FitText";
 import { OfferBackground } from "../../components/OfferBackground";
 import { ProductShot } from "../../components/ProductShot";
 import { CONTENT_WIDTH, RADIUS, SAFE, SHADOW } from "../../theme/layout";
-import { pop, SMOOTH, tween } from "../../theme/motion";
+import { openClose, pop, SMOOTH, tween } from "../../theme/motion";
 import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
-import { BENEFIT_STARTS, SCENES } from "./timing";
+import { BENEFIT_STARTS, SCENES, ZIP } from "./timing";
 
 const BASE_STAGE = 750;
 const ROW = 186;
@@ -35,6 +35,7 @@ export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ pr
   // El color ya asentado va en el propio marco para que no asome el anterior en las esquinas.
   const settled = BENEFIT_STARTS.filter((at, i) => i === 0 || frame >= at + 10).length - 1;
   const enter = pop(frame, fps, 0, SMOOTH);
+  const fontSize = featureFontSize(product.features, CONTENT_WIDTH, ROW);
   return (
     <AbsoluteFill>
       <OfferBackground scheme={base} focus={{ x: 540, y: 1200 }} />
@@ -53,6 +54,8 @@ export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ pr
         })}
         <ProductShot
           imagePath={product.imagePath}
+          openFrames={product.openFrames}
+          open={openClose(frame, ZIP.benefits, ZIP.length)}
           size={shotSize}
           style={{
             position: "absolute", left: (CONTENT_WIDTH - shotSize) / 2, top: (STAGE - shotSize) / 2,
@@ -69,6 +72,7 @@ export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ pr
         <div key={i} style={{ position: "absolute", left: SAFE.left, top: STAGE_TOP + STAGE + 26 + i * (ROW + GAP) }}>
           <FeatureRow
             index={i + 1} text={feature} scheme={base} width={CONTENT_WIDTH} height={ROW}
+            fontSize={fontSize}
             at={BENEFIT_STARTS[i] as number}
             until={BENEFIT_STARTS[i + 1] ?? SCENES.benefits.durationInFrames}
           />

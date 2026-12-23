@@ -45,7 +45,7 @@ export const OfferBackground: React.FC<Props> = ({ scheme, marquee, rays = false
               key={row}
               style={{
                 position: "absolute", top: 640 + row * 300, left: -900,
-                whiteSpace: "pre", fontFamily, fontWeight: 900, fontSize: 300, lineHeight: 1,
+                whiteSpace: "pre", fontFamily, fontWeight: 800, fontSize: 300, lineHeight: 1,
                 letterSpacing: "-0.04em", color: alpha(scheme.fg, 0.07),
                 transform: `translateX(${(row % 2 ? 1 : -1) * frame * 5}px)`,
               }}

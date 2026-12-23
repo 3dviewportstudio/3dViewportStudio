@@ -21,3 +21,7 @@ export const tween = (frame: number, at: number, length: number, easing = Easing
     extrapolateRight: "clamp",
     easing,
   });
+
+/** De 0 (cerrado) a 1 (abierto) y vuelta a 0, con arranque y frenada suaves. */
+export const openClose = (frame: number, { open, close }: { open: number; close: number }, length: number) =>
+  tween(frame, open, length) - tween(frame, close, length);

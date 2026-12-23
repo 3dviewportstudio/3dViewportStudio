@@ -8,7 +8,7 @@ type Props = {
   maxHeight: number;
   maxFontSize: number;
   maxLines?: number;
-  weight?: 700 | 900;
+  weight?: 700 | 800;
   lineHeight?: number;
   /** En em. */
   letterSpacing?: number;
@@ -19,8 +19,8 @@ type Props = {
 
 /** Texto que se encoge y reparte en líneas para caber siempre en su caja. */
 export const FitText: React.FC<Props> = ({
-  text, maxWidth, maxHeight, maxFontSize, maxLines = 1, weight = 900,
-  lineHeight = 1.08, letterSpacing = -0.025, lineStyle, style,
+  text, maxWidth, maxHeight, maxFontSize, maxLines = 1, weight = 800,
+  lineHeight = 1.08, letterSpacing = -0.005, lineStyle, style,
 }) => {
   const { fontSize, lines } = fitText({
     text, maxWidth, maxHeight, maxFontSize, maxLines, weight, lineHeight, letterSpacing,

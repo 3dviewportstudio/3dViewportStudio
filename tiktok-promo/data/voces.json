@@ -1,23 +1,23 @@
 {
   "ejemplo-lumbrika": [
-    { "at": 0.25, "max": 2.6, "text": "Luz cálida, donde la pongas." },
-    { "at": 3.3, "max": 2.1, "text": "Sin cables por la mesa." },
-    { "at": 5.55, "max": 1.9, "text": "Con tres niveles de luz." },
-    { "at": 7.6, "max": 2.2, "text": "Y se carga por u ese be ce." },
-    { "at": 10.15, "max": 4.5, "text": "La marca es inventada. ¿Quieres un vídeo así para tu tienda?" }
+    { "at": 0.25, "max": 2.6, "text": "¡Luz cálida, donde quieras!" },
+    { "at": 3.3, "max": 2.1, "text": "¡Sin cables!" },
+    { "at": 5.55, "max": 1.9, "text": "Tres niveles de luz." },
+    { "at": 7.6, "max": 2.2, "text": "¡Y se carga por u ese be ce!" },
+    { "at": 10.15, "max": 4.5, "text": "La marca es inventada. ¡Pero el vídeo no! ¿Quieres uno así para tu tienda?" }
   ],
   "ejemplo-tazuro": [
-    { "at": 0.25, "max": 2.6, "text": "Café caliente, sin prisas." },
-    { "at": 3.3, "max": 2.1, "text": "Con doble pared de acero." },
-    { "at": 5.55, "max": 1.9, "text": "Una tapa que no gotea." },
-    { "at": 7.6, "max": 2.2, "text": "Y un asa cómoda para llevarla." },
-    { "at": 10.15, "max": 4.5, "text": "La marca es inventada. ¿Quieres un vídeo así para tu tienda?" }
+    { "at": 0.25, "max": 2.6, "text": "¡Café caliente, sin prisas!" },
+    { "at": 3.3, "max": 2.1, "text": "¡Doble pared de acero!" },
+    { "at": 5.55, "max": 1.9, "text": "Tapa antigoteo." },
+    { "at": 7.6, "max": 2.2, "text": "¡Y un asa muy cómoda!" },
+    { "at": 10.15, "max": 4.5, "text": "La marca es inventada. ¡Pero el vídeo no! ¿Quieres uno así para tu tienda?" }
   ],
   "ejemplo-mochilunga": [
-    { "at": 0.25, "max": 2.6, "text": "Todo tu día, en una mochila." },
-    { "at": 3.3, "max": 2.1, "text": "Con hueco para el portátil." },
-    { "at": 5.55, "max": 1.9, "text": "Bolsillo de media luna." },
-    { "at": 7.6, "max": 2.2, "text": "Y una tela que repele el agua." },
-    { "at": 10.15, "max": 4.5, "text": "La marca es inventada. ¿Quieres un vídeo así para tu tienda?" }
+    { "at": 0.25, "max": 2.6, "text": "¡Todo tu día, en una mochila!" },
+    { "at": 3.3, "max": 2.1, "text": "¡Con hueco para el portátil!" },
+    { "at": 5.55, "max": 1.9, "text": "Bolsillo delantero." },
+    { "at": 7.6, "max": 2.2, "text": "¡Y además, repele el agua!" },
+    { "at": 10.15, "max": 4.5, "text": "La marca es inventada. ¡Pero el vídeo no! ¿Quieres uno así para tu tienda?" }
   ]
 }

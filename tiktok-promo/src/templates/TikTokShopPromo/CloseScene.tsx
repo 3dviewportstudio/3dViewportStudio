@@ -8,10 +8,10 @@ import { PriceCard } from "../../components/PriceCard";
 import { ProductShot } from "../../components/ProductShot";
 import { SchemeFlip } from "../../components/SchemeFlip";
 import { CONTENT_WIDTH, SAFE } from "../../theme/layout";
-import { pop, punch } from "../../theme/motion";
+import { openClose, pop, punch } from "../../theme/motion";
 import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
-import { CLOSE } from "./timing";
+import { CLOSE, ZIP } from "./timing";
 
 const BASE_PRODUCT = { size: 570, x: 540, y: 505 };
 
@@ -28,6 +28,8 @@ export const CloseScene: React.FC<{ product: Product; theme: Theme }> = ({ produ
           <OfferBackground scheme={scheme} rays focus={PRODUCT} />
           <ProductShot
             imagePath={product.imagePath}
+            openFrames={product.openFrames}
+            open={openClose(frame, ZIP.close, ZIP.length)}
             size={PRODUCT.size}
             style={{
               position: "absolute", left: PRODUCT.x - PRODUCT.size / 2, top: PRODUCT.y - PRODUCT.size / 2,

@@ -12,6 +12,8 @@ export type Product = {
   backgroundColor: string;
   /** Ruta relativa a public/ (o URL https). */
   imagePath: string;
+  /** Fotos de la cremallera abriéndose: `<imagePath sin .png>-00.png`, `-01.png`... Si falta, imagen fija. */
+  openFrames?: number;
   features: [string, string, string];
   watermarkText?: string;
   /** Solo para marcas inventadas: aviso fijo todo el vídeo y cierre sin carrito ni flechas. */

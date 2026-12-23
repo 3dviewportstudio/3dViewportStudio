@@ -6,7 +6,7 @@ type FitOptions = {
   maxHeight: number;
   maxFontSize: number;
   maxLines: number;
-  weight: 700 | 900;
+  weight: 700 | 800;
   lineHeight: number;
   letterSpacing: number;
 };
@@ -56,6 +56,15 @@ export const fitText = (options: FitOptions): { fontSize: number; lines: string[
   const { text, maxWidth, maxHeight, maxFontSize, maxLines, weight, lineHeight, letterSpacing } = options;
   const words = text.trim().split(/\s+/);
   const measure = (t: string) => widthAt100(t, weight, letterSpacing);
+  if (text.includes("\n")) {
+    // Cortes de línea elegidos a mano: se respetan y solo se ajusta el tamaño.
+    const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+    const width = Math.max(...lines.map(measure));
+    const fontSize = Math.floor(Math.min(maxFontSize, (maxWidth / width) * 100, maxHeight / (lines.length * lineHeight)));
+    const manual = { fontSize, lines };
+    cache.set(key, manual);
+    return manual;
+  }
   let best = { fontSize: 0, lines: [text] };
   for (let count = 1; count <= Math.min(maxLines, words.length); count++) {
     const { width, lines } = balance(words, count, measure);
