@@ -24,7 +24,7 @@ export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ produc
     <SchemeFlip theme={theme} at={HOOK.flip}>
       {(scheme) => (
         <AbsoluteFill>
-          <OfferBackground scheme={scheme} marquee={product.discountBadge} focus={PRODUCT} />
+          <OfferBackground scheme={scheme} marquee={product.discountBadge ?? product.brand} focus={PRODUCT} />
           <ProductShot
             imagePath={product.imagePath}
             size={PRODUCT.size}
@@ -49,7 +49,7 @@ export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ produc
             />
           </div>
           <div style={{ position: "absolute", left: 700, top: 1130 }}>
-            <DiscountBadge text={product.discountBadge} scheme={scheme} size={270} at={HOOK.badge} />
+            {product.discountBadge ? <DiscountBadge text={product.discountBadge} scheme={scheme} size={270} at={HOOK.badge} /> : null}
           </div>
           <div style={{ position: "absolute", left: SAFE.left, bottom: SAFE.bottom, width: CONTENT_WIDTH, display: "flex", justifyContent: "center" }}>
             <ProductTag brand={product.brand} name={product.name} scheme={scheme} maxWidth={CONTENT_WIDTH} at={HOOK.tag} />

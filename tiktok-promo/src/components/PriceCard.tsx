@@ -5,7 +5,7 @@ import type { Scheme } from "../theme/scheme";
 import { FitText } from "./FitText";
 
 type Props = {
-  brand: string; name: string; price: string; oldPrice: string; scheme: Scheme; width: number;
+  brand: string; name: string; price: string; oldPrice?: string; scheme: Scheme; width: number;
   timing: { enter: number; strike: number; price: number; pulse: number };
 };
 
@@ -29,15 +29,17 @@ export const PriceCard: React.FC<Props> = ({ brand, name, price, oldPrice, schem
       }}
     >
       <FitText text={`${brand} · ${name}`.replace(`${brand} · ${brand}`, brand)} maxWidth={inner} maxHeight={96} maxFontSize={42} maxLines={2} weight={700} letterSpacing={-0.01} lineStyle={() => ({ margin: "0 auto" })} />
-      <div style={{ position: "relative", width: "fit-content", marginTop: 18 }}>
-        <FitText text={oldPrice} maxWidth={inner} maxHeight={90} maxFontSize={76} weight={700} style={{ opacity: 0.72 }} />
-        <div
-          style={{
-            position: "absolute", left: -10, right: -10, top: "52%", height: 10, borderRadius: 5, background: "#FF3B4E",
-            transform: `rotate(-2deg) scaleX(${strike})`, transformOrigin: "left center",
-          }}
-        />
-      </div>
+      {oldPrice ? (
+        <div style={{ position: "relative", width: "fit-content", marginTop: 18 }}>
+          <FitText text={oldPrice} maxWidth={inner} maxHeight={90} maxFontSize={76} weight={700} style={{ opacity: 0.72 }} />
+          <div
+            style={{
+              position: "absolute", left: -10, right: -10, top: "52%", height: 10, borderRadius: 5, background: "#FF3B4E",
+              transform: `rotate(-2deg) scaleX(${strike})`, transformOrigin: "left center",
+            }}
+          />
+        </div>
+      ) : null}
       <div
         style={{
           transform: `scale(${interpolate(hit, [0, 1], [1.35, 1]) + punch(frame, timing.pulse, 14) * 0.06})`,

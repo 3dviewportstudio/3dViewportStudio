@@ -14,7 +14,7 @@ const dataFile = args.find((a) => a.startsWith("--data="))?.slice("--data=".leng
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null;
 
 const REQUIRED = [
-  "id", "hookText", "name", "brand", "price", "oldPrice", "discountBadge",
+  "id", "hookText", "name", "brand", "price",
   "ctaText", "accentColor", "backgroundColor", "imagePath",
 ];
 
@@ -29,6 +29,9 @@ function validate(products) {
       if (typeof p[key] !== "string" || !p[key].trim()) {
         throw new Error(`${where}: falta el campo "${key}".`);
       }
+    }
+    if (Boolean(p.oldPrice?.trim()) !== Boolean(p.discountBadge?.trim())) {
+      throw new Error(`${where}: "oldPrice" y "discountBadge" van juntos: pon los dos o ninguno.`);
     }
     if (!/^[a-z0-9_-]+$/i.test(p.id)) throw new Error(`${where}: "id" solo admite letras, números, - y _.`);
     if (ids.has(p.id)) throw new Error(`${where}: "id" repetido.`);

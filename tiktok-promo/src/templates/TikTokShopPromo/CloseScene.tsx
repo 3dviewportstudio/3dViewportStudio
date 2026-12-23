@@ -33,7 +33,7 @@ export const CloseScene: React.FC<{ product: Product; theme: Theme }> = ({ produ
             }}
           />
           <div style={{ position: "absolute", left: 730, top: 215 }}>
-            <DiscountBadge text={product.discountBadge} scheme={scheme} size={220} at={CLOSE.price + 4} />
+            {product.discountBadge ? <DiscountBadge text={product.discountBadge} scheme={scheme} size={220} at={CLOSE.price + 4} /> : null}
           </div>
           <div
             style={{

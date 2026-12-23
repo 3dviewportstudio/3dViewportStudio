@@ -4,8 +4,9 @@ export type Product = {
   name: string;
   brand: string;
   price: string;
-  oldPrice: string;
-  discountBadge: string;
+  /** Solo si el descuento es real. Van juntos: o los dos o ninguno. */
+  oldPrice?: string;
+  discountBadge?: string;
   ctaText: string;
   accentColor: string;
   backgroundColor: string;
