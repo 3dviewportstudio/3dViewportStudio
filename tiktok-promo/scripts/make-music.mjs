@@ -50,7 +50,7 @@ for (let bar = 0; bar < 8; bar++) {
   for (let e = 0; e < 8; e++) {
     const x = t + e * 0.25;
     if (x >= 14.5) break;
-    const up = x >= 10 ? 1.25 : 1; // sube con la escena del precio
+    const up = x >= 10 ? 1.5 : 1; // sube con la escena del precio
     if (x >= 3) bass(x, root - (e % 2 ? 0 : 12), 0.22);
     pluck(x, tones[ARP[e]] + 12 + (x >= 10 && e % 4 === 3 ? 12 : 0), e % 2 ? 0.4 : -0.4, up);
     if (x >= 1.5) hat(x, e % 2 === 1);
@@ -58,7 +58,7 @@ for (let bar = 0; bar < 8; bar++) {
   }
 }
 for (const t of [1.5, 3, 10, 13]) { whoosh(t, 0.45); impact(t); }
-ding(10.87);
+ding(10.5);
 
 const pcm = Buffer.alloc(N * 4);
 for (let i = 0; i < N; i++) {

@@ -15,9 +15,9 @@ const ROW = 186;
 const GAP = 20;
 /** Un encuadre por beneficio. El producto siempre cabe entero y no toca la etiqueta del nombre. */
 const SHOTS = [
-  { scale: 1, x: 0, y: 18, rotate: -4 },
-  { scale: 1.06, x: 0, y: 18, rotate: 5 },
-  { scale: 1.06, x: 0, y: 18, rotate: -5 },
+  { scale: 0.96, x: 0, y: 12, rotate: -4 },
+  { scale: 1, x: 0, y: 8, rotate: 4 },
+  { scale: 1, x: 0, y: 8, rotate: -4 },
 ] as const;
 
 export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {

@@ -9,4 +9,4 @@ export const SCENES = {
 
 export const HOOK = { badge: 9, flip: 45, tag: 53 } as const;
 export const BENEFIT_STARTS = [6, 75, 135] as const;
-export const CLOSE = { enter: 2, strike: 16, price: 26, cta: 53, arrows: 62, flip: 90 } as const;
+export const CLOSE = { enter: 2, strike: 6, price: 15, cta: 53, arrows: 62, flip: 90 } as const;

@@ -17,12 +17,14 @@ export const PriceCard: React.FC<Props> = ({ brand, name, price, oldPrice, schem
   const enter = pop(frame, fps, timing.enter, SMOOTH);
   const hit = pop(frame, fps, timing.price);
   const strike = tween(frame, timing.strike, 7);
-  const inner = width - PAD * 2;
+  const inner = width - PAD * 2 - 6;
   return (
     <div
       style={{
         width, boxSizing: "border-box", padding: `38px ${PAD}px 34px`, borderRadius: RADIUS, boxShadow: SHADOW,
         background: scheme.card, color: scheme.onCard,
+        // Borde suave: separa la tarjeta de los fondos oscuros.
+        border: `3px solid color-mix(in srgb, ${scheme.onCard} 22%, transparent)`,
         display: "flex", flexDirection: "column", alignItems: "center",
         transform: `translateY(${(1 - enter) * 500}px) scale(${1 + punch(frame, timing.price + 2) * 0.03})`,
         opacity: Math.min(1, enter * 2),
@@ -47,7 +49,7 @@ export const PriceCard: React.FC<Props> = ({ brand, name, price, oldPrice, schem
           opacity: frame < timing.price ? 0 : Math.min(1, (frame - timing.price + 1) / 3),
         }}
       >
-        <FitText text={price} maxWidth={inner} maxHeight={210} maxFontSize={200} lineHeight={1.02} letterSpacing={-0.045} style={{ color: scheme.accent }} />
+        <FitText text={price} maxWidth={inner} maxHeight={210} maxFontSize={200} lineHeight={1.02} letterSpacing={0} style={{ color: scheme.accent }} />
       </div>
     </div>
   );
