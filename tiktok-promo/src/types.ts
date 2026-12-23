@@ -1,0 +1,21 @@
+export type Product = {
+  id: string;
+  hookText: string;
+  name: string;
+  brand: string;
+  price: string;
+  oldPrice: string;
+  discountBadge: string;
+  ctaText: string;
+  accentColor: string;
+  backgroundColor: string;
+  /** Ruta relativa a public/ (o URL https). */
+  imagePath: string;
+  features: [string, string, string];
+  watermarkText?: string;
+};
+
+export type PromoProps = {
+  product: Product;
+  showWatermark: boolean;
+};

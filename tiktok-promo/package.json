@@ -1,0 +1,27 @@
+{
+  "name": "tiktok-promo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Packs de vídeos verticales 1080x1920 (15s, 30fps) para tiendas y vendedores de TikTok Shop.",
+  "scripts": {
+    "studio": "remotion studio",
+    "build": "npm run typecheck && remotion bundle --out-dir=build",
+    "typecheck": "tsc --noEmit",
+    "render:all": "node scripts/render.mjs",
+    "render:demo": "node scripts/render.mjs --demo"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "~5.9"
+  }
+}

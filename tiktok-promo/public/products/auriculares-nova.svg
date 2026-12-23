@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="1000" viewBox="0 0 1000 1000">
+  <defs>
+    <linearGradient id="case" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A895FF"/><stop offset=".35" stop-color="#7F66F5"/><stop offset="1" stop-color="#4527B8"/></linearGradient>
+    <linearGradient id="lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B7A7FF"/><stop offset="1" stop-color="#6A4FE6"/></linearGradient>
+    <linearGradient id="inside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B1240"/><stop offset="1" stop-color="#33237A"/></linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BEFF"/><stop offset=".3" stop-color="#957FFB"/><stop offset=".75" stop-color="#6A4EE8"/><stop offset="1" stop-color="#8E78F7"/></linearGradient>
+    <radialGradient id="head" cx=".35" cy=".28" r=".85"><stop offset="0" stop-color="#E4DDFF"/><stop offset=".3" stop-color="#A491FF"/><stop offset=".75" stop-color="#6B4FE8"/><stop offset="1" stop-color="#4428B4"/></radialGradient>
+    <radialGradient id="tip" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#5B5478"/><stop offset="1" stop-color="#17122E"/></radialGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F8AA8"/><stop offset=".5" stop-color="#F4F2FF"/><stop offset="1" stop-color="#8F8AA8"/></linearGradient>
+    <radialGradient id="led"><stop offset="0" stop-color="#EBFFB8"/><stop offset=".4" stop-color="#C6FF3D"/><stop offset="1" stop-color="#C6FF3D" stop-opacity="0"/></radialGradient>
+    <g id="bud">
+      <path d="M-34 40h74q6 0 6 8l-6 200a34 34 0 0 1-68 0z" fill="url(#stem)"/>
+      <rect x="-18" y="262" width="44" height="10" rx="5" fill="url(#metal)"/>
+      <path d="M-18 92 -10 236" stroke="#fff" stroke-opacity=".55" stroke-width="9" stroke-linecap="round"/>
+      <ellipse cx="88" cy="26" rx="48" ry="58" transform="rotate(14 88 26)" fill="url(#tip)"/>
+      <ellipse cx="102" cy="24" rx="20" ry="32" transform="rotate(14 102 24)" fill="#0D0920"/>
+      <path d="M-86 6C-86-62-36-104 24-100 78-96 98-52 92-2 86 54 44 92-10 88-58 84-86 54-86 6z" fill="url(#head)"/>
+      <ellipse cx="-22" cy="-44" rx="44" ry="25" transform="rotate(-28 -22 -44)" fill="url(#gloss)"/>
+      <rect x="-14" y="22" width="52" height="15" rx="7.5" fill="#1B1240"/>
+      <circle cx="12" cy="62" r="6" fill="#C6FF3D"/>
+    </g>
+  </defs>
+  <path d="M196 600V470q0-150 150-150h308q150 0 150 150v130z" fill="url(#lid)"/>
+  <path d="M232 606V482q0-124 124-124h288q124 0 124 124v124z" fill="url(#inside)"/>
+  <path d="M250 480q4-100 108-104h284" fill="none" stroke="#fff" stroke-opacity=".2" stroke-width="6" stroke-linecap="round"/>
+  <use xlink:href="#bud" transform="translate(640 210) rotate(14) scale(1.12)"/>
+  <use xlink:href="#bud" transform="translate(350 250) scale(-1.120 1.120) rotate(12)"/>
+  <rect x="404" y="578" width="192" height="26" rx="10" fill="url(#metal)"/>
+  <path d="M184 616q0-26 26-26h580q26 0 26 26v114q0 194-194 194H378q-194 0-194-194z" fill="url(#case)"/>
+  <path d="M190 612q4-18 22-18h576q18 0 22 18" fill="none" stroke="#DCD4FF" stroke-width="7" stroke-linecap="round"/>
+  <path d="M222 640h300q-190 30-210 210-90-40-90-140z" fill="url(#gloss)" opacity=".38"/>
+  <path d="M262 850q50 50 130 50h216q80 0 130-50" fill="none" stroke="#9C86FF" stroke-opacity=".6" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="500" cy="690" r="42" fill="url(#led)" opacity=".7"/><circle cx="500" cy="690" r="11" fill="#E6FFA3"/>
+  <path d="M452 812v-58l96 58v-58" fill="none" stroke="#E9E4FF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

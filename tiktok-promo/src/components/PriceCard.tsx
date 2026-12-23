@@ -1,0 +1,51 @@
+import { interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { RADIUS, SHADOW } from "../theme/layout";
+import { pop, punch, SMOOTH, tween } from "../theme/motion";
+import type { Scheme } from "../theme/scheme";
+import { FitText } from "./FitText";
+
+type Props = {
+  brand: string; name: string; price: string; oldPrice: string; scheme: Scheme; width: number;
+  timing: { enter: number; strike: number; price: number; pulse: number };
+};
+
+const PAD = 48;
+
+export const PriceCard: React.FC<Props> = ({ brand, name, price, oldPrice, scheme, width, timing }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const enter = pop(frame, fps, timing.enter, SMOOTH);
+  const hit = pop(frame, fps, timing.price);
+  const strike = tween(frame, timing.strike, 7);
+  const inner = width - PAD * 2;
+  return (
+    <div
+      style={{
+        width, boxSizing: "border-box", padding: `38px ${PAD}px 34px`, borderRadius: RADIUS, boxShadow: SHADOW,
+        background: scheme.card, color: scheme.onCard,
+        transform: `translateY(${(1 - enter) * 500}px) scale(${1 + punch(frame, timing.price + 2) * 0.03})`,
+        opacity: Math.min(1, enter * 2),
+      }}
+    >
+      <FitText text={`${brand} · ${name}`.replace(`${brand} · ${brand}`, brand)} maxWidth={inner} maxHeight={96} maxFontSize={42} maxLines={2} weight={700} letterSpacing={-0.01} />
+      <div style={{ position: "relative", width: "fit-content", marginTop: 18 }}>
+        <FitText text={oldPrice} maxWidth={inner} maxHeight={90} maxFontSize={76} weight={700} style={{ opacity: 0.72 }} />
+        <div
+          style={{
+            position: "absolute", left: -10, right: -10, top: "52%", height: 10, borderRadius: 5, background: "#FF3B4E",
+            transform: `rotate(-2deg) scaleX(${strike})`, transformOrigin: "left center",
+          }}
+        />
+      </div>
+      <div
+        style={{
+          transform: `scale(${interpolate(hit, [0, 1], [1.7, 1]) + punch(frame, timing.pulse, 14) * 0.06})`,
+          transformOrigin: "left center",
+          opacity: frame < timing.price ? 0 : Math.min(1, (frame - timing.price + 1) / 3),
+        }}
+      >
+        <FitText text={price} maxWidth={inner} maxHeight={210} maxFontSize={200} lineHeight={1.02} letterSpacing={-0.045} style={{ color: scheme.accent }} />
+      </div>
+    </div>
+  );
+};

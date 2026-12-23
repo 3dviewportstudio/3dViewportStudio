@@ -1,0 +1,77 @@
+import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { FeatureRow } from "../../components/FeatureRow";
+import { FitText } from "../../components/FitText";
+import { OfferBackground } from "../../components/OfferBackground";
+import { ProductShot } from "../../components/ProductShot";
+import { CONTENT_WIDTH, RADIUS, SAFE, SHADOW } from "../../theme/layout";
+import { pop, SMOOTH, tween } from "../../theme/motion";
+import type { Theme } from "../../theme/scheme";
+import type { Product } from "../../types";
+import { BENEFIT_STARTS, SCENES } from "./timing";
+
+const STAGE = 760;
+const ROW = 186;
+const GAP = 20;
+/** Un encuadre del producto por beneficio: general, detalle y detalle opuesto. */
+const SHOTS = [
+  { scale: 1, x: 0, y: 34, rotate: -4 },
+  { scale: 1.55, x: 90, y: 190, rotate: 7 },
+  { scale: 1.2, x: -30, y: 110, rotate: -9 },
+] as const;
+
+export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const { base, flip } = theme;
+  const moves = BENEFIT_STARTS.map((at, i) => (i === 0 ? 1 : pop(frame, fps, at, SMOOTH)));
+  const camera = (key: "scale" | "x" | "y" | "rotate") =>
+    SHOTS.reduce((value, shot, i) => value + (shot[key] - value) * (moves[i] as number), 0);
+  const stages = [flip.bg, base.bgLift, flip.bg];
+  // El color ya asentado va en el propio marco para que no asome el anterior en las esquinas.
+  const settled = BENEFIT_STARTS.filter((at, i) => i === 0 || frame >= at + 10).length - 1;
+  const enter = pop(frame, fps, 0, SMOOTH);
+  return (
+    <AbsoluteFill>
+      <OfferBackground scheme={base} focus={{ x: 500, y: 1200 }} />
+      <div
+        style={{
+          position: "absolute", left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH, height: STAGE,
+          borderRadius: RADIUS + 12, overflow: "hidden", boxShadow: SHADOW, background: stages[settled],
+          transform: `scale(${0.88 + 0.12 * enter})`,
+        }}
+      >
+        {stages.slice(1).map((color, i) => {
+          const p = tween(frame, BENEFIT_STARTS[i + 1] as number, 10);
+          return p <= 0 || p >= 1 ? null : (
+            <AbsoluteFill key={i} style={{ background: color, clipPath: `circle(${p * 150}% at 0% 100%)` }} />
+          );
+        })}
+        <ProductShot
+          imagePath={product.imagePath}
+          size={640}
+          style={{
+            position: "absolute", left: (CONTENT_WIDTH - 640) / 2, top: (STAGE - 640) / 2,
+            transform: `translate(${camera("x")}px, ${camera("y")}px) scale(${camera("scale") + frame * 0.0004}) rotate(${camera("rotate")}deg)`,
+          }}
+        />
+        <div
+          style={{
+            position: "absolute", left: 28, top: 28, padding: "14px 28px", borderRadius: 999,
+            background: base.card, color: base.onCard, opacity: interpolate(enter, [0, 1], [0, 1]),
+          }}
+        >
+          <FitText text={product.name} maxWidth={CONTENT_WIDTH - 112} maxHeight={48} maxFontSize={38} weight={700} letterSpacing={-0.01} />
+        </div>
+      </div>
+      {product.features.map((feature, i) => (
+        <div key={i} style={{ position: "absolute", left: SAFE.left, top: SAFE.top + STAGE + 26 + i * (ROW + GAP) }}>
+          <FeatureRow
+            index={i + 1} text={feature} scheme={base} width={CONTENT_WIDTH} height={ROW}
+            at={BENEFIT_STARTS[i] as number}
+            until={BENEFIT_STARTS[i + 1] ?? SCENES.benefits.durationInFrames}
+          />
+        </div>
+      ))}
+    </AbsoluteFill>
+  );
+};

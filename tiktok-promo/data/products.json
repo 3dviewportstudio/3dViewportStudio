@@ -1,0 +1,32 @@
+[
+  {
+    "id": "auriculares-nova",
+    "hookText": "¿Todavía usas cables?",
+    "name": "Auriculares Nova Buds",
+    "brand": "Nova",
+    "price": "24,99 €",
+    "oldPrice": "41,99 €",
+    "discountBadge": "-40%",
+    "ctaText": "Link en el carrito",
+    "accentColor": "#C6FF3D",
+    "backgroundColor": "#14122B",
+    "imagePath": "products/auriculares-nova.svg",
+    "features": ["30 horas de batería", "Cancelan el ruido", "Resisten el agua"],
+    "watermarkText": "MUESTRA"
+  },
+  {
+    "id": "botella-aqua",
+    "hookText": "Tu agua, fría 24 horas",
+    "name": "Botella Térmica Aqua",
+    "brand": "Aqua",
+    "price": "17,95 €",
+    "oldPrice": "25,95 €",
+    "discountBadge": "-30%",
+    "ctaText": "Link en el carrito",
+    "accentColor": "#FFD23F",
+    "backgroundColor": "#06343D",
+    "imagePath": "products/botella-aqua.svg",
+    "features": ["Acero que no sabe a metal", "No gotea en la mochila", "750 ml para todo el día"],
+    "watermarkText": "MUESTRA"
+  }
+]
