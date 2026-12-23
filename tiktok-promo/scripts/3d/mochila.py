@@ -65,9 +65,9 @@ def soft(v):
     _, i, far = _kd.find(Vector((v.x, 0, v.z)))
     zipf = math.exp(-((far - 0.09) / 0.07) ** 2) * n(_run[i] * 9, 0, 31)
     edge = math.exp(-((b - 0.86) / 0.07) ** 2) * n(v.z * 9, 0, 41 + s)
-    y = v.y - a * (0.05 * belly + calm * (0.060 * n(v.x * 1.5, v.z * 1.5) + 0.030 * n(v.x * 2.4, v.z * 4.0, 5) - 0.030 * drag - 0.040 * slump + 0.022 * zipf + 0.022 * edge))
+    y = v.y - a * (0.05 * belly + calm * (0.060 * n(v.x * 1.5, v.z * 1.5) + 0.030 * n(v.x * 2.4, v.z * 4.0, 5) - 0.030 * drag - 0.040 * slump + 0.022 * zipf + 0.010 * edge))
     side = crease(v.y * 1.6, v.z * 3.4, 51 + s)
-    x = v.x + s * b ** 5 * (0.03 * belly + calm * (0.050 * n(v.y * 1.8, v.z * 1.8, 9 + s) - 0.035 * side))
+    x = v.x + s * b ** 5 * (0.03 * belly + calm * (0.050 * n(v.y * 1.8, v.z * 1.8, 9 + s) - 0.018 * side))
     return Vector((x, y, v.z))
 
 rows, seg = 300, 440
@@ -92,8 +92,8 @@ ring(0.50, 0.008, 0.018, cream)
 def seam(z, s):
     w, d = dims(z); a = math.radians(25)
     return soft(Vector((s * (w + 0.006) * math.cos(a) ** (2 / NX), -(d + 0.006) * math.sin(a) ** (2 / NX), z + 0.004)))
-zs = [0.50 + (H - 0.504) * math.sin(math.pi / 2 * i / 90) for i in range(91)]
-tube("vivo_lateral", [seam(z, -1) for z in zs] + [seam(z, 1) for z in reversed(zs)], 0.016, cream, across=(0, 1, 0))
+zs = [0.50 + (H - 0.504) * math.sin(math.pi / 2 * i / 260) for i in range(261)]
+tube("vivo_lateral", [p for p, _ in even([seam(z, -1) for z in zs] + [seam(z, 1) for z in reversed(zs)], 0.028)], 0.016, cream, across=(0, 1, 0))
 
 # Bolsillo delantero.
 PW, PH, PZ, PD = 0.90, 0.66, 0.98, 0.30
@@ -158,7 +158,16 @@ def zipper(name, path, surface, opened=0.0):
         q = P[i] + dirs[i].cross(up).normalized() * side
         return surface(q.x, q.z, out)
     n = range(len(P))
-    tube(name + "_fondo", [at(i, 0, 0.004) for i in n], 0, lining, flat=(0.11, 0.03), normal=up, widths=[0.11 + 2 * gap(s) for s in dist])
+    # Forro: placa que copia la curva de la tela a lo ancho, para que la tela nunca asome por dentro.
+    m, vs, fs = 11, [], []
+    for i in n:
+        half = 0.055 + gap(dist[i])
+        side = [half * (2 * q / (m - 1) - 1) for q in range(m)]
+        vs += [at(i, q, 0.021) for q in side] + [at(i, q, -0.012) for q in reversed(side)]
+    w = 2 * m
+    fs = [(i * w + q, i * w + (q + 1) % w, (i + 1) * w + (q + 1) % w, (i + 1) * w + q) for i in range(len(P) - 1) for q in range(w)]
+    fs += [tuple(range(w))[::-1], tuple(range((len(P) - 1) * w, len(P) * w))]
+    mesh(name + "_fondo", vs, fs, lining)
     for s in (-1, 1):
         tube(f"{name}_cinta{s}", [at(i, s * (0.031 + gap(dist[i]))) for i in n], 0, tape, flat=(0.060, 0.045), normal=up)
     vs, fs = [], []
