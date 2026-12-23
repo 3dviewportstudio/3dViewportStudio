@@ -35,7 +35,7 @@
     "accentColor": "#C9B6FF",
     "backgroundColor": "#123F37",
     "imagePath": "products/ejemplo-mochilunga.png",
-    "openFrames": 30,
+    "openFrames": 24,
     "features": ["Hueco para portátil", "Bolsillo delantero", "Repele el agua"],
     "exampleLabel": "EJEMPLO · Marca inventada"
   }

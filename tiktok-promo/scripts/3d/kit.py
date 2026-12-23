@@ -1,5 +1,6 @@
 """Piezas comunes para modelar y fotografiar productos inventados con Blender (pip install bpy)."""
 import math
+import os
 import bpy
 import bmesh  # despues de bpy: lo aporta ese paquete
 from mathutils import Vector
@@ -38,6 +39,59 @@ def mat(name, color, rough=0.5, metal=0.0, coat=0.0, sheen=0.0, bump=None, emit=
         nt.links.new(co.outputs["Object"], tex.inputs["Vector"])
         nt.links.new(tex.outputs["Fac"], b.inputs["Height"])
         nt.links.new(b.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+TEX = os.environ.get("TEXTURAS", "texturas")
+
+
+def real(name, asset, color, scale, bump=0.3, rough=(0.0, 1.0), detail=0.8, sheen=0.0, coat=0.0, over=None):
+    """Material con textura fotografiada, teñida de `color`. scale = repeticiones por unidad.
+
+    rough = (suma, factor) sobre la rugosidad de la foto. over = arrugas suaves (escala, fuerza).
+    """
+    m = mat(name, color, 0.7, sheen=sheen, coat=coat, bump=over)
+    nt, p = m.node_tree, m.node_tree.nodes["Principled BSDF"]
+    N, L = nt.nodes.new, nt.links.new
+    co, mp = N("ShaderNodeTexCoord"), N("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (scale,) * 3
+    L(co.outputs["Object"], mp.inputs[0])
+
+    def photo(kind):
+        t = N("ShaderNodeTexImage")
+        t.image = bpy.data.images.load(os.path.join(TEX, f"{asset}-{kind}.jpg"), check_existing=True)
+        t.image.colorspace_settings.name = "sRGB" if kind == "diff" else "Non-Color"
+        t.projection, t.projection_blend = "BOX", 0.25
+        L(mp.outputs[0], t.inputs[0])
+        return t
+
+    def op(kind, a, b):
+        n = N("ShaderNodeMath")
+        n.operation, n.inputs[1].default_value = kind, b
+        L(a, n.inputs[0])
+        return n.outputs[0]
+
+    d = photo("diff")
+    px = d.image.copy()
+    px.scale(16, 16)
+    v = list(px.pixels)
+    mean = sum((0.2126 * v[i] + 0.7152 * v[i + 1] + 0.0722 * v[i + 2]) for i in range(0, len(v), 4)) / (len(v) / 4)
+    mean = mean if mean <= 0.04 else ((mean + 0.055) / 1.055) ** 2.4
+    bw = N("ShaderNodeRGBToBW")
+    L(d.outputs[0], bw.inputs[0])
+    shade = op("POWER", op("DIVIDE", bw.outputs[0], max(mean, 1e-3)), detail)
+    mul = N("ShaderNodeVectorMath")
+    mul.operation = "SCALE"
+    mul.inputs[0].default_value = rgb(color)[:3]
+    L(shade, mul.inputs["Scale"])
+    L(mul.outputs[0], p.inputs["Base Color"])
+    L(op("ADD", op("MULTIPLY", photo("rough").outputs[0], rough[1]), rough[0]), p.inputs["Roughness"])
+    b = N("ShaderNodeBump")
+    b.inputs["Strength"].default_value, b.inputs["Distance"].default_value = bump, 0.02
+    L(photo("disp").outputs[0], b.inputs["Height"])
+    if p.inputs["Normal"].is_linked:
+        L(p.inputs["Normal"].links[0].from_socket, b.inputs["Normal"])
+    L(b.outputs[0], p.inputs["Normal"])
     return m
 
 
@@ -282,7 +336,9 @@ def shoot(out, center, height, res=1400, samples=160, yaw=0, pitch=9, world=0.5,
     sc.camera = ob
     w = bpy.data.worlds.new("w")
     w.use_nodes = True
-    w.node_tree.nodes["Background"].inputs[0].default_value = (1, 1, 1, 1)
+    env = w.node_tree.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(os.path.join(TEX, "studio.hdr"))
+    w.node_tree.links.new(env.outputs[0], w.node_tree.nodes["Background"].inputs[0])
     w.node_tree.nodes["Background"].inputs[1].default_value = world
     sc.world = w
     sc.render.engine = "CYCLES"
@@ -291,8 +347,8 @@ def shoot(out, center, height, res=1400, samples=160, yaw=0, pitch=9, world=0.5,
     sc.render.film_transparent = True
     sc.render.resolution_x = sc.render.resolution_y = res
     sc.render.image_settings.file_format, sc.render.image_settings.color_mode = "PNG", "RGBA"
-    sc.view_settings.view_transform = "Khronos PBR Neutral"
-    sc.view_settings.look = "None"
+    sc.view_settings.view_transform = "AgX"
+    sc.view_settings.look = "AgX - Medium High Contrast"
     sc.view_settings.exposure = exposure
     sc.render.filepath = out
     bpy.ops.render.render(write_still=True)

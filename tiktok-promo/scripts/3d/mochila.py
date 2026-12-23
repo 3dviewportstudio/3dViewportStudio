@@ -1,30 +1,19 @@
 import math, sys
 from kit import *
+from mathutils import noise
 
 out, font, res, samples = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 reset()
 
-def fabric(name, color):
-    """Lona: grano fino mas arrugas suaves."""
-    m = mat(name, color, 0.8, sheen=0.2, bump=(150, 0.35))
-    nt = m.node_tree
-    fine = next(n for n in nt.nodes if n.type == "BUMP")
-    co, nz, soft = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeBump")
-    nz.inputs["Scale"].default_value, nz.inputs["Detail"].default_value = 2.4, 3
-    soft.inputs["Strength"].default_value, soft.inputs["Distance"].default_value = 0.5, 0.12
-    nt.links.new(co.outputs["Object"], nz.inputs["Vector"])
-    nt.links.new(nz.outputs["Fac"], soft.inputs["Height"])
-    nt.links.new(soft.outputs[0], fine.inputs["Normal"])
-    return m
-
-yellow = fabric("lona", "#F2A922")
-light = fabric("lona_clara", "#F9B93A")
-cream = fabric("correa", "#F3E2BE")
-green = fabric("verde", "#1F6A5B")
-leather = mat("cuero", "#A8562B", 0.5, coat=0.12, bump=(70, 0.35))
-thread = mat("hilo", "#FFF3D6", 0.7)
-brass = mat("laton", "#E9BE6A", 0.25, metal=1.0)
-tape = mat("cinta", "#17483F", 0.75)
+cloth = dict(bump=1.0, rough=(0.15, 0.85), detail=1.7, over=(4.0, 0.7))
+yellow = real("lona", "rough_linen", "#C27C10", 0.75, **cloth)
+light = real("lona_clara", "rough_linen", "#C98414", 0.75, **cloth)
+cream = real("correa", "rough_linen", "#CDB88E", 1.1, **cloth)
+green = real("verde", "rough_linen", "#143C33", 0.8, **cloth)
+leather = mat("cuero", "#6E3318", 0.52, bump=(75, 0.4), coat=0.04)
+tape = real("cinta", "denim_fabric_04", "#12352E", 4.0, bump=0.4)
+thread = mat("hilo", "#E9DCC0", 0.75, sheen=0.2)
+brass = mat("laton", "#C9A15A", 0.27, metal=1.0, bump=(90, 0.05))
 
 H = 3.2
 sgn = lambda v, e: math.copysign(abs(v) ** e, v)
@@ -37,7 +26,22 @@ NX = 3.0
 def front(x, z, off=0.0):
     w, d = dims(z)
     k = min(abs(x) / w, 0.9999) if w else 0
-    return Vector((x, -d * (1 - k ** NX) ** (1 / NX) - off, z))
+    v = soft(Vector((x, -d * (1 - k ** NX) ** (1 / NX), z)))
+    v.y -= off
+    return v
+
+def soft(v):
+    """Tela blanda: panza abajo y bultos suaves. La usan el cuerpo y todo lo cosido encima."""
+    w, d = dims(v.z)
+    if w < 1e-4:
+        return v
+    a, b, s = min(max(-v.y / d, 0), 1), min(abs(v.x) / w, 1), 1 if v.x > 0 else -1
+    calm = min(1, (H - v.z) / 0.35, v.z / 0.3)
+    n = lambda k, x, z, q=0.0: calm * noise.noise(Vector((x * k, q, z * k)))
+    belly = math.exp(-((v.z - 0.95) / 0.55) ** 2)
+    y = v.y - a * (0.060 * n(1.5, v.x, v.z) + 0.040 * n(3.2, v.x * 0.7, v.z * 1.5, 5) + 0.012 * n(8, v.x * 0.6, v.z * 1.3, 2) + 0.05 * belly)
+    x = v.x + s * b ** 5 * (0.045 * n(1.8, v.y, v.z, 9 + s) + 0.03 * belly)
+    return Vector((x, y, v.z))
 
 rows, seg = 120, 160
 verts = []
@@ -46,7 +50,7 @@ for j in range(rows + 1):
     w, d = dims(z)
     for i in range(seg):
         a = 2 * math.pi * i / seg
-        verts.append((w * sgn(math.cos(a), 2 / NX), d * sgn(math.sin(a), 2 / NX), z))
+        verts.append(soft(Vector((w * sgn(math.cos(a), 2 / NX), d * sgn(math.sin(a), 2 / NX), z))))
 faces = [(j * seg + i, j * seg + (i + 1) % seg, (j + 1) * seg + (i + 1) % seg, (j + 1) * seg + i) for j in range(rows) for i in range(seg)]
 body = mesh("cuerpo", verts, faces, yellow)
 body.data.materials.append(green)
@@ -54,22 +58,24 @@ for f in body.data.polygons:
     f.material_index = 1 if f.center.z < 0.50 else 0
 def ring(z, off, rad_, m, half=False):
     w, d = dims(z)
-    pts = [Vector(((w + off) * sgn(math.cos(a), 2 / NX), (d + off) * sgn(math.sin(a), 2 / NX), z)) for a in (2 * math.pi * i / 200 for i in range(200))]
+    pts = [soft(Vector(((w + off) * sgn(math.cos(a), 2 / NX), (d + off) * sgn(math.sin(a), 2 / NX), z))) for a in (2 * math.pi * i / 200 for i in range(200))]
     tube("vivo", pts, rad_, m, closed=True)
-ring(0.50, 0.008, 0.026, cream)
+ring(0.50, 0.008, 0.018, cream)
 # Vivo que separa el frente del lateral, de un lado al otro por arriba.
 def seam(z, s):
     w, d = dims(z); a = math.radians(25)
-    return Vector((s * (w + 0.006) * math.cos(a) ** (2 / NX), -(d + 0.006) * math.sin(a) ** (2 / NX), z + 0.004))
+    return soft(Vector((s * (w + 0.006) * math.cos(a) ** (2 / NX), -(d + 0.006) * math.sin(a) ** (2 / NX), z + 0.004)))
 zs = [0.50 + (H - 0.504) * math.sin(math.pi / 2 * i / 90) for i in range(91)]
-tube("vivo_lateral", [seam(z, -1) for z in zs] + [seam(z, 1) for z in reversed(zs)], 0.022, cream, across=(0, 1, 0))
+tube("vivo_lateral", [seam(z, -1) for z in zs] + [seam(z, 1) for z in reversed(zs)], 0.016, cream, across=(0, 1, 0))
 
 # Bolsillo delantero.
 PW, PH, PZ, PD = 0.90, 0.66, 0.98, 0.30
 def pocket(x, z, off=0.0):
     r = min((abs(x / PW) ** 4 + abs((z - PZ) / PH) ** 4) ** 0.25, 1)
     v = front(x, z)
-    v.y -= PD * (1 - r ** 5) ** 0.45 + off
+    ang = math.atan2(z - PZ, x)
+    pucker = 0.016 * math.exp(-((r - 0.86) / 0.09) ** 2) * noise.noise(Vector((math.cos(ang) * 9, math.sin(ang) * 9, 3)))
+    v.y -= PD * (1 - r ** 5) ** 0.45 * (1 + 0.10 * noise.noise(Vector((x * 2.4, 2, z * 2.4)))) + pucker + off
     return v
 rr, sg = 40, 160
 pv, pf = [pocket(0, PZ)], []
@@ -85,10 +91,11 @@ nb = len(pv); pv += [v + Vector((0, 0.12, 0)) for v in pv[-sg:]]
 pf += [(nb - sg + i, nb - sg + (i + 1) % sg, nb + (i + 1) % sg, nb + i) for i in range(sg)] + [tuple(range(nb, nb + sg))]
 mesh("bolsillo", pv, pf, light)
 edge = [front(PW * 1.012 * sgn(math.cos(a), 0.5), PZ + PH * 1.015 * sgn(math.sin(a), 0.5), 0.012) for a in (2 * math.pi * i / 240 for i in range(240))]
-tube("vivo_bolsillo", edge, 0.026, cream, closed=True)
+tube("vivo_bolsillo", edge, 0.018, cream, closed=True)
 inner = [pocket(0.90 * PW * sgn(math.cos(a), 0.5), PZ + 0.90 * PH * sgn(math.sin(a), 0.5), 0.004) for a in (2 * math.pi * i / 240 for i in range(241))]
-stitches("costura", inner, thread)
+stitches("costura", inner, thread, 0.045, 0.028, 0.0058)
 
+teeth = mat("dientes", "#E8C680", 0.42, metal=1.0)
 lining = mat("interior", "#0B1F1B", 0.95)
 
 def cube(c, u, v, n):
@@ -113,22 +120,22 @@ def zipper(name, path, surface, opened=0.0):
         q = P[i] + dirs[i].cross(up).normalized() * side
         return surface(q.x, q.z, out)
     n = range(len(P))
-    tube(name + "_fondo", [at(i, 0, 0.004) for i in n], 0, lining, flat=(0.15, 0.03), normal=up, widths=[0.15 + 2 * gap(s) for s in dist])
+    tube(name + "_fondo", [at(i, 0, 0.004) for i in n], 0, lining, flat=(0.11, 0.03), normal=up, widths=[0.11 + 2 * gap(s) for s in dist])
     for s in (-1, 1):
-        tube(f"{name}_cinta{s}", [at(i, s * (0.041 + gap(dist[i]))) for i in n], 0, tape, flat=(0.080, 0.06), normal=up)
+        tube(f"{name}_cinta{s}", [at(i, s * (0.031 + gap(dist[i]))) for i in n], 0, tape, flat=(0.060, 0.045), normal=up)
     vs, fs = [], []
-    k, step = 0, 0.034
+    k, step = 0, 0.021
     for i in range(len(P) - 1):
         while k * step < dist[i + 1]:
             s = k * step
             t = (s - dist[i]) / (dist[i + 1] - dist[i])
-            side = (1 if k % 2 else -1) * (0.011 + gap(s))
-            c = at(i, side).lerp(at(i + 1, side), t) + up * 0.040
-            v, f = cube(c, dirs[i] * 0.011, dirs[i].cross(up).normalized() * 0.026, up * 0.016)
+            side = (1 if k % 2 else -1) * (0.009 + gap(s))
+            c = at(i, side).lerp(at(i + 1, side), t) + up * 0.030
+            v, f = cube(c, dirs[i] * 0.0065, dirs[i].cross(up).normalized() * 0.019, up * 0.014)
             fs += [tuple(len(vs) + q for q in g) for g in f]
             vs += v
             k += 1
-    mesh(name + "_dientes", vs, fs, brass, smooth=False)
+    mesh(name + "_dientes", vs, fs, teeth, smooth=False)
     i = min(n, key=lambda q: abs(dist[q] - here))
     i2 = min(i + 1, len(P) - 1) if dist[i] <= here else max(i - 1, 0)
     t = abs(here - dist[i]) / abs(dist[i2] - dist[i]) if i2 != i else 0
@@ -136,12 +143,12 @@ def zipper(name, path, surface, opened=0.0):
 
 def puller(name, p, along, swing=0.0):
     """Carro alineado con la cremallera y tirador que cuelga."""
-    c = p + Vector((0, -0.075, 0))
+    c = p + Vector((0, -0.064, 0))
     dn = Vector((math.sin(swing), 0, -math.cos(swing)))
-    tube(name + "_carro", [c - along * 0.05, c + along * 0.05], 0.050, brass)
-    r = c + Vector((0, -0.045, 0))
-    tube(name + "_anilla", [r + Vector((0.032 * math.cos(a), -0.012, 0)) + dn * (0.04 + 0.04 * math.sin(a)) for a in (2 * math.pi * i / 24 for i in range(24))], 0.010, brass, closed=True)
-    tube(name + "_tirador", [r + dn * 0.07 + Vector((0, -0.012, 0)), r + dn * 0.29 + Vector((0, -0.02, 0))], 0, leather, flat=(0.085, 0.035), normal=(0, -1, 0))
+    tube(name + "_carro", [c - along * 0.045, c + along * 0.045], 0.036, brass)
+    r = c + Vector((0, -0.034, 0))
+    tube(name + "_anilla", [r + Vector((0.026 * math.cos(a), -0.010, 0)) + dn * (0.04 + 0.04 * math.sin(a)) for a in (2 * math.pi * i / 24 for i in range(24))], 0.007, brass, closed=True)
+    tube(name + "_tirador", [r + dn * 0.07 + Vector((0, -0.012, 0)), r + dn * 0.29 + Vector((0, -0.02, 0))], 0, leather, flat=(0.062, 0.022), normal=(0, -1, 0))
 
 arch = [(-0.93, 1.62), (-0.95, 2.05), (-0.86, 2.48), (-0.55, 2.80), (0, 2.90), (0.55, 2.80), (0.86, 2.48), (0.95, 2.05), (0.93, 1.62)]
 flat2 = lambda pts: [(p.x, p.z) for p in smooth([(x, 0, z) for x, z in pts], 20)]
@@ -155,37 +162,36 @@ def main_zip(k):
     puller("principal", p, d, -0.55 * math.sin(math.pi * k))
 
 main_zip(0)
-p, d = zipper("bolsillo_z", flat2([(-0.57, 1.36), (-0.36, 1.17), (0, 1.10), (0.36, 1.17), (0.57, 1.36)]), pocket, 0.03)
+p, d = zipper("bolsillo_z", flat2([(-0.62, 1.27), (-0.32, 1.235), (0, 1.225), (0.32, 1.235), (0.62, 1.27)]), pocket, 0.03)
 puller("bolsillo_z", p, d, 0.15)
 
 # Etiqueta de cuero.
 LW, LH, LZ = 0.52, 0.20, 2.14
 out_ = [(LW * sgn(math.cos(a), 0.35), LZ + LH * sgn(math.sin(a), 0.35)) for a in (2 * math.pi * i / 240 for i in range(240))]
 pad("etiqueta", out_, lambda x, z, d: front(x, z, d - 0.02), leather, 0.06)
-stitches("costura_e", [front(x * 0.915, LZ + (z - LZ) * 0.80, 0.045) for x, z in out_ + out_[:1]], thread, 0.045, 0.035, 0.007)
-text("mochilunga", font, 0.185, thread, lambda x, z, d: front(x, LZ + z, 0.040 + d), 0.014, 1.02)
+stitches("costura_e", [front(x * 0.915, LZ + (z - LZ) * 0.80, 0.045) for x, z in out_ + out_[:1]], thread, 0.036, 0.024, 0.005)
+text("mochilunga", font, 0.185, thread, lambda x, z, d: front(x, LZ + z, 0.0405 + d), 0.004, 1.02)
 
 # Luna bordada.
 deg = [math.radians(60 + 240 * i / 48) for i in range(49)]
 k = [math.radians(90 + 180 * i / 48) for i in range(49)]
-strip("luna", [(0.17 * math.cos(a), 0.74 + 0.17 * math.sin(a)) for a in deg], [(0.085 + 0.105 * math.cos(a), 0.74 + 0.17 * math.sin(math.radians(60)) * math.sin(a)) for a in k], lambda x, z, d: pocket(x, z, d), green, 0.018)
+strip("luna", [(0.17 * math.cos(a), 0.74 + 0.17 * math.sin(a)) for a in deg], [(0.085 + 0.105 * math.cos(a), 0.74 + 0.17 * math.sin(math.radians(60)) * math.sin(a)) for a in k], lambda x, z, d: pocket(x, z, d), green, 0.012)
 
 # Asa, correas y presillas laterales.
 tube("asa", smooth([(-0.34, 0.10, 2.98), (-0.33, 0.10, 3.26), (-0.18, 0.10, 3.45), (0.18, 0.10, 3.45), (0.33, 0.10, 3.26), (0.34, 0.10, 2.98)], 16), 0, cream, flat=(0.22, 0.09), across=(0, 1, 0))
 for s in (-1, 1):
     st = smooth([(s * 0.55, 0.30, 2.72), (s * 1.02, 0.46, 2.78), (s * 1.40, 0.50, 2.40), (s * 1.52, 0.48, 1.75), (s * 1.42, 0.46, 1.10), (s * 1.12, 0.42, 0.62), (s * 0.80, 0.34, 0.36)], 18)
     tube("correa", st, 0, cream, flat=(0.34, 0.11), normal=(0, -1, 0))
-    tube("hebilla", st[60:67], 0, brass, flat=(0.42, 0.17), normal=(0, -1, 0))
-    tube("trabilla", st[72:76], 0, leather, flat=(0.39, 0.15), normal=(0, -1, 0))
+    tube("hebilla", st[62:65], 0, brass, flat=(0.39, 0.135), normal=(0, -1, 0))
+    tube("trabilla", st[72:76], 0, leather, flat=(0.375, 0.128), normal=(0, -1, 0))
     for off in (-0.135, 0.135):
         edge_ = []
         for p, q in zip(st, st[1:]):
             t = (q - p).normalized(); edge_.append(p + t.cross(Vector((0, -1, 0))).normalized() * off + Vector((0, -0.050, 0)))
-        stitches("costura_c", edge_[14:-10], leather, 0.06, 0.045, 0.007)
+        stitches("costura_c", edge_[14:-10], leather, 0.045, 0.03, 0.005)
 
-area((-5, -5.5, 6), (0, 0, 1.6), (3, 4), 520, "#FFF8EC")
-area((5, -3, 2.5), (0, 0, 1.6), (1.4, 5), 220, "#FFFFFF")
-area((3, 5, 5), (0, 0, 2.2), (3, 3), 420, "#E4DAFF")
-area((-4.5, 3, 2.5), (0, 0, 1.6), (1.5, 4), 260, "#E4DAFF")
-shoot(out, (0, 0, 1.70), 3.92, res, samples, yaw=-16, pitch=9, world=0.36, lens=75,
+area((-4.5, -5.5, 5.5), (0, 0, 1.6), (2.2, 3), 420, "#FFF6EA")
+area((4.5, 3.5, 4), (0, 0, 1.9), (1.2, 4), 170)
+area((-4.5, 3, 3), (0, 0, 1.6), (1.0, 4), 70)
+shoot(out, (0, 0, 1.70), 3.92, res, samples, yaw=-16, pitch=9, world=0.75, exposure=0.5, lens=75,
       frames=int(sys.argv[5]) if len(sys.argv) > 5 else 0, update=main_zip, border=(0.22, 0.85, 0.27, 0.89))

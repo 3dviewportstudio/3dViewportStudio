@@ -3,15 +3,17 @@ from kit import *
 
 out, font, res, samples = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
 reset()
-steel = mat("acero", "#D9DEE4", 0.2, metal=1.0)
-cream = mat("tapa", "#FFF2DC", 0.38, coat=0.25)
-blue = mat("azul_liso", "#2456E0", 0.36, coat=0.4, bump=(220, 0.10))
-amarillo = mat("amarillo", "#FFC02E", 0.35, coat=0.4)
-white = mat("blanco", "#FFFFFF", 0.4)
-cork = mat("corcho", "#C99762", 0.85, bump=(38, 0.8))
+steel = mat("acero", "#C9CCD0", 0.24, metal=1.0, bump=(60, 0.03))
+steel.node_tree.nodes["Principled BSDF"].inputs["Anisotropic"].default_value = 0.7
+cream = mat("tapa", "#E6DCC6", 0.42, bump=(260, 0.05))
+POLVO = (170, 0.22)  # grano fino de la pintura en polvo
+blue = mat("azul_liso", "#16357F", 0.47, coat=0.08, bump=POLVO)
+amarillo = mat("amarillo", "#E0A126", 0.4, bump=(260, 0.05))
+white = mat("blanco", "#F1EFEA", 0.5)
+cork = real("corcho", "cork", "#B9824C", 0.8, bump=0.6, rough=(0.1, 0.9))
 
 # Pintura en dos tonos con la union en forma de ola.
-paint = mat("pintura", "#2456E0", 0.36, coat=0.4, bump=(220, 0.10))
+paint = mat("pintura", "#16357F", 0.47, coat=0.08, bump=POLVO)
 nt, p = paint.node_tree, paint.node_tree.nodes["Principled BSDF"]
 N, Lk = nt.nodes.new, nt.links.new
 co, sep = N("ShaderNodeTexCoord"), N("ShaderNodeSeparateXYZ"); Lk(co.outputs["Object"], sep.inputs[0])
@@ -31,8 +33,8 @@ def layer(offset, below, color):
     else: Lk(below, m.inputs[6])
     m.inputs[7].default_value = rgb(color)
     return m.outputs[2]
-c = layer(0.0, rgb("#2456E0"), "#FFF2DC")
-c = layer(-0.10, c, "#6FB1FF")
+c = layer(0.0, rgb("#16357F"), "#E6DCC6")
+c = layer(-0.10, c, "#5F8FC4")
 Lk(c, p.inputs["Base Color"])
 
 rad = lambda z: 0.86 + 0.20 * (z / 2.75)
@@ -40,7 +42,7 @@ body = [(0, 0.32), (rad(0.32), 0.32)] + [(rad(z), z) for z in (0.32 + 2.43 * i /
 lathe("cuerpo", body, paint, r=0.03)
 lathe("corcho", [(0, 0), (rad(0) - 0.05, 0), (rad(0) - 0.01, 0.05), (rad(0.3) - 0.005, 0.30), (0, 0.33)], cork, r=0.05)
 lathe("aro", [(0, 2.77), (1.055, 2.77), (1.065, 2.88), (0, 2.88)], steel, r=0.015)
-grip = lambda a, r, z: r + (0.012 * math.cos(a * 60) if r > 1.05 and 2.96 < z < 3.16 else 0)
+grip = lambda a, r, z: r + (0.008 * math.cos(a * 84) if r > 1.05 and 2.96 < z < 3.16 else 0)
 lathe("tapa", [(0, 2.885), (1.09, 2.885), (1.115, 2.93), (1.115, 3.19), (1.06, 3.26), (0.93, 3.27), (0.90, 3.22), (0, 3.22)], cream, seg=720, wave=grip, r=0.035)
 
 # Pestaña deslizante y boquilla.
@@ -56,15 +58,14 @@ slab("pestana2", 0, -0.42, 3.40, 0.40, 0.12, 0.09, amarillo, 0.035)
 
 # Asa en forma de D, de una pieza.
 h = smooth([(0.88, 0, 2.36), (1.22, 0, 2.42), (1.62, 0, 2.30), (1.76, 0, 1.90), (1.70, 0, 1.38), (1.44, 0, 0.98), (1.12, 0, 0.88), (0.84, 0, 0.92)], 16)
-tube("asa", h, 0, blue, flat=(0.34, 0.20), across=(0, 1, 0))
+tube("asa", h, 0, blue, flat=(0.27, 0.15), across=(0, 1, 0))
 
 def place(x, z, d):
     zz = 1.92 + z; r = rad(zz) + d
     a = x / rad(1.92) - math.radians(12)
     return Vector((r * math.sin(a), -r * math.cos(a), zz))
-text("tazuro", font, 0.50, white, place, 0.014, 1.02)
+text("tazuro", font, 0.50, white, place, 0.003, 1.02)
 
-area((-5, -4.5, 5), (0, 0, 1.6), (2.6, 5), 420, "#FFFFFF")
-area((5, -3, 3), (0, 0, 1.6), (0.8, 5), 260, "#FFFFFF")
-area((3, 4.5, 4), (0, 0, 1.8), (2, 4), 330, "#FFD9C9")
-shoot(out, (0.30, 0, 1.70), 4.0, res, samples, yaw=-14, pitch=13, world=0.45, lens=70)
+area((-4.5, -4, 4.5), (0, 0, 1.6), (1.6, 5), 330)
+area((4.5, 3, 4), (0, 0, 1.8), (1.0, 5), 330)
+shoot(out, (0.30, 0, 1.70), 4.0, res, samples, yaw=-14, pitch=13, world=0.8, exposure=0.4, lens=70)
