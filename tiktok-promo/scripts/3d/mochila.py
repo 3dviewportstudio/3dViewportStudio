@@ -134,7 +134,8 @@ for s in (-1, 1):
     stitches(f"pespunte_v{s}", [front(s * dims(z)[0] * 0.885, z, 0.004) for z in (0.56 + 2.2 * i / 120 for i in range(121))], tone, 0.040, 0.022, 0.0050)
 
 teeth = mat("dientes", "#E8C680", 0.42, metal=1.0)
-lining = mat("interior", "#0B1F1B", 0.95)
+lining = mat("forro", "#000000", 0.95)  # interior negro
+lining.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.05
 
 def cube(c, u, v, n):
     return [c + u * i + v * j + n * l for i in (-1, 1) for j in (-1, 1) for l in (-1, 1)], ((0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3))
