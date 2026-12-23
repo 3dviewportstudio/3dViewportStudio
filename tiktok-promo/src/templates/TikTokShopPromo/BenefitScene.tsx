@@ -44,7 +44,7 @@ export const BenefitScene: React.FC<{ product: Product; theme: Theme; index: 0 |
           filter: "drop-shadow(0 40px 50px rgba(0,0,0,0.25))",
         }}
       />
-      <Headline text={product.features[index]} colors={[scheme.fg, scheme.fg]} maxHeight={levels ? 320 : 400} at={3} />
+      <Headline text={product.features[index]} colors={[scheme.fg, scheme.fg]} maxHeight={levels ? 320 : index === 0 ? 350 : 400} at={3} />
       {levels ? (
         <div style={{ position: "absolute", left: 0, right: 0, top: HEADLINE_TOP + 345, display: "flex", justifyContent: "center", gap: 22 }}>
           {LEVELS.map((at) => {

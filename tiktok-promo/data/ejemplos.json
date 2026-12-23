@@ -55,6 +55,11 @@
     "musicPath": "audio/dance-robot.mp3",
     "openFrames": 24,
     "features": ["Hueco para portátil", "Bolsillo delantero", "Repele el agua"],
+    "shots": [
+      { "x": 0.5, "y": 0.5, "zoom": 0.98, "rotate": -7 },
+      { "x": 0.5, "y": 0.4, "zoom": 1.22, "rotate": 5 },
+      { "x": 0.5, "y": 0.29, "zoom": 1.55, "rotate": -4 }
+    ],
     "exampleLabel": "EJEMPLO · Marca inventada"
   }
 ]
