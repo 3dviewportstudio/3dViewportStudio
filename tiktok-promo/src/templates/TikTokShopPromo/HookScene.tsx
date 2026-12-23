@@ -11,7 +11,7 @@ import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
 import { HOOK } from "./timing";
 
-const PRODUCT = { size: 640, x: 540, y: 1055 };
+const PRODUCT = { size: 620, x: 540, y: 1068 };
 
 export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
   const frame = useCurrentFrame();
