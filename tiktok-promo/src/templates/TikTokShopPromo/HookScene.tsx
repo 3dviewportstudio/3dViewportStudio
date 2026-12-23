@@ -11,7 +11,7 @@ import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
 import { HOOK } from "./timing";
 
-const PRODUCT = { size: 620, x: 520, y: 1000 };
+const PRODUCT = { size: 640, x: 540, y: 1055 };
 
 export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
   const frame = useCurrentFrame();
@@ -33,25 +33,25 @@ export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ produc
               transform: `scale(${shot}) rotate(${(1 - zoom) * -18}deg)`,
             }}
           />
-          <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top, color: scheme.fg, transform: `scale(${settle})`, transformOrigin: "left top" }}>
+          <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH, color: scheme.fg, transform: `scale(${settle})`, transformOrigin: "center top" }}>
             <FitText
               text={product.hookText}
               maxWidth={CONTENT_WIDTH - 56}
               maxHeight={480}
-              maxFontSize={168}
+              maxFontSize={145}
               maxLines={4}
               lineHeight={1.14}
               lineStyle={(i, total) =>
                 i === total - 1
-                  ? { background: scheme.pop, color: scheme.onPop, padding: "0 28px", borderRadius: 28, rotate: "-1.5deg", marginTop: "0.08em" }
-                  : {}
+                  ? { background: scheme.pop, color: scheme.onPop, padding: "0 28px", borderRadius: 28, rotate: "-1.5deg", margin: "0.08em auto 0" }
+                  : { margin: "0 auto" }
               }
             />
           </div>
-          <div style={{ position: "absolute", left: 670, top: 1040 }}>
+          <div style={{ position: "absolute", left: 700, top: 1130 }}>
             <DiscountBadge text={product.discountBadge} scheme={scheme} size={270} at={HOOK.badge} />
           </div>
-          <div style={{ position: "absolute", left: SAFE.left, bottom: SAFE.bottom }}>
+          <div style={{ position: "absolute", left: SAFE.left, bottom: SAFE.bottom, width: CONTENT_WIDTH, display: "flex", justifyContent: "center" }}>
             <ProductTag brand={product.brand} name={product.name} scheme={scheme} maxWidth={CONTENT_WIDTH} at={HOOK.tag} />
           </div>
         </AbsoluteFill>

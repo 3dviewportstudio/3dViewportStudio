@@ -12,7 +12,7 @@ import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
 import { CLOSE } from "./timing";
 
-const PRODUCT = { size: 600, x: 500, y: 440 };
+const PRODUCT = { size: 570, x: 540, y: 505 };
 
 export const CloseScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
   const frame = useCurrentFrame();
@@ -32,7 +32,7 @@ export const CloseScene: React.FC<{ product: Product; theme: Theme }> = ({ produ
               transform: `scale(${scale})`,
             }}
           />
-          <div style={{ position: "absolute", left: 700, top: 170 }}>
+          <div style={{ position: "absolute", left: 730, top: 215 }}>
             <DiscountBadge text={product.discountBadge} scheme={scheme} size={220} at={CLOSE.price + 4} />
           </div>
           <div

@@ -23,11 +23,12 @@ export const PriceCard: React.FC<Props> = ({ brand, name, price, oldPrice, schem
       style={{
         width, boxSizing: "border-box", padding: `38px ${PAD}px 34px`, borderRadius: RADIUS, boxShadow: SHADOW,
         background: scheme.card, color: scheme.onCard,
+        display: "flex", flexDirection: "column", alignItems: "center",
         transform: `translateY(${(1 - enter) * 500}px) scale(${1 + punch(frame, timing.price + 2) * 0.03})`,
         opacity: Math.min(1, enter * 2),
       }}
     >
-      <FitText text={`${brand} · ${name}`.replace(`${brand} · ${brand}`, brand)} maxWidth={inner} maxHeight={96} maxFontSize={42} maxLines={2} weight={700} letterSpacing={-0.01} />
+      <FitText text={`${brand} · ${name}`.replace(`${brand} · ${brand}`, brand)} maxWidth={inner} maxHeight={96} maxFontSize={42} maxLines={2} weight={700} letterSpacing={-0.01} lineStyle={() => ({ margin: "0 auto" })} />
       <div style={{ position: "relative", width: "fit-content", marginTop: 18 }}>
         <FitText text={oldPrice} maxWidth={inner} maxHeight={90} maxFontSize={76} weight={700} style={{ opacity: 0.72 }} />
         <div
@@ -39,8 +40,8 @@ export const PriceCard: React.FC<Props> = ({ brand, name, price, oldPrice, schem
       </div>
       <div
         style={{
-          transform: `scale(${interpolate(hit, [0, 1], [1.7, 1]) + punch(frame, timing.pulse, 14) * 0.06})`,
-          transformOrigin: "left center",
+          transform: `scale(${interpolate(hit, [0, 1], [1.35, 1]) + punch(frame, timing.pulse, 14) * 0.06})`,
+          transformOrigin: "center",
           opacity: frame < timing.price ? 0 : Math.min(1, (frame - timing.price + 1) / 3),
         }}
       >

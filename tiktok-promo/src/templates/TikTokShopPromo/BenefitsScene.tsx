@@ -1,4 +1,4 @@
-import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
 import { FeatureRow } from "../../components/FeatureRow";
 import { FitText } from "../../components/FitText";
 import { OfferBackground } from "../../components/OfferBackground";
@@ -9,14 +9,15 @@ import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
 import { BENEFIT_STARTS, SCENES } from "./timing";
 
-const STAGE = 760;
+const STAGE = 750;
+const STAGE_TOP = SAFE.top + 30;
 const ROW = 186;
 const GAP = 20;
 /** Un encuadre por beneficio. El producto siempre cabe entero y no toca la etiqueta del nombre. */
 const SHOTS = [
-  { scale: 1, x: 20, y: 36, rotate: -4 },
-  { scale: 1.02, x: 100, y: 34, rotate: 5 },
-  { scale: 1.02, x: 70, y: 32, rotate: -7 },
+  { scale: 1, x: 0, y: 18, rotate: -4 },
+  { scale: 1.06, x: 0, y: 18, rotate: 5 },
+  { scale: 1.06, x: 0, y: 18, rotate: -5 },
 ] as const;
 
 export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
@@ -32,10 +33,10 @@ export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ pr
   const enter = pop(frame, fps, 0, SMOOTH);
   return (
     <AbsoluteFill>
-      <OfferBackground scheme={base} focus={{ x: 500, y: 1200 }} />
+      <OfferBackground scheme={base} focus={{ x: 540, y: 1200 }} />
       <div
         style={{
-          position: "absolute", left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH, height: STAGE,
+          position: "absolute", left: SAFE.left, top: STAGE_TOP, width: CONTENT_WIDTH, height: STAGE,
           borderRadius: RADIUS + 12, overflow: "hidden", boxShadow: SHADOW, background: stages[settled],
           transform: `scale(${0.88 + 0.12 * enter})`,
         }}
@@ -48,23 +49,20 @@ export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ pr
         })}
         <ProductShot
           imagePath={product.imagePath}
-          size={640}
+          size={630}
           style={{
-            position: "absolute", left: (CONTENT_WIDTH - 640) / 2, top: (STAGE - 640) / 2,
+            position: "absolute", left: (CONTENT_WIDTH - 630) / 2, top: (STAGE - 630) / 2,
             transform: `translate(${camera("x")}px, ${camera("y")}px) scale(${camera("scale") + frame * 0.0001}) rotate(${camera("rotate")}deg)`,
           }}
         />
-        <div
-          style={{
-            position: "absolute", left: 28, top: 28, padding: "14px 28px", borderRadius: 999,
-            background: base.card, color: base.onCard, opacity: interpolate(enter, [0, 1], [0, 1]),
-          }}
-        >
+      </div>
+      <div style={{ position: "absolute", left: SAFE.left, top: STAGE_TOP - 38, width: CONTENT_WIDTH, display: "flex", justifyContent: "center", opacity: enter }}>
+        <div style={{ padding: "14px 36px", borderRadius: 999, background: base.card, color: base.onCard, boxShadow: SHADOW }}>
           <FitText text={product.name} maxWidth={CONTENT_WIDTH - 112} maxHeight={48} maxFontSize={38} weight={700} letterSpacing={-0.01} />
         </div>
       </div>
       {product.features.map((feature, i) => (
-        <div key={i} style={{ position: "absolute", left: SAFE.left, top: SAFE.top + STAGE + 26 + i * (ROW + GAP) }}>
+        <div key={i} style={{ position: "absolute", left: SAFE.left, top: STAGE_TOP + STAGE + 26 + i * (ROW + GAP) }}>
           <FeatureRow
             index={i + 1} text={feature} scheme={base} width={CONTENT_WIDTH} height={ROW}
             at={BENEFIT_STARTS[i] as number}
