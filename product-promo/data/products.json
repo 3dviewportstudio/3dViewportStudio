@@ -1,0 +1,26 @@
+[
+  {
+    "id": "fine-nipona-matcha",
+    "brand": "Fine Nipona",
+    "name": "Matcha Ultra Premium",
+    "price": 24.9,
+    "oldPrice": 32,
+    "ctaText": "Comprar ahora",
+    "accentColor": "#c8281e",
+    "backgroundColor": "#efe9dd",
+    "imagePath": "products/fine-nipona-matcha.jpg",
+    "features": ["Molido fino en polvo", "Color verde intenso", "Para latte o té tradicional"]
+  },
+  {
+    "id": "pphone-17-lila",
+    "brand": "pPhone",
+    "name": "pPhone 17 Lila",
+    "price": 899,
+    "oldPrice": null,
+    "ctaText": "Reservar el mío",
+    "accentColor": "#c77dff",
+    "backgroundColor": "#140b1f",
+    "imagePath": "products/pphone-17-lila.jpg",
+    "features": ["Acabado lila satinado", "Diseño fino y ligero", "Cámara de líneas limpias"]
+  }
+]

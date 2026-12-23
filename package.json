@@ -11,7 +11,8 @@
     "typecheck": "tsc --noEmit",
     "check": "npm run typecheck && npm run lint && npm run build",
     "media": "node scripts/build-media.mjs",
-    "og": "node scripts/build-og.mjs"
+    "og": "node scripts/build-og.mjs",
+    "render:all": "npm --prefix product-promo run render:all --"
   },
   "engines": {
     "node": ">=20.9.0"

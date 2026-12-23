@@ -96,6 +96,28 @@ public/og/              Imágenes para compartir en redes
 scripts/build-media.mjs Optimización de renders y vídeos
 ```
 
+## Vídeos de producto (Remotion)
+
+Proyecto aparte en `product-promo/` que genera vídeos verticales (1080×1920, 15 s) a partir de un catálogo.
+
+```bash
+cd product-promo && npm install
+npx remotion studio        # vista previa
+npm run render:all         # genera todos los vídeos en product-promo/out/
+```
+
+Para añadir un producto:
+
+1. Guarda su foto en `product-promo/public/products/`.
+2. Añade su entrada en `product-promo/data/products.json`.
+3. Ejecuta `npm run render:all -- --id=<id>`.
+
+Campos opcionales: `currency` (código de moneda; por defecto `EUR`) e `imageFit` (`"contain"` para recortes PNG con fondo transparente).
+
+Para añadir una plantilla, crea su carpeta en `product-promo/src/components/`, regístrala en `product-promo/src/templates.ts` y genera con `npm run render:all -- --template=<id>`.
+
+El renderizado necesita conexión a internet porque la fuente se descarga de Google Fonts. Para usar un Chrome ya instalado, define la variable de entorno `REMOTION_BROWSER_EXECUTABLE` con la ruta del ejecutable.
+
 ## Antes de publicar
 
 - [ ] `RESEND_API_KEY` configurada y formulario probado de principio a fin.
