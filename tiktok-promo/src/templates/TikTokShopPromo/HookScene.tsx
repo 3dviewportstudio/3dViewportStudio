@@ -11,7 +11,7 @@ import type { Theme } from "../../theme/scheme";
 import type { Product } from "../../types";
 import { HOOK } from "./timing";
 
-const PRODUCT = { size: 720, x: 520, y: 1020 };
+const PRODUCT = { size: 680, x: 520, y: 965 };
 
 export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
   const frame = useCurrentFrame();
@@ -48,7 +48,7 @@ export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ produc
               }
             />
           </div>
-          <div style={{ position: "absolute", left: 670, top: 1090 }}>
+          <div style={{ position: "absolute", left: 670, top: 1040 }}>
             <DiscountBadge text={product.discountBadge} scheme={scheme} size={270} at={HOOK.badge} />
           </div>
           <div style={{ position: "absolute", left: SAFE.left, bottom: SAFE.bottom }}>

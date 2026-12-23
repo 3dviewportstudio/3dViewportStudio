@@ -12,11 +12,11 @@ import { BENEFIT_STARTS, SCENES } from "./timing";
 const STAGE = 760;
 const ROW = 186;
 const GAP = 20;
-/** Un encuadre del producto por beneficio: general, detalle y detalle opuesto. */
+/** Un encuadre por beneficio. El producto siempre cabe entero y no toca la etiqueta del nombre. */
 const SHOTS = [
-  { scale: 1, x: 0, y: 34, rotate: -4 },
-  { scale: 1.55, x: 90, y: 190, rotate: 7 },
-  { scale: 1.2, x: -30, y: 110, rotate: -9 },
+  { scale: 1, x: 20, y: 36, rotate: -4 },
+  { scale: 1.02, x: 100, y: 34, rotate: 5 },
+  { scale: 1.02, x: 70, y: 32, rotate: -7 },
 ] as const;
 
 export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ product, theme }) => {
@@ -51,7 +51,7 @@ export const BenefitsScene: React.FC<{ product: Product; theme: Theme }> = ({ pr
           size={640}
           style={{
             position: "absolute", left: (CONTENT_WIDTH - 640) / 2, top: (STAGE - 640) / 2,
-            transform: `translate(${camera("x")}px, ${camera("y")}px) scale(${camera("scale") + frame * 0.0004}) rotate(${camera("rotate")}deg)`,
+            transform: `translate(${camera("x")}px, ${camera("y")}px) scale(${camera("scale") + frame * 0.0001}) rotate(${camera("rotate")}deg)`,
           }}
         />
         <div
