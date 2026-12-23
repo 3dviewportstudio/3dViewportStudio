@@ -16,6 +16,8 @@ export type Scheme = {
   /** accentColor exacto del cliente; `card` siempre contrasta con él. */
   accent: string;
   onAccent: string;
+  /** Pedestal sobre el que se apoya el producto. */
+  podium: string;
 };
 
 const readableOn = (bg: string, tint: string) =>
@@ -38,6 +40,7 @@ const build = (bg: string, preferredPop: string, accent: string, base: string): 
     onCard: readableOn(card, base),
     accent,
     onAccent: readableOn(accent, base),
+    podium: contrast(bg, "#ffffff") < 3 ? mix(bg, "#ffffff", 0.55) : mix(bg, "#ffffff", 0.15),
   };
 };
 

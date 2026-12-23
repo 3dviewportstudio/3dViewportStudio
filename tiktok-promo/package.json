@@ -7,14 +7,12 @@
     "studio": "remotion studio",
     "build": "npm run typecheck && remotion bundle --out-dir=build",
     "typecheck": "tsc --noEmit",
-    "music": "node scripts/make-music.mjs",
     "render:all": "node scripts/render.mjs",
     "render:demo": "node scripts/render.mjs --demo"
   },
   "dependencies": {
     "@remotion/bundler": "4.0.551",
     "@remotion/cli": "4.0.551",
-    "@remotion/google-fonts": "4.0.551",
     "@remotion/renderer": "4.0.551",
     "react": "19.3.1",
     "react-dom": "19.3.1",

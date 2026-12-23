@@ -1,3 +1,6 @@
+/** Encuadre de un beneficio: qué punto de la foto (0-1) queda en el centro y a qué aumento (1 = foto de 1000 px). */
+export type Shot = { x: number; y: number; zoom: number; rotate?: number };
+
 export type Product = {
   id: string;
   hookText: string;
@@ -17,10 +20,14 @@ export type Product = {
   /** Fotos de la cremallera abriéndose: `<imagePath sin .png>-00.png`, `-01.png`... Si falta, imagen fija. */
   openFrames?: number;
   features: [string, string, string];
+  /** Un encuadre por beneficio. Si falta, uno entero y dos de detalle genéricos. */
+  shots?: [Shot, Shot, Shot];
+  /** "luz": el producto ilumina la escena y, en el 2.º beneficio, sube en tres niveles. "vapor": sale humo de arriba. */
+  effect?: "luz" | "vapor";
   watermarkText?: string;
   /** Solo para marcas inventadas: aviso fijo todo el vídeo y cierre sin carrito ni flechas. */
   exampleLabel?: string;
-  /** Música: ruta relativa a public/ (o URL https). Si falta, suena la base propia. */
+  /** Música: ruta relativa a public/ (o URL https). Si falta, suena la de por defecto. */
   musicPath?: string;
 };
 

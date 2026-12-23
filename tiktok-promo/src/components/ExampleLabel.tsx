@@ -1,9 +1,6 @@
 import { CONTENT_WIDTH, SAFE, SHADOW } from "../theme/layout";
 import { FitText } from "./FitText";
 
-/** Alto que ocupa el aviso y su separación: las escenas bajan esto para dejarlo libre. */
-export const EXAMPLE_SPACE = 100;
-
 /** Aviso fijo de marca inventada con la firma del estudio. Colores propios: se lee sobre cualquier fondo. */
 export const ExampleLabel: React.FC<{ text: string }> = ({ text }) => (
   <div style={{ position: "absolute", left: SAFE.left, top: SAFE.top, width: CONTENT_WIDTH, display: "flex", justifyContent: "center" }}>

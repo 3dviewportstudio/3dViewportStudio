@@ -52,9 +52,9 @@ function validate(products) {
 }
 
 const all = JSON.parse(await readFile(path.resolve(root, dataFile), "utf8"));
-validate(all);
 const products = only ? all.filter((p) => p.id === only) : all;
-if (products.length === 0) throw new Error(`No hay ningún producto con id "${only}".`);
+if (only && products.length === 0) throw new Error(`No hay ningún producto con id "${only}".`);
+validate(products);
 
 await mkdir(path.join(root, "out"), { recursive: true });
 const serveUrl = await bundle({

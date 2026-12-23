@@ -1,68 +1,152 @@
-"""Añade la locución de data/voces.json a los vídeos ya renderizados, bajando la música mientras habla.
+"""Pone voz y música a los vídeos ya renderizados. La música baja sola cuando se habla.
 
-Uso: python scripts/add-voice.py <kokoro-v1.0.onnx> <voices-v1.0.bin> <carpeta de salida> [id...]
-Necesita ffmpeg, kokoro-onnx, pyworld y soundfile. Voz: em_alex de Kokoro (licencia Apache 2.0),
-con pronunciación de España (idioma "es": distingue la z y la c de la s).
+Uso: python scripts/add-voice.py <carpeta de modelos> <carpeta de salida> [id...] [--solo-audio] [--voz nombre]
+Necesita ffmpeg, numpy, soundfile y kokoro-onnx (o piper-tts para la voz "davefx").
+Frases y momentos: data/voces.json. Música: musicPath de data/ejemplos.json. Voces y licencias: AUDIO.md.
 """
-import json, subprocess, sys, tempfile, wave
+import argparse, json, re, subprocess, tempfile
 from pathlib import Path
 
 import numpy as np
-import pyworld
 import soundfile as sf
-from kokoro_onnx import Kokoro
 
 ROOT = Path(__file__).resolve().parent.parent
-voice = Kokoro(sys.argv[1], sys.argv[2])
-out_dir = Path(sys.argv[3]).resolve()
-lines_by_id = json.loads((ROOT / "data/voces.json").read_text())
+RATE, SECONDS = 48000, 15.0
+LOUDNESS, PEAK = -14.0, -1.5  # LUFS y dBTP del resultado
+VOICE_LUFS, MUSIC_LUFS, DUCK_DB = -15.0, -17.0, -12.0  # antes del ajuste final
+
+# Kokoro: mezcla de timbres de la propia librería. Piper: archivo del modelo.
+VOICES = {
+    "santa": {"kokoro": {"em_santa": 1.0}},
+    "alex": {"kokoro": {"em_alex": 1.0}},
+    "puck": {"kokoro": {"em_alex": 0.65, "am_puck": 0.35}},
+    "davefx": {"piper": "es_ES-davefx-medium.onnx"},
+}
 
 
-def cheer(audio: np.ndarray, rate: int, up: float = 1.0, range_: float = 1.3) -> np.ndarray:
-    """Sube un poco el tono (en semitonos) y exagera la entonación para que suene más alegre."""
-    x = audio.astype(np.float64)
-    f0, t = pyworld.harvest(x, rate, f0_floor=65, f0_ceil=400)
-    spectrum, noise = pyworld.cheaptrick(x, f0, t, rate), pyworld.d4c(x, f0, t, rate)
-    voiced = f0 > 0
-    middle = np.median(f0[voiced])
-    f0[voiced] = middle * (f0[voiced] / middle) ** range_ * 2 ** (up / 12)
-    return pyworld.synthesize(f0, spectrum, noise, rate)
+def ffmpeg(*args: str) -> str:
+    return subprocess.run(["ffmpeg", "-y", "-hide_banner", "-nostats", *args], check=True, capture_output=True, text=True).stderr
 
 
-def speak(text: str, path: Path, speed: float) -> float:
-    audio, rate = voice.create(text, voice="em_alex", speed=speed, lang="es")
-    sf.write(path, cheer(audio, rate), rate, subtype="PCM_16")
-    # Quita los silencios de los extremos para que cada frase entre en su sitio.
-    trimmed = path.with_suffix(".t.wav")
-    cut = "silenceremove=start_periods=1:start_threshold=-45dB"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(path), "-af", f"{cut},areverse,{cut},areverse", str(trimmed)], check=True)
-    trimmed.replace(path)
-    with wave.open(str(path)) as w:
-        return w.getnframes() / w.getframerate()
-
-
-for vid in sys.argv[4:] or lines_by_id:
+def filtered(audio: np.ndarray, rate: int, chain: str) -> np.ndarray:
+    """Pasa el audio por filtros de ffmpeg y lo devuelve a 48 kHz."""
     with tempfile.TemporaryDirectory() as tmp:
-        args, chains = ["-i", str(ROOT / f"out/{vid}.mp4")], []
-        for i, line in enumerate(lines_by_id[vid], 1):
-            wav, speed = Path(tmp) / f"{i}.wav", 1.05
-            while (length := speak(line["text"], wav, speed)) > line["max"]:
-                speed += 0.05
-                if speed > 1.4:
-                    raise SystemExit(f"{vid}: la frase {i} no cabe ({length:.2f} s): {line['text']}")
-            print(f"{vid} {line['at']:5.2f}-{line['at'] + length:5.2f} x{speed:.2f} {line['text']}")
-            args += ["-i", str(wav)]
-            chains.append(f"[{i}:a]aresample=44100,adelay={int(line['at'] * 1000)}:all=1[l{i}]")
-        n = len(chains)
-        chains += [
-            "".join(f"[l{i}]" for i in range(1, n + 1)) + f"amix={n}:normalize=0:duration=longest,highpass=f=80,"
-            "acompressor=threshold=-20dB:ratio=3:attack=5:release=80,loudnorm=I=-15:TP=-2:LRA=7,"
-            "aresample=44100,aformat=channel_layouts=stereo,apad=whole_dur=15,asplit[v][key]",
-            "[0:a]volume=-7dB[m];[m][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=250[duck]",
-            "[duck][v]amix=2:normalize=0:duration=first,volume=2dB,alimiter=limit=0.8:level=0,atrim=0:15[a]",
-        ]
-        out_dir.mkdir(parents=True, exist_ok=True)
-        subprocess.run(
-            ["ffmpeg", "-y", "-v", "error", *args, "-filter_complex", ";".join(chains), "-map", "0:v", "-map", "[a]",
-             "-c:v", "libx264", "-b:v", "8000k", "-maxrate", "10000k", "-bufsize", "16000k", "-pix_fmt", "yuv420p",
-             "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", str(out_dir / f"{vid}.mp4")], check=True)
+        a, b = f"{tmp}/a.wav", f"{tmp}/b.wav"
+        sf.write(a, audio, rate, subtype="FLOAT")
+        ffmpeg("-i", a, "-af", f"{chain},aresample={RATE}", "-c:a", "pcm_f32le", b)
+        return sf.read(b, dtype="float64", always_2d=True)[0]
+
+
+def measure(audio: np.ndarray) -> tuple[float, float]:
+    """Volumen (LUFS) y pico real (dBTP)."""
+    with tempfile.TemporaryDirectory() as tmp:
+        sf.write(f"{tmp}/a.wav", audio, RATE, subtype="FLOAT")
+        log = ffmpeg("-i", f"{tmp}/a.wav", "-af", "ebur128=peak=true", "-f", "null", "-").split("Summary:")[1]
+    return float(re.search(r"I:\s+(\S+) LUFS", log)[1]), float(re.search(r"Peak:\s+(\S+) dBFS", log)[1])
+
+
+def gain(db: float) -> float:
+    return 10 ** (db / 20)
+
+
+def make_speaker(name: str, models: Path):
+    preset = VOICES[name]
+    if "piper" in preset:
+        from piper_tts import PiperVoice, SynthesisConfig
+
+        piper = PiperVoice.load(str(models / preset["piper"]))
+
+        def speak(text: str, speed: float):
+            config = SynthesisConfig(length_scale=1 / speed)
+            return np.concatenate([c.audio_float_array for c in piper.synthesize(text, config)]), piper.config.sample_rate
+
+        return speak
+    from kokoro_onnx import Kokoro
+
+    kokoro = Kokoro(str(models / "kokoro-v1.0.onnx"), str(models / "voices-v1.0.bin"))
+    style = sum(kokoro.get_voice_style(v) * weight for v, weight in preset["kokoro"].items())
+    return lambda text, speed: kokoro.create(text, voice=style, speed=speed, lang="es")
+
+
+def voice_track(lines: list[dict], speak) -> tuple[np.ndarray, list[tuple[float, float]]]:
+    track, spans = np.zeros((int(SECONDS * RATE), 1)), []
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB"
+    for line in lines:
+        speed = 1.05
+        while True:
+            audio, rate = speak(line["text"], speed)
+            audio = filtered(audio, rate, f"{trim},areverse,{trim},areverse,afade=t=in:d=0.005")
+            length = len(audio) / RATE
+            if length <= line["max"]:
+                break
+            speed += 0.05
+            if speed > 1.3:
+                raise SystemExit(f"No cabe ({length:.2f} s): {line['text']}")
+        start = int(line["at"] * RATE)
+        end = min(start + len(audio), len(track))
+        track[start:end] += audio[: end - start]
+        spans.append((line["at"], line["at"] + length))
+        print(f"  {line['at']:5.2f}-{line['at'] + length:5.2f} x{speed:.2f} {line['text']}")
+    # Quita graves de fondo, iguala un poco las frases y suaviza las eses.
+    track = filtered(track, RATE, "highpass=f=80,acompressor=threshold=-22dB:ratio=2.5:attack=8:release=120,deesser=i=0.3")
+    return track * gain(VOICE_LUFS - measure(track)[0]), spans
+
+
+def duck_curve(spans: list[tuple[float, float]]) -> np.ndarray:
+    """Volumen de la música: baja justo antes de cada frase y sube con suavidad después."""
+    points = [(0.0, 0.0)]
+    for i, (start, end) in enumerate(spans):
+        if i == 0 or start - spans[i - 1][1] > 0.7:  # si la pausa es corta, la música no sube
+            points += [(max(start - 0.15, points[-1][0]), 0.0), (max(start, 0.01), DUCK_DB)]
+        if i == len(spans) - 1 or spans[i + 1][0] - end > 0.7:
+            points += [(end + 0.05, DUCK_DB), (end + 0.4, 0.0)]
+    t, db = zip(*points)
+    return gain(np.interp(np.arange(int(SECONDS * RATE)) / RATE, t, db))[:, None]
+
+
+def mix(lines: list[dict], speak, music_path: Path) -> np.ndarray:
+    voice, spans = voice_track(lines, speak)
+    data, rate = sf.read(music_path, always_2d=True)
+    music = filtered(data, rate, "anull")[: int(SECONDS * RATE)]
+    if len(music) < int(SECONDS * RATE):
+        raise SystemExit(f"{music_path.name} dura menos de {SECONDS:.0f} s")
+    music = music * gain(MUSIC_LUFS - measure(music)[0]) * duck_curve(spans)
+    fade = int(0.4 * RATE)
+    music[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
+    out = voice + music
+    # Dos vueltas: el limitador resta algo de volumen y la segunda lo compensa.
+    boost = LOUDNESS - measure(out)[0]
+    for _ in range(3):
+        done = filtered(out * gain(boost), RATE, f"aresample=192000,alimiter=limit={gain(PEAK - 0.5):.4f}:attack=3:release=60:level=0:latency=1")
+        boost += LOUDNESS - measure(done)[0]
+    return done[: int(SECONDS * RATE)]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("models", type=Path)
+    parser.add_argument("out", type=Path)
+    parser.add_argument("ids", nargs="*")
+    parser.add_argument("--voz", choices=VOICES, default="santa")
+    parser.add_argument("--musica", type=Path, help="otra música, solo para probar")
+    parser.add_argument("--solo-audio", action="store_true", help="saca un mp3 sin vídeo")
+    args = parser.parse_args()
+    lines_by_id = json.loads((ROOT / "data/voces.json").read_text())
+    products = {p["id"]: p for p in json.loads((ROOT / "data/ejemplos.json").read_text())}
+    speak = make_speaker(args.voz, args.models)
+    args.out.mkdir(parents=True, exist_ok=True)
+    for vid in args.ids or lines_by_id:
+        print(vid)
+        audio = mix(lines_by_id[vid], speak, args.musica or ROOT / "public" / products[vid]["musicPath"])
+        with tempfile.TemporaryDirectory() as tmp:
+            wav = f"{tmp}/a.wav"
+            sf.write(wav, audio, RATE, subtype="PCM_24")
+            if args.solo_audio:
+                target = args.out / f"{vid}.mp3"
+                ffmpeg("-i", wav, "-b:a", "256k", str(target))
+            else:
+                target = args.out / f"{vid}.mp4"
+                ffmpeg("-i", str(ROOT / f"out/{vid}.mp4"), "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy",
+                       "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", str(target))
+        loud, peak = measure(audio)
+        print(f"  {target}  {loud:.1f} LUFS, pico {peak:.1f} dBTP")

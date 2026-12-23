@@ -10,7 +10,14 @@
     "backgroundColor": "#0A1738",
     "stageColor": "#D3EAFF",
     "imagePath": "products/ejemplo-lumbrika.png",
-    "features": ["Sin cables", "Tres niveles de luz", "Carga por USB-C"],
+    "musicPath": "audio/happy-dance.mp3",
+    "features": ["Sin cables", "Tres niveles\nde luz", "Carga por\nUSB-C"],
+    "effect": "luz",
+    "shots": [
+      { "x": 0.5, "y": 0.52, "zoom": 1, "rotate": -9 },
+      { "x": 0.5, "y": 0.31, "zoom": 1.45, "rotate": 0 },
+      { "x": 0.52, "y": 0.38, "zoom": 1.22, "rotate": 8 }
+    ],
     "exampleLabel": "EJEMPLO · Marca inventada"
   },
   {
@@ -24,7 +31,14 @@
     "backgroundColor": "#DCEBFA",
     "stageColor": "#F5BC62",
     "imagePath": "products/ejemplo-tazuro.png",
-    "features": ["Doble pared", "Tapa antigoteo", "Asa cómoda"],
+    "musicPath": "audio/bright-tenement.mp3",
+    "features": ["Doble pared", "Tapa\nantigoteo", "Asa cómoda"],
+    "effect": "vapor",
+    "shots": [
+      { "x": 0.47, "y": 0.52, "zoom": 1.08, "rotate": -8 },
+      { "x": 0.43, "y": 0.22, "zoom": 1.55, "rotate": 4 },
+      { "x": 0.7, "y": 0.47, "zoom": 1.6, "rotate": -3 }
+    ],
     "exampleLabel": "EJEMPLO · Marca inventada"
   },
   {
@@ -38,6 +52,7 @@
     "backgroundColor": "#123F37",
     "stageColor": "#FBE8C4",
     "imagePath": "products/ejemplo-mochilunga.png",
+    "musicPath": "audio/dance-robot.mp3",
     "openFrames": 24,
     "features": ["Hueco para portátil", "Bolsillo delantero", "Repele el agua"],
     "exampleLabel": "EJEMPLO · Marca inventada"

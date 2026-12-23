@@ -17,13 +17,13 @@ Recibes la ruta del vídeo, la de sus datos (JSON), la del dibujo, la del correo
 - Compara el dibujo con la foto de referencia: forma, colores, piezas y etiqueta.
 
 ## 2. Música
-Revísala a fondo con mediciones y con su partitura (scripts/make-music.mjs), y da un veredicto propio para la música. No la oyes: di en una línea que el gusto lo confirma una persona, pero no uses eso para saltarte nada.
+Revísala a fondo con mediciones, y da un veredicto propio para la música. No la oyes: di en una línea que el gusto lo confirma una persona, pero no uses eso para saltarte nada.
 - Ritmo: detecta los golpes en el audio del vídeo final y compáralos con los cambios de escena y las apariciones (timing.ts). Desfase máximo: 2 fotogramas.
-- Armonía: lee las notas del guion y comprueba tonalidad, acordes y choques entre melodía, bajo y acordes.
+- Voz: transcríbela del vídeo final, comprueba que dice lo mismo que data/voces.json y que la música baja mientras habla.
 - Mezcla: reparto de graves, medios y agudos, graves que tapen el resto, agudos que molesten, y si se entiende en el altavoz de un móvil (repite el análisis sin nada por debajo de 200 Hz).
 - Interés: si varía a lo largo de los 15 s, crece hacia el precio y cierra bien, o si es un bucle plano. Comprueba si encaja con un anuncio de oferta.
 - Mide con ffmpeg: volumen (ebur128, objetivo cerca de -14 LUFS), pico real por debajo de -1 dBTP, silencios (silencedetect), saturación, diferencia entre canales, y final sin corte brusco.
-- Comprueba de dónde sale la música. Solo vale la generada por scripts/make-music.mjs o una con licencia comercial guardada en el proyecto.
+- Comprueba de dónde sale la música. Solo vale una con licencia comercial apuntada en AUDIO.md (y lo mismo para la voz).
 
 ## 3. Datos
 - Precio, precio anterior y descuento: rehaz la cuenta y compáralos con el JSON y con lo que se lee en pantalla.

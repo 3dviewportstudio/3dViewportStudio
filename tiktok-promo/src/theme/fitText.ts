@@ -6,17 +6,18 @@ type FitOptions = {
   maxHeight: number;
   maxFontSize: number;
   maxLines: number;
-  weight: 700 | 800;
+  weight: 700 | 800 | 900;
+  family?: string;
   lineHeight: number;
   letterSpacing: number;
 };
 
 let context: CanvasRenderingContext2D | null = null;
 
-const widthAt100 = (text: string, weight: number, letterSpacing: number) => {
+const widthAt100 = (text: string, weight: number, letterSpacing: number, family: string) => {
   context ??= document.createElement("canvas").getContext("2d");
   if (!context) throw new Error("No se pudo medir el texto.");
-  context.font = `${weight} 100px ${fontFamily}`;
+  context.font = `${weight} 100px ${family}`;
   return context.measureText(text).width + text.length * letterSpacing * 100;
 };
 
@@ -53,9 +54,9 @@ export const fitText = (options: FitOptions): { fontSize: number; lines: string[
   const cached = cache.get(key);
   if (cached) return cached;
 
-  const { text, maxWidth, maxHeight, maxFontSize, maxLines, weight, lineHeight, letterSpacing } = options;
+  const { text, maxWidth, maxHeight, maxFontSize, maxLines, weight, lineHeight, letterSpacing, family = fontFamily } = options;
   const words = text.trim().split(/\s+/);
-  const measure = (t: string) => widthAt100(t, weight, letterSpacing);
+  const measure = (t: string) => widthAt100(t, weight, letterSpacing, family);
   if (text.includes("\n")) {
     // Cortes de línea elegidos a mano: se respetan y solo se ajusta el tamaño.
     const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);

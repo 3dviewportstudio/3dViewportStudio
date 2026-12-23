@@ -3,6 +3,7 @@ import { alpha } from "../theme/color";
 import { SHADOW } from "../theme/layout";
 import { pop } from "../theme/motion";
 import type { Scheme } from "../theme/scheme";
+import { displayFamily } from "../theme/font";
 import { FitText } from "./FitText";
 
 type Props = { text: string; scheme: Scheme; width: number; height: number; at: number; cart?: boolean };
@@ -32,7 +33,7 @@ export const CtaButton: React.FC<Props> = ({ text, scheme, width, height, at, ca
           <circle cx={17.2} cy={20.2} r={1.3} fill={scheme.onPop} />
         </svg>
       ) : null}
-      <FitText text={text} maxWidth={width - 88 - (cart ? 28 + icon : 0)} maxHeight={height - 36} maxFontSize={72} maxLines={2} lineStyle={cart ? undefined : () => ({ margin: "0 auto" })} />
+      <FitText text={text} maxWidth={width - 88 - (cart ? 28 + icon : 0)} maxHeight={height - 36} maxFontSize={92} weight={900} family={displayFamily} lineHeight={0.98} letterSpacing={0} maxLines={2} lineStyle={cart ? undefined : () => ({ margin: "0 auto" })} />
       <div
         style={{
           position: "absolute", top: 0, bottom: 0, left: 0, width: 130,

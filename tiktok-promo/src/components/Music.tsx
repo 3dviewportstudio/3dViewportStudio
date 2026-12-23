@@ -1,6 +1,6 @@
 import { Html5Audio, interpolate, staticFile, useVideoConfig } from "remotion";
 
-const DEFAULT_MUSIC = "audio/base-oferta.mp3";
+const DEFAULT_MUSIC = "audio/happy-dance.mp3";
 
 /** Música de fondo con un fundido corto al final. */
 export const Music: React.FC<{ path?: string }> = ({ path = DEFAULT_MUSIC }) => {
