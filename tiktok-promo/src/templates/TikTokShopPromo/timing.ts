@@ -7,6 +7,6 @@ export const SCENES = {
   close: { from: 300, durationInFrames: 150 },
 } as const;
 
-export const HOOK = { badge: 9, flip: 45, tag: 50 } as const;
-export const BENEFIT_STARTS = [6, 72, 138] as const;
-export const CLOSE = { enter: 2, strike: 16, price: 26, cta: 50, arrows: 62, flip: 96 } as const;
+export const HOOK = { badge: 9, flip: 45, tag: 53 } as const;
+export const BENEFIT_STARTS = [6, 75, 135] as const;
+export const CLOSE = { enter: 2, strike: 16, price: 26, cta: 53, arrows: 62, flip: 90 } as const;

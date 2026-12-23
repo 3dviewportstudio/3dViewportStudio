@@ -24,7 +24,7 @@ export const HookScene: React.FC<{ product: Product; theme: Theme }> = ({ produc
     <SchemeFlip theme={theme} at={HOOK.flip}>
       {(scheme) => (
         <AbsoluteFill>
-          <OfferBackground scheme={scheme} marquee={product.discountBadge ?? product.brand} focus={PRODUCT} />
+          <OfferBackground scheme={scheme} marquee={product.discountBadge} focus={PRODUCT} />
           <ProductShot
             imagePath={product.imagePath}
             size={PRODUCT.size}
