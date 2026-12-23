@@ -1,0 +1,13 @@
+library_index.json
+library_embeddings.*
+analysis_cache.json
+ambience_steady.json
+listening_log.json
+taste.json
+taste_ratings.json
+kind_map.json
+styles/
+dist/
+vendor/venv*/
+vendor/models/
+__pycache__/
