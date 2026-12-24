@@ -197,7 +197,7 @@ export const Agujalia: React.FC<FilmProps> = ({ f }) => {
   return (
     <AbsoluteFill style={{ background: PINK, overflow: "hidden" }}>
       <Backs f={f} wipe={HandWipe} color={CORAL} scenes={[<DawnBack f={f} />, <NoonBack f={f} />, <DuskBack f={f} />, <NightBack f={f} />]} />
-      {f < 88 || f > 222 ? <Shade x={pose.x} y={pose.y + pose.s * 0.465} w={pose.s * 0.6} color={NIGHT} o={0.45} /> : null}
+      {f < 88 || f > 222 ? <Shade x={pose.x} y={pose.y + pose.s * 0.465} w={pose.s * 0.6} color={NIGHT} o={0.45 * (f < 88 ? 1 - go(f, 81, 7) : go(f, 222, 8))} /> : null}
       {/* La aguja pasa por delante y va descubriendo el reloj de la escena siguiente. */}
       <Swept f={f} at={SWEEP(1)}>{day}</Swept>
       {f > SWEEP(0) && f < SWEEP(0) + SWEPT + 5 ? <HandWipe f={f} at={SWEEP(0)} color={CORAL}>{day}</HandWipe> : null}
@@ -215,7 +215,7 @@ export const Agujalia: React.FC<FilmProps> = ({ f }) => {
           {CLICKS.map(({ at, x, y }) => (f >= at - 1 && f < at + 13 ? <Label key={at} x={x} y={y} text="¡clic!" k={bounce(f, at - 1) * (1 - go(f, at + 9, 4))} bg={AUB} fg={WHITE} size={58} r={x > 540 ? 8 : -8} /> : null))}
         </>
       ) : null}
-      <Words f={f} y={262} out={82} lines={[{ t: "El sol", at: -5, color: AUB, size: 230 }, { t: "le da cuerda", at: 6, color: CORAL, size: 230 }]} />
+      <Words f={f} y={262} out={77} lines={[{ t: "El sol", at: -5, color: AUB, size: 230 }, { t: "le da cuerda", at: 6, color: CORAL, size: 230 }]} />
       <Words f={f} y={1300} out={155} lines={[{ t: "Adiós a", at: 95, color: AUB, size: 190 }, { t: "las pilas", at: 103, color: CORAL, size: 190 }]} />
       <Words f={f} y={1300} out={213} lines={[{ t: "Otra correa", at: 168, color: AUB, size: 170 }, { t: "en un clic", at: 178, color: AUB, size: 170 }]} />
       <Words f={f} y={262} out={288} lines={[{ t: "De noche", at: 229, color: WHITE, size: 220 }, { t: "brilla", at: 240, color: GLOW, size: 220 }]} />
