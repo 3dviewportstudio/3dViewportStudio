@@ -2,23 +2,42 @@ import type { ReactNode } from "react";
 import { AbsoluteFill, Easing, Img } from "remotion";
 import { mix } from "../../theme/color";
 import { Backs, Burst, Draw, type FilmProps, Item, Label, OUT, Shade, Words, bounce, clamp, go, lerp, rnd, shot, sway, track, wobble } from "./kit";
-import { WIPE } from "./timing";
+import { CUTS, WIPE } from "./timing";
 
 const AUB = "#3A1D4F", NIGHT = "#1B0D2B", CORAL = "#D93A20", SUN = "#FFC53D", LILAC = "#B79CF0", PINK = "#FFD3CF", CREAM = "#FFF4E0", WHITE = "#ffffff", GLOW = "#8DFFD0";
 
 const polar = (x: number, y: number, r: number, deg: number): [number, number] => [x + r * Math.sin((deg * Math.PI) / 180), y - r * Math.cos((deg * Math.PI) / 180)];
 
 /** Reloj: una aguja gigante da la vuelta y barre la pantalla con el fondo nuevo. */
-const HUB = { x: 540, y: 860 };
+const NOON = { x: 540, y: 775, s: 1150 };
+const STRAP = { x: 540, y: 785, s: 848 };
+const poseAt = (f: number) => track(f, { x: 540, y: 1090, s: 960 }, [
+  { at: 84, len: 13, ...NOON },
+  { at: 159, len: 13, ...STRAP },
+  { at: 218, len: 13, x: 540, y: 1105, s: 1070 },
+  { at: 287, len: 14, x: 540, y: 985, s: 900 },
+]);
+const sweep = (f: number, at: number) => go(f, at, WIPE + 5, Easing.inOut(Easing.quad)) * 360;
+/** Porción de pantalla entre dos ángulos, con la punta en el centro del reloj. */
+const slice = (f: number, from: number, to: number) => {
+  const { x, y } = poseAt(f);
+  const edge = Array.from({ length: 25 }, (_, i) => polar(x, y, 1700, lerp(from, to, i / 24)));
+  return `polygon(${[[x, y], ...edge].map(([px, py]) => `${px!.toFixed(1)}px ${py!.toFixed(1)}px`).join(",")})`;
+};
+/** Lo contrario que HandWipe: lo que la aguja va tapando a su paso. */
+const Swept: React.FC<{ f: number; at: number; children: ReactNode }> = ({ f, at, children }) => {
+  const a = sweep(f, at);
+  return a >= 360 ? null : <AbsoluteFill style={a > 0 ? { clipPath: slice(f, a, 360) } : undefined}>{children}</AbsoluteFill>;
+};
 export const HandWipe: React.FC<{ f: number; at: number; color: string; children: ReactNode }> = ({ f, at, color, children }) => {
-  const a = go(f, at, WIPE + 5, Easing.inOut(Easing.quad)) * 360;
+  const a = sweep(f, at);
   if (a <= 0) return null;
   const done = a >= 360;
-  const edge = Array.from({ length: 25 }, (_, i) => polar(HUB.x, HUB.y, 1700, (a * i) / 24));
+  const HUB = poseAt(f); // la aguja gira siempre sobre el centro del reloj
   const out = go(f, at + WIPE + 4, 5);
   return (
     <>
-      <AbsoluteFill style={done ? undefined : { clipPath: `polygon(${[[HUB.x, HUB.y], ...edge].map(([x, y]) => `${(x as number).toFixed(1)}px ${(y as number).toFixed(1)}px`).join(",")})` }}>{children}</AbsoluteFill>
+      <AbsoluteFill style={done ? undefined : { clipPath: slice(f, 0, a) }}>{children}</AbsoluteFill>
       {out < 1 ? (
         <Draw>
           <g transform={`translate(${HUB.x} ${HUB.y}) rotate(${a})`}>
@@ -69,7 +88,6 @@ const Sparks: React.FC<FilmProps> = ({ f }) => (
 );
 
 /** Beneficio 1: mediodía. Las pilas caen, chocan con la caja y salen rebotadas. */
-const NOON = { x: 540, y: 775, s: 1150 };
 const CASE = 0.262 * NOON.s;
 const BATTERIES = [
   { hit: 105, angle: -42, spin: -13 },
@@ -115,11 +133,10 @@ const Batteries: React.FC<FilmProps> = ({ f }) => (
 );
 
 /** Beneficio 2: atardecer. En cada golpe la correa se suelta, cambia de color y se cierra. */
-const STRAP = { x: 540, y: 785, s: 1120 };
 const CLICKS = [
-  { at: 180, color: LILAC, x: 842, y: 540 },
-  { at: 195, color: "#FFD873", x: 236, y: 640 },
-  { at: 210, color: "#A9E6D3", x: 842, y: 700 },
+  { at: 180, color: "#FFD873", x: 842, y: 540 },
+  { at: 195, color: LILAC, x: 236, y: 640 },
+  { at: 210, color: "#FFB9A8", x: 842, y: 700 },
 ];
 const strapFrame = (f: number) => {
   let color = 0, open = 0;
@@ -160,35 +177,36 @@ const NightBack: React.FC<FilmProps> = ({ f }) => (
   </AbsoluteFill>
 );
 
+const SWEEP = (i: 0 | 1 | 2) => CUTS[i + 1]! - WIPE / 2 - 2;
+const SWEPT = WIPE + 5;
+
 export const Agujalia: React.FC<FilmProps> = ({ f }) => {
-  const pose = track(f, { x: 540, y: 1090, s: 960 }, [
-    { at: 84, len: 13, ...NOON },
-    { at: 159, len: 13, ...STRAP },
-    { at: 218, len: 13, x: 540, y: 1105, s: 1070 },
-    { at: 287, len: 14, x: 540, y: 985, s: 900 },
-  ]);
-  const strap = f >= 164 && f < 224;
-  const night = f >= 224 && f < 292;
-  const src =
-    f < 34 ? shot("reloj", "giro", Math.min(39, 6 + f))
-    : f < 86 ? shot("reloj", "vaiven", sway(f - 34))
-    : f < 164 ? shot("reloj", "sol", clamp((f - 88) * 0.64, 0, 47))
-    : strap ? shot("reloj", "correa", strapFrame(f))
-    : night ? shot("reloj", "noche", clamp((f - 224) * 0.56, 0, 35))
-    : shot("reloj", "giro", 39);
+  const pose = poseAt(f);
   const knock = BATTERIES.reduce((s, b) => s + wobble(f, b.hit, 0.9, 0.2) * Math.sign(b.angle), 0);
   const click = CLICKS.reduce((s, c) => s + wobble(f, c.at, 0.8, 0.24), 0);
   // Las fotos de la correa y de la vuelta tienen más aire alrededor.
-  const air = strap ? 1.5 / 1.32 : f < 34 || f >= 292 ? 4 / 3 : 1;
-  const box = { ...pose, x: pose.x - knock * 16, s: pose.s * air * (1 + click * 0.035), r: (pose.r ?? 0) - knock * 2.2 };
-  const glow = go(f, 230, 14) * (1 - go(f, 284, 7)) * (0.9 + 0.1 * Math.sin(f * 0.3));
+  const watch = (src: string, air = 1, children?: ReactNode) => (
+    <Item pose={{ ...pose, x: pose.x - knock * 16, s: pose.s * air * (1 + click * 0.035), r: (pose.r ?? 0) - knock * 2.2 }} src={src}>{children}</Item>
+  );
+  const glow = go(f, 230, 14) * (0.9 + 0.1 * Math.sin(f * 0.3));
+  const dark = shot("reloj", "noche", clamp((f - 224) * 0.56, 0, 35));
+  const day =
+    f < 34 ? watch(shot("reloj", "giro", Math.min(39, 6 + f)), 4 / 3)
+    : f < 86 ? watch(shot("reloj", "vaiven", sway(f - 34)))
+    : watch(shot("reloj", "sol", clamp((f - 88) * 0.64, 0, 47)));
   return (
     <AbsoluteFill style={{ background: PINK, overflow: "hidden" }}>
       <Backs f={f} wipe={HandWipe} color={CORAL} scenes={[<DawnBack f={f} />, <NoonBack f={f} />, <DuskBack f={f} />, <NightBack f={f} />]} />
       {f < 88 || f > 222 ? <Shade x={pose.x} y={pose.y + pose.s * 0.465} w={pose.s * 0.6} color={NIGHT} o={0.45} /> : null}
-      <Item pose={box} src={src}>
-        {night && glow > 0 ? <Img src={src} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "brightness(1.5) saturate(2) blur(16px)", mixBlendMode: "screen", opacity: glow, maskImage: "radial-gradient(circle at 51.5% 51%, #000 23%, transparent 31%)" }} /> : null}
-      </Item>
+      {/* La aguja pasa por delante y va descubriendo el reloj de la escena siguiente. */}
+      <Swept f={f} at={SWEEP(1)}>{day}</Swept>
+      {f > SWEEP(0) && f < SWEEP(0) + SWEPT + 5 ? <HandWipe f={f} at={SWEEP(0)} color={CORAL}>{day}</HandWipe> : null}
+      {f > SWEEP(1) && f < SWEEP(2) + SWEPT ? <HandWipe f={f} at={SWEEP(1)} color={CORAL}><Swept f={f} at={SWEEP(2)}>{watch(shot("reloj", "correa", strapFrame(f)), 1.5)}</Swept></HandWipe> : null}
+      {f > SWEEP(2) ? (
+        <HandWipe f={f} at={SWEEP(2)} color={CORAL}>
+          {watch(dark, 1, glow > 0 ? <Img src={dark} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", filter: "brightness(1.5) saturate(2) blur(16px)", mixBlendMode: "screen", opacity: glow, maskImage: "radial-gradient(circle at 51.5% 51%, #000 23%, transparent 31%)" }} /> : null)}
+        </HandWipe>
+      ) : null}
       {f < 86 ? <Sparks f={f} /> : null}
       {f > 90 && f < 178 ? <Batteries f={f} /> : null}
       {f > 178 && f < 224 ? (

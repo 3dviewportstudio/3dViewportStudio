@@ -6,7 +6,7 @@ import { Burst, Draw, type FilmProps, Item, Label, Shade, Words, bounce, clamp, 
 import { CLOSE } from "./timing";
 
 type Film = React.FC<FilmProps>;
-export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film]; stampY?: number; air?: number };
+export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film]; stampY?: number; air?: number; tilde?: boolean };
 
 /** Vuelta entera del producto con precio, marca y sello de "inventada". */
 const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent, stampY = 540, air = 1 }) => {
@@ -94,7 +94,9 @@ const Awning: React.FC<{ f: number; ink: string; accent: string }> = ({ f, ink, 
 };
 
 export const Close: React.FC<CloseProps> = (props) => {
-  const { f, ink, accent, cta, light, film: Film, others: [Left, Right] } = props;
+  const { f, ink, accent, cta, light, film: Film, others: [Left, Right], tilde = false } = props;
+  // Más hueco entre líneas para que el «¿» y el «¡» no pisen la tilde de «vídeo».
+  const gap = tilde ? 0.17 : 0, fit = tilde ? 0.92 : 1;
   const pull = go(f, CLOSE.pull, 13);
   const shop = go(f, CLOSE.shop - 3, 13);
   const k = lerp(lerp(1, 0.4, pull), 0.31, shop);
@@ -121,8 +123,8 @@ export const Close: React.FC<CloseProps> = (props) => {
         <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />
       </Phone>
       {f > CLOSE.shop - 4 ? <Awning f={f} ink={ink} accent={accent} /> : null}
-      <Words f={f} y={262} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />
-      <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />
+      <Words f={f} y={262} out={CLOSE.shop - (tilde ? 12 : 7)} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 * fit, gap }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 * fit }]} />
+      <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 * fit, gap }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 * fit }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 * fit }]} />
     </AbsoluteFill>
   );
 };
