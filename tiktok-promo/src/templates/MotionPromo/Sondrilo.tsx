@@ -218,11 +218,11 @@ export const Sondrilo: React.FC<FilmProps> = ({ f }) => {
       {f >= 94 && f < MEET + 2 ? <Label x={270} y={1520} text="Ruido" k={bounce(f, 95) * (1 - go(f, MEET - 6, 7))} bg={SUN} fg={PLUM} size={50} r={-4} /> : null}
       {f >= 104 && f < MEET + 2 ? <Label x={690} y={1520} text="Antirruido" k={bounce(f, 105) * (1 - go(f, MEET - 6, 7))} bg={CORAL} fg={PLUM} size={50} r={4} /> : null}
       {f >= MEET && f < 172 ? <Label x={540} y={1520} text="Silencio" k={bounce(f, MEET) * (1 - go(f, 157, 7))} bg={WHITE} fg={VIOLET} size={64} /> : null}
-      <Words f={f} y={262} out={CLACK - 6} lines={[{ t: "Apaga", at: -30, color: PLUM, size: 200 }, { t: "el ruido", at: -26, color: PLUM, size: 200 }]} />
-      <Words f={f} y={262} out={82} lines={[{ t: "Sube", at: CLACK + 3, color: PLUM, size: 200 }, { t: "la música", at: CLACK + 7, color: VIOLET, size: 200 }]} />
-      <Words f={f} y={262} out={156} lines={[{ t: "Cancelan", at: 96, color: WHITE, size: 200 }, { t: "el ruido", at: 101, color: SUN, size: 200 }]} />
-      <Words f={f} y={262} out={216} lines={[{ t: `${Math.round(t * 40)} horas`, at: 168, color: PLUM, size: 190 }, { t: "de batería", at: 172, color: VIOLET, size: 170 }]} />
-      <Words f={f} y={262} out={288} lines={[{ t: "Se pliegan", at: 231, color: PLUM, size: 180 }, { t: "y al bolso", at: 252, color: VIOLET, size: 180 }]} />
+      <Words f={f} y={262} accents={0.07} out={CLACK - 6} lines={[{ t: "Apaga", at: -30, color: PLUM, size: 200 }, { t: "el ruido", at: -26, color: PLUM, size: 200 }]} />
+      <Words f={f} y={262} accents={0.07} out={82} lines={[{ t: "Sube", at: CLACK + 3, color: PLUM, size: 200 }, { t: "la música", at: CLACK + 7, color: VIOLET, size: 200 }]} />
+      <Words f={f} y={262} accents={0.07} out={156} lines={[{ t: "Cancelan", at: 96, color: WHITE, size: 200 }, { t: "el ruido", at: 101, color: SUN, size: 200 }]} />
+      <Words f={f} y={262} accents={0.07} out={216} lines={[{ t: `${Math.round(t * 40)} horas`, at: 168, color: PLUM, size: 190 }, { t: "de batería", at: 172, color: VIOLET, size: 170 }]} />
+      <Words f={f} y={262} accents={0.07} out={288} lines={[{ t: "Se pliegan", at: 231, color: PLUM, size: 180 }, { t: "y al bolso", at: 252, color: VIOLET, size: 180 }]} />
     </AbsoluteFill>
   );
 };

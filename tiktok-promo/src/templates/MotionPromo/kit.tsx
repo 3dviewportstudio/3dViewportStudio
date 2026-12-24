@@ -59,8 +59,8 @@ export const Shade: React.FC<{ x: number; y: number; w: number; color?: string; 
 );
 
 export type Line = { t: string; at: number; color: string; size?: number };
-/** Titular cinético: las letras suben de una en una desde detrás de una línea y se van hacia arriba en `out`. */
-export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; w?: number; align?: "left" | "center" | "right"; out?: number; shadow?: string }> = ({ f, lines, y, x = 120, w = 840, align = "center", out = 1e6, shadow }) => {
+/** Titular cinético: las letras suben de una en una desde detrás de una línea y se van hacia arriba en `out`. `accents` (en em) separa las líneas y deja sitio encima para que se vean enteras las tildes. */
+export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; w?: number; align?: "left" | "center" | "right"; out?: number; shadow?: string; accents?: number }> = ({ f, lines, y, x = 120, w = 840, align = "center", out = 1e6, shadow, accents = 0 }) => {
   if (f < Math.min(...lines.map((l) => l.at)) || f > out + 12) return null;
   return (
     <div style={{ position: "absolute", left: x - 60, top: y, width: w + 120, padding: "0 60px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: align === "center" ? "center" : align === "left" ? "flex-start" : "flex-end" }}>
@@ -69,12 +69,12 @@ export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; 
         const { fontSize } = fitText({ text, maxWidth: w, maxHeight: 9999, maxFontSize: line.size ?? 260, maxLines: 1, weight: 900, family: displayFamily, lineHeight: 1, letterSpacing: 0 });
         const letters = [...text];
         return (
-          <div key={i} style={{ overflow: "hidden", whiteSpace: "pre", fontFamily: displayFamily, fontWeight: 900, fontSize, lineHeight: 1, height: "0.97em", marginBottom: "-0.13em", padding: "0 0.05em", color: line.color, filter: shadow ? `drop-shadow(0 6px 18px ${shadow})` : undefined }}>
+          <div key={i} style={{ overflow: "hidden", whiteSpace: "pre", fontFamily: displayFamily, fontWeight: 900, fontSize, lineHeight: 1, height: "0.97em", boxSizing: "content-box", marginTop: i ? 0 : `${-accents}em`, marginBottom: "-0.13em", padding: `${accents}em 0.05em 0`, color: line.color, filter: shadow ? `drop-shadow(0 6px 18px ${shadow})` : undefined }}>
             {letters.map((c, k) => {
               const inn = pop(f, VIDEO.fps, line.at + k * 0.7, { damping: 14, stiffness: 210, mass: 0.6 });
               const leave = go(f, out + k * 0.25 + i, 8, Easing.in(Easing.cubic));
               return (
-                <span key={k} style={{ display: "inline-block", transform: `translateY(${(1 - inn) * 105 - leave * 110}%) rotate(${(1 - inn) * 14}deg)`, transformOrigin: "0 100%" }}>{c}</span>
+                <span key={k} style={{ display: "inline-block", transform: `translateY(${(1 - inn) * 105 - leave * (110 + accents * 100)}%) rotate(${(1 - inn) * 14}deg)`, transformOrigin: "0 100%" }}>{c}</span>
               );
             })}
           </div>

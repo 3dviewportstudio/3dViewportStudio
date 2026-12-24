@@ -23,7 +23,7 @@ const COLORS = {
   lampara: { light: "#D3EAFF", ink: "#0A1738", accent: "#4DB2FF", cta: "#1467C4" },
   taza: { light: "#DCEBFA", ink: "#122E6B", accent: "#F5BC62", cta: "#1F4FB5" },
   mochila: { light: "#FBE8C4", ink: "#123F37", accent: "#F2A624", cta: "#A8452F" },
-  auriculares: { light: "#E9DDFB", ink: "#2E1140", accent: "#FFC93C", cta: "#6930C9" },
+  auriculares: { light: "#E9DDFB", ink: "#2E1140", accent: "#FFC93C", cta: "#6930C9", accents: 0.07 },
 } as const;
 const OTHERS = { lampara: [Tazuro, Mochilunga], taza: [Mochilunga, Lumbrika], mochila: [Lumbrika, Tazuro], auriculares: [Tazuro, Mochilunga] } satisfies Record<keyof typeof FILMS, [React.FC<{ f: number }>, React.FC<{ f: number }>]>;
 
