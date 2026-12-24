@@ -64,5 +64,26 @@
       { "x": 0.5, "y": 0.29, "zoom": 1.55, "rotate": -4 }
     ],
     "exampleLabel": "EJEMPLO · Marca inventada"
+  },
+  {
+    "id": "ejemplo-agujalia",
+    "motion": "reloj",
+    "hookText": "El sol\nle da cuerda",
+    "name": "Reloj solar de pulsera",
+    "brand": "Agujalia",
+    "price": "59,90 €",
+    "ctaText": "¿Quieres un vídeo así\npara tu tienda?",
+    "accentColor": "#FFC53D",
+    "backgroundColor": "#3A1D4F",
+    "stageColor": "#FFD3CF",
+    "imagePath": "products/ejemplo-agujalia.png",
+    "musicPath": "audio/back-in-the-80s.mp3",
+    "features": ["Sin pilas", "Correa\nde un clic", "Brilla de noche"],
+    "shots": [
+      { "x": 0.5, "y": 0.5, "zoom": 1, "rotate": -7 },
+      { "x": 0.5, "y": 0.5, "zoom": 1.45, "rotate": 5 },
+      { "x": 0.5, "y": 0.5, "zoom": 1.2, "rotate": -4 }
+    ],
+    "exampleLabel": "EJEMPLO · Marca inventada"
   }
 ]

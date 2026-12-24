@@ -1,8 +1,8 @@
 """Secuencias 3D para la plantilla MotionPromo: giros, vaivén y planos de detalle de los productos de scripts/3d.
 
 No cambia los modelos: ejecuta su script y sustituye la foto final por una cámara animada.
-Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila> <fuente.ttf> <carpeta de salida> [secuencia...]
-Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza, con los contornos unidos.
+Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila|reloj> <fuente.ttf> <carpeta de salida> [secuencia...]
+Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza y reloj, con los contornos unidos.
 Salta las imágenes ya hechas. Después, scripts/motion/empaquetar.py las pasa a public/motion/.
 """
 import math
@@ -183,8 +183,70 @@ if name == "mochila":
     SEQ["bolsillo"] = bolsillo
     SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
 
+if name == "reloj":
+    hora, soltar, color = ns["hora"], ns["soltar"], ns["color"]
+    bpy.context.view_layer.update()
+    for eje in ns["ejes"].values():  # las agujas cuelgan de sus ejes, y los ejes tienen que girar con el reloj
+        eje.parent, eje.matrix_parent_inverse = pivot, pivot.matrix_world.inverted()
+
+    def giro():
+        """Una vuelta entera mientras las agujas corren tres horas y paran en las 10:09."""
+        aim()
+        curve = lambda t: 1 - (1 - t) ** 3
+        for i in range(40):
+            hora(10.15 - 3 * (1 - curve(i / 39)), 17)
+            shot("giro", i, lambda k: -360 * (1 - curve(clamp(k / 39))), True)
+        hora(10.15)
+
+    def sol():
+        """Pasa la mañana: las agujas van de las 10:09 a las 14:00 y el reloj se ladea un poco."""
+        r.resolution_x = r.resolution_y = RES * 5 // 4
+        aim()
+        for i in range(48):
+            hora(10.15 + 3.85 * smooth(clamp(i / 47)), 17 + i * 0.7)
+            shot("sol", i, lambda j: 14 * math.sin(math.pi * j / 47))
+        hora(10.15)
+        r.resolution_x = r.resolution_y = RES
+
+    def correa():
+        """Cada color en 8 fotos, de puesta a suelta. Encuadre más abierto: 6,75 de alto en vez de 4,5."""
+        r.resolution_x = r.resolution_y = RES * 3 // 2
+        aim(None, photo["height"] * 1.5)
+        hora(19.9, 8)
+        for c, nombre in enumerate(("coral", "lila", "sol", "menta")):
+            color(nombre)
+            for i in range(8):
+                soltar(smooth(i / 7))
+                shot("correa", c * 8 + i, lambda j: -14)
+        color("coral"), soltar(0), hora(10.15)
+        r.resolution_x = r.resolution_y = RES
+
+    def noche():
+        """Se apaga la luz y brillan las horas y las agujas."""
+        lum = [ns[m].node_tree.nodes["Principled BSDF"].inputs["Emission Strength"] for m in ("luz", "sol")]
+        bg = w.node_tree.nodes["Background"].inputs[1]
+        r.resolution_x = r.resolution_y = RES * 5 // 4
+        aim()
+        full, power = bg.default_value, [f.data.energy for f in ns["focos"]]
+        for i in range(36):
+            d = smooth(clamp((i - 2) / 9))
+            bg.default_value = full * (1 - 0.86 * d)
+            for f, e in zip(ns["focos"], power):
+                f.data.energy = e * (1 - 0.88 * d)
+            lum[0].default_value, lum[1].default_value = 1.5 * d, 0.7 * d
+            hora(22.7 + 0.5 * i / 35, 40 + i * 0.7)
+            shot("noche", i, lambda j: -10 + 20 * j / 35)
+        bg.default_value = full
+        for f, e in zip(ns["focos"], power):
+            f.data.energy = e
+        lum[0].default_value = lum[1].default_value = 0
+        hora(10.15)
+        r.resolution_x = r.resolution_y = RES
+
+    SEQ.update(giro=giro, sol=sol, correa=correa, noche=noche)
+
 if "prueba" in wanted:  # una imagen suelta de cada secuencia, para mirar antes de lanzar todo
-    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0}
+    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "sol": 30, "correa": 15, "noche": 30}
     globals()["shot"] = lambda seq, i, *a: real_shot(seq, i, *a) if i == keep[seq] else None
     wanted = list(SEQ)
 for seq in wanted or SEQ:

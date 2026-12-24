@@ -6,10 +6,10 @@ import { Burst, Draw, type FilmProps, Item, Label, Shade, Words, bounce, clamp, 
 import { CLOSE } from "./timing";
 
 type Film = React.FC<FilmProps>;
-export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film] };
+export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film]; stampY?: number };
 
 /** Vuelta entera del producto con precio, marca y sello de "inventada". */
-const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent }) => {
+const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent, stampY = 540 }) => {
   const i = clamp((f - 299) * 1.05, 0, spin - 1);
   const stamp = go(f, CLOSE.stamp - 5, 5, Easing.in(Easing.quad));
   const hit = wobble(f, CLOSE.stamp, 1.1, 0.2);
@@ -26,7 +26,7 @@ const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accen
       <Item pose={{ x: 540, y: 985, s: 900 }} src={shot(seq, "giro", i)} />
       <Words f={f} y={262} lines={[{ t: product.brand, at: 300, color: ink, size: 270 }]} />
       {f >= CLOSE.stamp - 5 ? (
-        <div style={{ position: "absolute", left: 540, top: 540, transform: `translate(-50%,-50%) rotate(-8deg) scale(${lerp(2.6, 1, stamp)})`, opacity: stamp, border: `11px solid ${ink}`, background: "#ffffff", color: ink, fontFamily: displayFamily, fontWeight: 900, fontSize: 118, lineHeight: 1, padding: "10px 32px 14px", borderRadius: 22 }}>INVENTADA</div>
+        <div style={{ position: "absolute", left: 540, top: stampY, transform: `translate(-50%,-50%) rotate(-8deg) scale(${lerp(2.6, 1, stamp)})`, opacity: stamp, border: `11px solid ${ink}`, background: "#ffffff", color: ink, fontFamily: displayFamily, fontWeight: 900, fontSize: 118, lineHeight: 1, padding: "10px 32px 14px", borderRadius: 22 }}>INVENTADA</div>
       ) : null}
       <Label x={540} y={1465} text={product.price} k={bounce(f, CLOSE.price, 9)} bg={ink} fg="#ffffff" size={104} r={wobble(f, CLOSE.price, 0.7) * 5 - 3} />
       <Draw><Burst f={f} at={CLOSE.price + 2} x={540} y={1465} r={400} color={ink} width={14} n={14} /></Draw>

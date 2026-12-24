@@ -3,13 +3,14 @@
 ## Música (`public/audio/`)
 
 Canciones reales, todas CC0 1.0 (dominio público): se pueden usar en anuncios y redes sin pagar ni citar al autor.
-Licencia comprobada en la página de cada canción el 23-12-2026: https://creativecommons.org/publicdomain/zero/1.0/
+Licencia comprobada en la página de cada canción el 23-12-2026 (`back-in-the-80s.mp3`, el 24-12-2026): https://creativecommons.org/publicdomain/zero/1.0/
 
 | Archivo | Canción | Autor | Página | Trozo |
 |---|---|---|---|---|
 | `happy-dance.mp3` | Happy Dance (disco Power Pop!) | HoliznaCC0 | https://freemusicarchive.org/music/holiznacc0/power-pop/happy-dance-2/ | desde 2:00,53 |
 | `dance-robot.mp3` | Dance Robot ACTIVATE | Loyalty Freak Music | https://freemusicarchive.org/music/Loyalty_Freak_Music/ROLLER_DISCO_DANCE_DANCE/Loyalty_Freak_Music_-_ROLLER_DISCO_DANCE_DANCE_-_02_Dance_Robot_ACTIVATE/ | desde 2:02,55 |
 | `bright-tenement.mp3` | Bright Tenement Skyline | John Bartmann | https://freemusicarchive.org/music/John_Bartmann/happy-trappy-positive-urban-beats/bright-tenement-skyline/ | desde 0:11,45, frenada de 121 a 120 pulsos por minuto |
+| `back-in-the-80s.mp3` | Back In The 80s (disco Power Pop!) | HoliznaCC0 | https://freemusicarchive.org/music/holiznacc0/power-pop/back-in-the-80s/ | desde 0:07,99 |
 
 Los trozos duran 15,3 s, empiezan en un golpe fuerte y van a 120 pulsos por minuto: un golpe cada 15 fotogramas,
 así los cambios de plano (`timing.ts`) caen con la música. Para otra canción, repite eso y apúntala en la tabla.
