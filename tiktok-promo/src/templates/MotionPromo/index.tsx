@@ -40,7 +40,7 @@ export const MotionPromo: React.FC<PromoProps> = ({ product, showWatermark }) =>
       {f < last + WIPE + 6 ? <Film f={f} /> : null}
       {f >= last - WIPE ? (
         <Wipe f={f} at={last - WIPE / 2 - 2} color={wipeColor}>
-          <Close f={f} product={product} seq={key} spin={spin} {...COLORS[key]} film={Film} others={others} stampY={key === "reloj" ? 612 : undefined} />
+          <Close f={f} product={product} seq={key} spin={spin} {...COLORS[key]} film={Film} others={others} {...(key === "reloj" ? { stampY: 612, air: 4 / 3 } : {})} />
         </Wipe>
       ) : null}
       <Music path={product.musicPath} />

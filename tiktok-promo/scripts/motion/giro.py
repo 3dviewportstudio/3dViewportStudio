@@ -190,13 +190,19 @@ if name == "reloj":
         eje.parent, eje.matrix_parent_inverse = pivot, pivot.matrix_world.inverted()
 
     def giro():
-        """Una vuelta entera mientras las agujas corren tres horas y paran en las 10:09."""
+        """Una vuelta entera mientras las agujas corren tres horas y paran en las 10:09.
+
+        Un tercio más de aire alrededor: de canto, la correa se sale del encuadre normal."""
+        r.resolution_x = r.resolution_y = RES * 4 // 3
         aim()
+        lens, cam.lens, cam.shift_y = cam.lens, cam.lens * 0.75, cam.shift_y * 0.75
         curve = lambda t: 1 - (1 - t) ** 3
         for i in range(40):
             hora(10.15 - 3 * (1 - curve(i / 39)), 17)
             shot("giro", i, lambda k: -360 * (1 - curve(clamp(k / 39))), True)
         hora(10.15)
+        cam.lens = lens
+        r.resolution_x = r.resolution_y = RES
 
     def sol():
         """Pasa la mañana: las agujas van de las 10:09 a las 14:00 y el reloj se ladea un poco."""

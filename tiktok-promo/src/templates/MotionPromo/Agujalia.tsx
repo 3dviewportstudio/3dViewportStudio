@@ -178,8 +178,9 @@ export const Agujalia: React.FC<FilmProps> = ({ f }) => {
     : shot("reloj", "giro", 39);
   const knock = BATTERIES.reduce((s, b) => s + wobble(f, b.hit, 0.9, 0.2) * Math.sign(b.angle), 0);
   const click = CLICKS.reduce((s, c) => s + wobble(f, c.at, 0.8, 0.24), 0);
-  // Las fotos de la correa tienen vez y media más aire alrededor.
-  const box = { ...pose, x: pose.x - knock * 16, s: pose.s * (strap ? 1.5 / 1.32 : 1) * (1 + click * 0.035), r: (pose.r ?? 0) - knock * 2.2 };
+  // Las fotos de la correa y de la vuelta tienen más aire alrededor.
+  const air = strap ? 1.5 / 1.32 : f < 34 || f >= 292 ? 4 / 3 : 1;
+  const box = { ...pose, x: pose.x - knock * 16, s: pose.s * air * (1 + click * 0.035), r: (pose.r ?? 0) - knock * 2.2 };
   const glow = go(f, 230, 14) * (1 - go(f, 284, 7)) * (0.9 + 0.1 * Math.sin(f * 0.3));
   return (
     <AbsoluteFill style={{ background: PINK, overflow: "hidden" }}>
