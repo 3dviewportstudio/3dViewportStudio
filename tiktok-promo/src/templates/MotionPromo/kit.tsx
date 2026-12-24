@@ -60,7 +60,7 @@ export const Shade: React.FC<{ x: number; y: number; w: number; color?: string; 
 
 export type Line = { t: string; at: number; color: string; size?: number };
 /** Titular cinético: las letras suben de una en una desde detrás de una línea y se van hacia arriba en `out`. */
-export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; w?: number; align?: "left" | "center" | "right"; out?: number; shadow?: string; tilde?: number }> = ({ f, lines, y, x = 120, w = 840, align = "center", out = 1e6, shadow, tilde = 0 }) => {
+export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; w?: number; align?: "left" | "center" | "right"; out?: number; shadow?: string; tilde?: number; gap?: number }> = ({ f, lines, y, x = 120, w = 840, align = "center", out = 1e6, shadow, tilde = 0, gap = 0 }) => {
   if (f < Math.min(...lines.map((l) => l.at)) || f > out + 12) return null;
   return (
     <div style={{ position: "absolute", left: x - 60, top: y, width: w + 120, padding: "0 60px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: align === "center" ? "center" : align === "left" ? "flex-start" : "flex-end" }}>
@@ -69,7 +69,7 @@ export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; 
         const { fontSize } = fitText({ text, maxWidth: w, maxHeight: 9999, maxFontSize: line.size ?? 260, maxLines: 1, weight: 900, family: displayFamily, lineHeight: 1, letterSpacing: 0 });
         const letters = [...text];
         return (
-          <div key={i} style={{ overflow: "hidden", whiteSpace: "pre", fontFamily: displayFamily, fontWeight: 900, fontSize, lineHeight: 1, height: "0.97em", marginBottom: "-0.13em", marginTop: `${-tilde}em`, padding: `${tilde}em 0.05em 0`, color: line.color, filter: shadow ? `drop-shadow(0 6px 18px ${shadow})` : undefined }}>
+          <div key={i} style={{ overflow: "hidden", whiteSpace: "pre", fontFamily: displayFamily, fontWeight: 900, fontSize, lineHeight: 1, height: `${0.97 + gap / 2}em`, marginBottom: `${gap / 2 - 0.13}em`, marginTop: `${-tilde}em`, padding: `${tilde}em 0.05em 0`, color: line.color, filter: shadow ? `drop-shadow(0 6px 18px ${shadow})` : undefined }}>
             {letters.map((c, k) => {
               const inn = pop(f, VIDEO.fps, line.at + k * 0.7, { damping: 14, stiffness: 210, mass: 0.6 });
               const leave = go(f, out + k * 0.25 + i, 8, Easing.in(Easing.cubic));

@@ -57,9 +57,9 @@ const Mark: React.FC<FilmProps> = ({ f }) =>
 
 /** Donde llega la niebla, brotan flores. */
 const Bloom: React.FC<FilmProps> = ({ f }) =>
-  f < 192 || f > 236 ? null : (
+  f < 192 || f > 223 ? null : (
     <Draw>
-      {([[300, 940, 1.15, 194, LILAC], [120, 830, 1.5, 197, CREAM], [400, 800, 0.85, 200, "#FFB9C4"], [70, 1010, 0.8, 202, "#FFB9C4"], [255, 760, 0.7, 204, LILAC]] as const).map(([x, y, k, at, color]) => <Flower key={x} x={x} y={y} k={k * bounce(f, at, 9)} turn={(f - at) * 2.5} color={color} />)}
+      {([[300, 940, 1.15, 194, LILAC], [120, 830, 1.5, 197, CREAM], [400, 800, 0.85, 200, "#FFB9C4"], [70, 1010, 0.8, 202, "#FFB9C4"], [255, 760, 0.7, 204, LILAC]] as const).map(([x, y, k, at, color]) => <Flower key={x} x={x} y={y} k={k * bounce(f, at, 9) * (1 - go(f, 217, 6, IN))} turn={(f - at) * 2.5} color={color} />)}
     </Draw>
   );
 
@@ -174,11 +174,11 @@ const RefillBack: React.FC<FilmProps> = ({ f }) => {
 };
 /** Bolsa de recambio y chorro, en unidades de la foto. */
 const Pouch: React.FC<FilmProps> = ({ f }) => {
-  const k = go(f, POUR - 9, 10, OUT) * (1 - go(f, 274, 8, IN));
+  const k = go(f, POUR - 9, 10, OUT) * (1 - go(f, 270, 6, IN));
   if (k <= 0) return null;
   const surface = lerp(885, 505, level(f));
   const top = lerp(170, surface, go(f, POUR - 1, 5, IN));
-  const tail = lerp(170, surface, go(f, 270, 4, IN));
+  const tail = lerp(170, surface, go(f, 266, 4, IN));
   const sag = clamp((f - POUR) / 18);
   return (
     <>
@@ -214,11 +214,13 @@ export const Perfumbra: React.FC<FilmProps> = ({ f }) => {
   const jump = f < 82 ? (1 - bounce(f, -5, 12, 130)) * -60 - Math.max(0, wobble(f, 59, 0.42, 0.12)) * 60 : 0;
   const push = go(f, PRESS - 3, 4) * (1 - go(f, 209, 5));
   const capOff = f - 167;
-  const liftUp = go(f, 246, 8, OUT), aside = go(f, 250, 8), home = go(f, 272, 8, Easing.inOut(Easing.quad));
-  const pump = { x: -400 * aside * (1 - home), y: -430 * liftUp * (1 - go(f, 252, 9)) * (1 - home) - 330 * Math.sin(home * Math.PI) + 60 * aside * (1 - home), r: -13 * aside * (1 - home) };
+  const liftUp = go(f, 246, 8, OUT), aside = go(f, 250, 8), over = go(f, 270, 5, Easing.inOut(Easing.quad)), down = go(f, 275, 5, IN); // vuelve por encima del cuello y baja recto
+  const pump = { x: -400 * aside * (1 - over), y: -430 * liftUp * (1 - go(f, 252, 9)) + 60 * aside * (1 - over) - 450 * go(f, 270, 4) * (1 - down), r: -13 * aside * (1 - over) };
   const capIn = go(f, 277, 8, IN);
-  const refill = f >= 225;
-  const src = f < 82 ? shot("perfume", "vaiven", sway(f + 14)) : refill ? shot("perfume", "rellena", level(f) * 25) : shot("perfume", "pulsa", push * 5);
+  const refill = f >= 225, loose = f >= 246 && f < 280; // con el pulverizador puesto, el tubo se ve a través del cristal
+  const body = { x: hook.x - Math.sin(rad) * pose.s * 0.475, y: hook.y + Math.cos(rad) * pose.s * 0.475 + fall + jump, s: pose.s, r: swing + wobble(f, PRESS, 0.9, 0.2) * 0.8 };
+  const flat = { x: pose.s / 2, y: pose.s / 2, s: pose.s };
+  const src = f < 82 ? shot("perfume", "vaiven", sway(f + 14)) : refill ? shot("perfume", loose ? "rellena" : "vacia", level(f) * 25) : shot("perfume", "pulsa", push * 5);
   const at = (ux: number, uy: number) => ({ x: pose.x + ((ux - 500) * pose.s) / 1000, y: pose.y + ((uy - 500) * pose.s) / 1000 });
   const nozzle = at(424, 218), button = at(505, 171);
   return (
@@ -226,16 +228,17 @@ export const Perfumbra: React.FC<FilmProps> = ({ f }) => {
       <AbsoluteFill style={{ transform: `translate(${shake * 10}px, ${Math.abs(shake) * -34}px) scale(${1 + Math.abs(shake) * 0.045})` }}>
         <Backs f={f} wipe={MistWipe} color={WHITE} scenes={[<HookBack f={f} />, <HeavyBack f={f} />, <MistBack f={f} />, <RefillBack f={f} />]} />
         <Mark f={f} />
-        {f < 84 ? <Shade x={pose.x} y={pose.y + pose.s * 0.44} w={pose.s * 0.62} color={PLUM} o={0.5} /> : null}
+        {f < 88 ? <Shade x={pose.x} y={pose.y + pose.s * 0.44} w={pose.s * 0.62} color={PLUM} o={0.5 * (1 - go(f, 81, 6))} /> : null}
         <Rope f={f} x={hook.x} y={hook.y} />
         <Item
-          pose={{ x: hook.x - Math.sin(rad) * pose.s * 0.475, y: hook.y + Math.cos(rad) * pose.s * 0.475 + fall + jump, s: pose.s, r: swing + wobble(f, PRESS, 0.9, 0.2) * 0.8 }}
+          pose={body}
           src={src}
-          over={f > POUR - 10 && f < 290 ? <Pouch f={f} /> : undefined}
         >
-          {refill ? <Part i={1} s={pose.s} {...pump} /> : null}
+          {loose ? <Part i={1} s={pose.s} {...pump} /> : null}
+          {f > POUR - 10 && f < 290 ? <Item pose={flat} over={<Pouch f={f} />} /> : null}
+          {loose ? <Item pose={flat} src={shot("perfume", "delante", 0)} /> : null}
+          {loose ? <Item pose={flat} src={shot("perfume", "delante", 1)} /> : null}
           {f >= 82 && capOff < 24 ? <Part i={0} s={pose.s} {...(capOff > 0 ? { x: capOff * 26, y: -capOff * 46 + capOff * capOff * 1.1, r: capOff * 13 } : {})} /> : null}
-          {f >= 277 ? <Part i={0} s={pose.s} y={(1 - capIn) * -900} r={(1 - capIn) * -40} /> : null}
         </Item>
         <Finger f={f} x={button.x} y={button.y} push={push * 32} />
         <Mist f={f} x={nozzle.x} y={nozzle.y} />
@@ -247,6 +250,7 @@ export const Perfumbra: React.FC<FilmProps> = ({ f }) => {
       <Words f={f} y={262} out={214} lines={[{ t: "Un toque", at: 166, color: CREAM, size: 215 }, { t: "y niebla", at: 192, color: LILAC, size: 215 }]} />
       <Words f={f} y={272} out={250} lines={[{ t: "¿Se acaba?", at: 227, color: PLUM, size: 230 }]} />
       <Words f={f} y={272} out={288} lines={[{ t: "¡Se rellena!", at: 257, color: BERRY, size: 230 }]} />
+      {f >= 277 ? <Item pose={body}><Part i={0} s={pose.s} y={(1 - capIn) * -900} r={(1 - capIn) * -40} /></Item> : null}
     </AbsoluteFill>
   );
 };

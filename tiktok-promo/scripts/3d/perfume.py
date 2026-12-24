@@ -5,16 +5,25 @@ out, font, res, samples = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.ar
 reset()
 
 
-def glass(name, color, ior, rough=0.0):
-    m = mat(name, color, rough, trans=1.0)
-    m.node_tree.nodes["Principled BSDF"].inputs["IOR"].default_value = ior
+def glass(name, color, ior, trapped=(0.62, 0.55, 0.53)):
+    m = mat(name, color, 0.0, trans=1.0)
+    nt, N = m.node_tree, m.node_tree.nodes.new
+    bsdf = nt.nodes["Principled BSDF"]
+    bsdf.inputs["IOR"].default_value = ior
+    # La luz que se queda rebotando dentro del cristal saldria negra: tras 4 rebotes toma un tono claro.
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    path, deep, glow, both = N("ShaderNodeLightPath"), N("ShaderNodeMath"), N("ShaderNodeEmission"), N("ShaderNodeMixShader")
+    deep.operation, deep.inputs[1].default_value, glow.inputs[0].default_value = "GREATER_THAN", 4, (*trapped, 1)
+    nt.links.new(path.outputs["Ray Depth"], deep.inputs[0])
+    for a, b in ((deep.outputs[0], both.inputs[0]), (bsdf.outputs[0], both.inputs[1]), (glow.outputs[0], both.inputs[2]), (both.outputs[0], out.inputs[0])):
+        nt.links.new(a, b)
     return m
 
 
 # Indices relativos: el hueco y el liquido van dentro de un bloque macizo de cristal.
 crystal = glass("cristal", "#FFF4F1", 1.48)
 hollow = glass("hueco", "#FFFFFF", 1 / 1.48)
-juice = glass("perfume", "#FA5F74", 1.36 / 1.48)
+juice = glass("perfume", "#FA5F74", 1.36 / 1.48, (0.45, 0.03, 0.05))
 gold = mat("oro", "#E3B071", 0.2, metal=1.0, bump=(60, 0.02))
 letters = mat("letras", "#FFF6EC", 0.35, coat=0.3)  # esmalte claro
 dark = mat("sombra", "#2A0B20", 0.5)

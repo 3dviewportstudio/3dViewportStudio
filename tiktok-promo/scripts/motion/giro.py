@@ -208,23 +208,32 @@ if name == "perfume":
             o.location.z = 0
         solo("tapon", "bomba", "frasco")
 
-    def rellena():
+    def rellena(seq="rellena", *more):
         aim()
         for i in range(26):
-            if (out / name / f"rellena-{i:03d}.png").exists():
+            if (out / name / f"{seq}-{i:03d}.png").exists():
                 continue
             ns["fill"](0.06 + 0.74 * i / 25)
             pivot.animation_data_clear()
             pivot.rotation_euler.z = 0
             bpy.context.view_layer.update()
-            hang(); solo("frasco"); shot("rellena", i)
+            hang(); solo("frasco", *more); shot(seq, i)
         ns["fill"](0.80); hang(); solo("tapon", "bomba", "frasco")
 
-    SEQ.update(piezas=piezas, pulsa=pulsa, rellena=rellena)
+    def delante():
+        """Aro del cuello y letras, sueltos: tapan lo que entra por la boca."""
+        aim()
+        for i, p in enumerate(("cuello", "perfumbra")):
+            for ob in [o for o in sc.objects if o.type == "MESH"]:
+                ob.hide_render = ob.name != p
+            shot("delante", i)
+        solo("tapon", "bomba", "frasco")
+
+    SEQ.update(piezas=piezas, pulsa=pulsa, delante=delante, rellena=rellena, vacia=lambda: rellena("vacia", "bomba"))
     SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
 
 if "prueba" in wanted:  # una imagen suelta de cada secuencia, para mirar antes de lanzar todo
-    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "piezas": 0, "pulsa": 5, "rellena": 8}
+    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "piezas": 0, "pulsa": 5, "rellena": 8, "vacia": 4, "delante": 0}
     globals()["shot"] = lambda seq, i, *a: real_shot(seq, i, *a) if i == keep[seq] else None
     wanted = list(SEQ)
 for seq in wanted or SEQ:

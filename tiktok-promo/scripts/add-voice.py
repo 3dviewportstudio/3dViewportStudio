@@ -15,6 +15,9 @@ ROOT = Path(__file__).resolve().parent.parent
 RATE, SECONDS = 48000, 15.0
 LOUDNESS, PEAK = -14.0, -1.5  # LUFS y dBTP del resultado
 VOICE_LUFS, MUSIC_LUFS, DUCK_DB = -15.0, -17.0, -12.0  # antes del ajuste final
+# Mezcla propia de un vídeo: cuánto baja la música, pausa mínima (s) para que suba, lo que tarda en subir, cuánto antes de la frase ya está baja, fundido final y pausas dentro de una frase.
+MIX = {"duck": DUCK_DB, "gap": 0.7, "rise": 0.35, "lead": 0.0, "fade": 0.4, "rests": []}
+MIXES = {"ejemplo-perfumbra": {"duck": -8.0, "gap": 0.25, "rise": 0.12, "lead": 0.08, "fade": 0.15, "rests": [(12.25, 13.15)]}}
 
 # Files: carpeta con una grabación por frase ("audio" en voces.json). Kokoro: mezcla de timbres de la propia librería. Piper: archivo del modelo.
 VOICES = {
@@ -103,26 +106,30 @@ def voice_track(lines: list[dict], speaker) -> tuple[np.ndarray, list[tuple[floa
     return track * gain(VOICE_LUFS - measure(track)[0]), spans
 
 
-def duck_curve(spans: list[tuple[float, float]]) -> np.ndarray:
+def duck_curve(spans: list[tuple[float, float]], how: dict = MIX) -> np.ndarray:
     """Volumen de la música: baja justo antes de cada frase y sube con suavidad después."""
+    for a, b in how["rests"]:
+        spans = [s for x, y in spans for s in ([(x, a), (b, y)] if x < a and b < y else [(x, y)])]
+    down, gap = how["duck"], how["gap"]
     points = [(0.0, 0.0)]
     for i, (start, end) in enumerate(spans):
-        if i == 0 or start - spans[i - 1][1] > 0.7:  # si la pausa es corta, la música no sube
-            points += [(max(start - 0.15, points[-1][0]), 0.0), (max(start, 0.01), DUCK_DB)]
-        if i == len(spans) - 1 or spans[i + 1][0] - end > 0.7:
-            points += [(end + 0.05, DUCK_DB), (end + 0.4, 0.0)]
+        if i == 0 or start - spans[i - 1][1] > gap:  # si la pausa es corta, la música no sube
+            start -= how["lead"]
+            points += [(max(start - 0.15, points[-1][0]), 0.0), (max(start, 0.01), down)]
+        if i == len(spans) - 1 or spans[i + 1][0] - end > gap:
+            points += [(end + 0.05, down), (end + 0.05 + how["rise"], 0.0)]
     t, db = zip(*points)
     return gain(np.interp(np.arange(int(SECONDS * RATE)) / RATE, t, db))[:, None]
 
 
-def mix(lines: list[dict], speaker, music_path: Path) -> np.ndarray:
+def mix(lines: list[dict], speaker, music_path: Path, how: dict = MIX) -> np.ndarray:
     voice, spans = voice_track(lines, speaker)
     data, rate = sf.read(music_path, always_2d=True)
     music = filtered(data, rate, "anull")[: int(SECONDS * RATE)]
     if len(music) < int(SECONDS * RATE):
         raise SystemExit(f"{music_path.name} dura menos de {SECONDS:.0f} s")
-    music = music * gain(MUSIC_LUFS - measure(music)[0]) * duck_curve(spans)
-    fade = int(0.4 * RATE)
+    music = music * gain(MUSIC_LUFS - measure(music)[0]) * duck_curve(spans, how)
+    fade = int(how["fade"] * RATE)
     music[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
     out = voice + music
     # Dos vueltas: el limitador resta algo de volumen y la segunda lo compensa.
@@ -148,7 +155,7 @@ if __name__ == "__main__":
     args.out.mkdir(parents=True, exist_ok=True)
     for vid in args.ids or lines_by_id:
         print(vid)
-        audio = mix(lines_by_id[vid], speaker, args.musica or ROOT / "public" / products[vid]["musicPath"])
+        audio = mix(lines_by_id[vid], speaker, args.musica or ROOT / "public" / products[vid]["musicPath"], MIXES.get(vid, MIX))
         with tempfile.TemporaryDirectory() as tmp:
             wav = f"{tmp}/a.wav"
             sf.write(wav, audio, RATE, subtype="PCM_24")

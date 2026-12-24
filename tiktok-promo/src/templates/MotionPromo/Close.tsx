@@ -6,7 +6,7 @@ import { Burst, Draw, type FilmProps, Item, Label, Shade, Words, bounce, clamp, 
 import { CLOSE } from "./timing";
 
 type Film = React.FC<FilmProps>;
-export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film] };
+export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film]; tall?: boolean };
 
 /** Vuelta entera del producto con precio, marca y sello de "inventada". */
 const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent }) => {
@@ -99,7 +99,7 @@ export const Close: React.FC<CloseProps> = (props) => {
   const shop = go(f, CLOSE.shop - 3, 13);
   const k = lerp(lerp(1, 0.4, pull), 0.31, shop);
   const y = lerp(lerp(960, 1010, pull), 1222, shop) + Math.sin(f * 0.2) * 7 * pull;
-  const replay = clamp((f - CLOSE.replay) * 3.1 + 4, 0, 288);
+  const replay = clamp((f - CLOSE.replay) * (props.tall ? 2.5 : 3.1) + 4, 0, 288);
   const flash = go(f, CLOSE.replay - 2, 3) * (1 - go(f, CLOSE.replay + 1, 7));
   const side = (i: number) => bounce(f, CLOSE.shop + 9 + i * 5, 13, 150);
   const dark = mix(ink, "#000000", 0.2);
@@ -121,8 +121,11 @@ export const Close: React.FC<CloseProps> = (props) => {
         <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />
       </Phone>
       {f > CLOSE.shop - 4 ? <Awning f={f} ink={ink} accent={accent} /> : null}
-      <Words f={f} y={262} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />
-      <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />
+      {/* `tall` deja sitio a las tildes de «vídeo» y «así» */}
+      {props.tall ? <Words f={f} y={258} tilde={0.16} gap={0.32} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 4, color: "#ffffff", size: 160 }, { t: "vídeo no!", at: CLOSE.notVideo + 5, color: accent, size: 190 }]} /> : null}
+      {props.tall ? <Words f={f} y={258} tilde={0.16} gap={0.32} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 142 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 142 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 170 }]} /> : null}
+      {props.tall ? null : <Words f={f} y={262} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />}
+      {props.tall ? null : <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />}
     </AbsoluteFill>
   );
 };
