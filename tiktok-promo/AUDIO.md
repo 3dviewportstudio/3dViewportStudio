@@ -20,9 +20,19 @@ Voces sintéticas en español con zeta de España. No copian a ninguna persona c
 
 | Voz | De dónde sale | Licencia |
 |---|---|---|
-| `liam` (la elegida) | ElevenLabs Multilingual v2, voz de catálogo Liam (`TX3LPaxmHKxFdv7VOQHJ`), generada a través de Composio | **Sin confirmar para uso comercial** (ver abajo) |
+| `mateo` (la elegida) | Voice Studio 0.6.3 con el motor VoxCPM2, voz inventada a partir de una descripción | Apache 2.0, uso comercial permitido |
+| `liam` (descartada) | ElevenLabs Multilingual v2, voz de catálogo Liam (`TX3LPaxmHKxFdv7VOQHJ`), generada a través de Composio | **Sin confirmar para uso comercial** (ver abajo) |
 | `santa`, `alex`, `puck` | Kokoro 82M v1.0 (voces `em_santa`, `em_alex` y mezcla `em_alex` + `am_puck`) | Apache 2.0, uso comercial permitido |
 | `davefx` | Piper `es_ES-davefx-medium` | Datos y modelo base CC0 según su ficha |
+
+### Voz `mateo`
+
+- **Origen**: https://github.com/debpalash/VoiceStudio con el motor `voxcpm2` (https://huggingface.co/openbmb/VoxCPM2). El motor de serie de Voice Studio (OmniVoice) no permite uso comercial: no usarlo.
+- **No imita a nadie**: se creó con el texto "年轻男性，西班牙马德里口音，自然、开朗、亲切，像在和朋友聊天" (chico joven, acento de Madrid, natural, alegre y cercano), semilla 10.
+  La primera grabación, `referencia.flac`, sirve de modelo para que todas las frases suenen a la misma persona.
+- **Grabaciones**: una por frase en `public/voz/mateo/`, con el nombre de `audio` en `data/voces.json`. Se pueden subir a git.
+- **Ajustes**: `language=es`, `num_step=10`, `effect_preset=raw`. Se graban varias tomas y se elige la que dice bien todas las palabras y la zeta.
+- **Aviso**: la ficha de VoxCPM2 pide señalar que el audio está hecho con IA. Al publicar, activa la etiqueta de contenido con IA de la red social.
 
 ### Voz `liam`
 
@@ -35,11 +45,11 @@ Voces sintéticas en español con zeta de España. No copian a ninguna persona c
 
 ## Hacer un vídeo
 
-Carpeta de modelos (no está en git; la voz `liam` no la usa): `kokoro-v1.0.onnx`, `voices-v1.0.bin` y, para `davefx`, su `.onnx` y `.onnx.json`.
+Carpeta de modelos (no está en git; las voces `mateo` y `liam` no la usan): `kokoro-v1.0.onnx`, `voices-v1.0.bin` y, para `davefx`, su `.onnx` y `.onnx.json`.
 
 ```
 node scripts/render.mjs --data=data/ejemplos.json --only=ejemplo-mochilunga
-python scripts/add-voice.py <modelos> out/final ejemplo-mochilunga --voz liam
+python scripts/add-voice.py <modelos> out/final ejemplo-mochilunga --voz mateo
 ```
 
 El resultado sale a -14 LUFS con picos por debajo de -1 dBTP. `--solo-audio` saca solo el sonido para probar.

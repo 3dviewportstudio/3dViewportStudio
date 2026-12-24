@@ -1,7 +1,7 @@
 """Pone voz y música a los vídeos ya renderizados. La música baja sola cuando se habla.
 
 Uso: python scripts/add-voice.py <carpeta de modelos> <carpeta de salida> [id...] [--solo-audio] [--voz nombre]
-La voz "liam" usa grabaciones ya hechas (carpeta voz/); las demás se generan con kokoro-onnx o piper-tts.
+Las voces "mateo" y "liam" usan grabaciones ya hechas; las demás se generan con kokoro-onnx o piper-tts.
 Necesita ffmpeg, numpy y soundfile.
 Frases y momentos: data/voces.json. Música: musicPath de data/ejemplos.json. Voces y licencias: AUDIO.md.
 """
@@ -18,6 +18,7 @@ VOICE_LUFS, MUSIC_LUFS, DUCK_DB = -15.0, -17.0, -12.0  # antes del ajuste final
 
 # Files: carpeta con una grabación por frase ("audio" en voces.json). Kokoro: mezcla de timbres de la propia librería. Piper: archivo del modelo.
 VOICES = {
+    "mateo": {"files": "public/voz/mateo"},
     "liam": {"files": "voz"},
     "santa": {"kokoro": {"em_santa": 1.0}},
     "alex": {"kokoro": {"em_alex": 1.0}},
@@ -137,7 +138,7 @@ if __name__ == "__main__":
     parser.add_argument("models", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("ids", nargs="*")
-    parser.add_argument("--voz", choices=VOICES, default="liam")
+    parser.add_argument("--voz", choices=VOICES, default="mateo")
     parser.add_argument("--musica", type=Path, help="otra música, solo para probar")
     parser.add_argument("--solo-audio", action="store_true", help="saca un mp3 sin vídeo")
     args = parser.parse_args()
