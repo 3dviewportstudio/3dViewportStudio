@@ -1,8 +1,8 @@
 """Secuencias 3D para la plantilla MotionPromo: giros, vaivén y planos de detalle de los productos de scripts/3d.
 
 No cambia los modelos: ejecuta su script y sustituye la foto final por una cámara animada.
-Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila> <fuente.ttf> <carpeta de salida> [secuencia...]
-Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza, con los contornos unidos.
+Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila|perfume> <fuente.ttf> <carpeta de salida> [secuencia...]
+Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza y perfume, con los contornos unidos.
 Salta las imágenes ya hechas. Después, scripts/motion/empaquetar.py las pasa a public/motion/.
 """
 import math
@@ -183,8 +183,48 @@ if name == "mochila":
     SEQ["bolsillo"] = bolsillo
     SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
 
+if name == "perfume":
+    # Tapón y pulverizador salen sueltos, con la misma cámara, para animarlos por encima del frasco.
+    part = lambda ob: "tapon" if ob.name.startswith("tapon") else "bomba" if ob.name.startswith(("bomba", "pulsador")) else "frasco"
+
+    def solo(*parts):
+        for ob in [o for o in sc.objects if o.type == "MESH"]:
+            ob.hide_render = part(ob) not in parts
+
+    def piezas():
+        aim()
+        for i, p in enumerate(("tapon", "bomba")):
+            solo(p); shot("piezas", i)
+        solo("tapon", "bomba", "frasco")
+
+    def pulsa():
+        aim(); solo("bomba", "frasco")
+        push = [o for o in sc.objects if o.name.startswith("pulsador")]
+        for i in range(6):
+            for o in push:
+                o.location.z = -0.12 * smooth(i / 5)
+            shot("pulsa", i)
+        for o in push:
+            o.location.z = 0
+        solo("tapon", "bomba", "frasco")
+
+    def rellena():
+        aim()
+        for i in range(26):
+            if (out / name / f"rellena-{i:03d}.png").exists():
+                continue
+            ns["fill"](0.06 + 0.74 * i / 25)
+            pivot.animation_data_clear()
+            pivot.rotation_euler.z = 0
+            bpy.context.view_layer.update()
+            hang(); solo("frasco"); shot("rellena", i)
+        ns["fill"](0.80); hang(); solo("tapon", "bomba", "frasco")
+
+    SEQ.update(piezas=piezas, pulsa=pulsa, rellena=rellena)
+    SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
+
 if "prueba" in wanted:  # una imagen suelta de cada secuencia, para mirar antes de lanzar todo
-    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0}
+    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "piezas": 0, "pulsa": 5, "rellena": 8}
     globals()["shot"] = lambda seq, i, *a: real_shot(seq, i, *a) if i == keep[seq] else None
     wanted = list(SEQ)
 for seq in wanted or SEQ:

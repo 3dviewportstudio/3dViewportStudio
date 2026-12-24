@@ -64,5 +64,26 @@
       { "x": 0.5, "y": 0.29, "zoom": 1.55, "rotate": -4 }
     ],
     "exampleLabel": "EJEMPLO · Marca inventada"
+  },
+  {
+    "id": "ejemplo-perfumbra",
+    "motion": "perfume",
+    "hookText": "No huele a nada.\n¡Todavía!",
+    "name": "Perfume recargable",
+    "brand": "Perfumbra",
+    "price": "34,90 €",
+    "ctaText": "¿Quieres un vídeo así\npara tu tienda?",
+    "accentColor": "#DDB0F0",
+    "backgroundColor": "#4A1236",
+    "stageColor": "#FFD9C7",
+    "imagePath": "products/ejemplo-perfumbra.png",
+    "musicPath": "audio/retro-synths.mp3",
+    "features": ["Cristal que pesa", "Un toque\ny niebla", "Se rellena"],
+    "shots": [
+      { "x": 0.5, "y": 0.5, "zoom": 0.98, "rotate": -6 },
+      { "x": 0.5, "y": 0.3, "zoom": 1.5, "rotate": 4 },
+      { "x": 0.5, "y": 0.66, "zoom": 1.35, "rotate": -4 }
+    ],
+    "exampleLabel": "EJEMPLO · Marca inventada"
   }
 ]

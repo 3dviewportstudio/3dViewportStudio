@@ -60,7 +60,7 @@ export const Shade: React.FC<{ x: number; y: number; w: number; color?: string; 
 
 export type Line = { t: string; at: number; color: string; size?: number };
 /** Titular cinético: las letras suben de una en una desde detrás de una línea y se van hacia arriba en `out`. */
-export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; w?: number; align?: "left" | "center" | "right"; out?: number; shadow?: string }> = ({ f, lines, y, x = 120, w = 840, align = "center", out = 1e6, shadow }) => {
+export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; w?: number; align?: "left" | "center" | "right"; out?: number; shadow?: string; tilde?: number }> = ({ f, lines, y, x = 120, w = 840, align = "center", out = 1e6, shadow, tilde = 0 }) => {
   if (f < Math.min(...lines.map((l) => l.at)) || f > out + 12) return null;
   return (
     <div style={{ position: "absolute", left: x - 60, top: y, width: w + 120, padding: "0 60px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: align === "center" ? "center" : align === "left" ? "flex-start" : "flex-end" }}>
@@ -69,7 +69,7 @@ export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; 
         const { fontSize } = fitText({ text, maxWidth: w, maxHeight: 9999, maxFontSize: line.size ?? 260, maxLines: 1, weight: 900, family: displayFamily, lineHeight: 1, letterSpacing: 0 });
         const letters = [...text];
         return (
-          <div key={i} style={{ overflow: "hidden", whiteSpace: "pre", fontFamily: displayFamily, fontWeight: 900, fontSize, lineHeight: 1, height: "0.97em", marginBottom: "-0.13em", padding: "0 0.05em", color: line.color, filter: shadow ? `drop-shadow(0 6px 18px ${shadow})` : undefined }}>
+          <div key={i} style={{ overflow: "hidden", whiteSpace: "pre", fontFamily: displayFamily, fontWeight: 900, fontSize, lineHeight: 1, height: "0.97em", marginBottom: "-0.13em", marginTop: `${-tilde}em`, padding: `${tilde}em 0.05em 0`, color: line.color, filter: shadow ? `drop-shadow(0 6px 18px ${shadow})` : undefined }}>
             {letters.map((c, k) => {
               const inn = pop(f, VIDEO.fps, line.at + k * 0.7, { damping: 14, stiffness: 210, mass: 0.6 });
               const leave = go(f, out + k * 0.25 + i, 8, Easing.in(Easing.cubic));
@@ -164,6 +164,28 @@ export const ZipWipe: React.FC<WipeProps> = ({ f, at, color, children }) => {
           </g>
         </Draw>
       )}
+    </>
+  );
+};
+
+/** Perfume: gotas de niebla que crecen por toda la pantalla y descubren el fondo nuevo. */
+const DROPS = Array.from({ length: 54 }, (_, i) => {
+  const [col, row] = [i % 6, Math.floor(i / 6)];
+  return { x: col * 216 + rnd(`nx${i}`, -50, 50), y: row * 240 + rnd(`ny${i}`, -50, 50), late: rnd(`nl${i}`, 0, 2.5) + (5 - col) * 0.5, i };
+});
+const drops = (f: number, at: number, length: number) =>
+  DROPS.map(({ x, y, late }) => {
+    const r = go(f, at + late, length - late, Easing.in(Easing.quad)) * 270;
+    return r <= 0.5 ? "" : `M${(x - r).toFixed(1)} ${y.toFixed(1)}a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(2 * r).toFixed(1)} 0a${r.toFixed(1)} ${r.toFixed(1)} 0 1 0 ${(-2 * r).toFixed(1)} 0Z`;
+  }).join("");
+export const MistWipe: React.FC<WipeProps> = ({ f, at, color, children }) => {
+  if (f <= at) return null;
+  const done = f >= at + WIPE + 5;
+  const hole = drops(f, at + 2, WIPE + 3);
+  return (
+    <>
+      {done ? null : <Draw style={{ filter: "blur(16px)" }}><path d={drops(f, at, WIPE + 2)} fill={color} opacity={0.85} /></Draw>}
+      <AbsoluteFill style={done ? undefined : { clipPath: `path("${hole || "M0 0Z"}")` }}>{children}</AbsoluteFill>
     </>
   );
 };
