@@ -16,20 +16,30 @@ así los cambios de plano (`timing.ts`) caen con la música. Para otra canción,
 
 ## Voz (`scripts/add-voice.py --voz`)
 
-Voces sintéticas con pronunciación de España. No copian a ninguna persona concreta por encargo.
+Voces sintéticas en español con zeta de España. No copian a ninguna persona concreta por encargo.
 
 | Voz | De dónde sale | Licencia |
 |---|---|---|
+| `liam` (la elegida) | ElevenLabs Multilingual v2, voz de catálogo Liam (`TX3LPaxmHKxFdv7VOQHJ`), generada a través de Composio | **Sin confirmar para uso comercial** (ver abajo) |
 | `santa`, `alex`, `puck` | Kokoro 82M v1.0 (voces `em_santa`, `em_alex` y mezcla `em_alex` + `am_puck`) | Apache 2.0, uso comercial permitido |
 | `davefx` | Piper `es_ES-davefx-medium` | Datos y modelo base CC0 según su ficha |
 
+### Voz `liam`
+
+- **Permiso**: ElevenLabs permite el uso comercial a quien tiene un plan de pago suyo (https://elevenlabs.io/terms-of-use, 24-12-2026).
+  Estas grabaciones se pagaron a través de Composio y no hemos encontrado un texto que diga que ese permiso nos llega.
+  Antes de publicar: confirmarlo por escrito o volver a generarlas con un plan de pago propio.
+- **Grabaciones**: una por frase en `voz/`, con el nombre de `audio` en `data/voces.json`. No están en git porque el repositorio es público.
+- **Ajustes**: stability 0.4, similarity_boost 0.75, style 0.2, use_speaker_boost.
+- **Zeta**: la voz es de origen inglés y lee z y c como s. Se fuerza escribiendo `θ`: `luθ`, `a-θul`, `a-θero`, `u ese be θe`.
+
 ## Hacer un vídeo
 
-Carpeta de modelos (no está en git): `kokoro-v1.0.onnx`, `voices-v1.0.bin` y, para `davefx`, su `.onnx` y `.onnx.json`.
+Carpeta de modelos (no está en git; la voz `liam` no la usa): `kokoro-v1.0.onnx`, `voices-v1.0.bin` y, para `davefx`, su `.onnx` y `.onnx.json`.
 
 ```
 node scripts/render.mjs --data=data/ejemplos.json --only=ejemplo-mochilunga
-python scripts/add-voice.py <modelos> out/final ejemplo-mochilunga --voz santa
+python scripts/add-voice.py <modelos> out/final ejemplo-mochilunga --voz liam
 ```
 
 El resultado sale a -14 LUFS con picos por debajo de -1 dBTP. `--solo-audio` saca solo el sonido para probar.
