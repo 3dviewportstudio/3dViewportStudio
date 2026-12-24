@@ -34,6 +34,9 @@ function validate(products) {
       throw new Error(`${where}: "oldPrice" y "discountBadge" van juntos: pon los dos o ninguno.`);
     }
     if (!/^[a-z0-9_-]+$/i.test(p.id)) throw new Error(`${where}: "id" solo admite letras, números, - y _.`);
+    if (p.motion && !["lampara", "taza", "mochila"].includes(p.motion)) {
+      throw new Error(`${where}: "motion" solo admite lampara, taza o mochila.`);
+    }
     if (ids.has(p.id)) throw new Error(`${where}: "id" repetido.`);
     ids.add(p.id);
     for (const key of ["accentColor", "backgroundColor", ...(p.stageColor ? ["stageColor"] : [])]) {
@@ -64,7 +67,7 @@ const serveUrl = await bundle({
 
 for (const product of products) {
   const inputProps = { product, showWatermark: demo };
-  const composition = await selectComposition({ serveUrl, id: "TikTokShopPromo", inputProps, browserExecutable });
+  const composition = await selectComposition({ serveUrl, id: product.motion ? "MotionPromo" : "TikTokShopPromo", inputProps, browserExecutable });
   const output = path.join(root, "out", `${product.id}${demo ? "-demo" : ""}.mp4`);
   await renderMedia({
     composition,

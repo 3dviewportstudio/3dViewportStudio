@@ -1,6 +1,7 @@
 [
   {
     "id": "ejemplo-lumbrika",
+    "motion": "lampara",
     "hookText": "Tu luz azul\ndonde quieras",
     "name": "Lámpara de mesa recargable",
     "brand": "Lumbrika",
@@ -22,6 +23,7 @@
   },
   {
     "id": "ejemplo-tazuro",
+    "motion": "taza",
     "hookText": "Café caliente,\nsin prisas",
     "name": "Taza térmica",
     "brand": "Tazuro",
@@ -43,6 +45,7 @@
   },
   {
     "id": "ejemplo-mochilunga",
+    "motion": "mochila",
     "hookText": "Todo tu día\nen una mochila",
     "name": "Mochila urbana",
     "brand": "Mochilunga",
