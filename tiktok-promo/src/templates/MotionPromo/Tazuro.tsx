@@ -157,7 +157,7 @@ export const Tazuro: React.FC<FilmProps> = ({ f }) => {
       {f < 160 ? <Shade x={pose.x - 60} y={pose.y + pose.s * 0.482} w={pose.s * 0.75} color={NAVY} o={0.45} /> : null}
       {f < 88 ? <Steam f={f} x={530} y={735} h={420} /> : null}
       <Words f={f} y={262} out={28} lines={[{ t: "Café", at: -5, color: BLUE, size: 220 }, { t: "caliente", at: 8, color: BLUE, size: 220 }]} />
-      <Words f={f} y={262} out={82} lines={[{ t: "sin", at: 30, color: WHITE, size: 220 }, { t: "prisas", at: 36, color: BLUE, size: 220 }]} shadow={alpha(NAVY, 0.18)} />
+      <Words f={f} y={262} out={82} lines={[{ t: "sin", at: 30, color: NAVY, size: 220 }, { t: "prisas", at: 36, color: BLUE, size: 220 }]} shadow={alpha(NAVY, 0.18)} />
       <Item
         pose={{ ...pose, x: pose.x + lift * 40, y: pose.y - lift * 60 + (f < 84 ? (1 - land) * -60 : 0), s: pose.s * (1 + wobble(f, SNAP) * 0.02 + wobble(f, GRAB) * 0.02), r: lift * -8 + wobble(f, SNAP) * 1.2 }}
         src={src}

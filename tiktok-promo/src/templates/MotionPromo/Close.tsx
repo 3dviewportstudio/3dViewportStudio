@@ -6,7 +6,7 @@ import { Burst, Draw, type FilmProps, Item, Label, Shade, Words, bounce, clamp, 
 import { CLOSE } from "./timing";
 
 type Film = React.FC<FilmProps>;
-export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; film: Film; others: [Film, Film] };
+export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film] };
 
 /** Vuelta entera del producto con precio, marca y sello de "inventada". */
 const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent }) => {
@@ -44,7 +44,7 @@ const Phone: React.FC<{ x: number; y: number; k: number; r?: number; ink: string
 /** Mesa de edición: pistas que corren y un cabezal, para que se vea que esto es un vídeo hecho a mano. */
 const Editor: React.FC<{ f: number; ink: string; accent: string; light: string }> = ({ f, ink, accent, light }) => {
   const move = (f - 340) * 11;
-  const k = bounce(f, 347, 15) * (1 - go(f, CLOSE.shop - 4, 9, Easing.in(Easing.quad)));
+  const k = bounce(f, 347, 15) * (1 - go(f, CLOSE.shop - 10, 8, Easing.in(Easing.quad)));
   return (
     <Draw style={{ transform: `translateY(${(1 - k) * 600}px)` }}>
       <rect x={-20} y={1418} width={1120} height={620} rx={40} fill={mix(ink, "#000000", 0.45)} />
@@ -94,7 +94,7 @@ const Awning: React.FC<{ f: number; ink: string; accent: string }> = ({ f, ink, 
 };
 
 export const Close: React.FC<CloseProps> = (props) => {
-  const { f, ink, accent, light, film: Film, others: [Left, Right] } = props;
+  const { f, ink, accent, cta, light, film: Film, others: [Left, Right] } = props;
   const pull = go(f, CLOSE.pull, 13);
   const shop = go(f, CLOSE.shop - 3, 13);
   const k = lerp(lerp(1, 0.4, pull), 0.31, shop);
@@ -122,7 +122,7 @@ export const Close: React.FC<CloseProps> = (props) => {
       </Phone>
       {f > CLOSE.shop - 4 ? <Awning f={f} ink={ink} accent={accent} /> : null}
       <Words f={f} y={262} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />
-      <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: mix(accent, ink, 0.45), size: 200 }]} />
+      <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />
     </AbsoluteFill>
   );
 };
