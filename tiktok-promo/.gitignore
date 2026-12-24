@@ -6,4 +6,4 @@ data/*.local.json
 public/products/local/
 public/products/ilustraciones/
 # Grabaciones de voz de pago: no se suben, ver AUDIO.md
-voz
+/voz/
