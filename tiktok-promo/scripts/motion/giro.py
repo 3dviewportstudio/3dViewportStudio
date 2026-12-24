@@ -1,8 +1,8 @@
 """Secuencias 3D para la plantilla MotionPromo: giros, vaivén y planos de detalle de los productos de scripts/3d.
 
 No cambia los modelos: ejecuta su script y sustituye la foto final por una cámara animada.
-Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila> <fuente.ttf> <carpeta de salida> [secuencia...]
-Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza, con los contornos unidos.
+Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila|auriculares> <fuente.ttf> <carpeta de salida> [secuencia...]
+Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza y auriculares, con los contornos unidos.
 Salta las imágenes ya hechas. Después, scripts/motion/empaquetar.py las pasa a public/motion/.
 """
 import math
@@ -39,7 +39,7 @@ bpy.context.view_layer.update()
 
 def hang():
     for ob in sc.objects:
-        if ob.type == "MESH" and ob.parent is None:
+        if (ob.type == "MESH" or ob.name.startswith("bisagra")) and ob.parent is None:
             ob.parent = pivot
             ob.matrix_parent_inverse = pivot.matrix_world.inverted() if not pivot.rotation_euler.z else ob.matrix_parent_inverse
 
@@ -119,11 +119,11 @@ def spin(seq, n, curve, turns=360):
         shot(seq, i, f, True)
 
 
-def vaiven():
+def vaiven(amp=24):
     """Medio ciclo de un vaivén de 90 fotogramas (la otra mitad es la misma al revés). El 22 o 23 es casi la foto."""
     aim()
     for i in range(46):
-        shot("vaiven", i, lambda k: -24 * math.cos(2 * math.pi * k / 90))
+        shot("vaiven", i, lambda k: -amp * math.cos(2 * math.pi * k / 90))
 
 
 SEQ = {"vaiven": vaiven}
@@ -182,9 +182,22 @@ if name == "mochila":
 
     SEQ["bolsillo"] = bolsillo
     SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
+if name == "auriculares":
+    def pliega():
+        """Se ponen casi de frente y se pliegan; al revés, se abren y vuelven a la pose de la foto."""
+        for i in range(26):
+            k = smooth(clamp(i / 25))
+            aim(pitch=9 + 11 * k)
+            ns["fold"](smooth(clamp((i - 3) / 20)))
+            shot("pliega", i, lambda _: 34 * k)
+        ns["fold"](0)
+
+    SEQ["pliega"] = pliega
+    SEQ["vaiven"] = lambda: vaiven(13)  # más giro taparía una concha con la otra
+    SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
 
 if "prueba" in wanted:  # una imagen suelta de cada secuencia, para mirar antes de lanzar todo
-    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0}
+    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "pliega": 25}
     globals()["shot"] = lambda seq, i, *a: real_shot(seq, i, *a) if i == keep[seq] else None
     wanted = list(SEQ)
 for seq in wanted or SEQ:

@@ -5,9 +5,10 @@ import { Watermark } from "../../components/Watermark";
 import { useFontReady } from "../../theme/font";
 import type { PromoProps } from "../../types";
 import { Close } from "./Close";
-import { LightWipe, WaveWipe, ZipWipe } from "./kit";
+import { EqWipe, LightWipe, WaveWipe, ZipWipe } from "./kit";
 import { Lumbrika } from "./Lumbrika";
 import { Mochilunga } from "./Mochilunga";
+import { Sondrilo } from "./Sondrilo";
 import { Tazuro } from "./Tazuro";
 import { CUTS, WIPE } from "./timing";
 
@@ -16,13 +17,15 @@ const FILMS = {
   lampara: { film: Lumbrika, wipe: LightWipe, wipeColor: "#ffffff", spin: 46 },
   taza: { film: Tazuro, wipe: WaveWipe, wipeColor: "#5A321C", spin: 40 },
   mochila: { film: Mochilunga, wipe: ZipWipe, wipeColor: "#F2A624", spin: 40 },
+  auriculares: { film: Sondrilo, wipe: EqWipe, wipeColor: "#FF6B57", spin: 40 },
 } as const;
 const COLORS = {
   lampara: { light: "#D3EAFF", ink: "#0A1738", accent: "#4DB2FF", cta: "#1467C4" },
   taza: { light: "#DCEBFA", ink: "#122E6B", accent: "#F5BC62", cta: "#1F4FB5" },
   mochila: { light: "#FBE8C4", ink: "#123F37", accent: "#F2A624", cta: "#A8452F" },
+  auriculares: { light: "#E9DDFB", ink: "#2E1140", accent: "#FFC93C", cta: "#6930C9" },
 } as const;
-const OTHERS = { lampara: [Tazuro, Mochilunga], taza: [Mochilunga, Lumbrika], mochila: [Lumbrika, Tazuro] } satisfies Record<keyof typeof FILMS, [React.FC<{ f: number }>, React.FC<{ f: number }>]>;
+const OTHERS = { lampara: [Tazuro, Mochilunga], taza: [Mochilunga, Lumbrika], mochila: [Lumbrika, Tazuro], auriculares: [Tazuro, Mochilunga] } satisfies Record<keyof typeof FILMS, [React.FC<{ f: number }>, React.FC<{ f: number }>]>;
 
 export const MotionPromo: React.FC<PromoProps> = ({ product, showWatermark }) => {
   const f = useCurrentFrame();

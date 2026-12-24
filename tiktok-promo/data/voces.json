@@ -19,5 +19,12 @@
     { "at": 5.55, "max": 1.9, "audio": "mochilunga-3.flac", "text": "Bolsillo delantero." },
     { "at": 7.6, "max": 2.2, "audio": "mochilunga-4.flac", "text": "¡Y además, repele el agua!" },
     { "at": 10.15, "max": 4.5, "audio": "cierre.flac", "text": "La marca es inventada. ¡Pero el vídeo no! ¿Quieres uno así para tu tienda?" }
+  ],
+  "ejemplo-sondrilo": [
+    { "at": 0.25, "max": 2.6, "audio": "sondrilo-1.flac", "text": "¡Apaga el ruido y sube la música!" },
+    { "at": 3.3, "max": 2.1, "audio": "sondrilo-2.flac", "text": "¡Adiós al ruido de fuera!" },
+    { "at": 5.55, "max": 1.9, "audio": "sondrilo-3.flac", "text": "Cuarenta horas de batería." },
+    { "at": 7.6, "max": 2.2, "audio": "sondrilo-4.flac", "text": "¡Y plegados, caben en el bolso!" },
+    { "at": 10.15, "max": 4.5, "audio": "cierre.flac", "text": "La marca es inventada. ¡Pero el vídeo no! ¿Quieres uno así para tu tienda?" }
   ]
 }

@@ -25,7 +25,7 @@ export type Product = {
   /** "luz": el producto ilumina la escena y, en el 2.º beneficio, sube en tres niveles. "vapor": sale humo de arriba. */
   effect?: "luz" | "vapor";
   /** Vídeo con animación gráfica propia (plantilla MotionPromo). Si falta, se usa TikTokShopPromo. */
-  motion?: "lampara" | "taza" | "mochila";
+  motion?: "lampara" | "taza" | "mochila" | "auriculares";
   watermarkText?: string;
   /** Solo para marcas inventadas: aviso fijo todo el vídeo y cierre sin carrito ni flechas. */
   exampleLabel?: string;

@@ -64,5 +64,26 @@
       { "x": 0.5, "y": 0.29, "zoom": 1.55, "rotate": -4 }
     ],
     "exampleLabel": "EJEMPLO · Marca inventada"
+  },
+  {
+    "id": "ejemplo-sondrilo",
+    "motion": "auriculares",
+    "hookText": "Apaga el ruido\nsube la música",
+    "name": "Auriculares inalámbricos",
+    "brand": "Sondrilo",
+    "price": "49,90 €",
+    "ctaText": "¿Quieres un vídeo así\npara tu tienda?",
+    "accentColor": "#FFC93C",
+    "backgroundColor": "#2E1140",
+    "stageColor": "#E9DDFB",
+    "imagePath": "products/ejemplo-sondrilo.png",
+    "musicPath": "audio/everything-is-groovy.mp3",
+    "features": ["Cancelan el ruido", "40 horas\nde batería", "Se pliegan"],
+    "shots": [
+      { "x": 0.5, "y": 0.5, "zoom": 0.98, "rotate": -6 },
+      { "x": 0.68, "y": 0.62, "zoom": 1.35, "rotate": 5 },
+      { "x": 0.45, "y": 0.3, "zoom": 1.4, "rotate": -4 }
+    ],
+    "exampleLabel": "EJEMPLO · Marca inventada"
   }
 ]

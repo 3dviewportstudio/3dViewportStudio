@@ -34,8 +34,8 @@ function validate(products) {
       throw new Error(`${where}: "oldPrice" y "discountBadge" van juntos: pon los dos o ninguno.`);
     }
     if (!/^[a-z0-9_-]+$/i.test(p.id)) throw new Error(`${where}: "id" solo admite letras, números, - y _.`);
-    if (p.motion && !["lampara", "taza", "mochila"].includes(p.motion)) {
-      throw new Error(`${where}: "motion" solo admite lampara, taza o mochila.`);
+    if (p.motion && !["lampara", "taza", "mochila", "auriculares"].includes(p.motion)) {
+      throw new Error(`${where}: "motion" solo admite lampara, taza, mochila o auriculares.`);
     }
     if (ids.has(p.id)) throw new Error(`${where}: "id" repetido.`);
     ids.add(p.id);

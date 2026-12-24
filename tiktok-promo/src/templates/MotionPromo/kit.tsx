@@ -168,6 +168,21 @@ export const ZipWipe: React.FC<WipeProps> = ({ f, at, color, children }) => {
   );
 };
 
+/** Auriculares: suben unas barras de ecualizador, cada una a su ritmo, y detrás llega el fondo nuevo. */
+export const EqWipe: React.FC<WipeProps> = ({ f, at, color, children }) => {
+  const cols = 9;
+  const tops = (delay: number) => Array.from({ length: cols }, (_, i) => lerp(1960, -20, go(f, at + delay + rnd(`eq${i}`, 0, 4), WIPE, Easing.inOut(Easing.quad))));
+  const steps = (delay: number): Array<[number, number]> => [...tops(delay).flatMap((y, i): Array<[number, number]> => [[i * 120, y], [(i + 1) * 120, y]]), [1080, 1920], [0, 1920]];
+  if (f <= at) return null;
+  const done = f >= at + WIPE + 8;
+  return (
+    <>
+      {done ? null : <AbsoluteFill style={{ background: color, clipPath: poly(steps(0)) }} />}
+      <AbsoluteFill style={done ? undefined : { clipPath: poly(steps(4)) }}>{children}</AbsoluteFill>
+    </>
+  );
+};
+
 /** Pone los fondos uno sobre otro con la transición del producto en cada corte. */
 export const Backs: React.FC<{ f: number; wipe: React.FC<WipeProps>; color: string; scenes: ReactNode[] }> = ({ f, wipe: Wipe, color, scenes }) => (
   <>
