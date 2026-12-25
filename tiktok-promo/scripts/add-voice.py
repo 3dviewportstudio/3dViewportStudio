@@ -16,8 +16,8 @@ RATE, SECONDS = 48000, 15.0
 LOUDNESS, PEAK = -14.0, -1.5  # LUFS y dBTP del resultado
 VOICE_LUFS, MUSIC_LUFS, DUCK_DB = -15.0, -17.0, -12.0  # antes del ajuste final
 # Mezcla propia de un vídeo: cuánto baja la música, pausa mínima (s) para que suba, lo que tarda en subir, cuánto antes de la frase ya está baja, fundido final y pausas dentro de una frase.
-MIX = {"duck": DUCK_DB, "gap": 0.7, "rise": 0.35, "lead": 0.0, "fade": 0.4, "rests": []}
-MIXES = {"ejemplo-perfumbra": {"duck": -8.0, "gap": 0.25, "rise": 0.12, "lead": 0.08, "fade": 0.15, "rests": [(12.25, 13.15)]}}
+MIX = {"duck": DUCK_DB, "gap": 0.7, "rise": 0.35, "lead": 0.0, "fade": 0.4, "rests": [], "eq": "anull"}
+MIXES = {"ejemplo-perfumbra": {"duck": -8.0, "gap": 0.25, "rise": 0.12, "lead": 0.08, "fade": 0.15, "rests": [(12.25, 13.15)], "eq": "bass=g=-5:f=150,equalizer=f=1500:t=q:w=0.7:g=3"}}
 
 # Files: carpeta con una grabación por frase ("audio" en voces.json). Kokoro: mezcla de timbres de la propia librería. Piper: archivo del modelo.
 VOICES = {
@@ -125,7 +125,7 @@ def duck_curve(spans: list[tuple[float, float]], how: dict = MIX) -> np.ndarray:
 def mix(lines: list[dict], speaker, music_path: Path, how: dict = MIX) -> np.ndarray:
     voice, spans = voice_track(lines, speaker)
     data, rate = sf.read(music_path, always_2d=True)
-    music = filtered(data, rate, "anull")[: int(SECONDS * RATE)]
+    music = filtered(data, rate, how["eq"])[: int(SECONDS * RATE)]
     if len(music) < int(SECONDS * RATE):
         raise SystemExit(f"{music_path.name} dura menos de {SECONDS:.0f} s")
     music = music * gain(MUSIC_LUFS - measure(music)[0]) * duck_curve(spans, how)

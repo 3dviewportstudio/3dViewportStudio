@@ -54,4 +54,4 @@ python scripts/add-voice.py <modelos> out/final ejemplo-mochilunga --voz mateo
 ```
 
 El resultado sale a -14 LUFS con picos por debajo de -1 dBTP. `--solo-audio` saca solo el sonido para probar.
-`MIXES`, en `scripts/add-voice.py`, deja la música más presente en `ejemplo-perfumbra` y la sube en sus pausas; los demás usan los valores de siempre.
+`MIXES`, en `scripts/add-voice.py`, deja la música más presente en `ejemplo-perfumbra`, la sube en sus pausas y le aclara el tono para que se oiga en el móvil; los demás usan los valores de siempre.

@@ -217,7 +217,7 @@ export const Perfumbra: React.FC<FilmProps> = ({ f }) => {
   const liftUp = go(f, 246, 8, OUT), aside = go(f, 250, 8), over = go(f, 270, 5, Easing.inOut(Easing.quad)), down = go(f, 275, 5, IN); // vuelve por encima del cuello y baja recto
   const pump = { x: -400 * aside * (1 - over), y: -430 * liftUp * (1 - go(f, 252, 9)) + 60 * aside * (1 - over) - 450 * go(f, 270, 4) * (1 - down), r: -13 * aside * (1 - over) };
   const capIn = go(f, 277, 8, IN);
-  const refill = f >= 225, loose = f >= 246 && f < 280; // con el pulverizador puesto, el tubo se ve a través del cristal
+  const refill = f >= 225, loose = f >= 247 && f < 280; // con el pulverizador puesto, el tubo se ve a través del cristal
   const body = { x: hook.x - Math.sin(rad) * pose.s * 0.475, y: hook.y + Math.cos(rad) * pose.s * 0.475 + fall + jump, s: pose.s, r: swing + wobble(f, PRESS, 0.9, 0.2) * 0.8 };
   const flat = { x: pose.s / 2, y: pose.s / 2, s: pose.s };
   const src = f < 82 ? shot("perfume", "vaiven", sway(f + 14)) : refill ? shot("perfume", loose ? "rellena" : "vacia", level(f) * 25) : shot("perfume", "pulsa", push * 5);

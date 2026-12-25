@@ -122,8 +122,8 @@ export const Close: React.FC<CloseProps> = (props) => {
       </Phone>
       {f > CLOSE.shop - 4 ? <Awning f={f} ink={ink} accent={accent} /> : null}
       {/* `tall` deja sitio a las tildes de «vídeo» y «así» */}
-      {props.tall ? <Words f={f} y={258} tilde={0.16} gap={0.32} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 4, color: "#ffffff", size: 160 }, { t: "vídeo no!", at: CLOSE.notVideo + 5, color: accent, size: 190 }]} /> : null}
-      {props.tall ? <Words f={f} y={258} tilde={0.16} gap={0.32} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 142 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 142 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 170 }]} /> : null}
+      {props.tall ? <Words f={f} y={258} tilde={0.16} gap={0.32} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 4, color: "#ffffff", size: 140, gap: 0.5 }, { t: "vídeo no!", at: CLOSE.notVideo + 5, color: accent, size: 182 }]} /> : null}
+      {props.tall ? <Words f={f} y={258} tilde={0.16} gap={0.32} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 142, gap: 0.48 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 142, gap: 0.2 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 170 }]} /> : null}
       {props.tall ? null : <Words f={f} y={262} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />}
       {props.tall ? null : <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />}
     </AbsoluteFill>
