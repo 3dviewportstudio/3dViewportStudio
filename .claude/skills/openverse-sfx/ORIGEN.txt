@@ -1,0 +1,4 @@
+Origen: https://github.com/Varnan-Tech/opendirectory (skills/openverse-sfx)
+Commit: caac7cda5621e289591e4e74b400e66ac72ad25b
+Licencia: MIT
+Nota: el límite anónimo real de búsquedas de Openverse es de 10 al día por dirección IP (cabecera x-ratelimit-limit-anon_search, 23-12-2026), no 200. En la nube la IP es compartida y puede estar agotada (error 429).
