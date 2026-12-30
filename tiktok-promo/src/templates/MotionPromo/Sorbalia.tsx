@@ -116,8 +116,9 @@ const ZipBack: React.FC<FilmProps> = ({ f }) => {
   );
 };
 const HANG = { x: 610, y: ropeY(610) + 185 };
-const Pulley: React.FC<FilmProps & { front?: boolean; angle: number }> = ({ f, front, angle }) => {
-  const x = HANG.x + (1 - go(f, 159, 12, OUT)) * -900;
+const Pulley: React.FC<FilmProps & { front?: boolean; angle: number; to: number }> = ({ f, front, angle, to }) => {
+  // Llega por la derecha, el lado de la correa, para no cruzar la botella.
+  const x = to + (1 - go(f, 159, 12, OUT)) * 700;
   const y = ropeY(x);
   return (
     <Draw>
@@ -168,31 +169,35 @@ export const Sorbalia: React.FC<FilmProps> = ({ f }) => {
   const land = bounce(f, -4, 12, 130);
   const hop = f >= SEASON && f < SEASON + 18 ? Math.sin(((f - SEASON) / 18) * Math.PI) * 95 : 0;
   const open = 15 * go(f, SPLIT - 9, 10, OUT) * (1 - go(f, JOIN - 9, 9, Easing.in(Easing.quad)));
+  // El vaivén frena hasta quedar de frente en el 95, la misma postura con la que empiezan las piezas.
+  const u = f - 32, calm = u < 39 ? u : u - (u - 39) ** 2 / 48;
   const apart = f >= 95 && f < 160;
   const hit = wobble(f, SPLIT) * 0.02 + wobble(f, JOIN) * 0.04 + HITS.reduce((a, h) => a + wobble(f, h) * 0.008, 0);
-  const src = f < 32 ? shot("botella", "giro", Math.min(39, 8 + f)) : f < 95 ? shot("botella", "vaiven", 45 - sway(f - 32)) : apart ? shot("botella", "piezas", Math.round(open)) : f < 218 ? shot("botella", "piezas", 0) : undefined;
+  const src = f < 32 ? shot("botella", "giro", Math.min(39, 8 + f)) : f < 95 ? shot("botella", "vaiven", 45 - sway(calm)) : apart ? shot("botella", "piezas", Math.round(open)) : f < 218 ? shot("botella", "piezas", 0) : undefined;
   const big = f >= 95 && f < 218 ? 1.5 : 1;
   const x = lerp(pose.x, hang.x, hung), y = lerp(pose.y, hang.y, hung) + (open / 15) * 50;
   const s = pose.s * (1 + hit) * (1 - (open / 15) * 0.1);
+  const lean = hung * rad, to = f < 172 ? x + s * (0.262 * Math.cos(lean) + 0.185 * Math.sin(lean)) : HANG.x;
   return (
     <AbsoluteFill style={{ background: "#A9EEDF", overflow: "hidden" }}>
-      <Backs f={f} wipe={TwistWipe} color={CORAL} scenes={[<PlanetBack f={f} />, <FoamBack f={f} />, <><ZipBack f={f} />{f >= 200 ? <Pulley f={f} angle={angle + 25} /> : null}</>, <WavesBack f={f} y={pose.y} s={pose.s} />]} />
+      <Backs f={f} wipe={TwistWipe} color={CORAL} scenes={[<PlanetBack f={f} />, <FoamBack f={f} />, <><ZipBack f={f} />{f >= 200 ? <Pulley f={f} angle={angle + 25} to={to} /> : null}</>, <WavesBack f={f} y={pose.y} s={pose.s} />]} />
       {f < 90 ? <Shade x={545} y={1455} w={430 - hop} color={INK} o={0.4} /> : null}
       <Words f={f} y={262} out={SEASON - 6} lines={[{ t: "Fresquita", at: -5, color: INK, size: 205 }, { t: "en verano", at: 9, color: "#C93A18", size: 205 }]} />
       <Words f={f} y={262} out={82} lines={[{ t: "Calentita", at: SEASON + 2, color: WHITE, size: 205 }, { t: "en invierno", at: SEASON + 13, color: MINT, size: 205 }]} />
       {/* La polea se queda con la cuerda: el telón se las lleva juntas y la botella sigue sola. */}
-      {f > 157 && f < 200 ? <Pulley f={f} angle={angle + 25} /> : null}
+      {f > 157 && f < 200 ? <Pulley f={f} angle={angle + 25} to={to} /> : null}
+      {/* Los estallidos van detrás de la botella y por debajo del texto. */}
+      {f > SPLIT - 6 && f < 166 ? <Draw><Burst f={f} at={SPLIT} x={540} y={1090} r={440} color={CORAL} width={16} n={16} /><Burst f={f} at={JOIN} x={540} y={1090} r={440} color={INK} width={18} n={16} /></Draw> : null}
+      {f > 236 && f < 290 ? <Draw>{HITS.map((h, i) => <Burst key={i} f={f} at={h} x={540} y={ridgeY(i, pose.y, pose.s)} r={470} color={WHITE} width={13} n={10} />)}</Draw> : null}
       {src ? <Item pose={{ x, y: y - hop + (f < 84 ? (1 - land) * -80 : 0), s: s * big, r: hung * angle + (f < 90 ? Math.sin((hop / 95) * Math.PI) * 5 : 0) }} src={src} /> : <Item pose={{ x, y, s, r: hung * angle + Math.sin(f * 0.16) * 1.1 * (1 - go(f, 285, 10)) }} src={staticFile("products/ejemplo-sorbalia.png")} />}
-      {f > 157 && f < 224 ? <Pulley f={f} angle={angle + 25} front /> : null}
+      {f > 157 && f < 224 ? <Pulley f={f} angle={angle + 25} to={to} front /> : null}
       {f > SPLIT - 6 && f < 166 ? (
         <Draw>
-          <Burst f={f} at={SPLIT} x={540} y={1090} r={560} color={CORAL} width={16} n={16} /><Burst f={f} at={JOIN} x={540} y={1090} r={560} color={INK} width={18} n={16} />
           {[[300, 860, 120], [790, 1120, 127], [320, 1330, 135], [740, 800, 142]].map(([a, b, t], i) => <Shine key={i} x={a!} y={b!} k={bounce(f, t!, 9) * (1 - go(f, t! + 12, 7)) * 1.15} />)}
         </Draw>
       ) : null}
       <Words f={f} y={262} out={155} lines={[{ t: "Se desmonta", at: 96, color: INK, size: 200 }, { t: "y se limpia", at: 116, color: "#C93A18", size: 200 }]} />
       <Words f={f} y={262} accents={0.07} out={213} lines={[{ t: "Cuélgala", at: 167, color: INK, size: 200 }, { t: "donde quieras", at: 178, color: "#C93A18", size: 200 }]} />
-      {f > 236 && f < 290 ? <Draw>{HITS.map((h, i) => <Burst key={i} f={f} at={h} x={540} y={ridgeY(i, pose.y, pose.s)} r={470} color={WHITE} width={13} n={10} />)}</Draw> : null}
       <Words f={f} y={262} out={286} lines={[{ t: "Ondas para", at: 228, color: WHITE, size: 205 }, { t: "agarrarla", at: 240, color: MINT, size: 205 }]} shadow="rgba(3,30,34,.45)" />
     </AbsoluteFill>
   );
