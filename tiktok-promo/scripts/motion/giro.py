@@ -15,6 +15,7 @@ sys.path.insert(0, str(HERE.parent / "3d"))
 sys.dont_write_bytecode = True
 import kit  # noqa: E402
 from kit import bpy, Vector, rgb  # noqa: E402
+from mathutils import Matrix  # noqa: E402
 
 name, font, out = sys.argv[1], sys.argv[2], Path(sys.argv[3]).resolve()
 wanted = sys.argv[4:]
@@ -200,7 +201,21 @@ if name == "botella":
         r.resolution_x = r.resolution_y = RES
 
     SEQ["piezas"] = piezas
-    SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
+
+    def giro():
+        """Al girar deprisa la correa se levanta, y así no se mete en el hombro al pasar por delante."""
+        aim()
+        strap = bpy.data.objects["correa"]
+        turn = lambda i: -360 * (1 - clamp(i / 39)) ** 3
+        rest = strap.matrix_basis.copy()
+        hinge = Matrix.Translation((0.56, 0, 3.65))
+        for i in range(40):
+            lift = 42 * (1 - smooth(clamp((i - 20) / 18)))
+            strap.matrix_basis = hinge @ Matrix.Rotation(math.radians(-lift), 4, "Y") @ hinge.inverted() @ rest
+            shot("giro", i, turn, True)
+        strap.matrix_basis = rest
+
+    SEQ["giro"] = giro
 
 if "prueba" in wanted:  # una imagen suelta de cada secuencia, para mirar antes de lanzar todo
     real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "piezas": 15}

@@ -117,7 +117,7 @@ const ZipBack: React.FC<FilmProps> = ({ f }) => {
 };
 const HANG = { x: 610, y: ropeY(610) + 185 };
 const Pulley: React.FC<FilmProps & { front?: boolean; angle: number }> = ({ f, front, angle }) => {
-  const x = HANG.x + (1 - go(f, 159, 12, OUT)) * -900 + go(f, 211, 10, Easing.in(Easing.quad)) * 900;
+  const x = HANG.x + (1 - go(f, 159, 12, OUT)) * -900;
   const y = ropeY(x);
   return (
     <Draw>
@@ -157,11 +157,11 @@ export const Sorbalia: React.FC<FilmProps> = ({ f }) => {
   const pose = track(f, { x: 560, y: 1052, s: 850 }, [
     { at: 86, len: 13, x: 560, y: 1110, s: 850 },
     { at: 160, len: 12, x: 540, y: 1200, s: 860 },
-    { at: 217, len: 15, x: 565, y: 755, s: 1700 },
+    { at: 222, len: 13, x: 565, y: 755, s: 1700 },
     { at: 285, len: 15, x: 540, y: 1025, s: 810 },
   ]);
   // Colgada: el aro (0,765 · 0,315 de la foto) se queda en el mosquetón y la botella se balancea debajo.
-  const hung = go(f, 160, 11) * (1 - go(f, 214, 11));
+  const hung = go(f, 160, 11) * (1 - go(f, 223, 11));
   const angle = -25 + Math.sin((f - 171) * 0.2) * 7 + wobble(f, 172, 0.42, 0.07) * 16;
   const rad = (angle * Math.PI) / 180, dx = 0.262 * 860, dy = -0.185 * 860;
   const hang = { x: HANG.x - (dx * Math.cos(rad) - dy * Math.sin(rad)), y: HANG.y - (dx * Math.sin(rad) + dy * Math.cos(rad)) };
@@ -176,13 +176,14 @@ export const Sorbalia: React.FC<FilmProps> = ({ f }) => {
   const s = pose.s * (1 + hit) * (1 - (open / 15) * 0.1);
   return (
     <AbsoluteFill style={{ background: "#A9EEDF", overflow: "hidden" }}>
-      <Backs f={f} wipe={TwistWipe} color={CORAL} scenes={[<PlanetBack f={f} />, <FoamBack f={f} />, <ZipBack f={f} />, <WavesBack f={f} y={pose.y} s={pose.s} />]} />
+      <Backs f={f} wipe={TwistWipe} color={CORAL} scenes={[<PlanetBack f={f} />, <FoamBack f={f} />, <><ZipBack f={f} />{f >= 200 ? <Pulley f={f} angle={angle + 25} /> : null}</>, <WavesBack f={f} y={pose.y} s={pose.s} />]} />
       {f < 90 ? <Shade x={545} y={1455} w={430 - hop} color={INK} o={0.4} /> : null}
       <Words f={f} y={262} out={SEASON - 6} lines={[{ t: "Fresquita", at: -5, color: INK, size: 205 }, { t: "en verano", at: 9, color: "#C93A18", size: 205 }]} />
       <Words f={f} y={262} out={82} lines={[{ t: "Calentita", at: SEASON + 2, color: WHITE, size: 205 }, { t: "en invierno", at: SEASON + 13, color: MINT, size: 205 }]} />
-      {f > 157 && f < 222 ? <Pulley f={f} angle={angle + 25} /> : null}
+      {/* La polea se queda con la cuerda: el telón se las lleva juntas y la botella sigue sola. */}
+      {f > 157 && f < 200 ? <Pulley f={f} angle={angle + 25} /> : null}
       {src ? <Item pose={{ x, y: y - hop + (f < 84 ? (1 - land) * -80 : 0), s: s * big, r: hung * angle + (f < 90 ? Math.sin((hop / 95) * Math.PI) * 5 : 0) }} src={src} /> : <Item pose={{ x, y, s, r: hung * angle + Math.sin(f * 0.16) * 1.1 * (1 - go(f, 285, 10)) }} src={staticFile("products/ejemplo-sorbalia.png")} />}
-      {f > 157 && f < 222 ? <Pulley f={f} angle={angle + 25} front /> : null}
+      {f > 157 && f < 224 ? <Pulley f={f} angle={angle + 25} front /> : null}
       {f > SPLIT - 6 && f < 166 ? (
         <Draw>
           <Burst f={f} at={SPLIT} x={540} y={1090} r={560} color={CORAL} width={16} n={16} /><Burst f={f} at={JOIN} x={540} y={1090} r={560} color={INK} width={18} n={16} />
@@ -190,7 +191,7 @@ export const Sorbalia: React.FC<FilmProps> = ({ f }) => {
         </Draw>
       ) : null}
       <Words f={f} y={262} out={155} lines={[{ t: "Se desmonta", at: 96, color: INK, size: 200 }, { t: "y se limpia", at: 116, color: "#C93A18", size: 200 }]} />
-      <Words f={f} y={262} out={213} lines={[{ t: "Cuélgala", at: 167, color: INK, size: 200 }, { t: "donde quieras", at: 178, color: "#C93A18", size: 200 }]} />
+      <Words f={f} y={262} accents={0.07} out={213} lines={[{ t: "Cuélgala", at: 167, color: INK, size: 200 }, { t: "donde quieras", at: 178, color: "#C93A18", size: 200 }]} />
       {f > 236 && f < 290 ? <Draw>{HITS.map((h, i) => <Burst key={i} f={f} at={h} x={540} y={ridgeY(i, pose.y, pose.s)} r={470} color={WHITE} width={13} n={10} />)}</Draw> : null}
       <Words f={f} y={262} out={286} lines={[{ t: "Ondas para", at: 228, color: WHITE, size: 205 }, { t: "agarrarla", at: 240, color: MINT, size: 205 }]} shadow="rgba(3,30,34,.45)" />
     </AbsoluteFill>

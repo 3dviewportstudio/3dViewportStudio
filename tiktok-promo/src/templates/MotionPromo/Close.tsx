@@ -6,11 +6,13 @@ import { Burst, Draw, type FilmProps, Item, Label, Shade, Words, bounce, clamp, 
 import { CLOSE } from "./timing";
 
 type Film = React.FC<FilmProps>;
-export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film]; accents?: number; air?: number; py?: number };
+export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film]; accents?: number; air?: number; py?: number; raysBehind?: boolean };
 
 /** Vuelta entera del producto con precio, marca y sello de "inventada". */
-const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent, air = 1, py = 985 }) => {
+const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent, air = 1, py = 985, raysBehind }) => {
   const i = clamp((f - 299) * 1.05, 0, spin - 1);
+  // `raysBehind`: los rayos del precio salen por detrás del producto y no cruzan su nombre.
+  const rays = <Draw><Burst f={f} at={CLOSE.price + 2} x={540} y={1465} r={400} color={ink} width={14} n={14} /></Draw>;
   const stamp = go(f, CLOSE.stamp - 5, 5, Easing.in(Easing.quad));
   const hit = wobble(f, CLOSE.stamp, 1.1, 0.2);
   return (
@@ -23,13 +25,14 @@ const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accen
         <circle cx={540} cy={1010} r={bounce(f, 300, 14) * 525} fill="none" stroke={ink} strokeWidth={9} strokeDasharray="8 40" strokeLinecap="round" transform={`rotate(${f * 1.4} 540 1010)`} />
       </Draw>
       <Shade x={540} y={1412} w={560} color={ink} o={0.5} />
+      {raysBehind ? rays : null}
       <Item pose={{ x: 540, y: py, s: 900 * air }} src={shot(seq, "giro", i)} />
       <Words f={f} y={262} lines={[{ t: product.brand, at: 300, color: ink, size: 270 }]} />
       {f >= CLOSE.stamp - 5 ? (
         <div style={{ position: "absolute", left: 540, top: 540, transform: `translate(-50%,-50%) rotate(-8deg) scale(${lerp(2.6, 1, stamp)})`, opacity: stamp, border: `11px solid ${ink}`, background: "#ffffff", color: ink, fontFamily: displayFamily, fontWeight: 900, fontSize: 118, lineHeight: 1, padding: "10px 32px 14px", borderRadius: 22 }}>INVENTADA</div>
       ) : null}
       <Label x={540} y={1465} text={product.price} k={bounce(f, CLOSE.price, 9)} bg={ink} fg="#ffffff" size={104} r={wobble(f, CLOSE.price, 0.7) * 5 - 3} />
-      <Draw><Burst f={f} at={CLOSE.price + 2} x={540} y={1465} r={400} color={ink} width={14} n={14} /></Draw>
+      {raysBehind ? null : rays}
     </AbsoluteFill>
   );
 };
