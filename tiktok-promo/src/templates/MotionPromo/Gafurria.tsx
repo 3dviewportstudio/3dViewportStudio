@@ -101,8 +101,8 @@ const Light: React.FC<FilmProps> = ({ f }) => {
   const fly = clamp((f - LAND - 2) / 16);
   const up = Easing.out(Easing.cubic)(fly);
   const glasses: Pose = fly > 0
-    ? { x: lerp(left.x, 540, up), y: lerp(1110, 1035, up) + Math.sin(fly * Math.PI) * -60 + Math.sin((f - 138) * 0.17) * 20 * fly, s: lerp(700, 840 * AIR, up), r: lerp(-13, 0, up) + Math.sin((f - 130) * 0.15) * 8 * fly }
-    : { x: left.x + 6, y: left.y - 172 - (1 - bounce(f, 80, 13)) * 900, s: 700, r: tilt };
+    ? { x: lerp(left.x + 64, 540, up), y: lerp(1110, 1035, up) + Math.sin(fly * Math.PI) * -60 + Math.sin((f - 138) * 0.17) * 20 * fly, s: lerp(700, 840 * AIR, up), r: lerp(-13, 0, up) + Math.sin((f - 130) * 0.15) * 8 * fly }
+    : { x: left.x + 70, y: left.y - 172 - (1 - bounce(f, 80, 13)) * 900, s: 700, r: tilt };
   const fall = clamp((f - 88) / (LAND - 88));
   const feather = fall < 1
     ? { x: right.x + Math.sin(fall * Math.PI * 3) * 105 * (1 - fall), y: lerp(330, right.y - 62, fall ** 1.15), r: Math.sin(fall * Math.PI * 3 + 1.2) * 20 * (1 - fall) + tilt * fall }
@@ -152,7 +152,7 @@ const Bend: React.FC<FilmProps> = ({ f }) => {
           const up = Math.sign(twist || 1) * side;
           return <g key={side} transform={`translate(${540 + side * 440} 960) scale(${side} ${up})`} opacity={clamp(k * 2.4 - 0.5)}><path d={`M0 ${150 * k + 20}Q74 0 0 ${-150 * k - 20}`} fill="none" stroke={RED} strokeWidth={24} strokeLinecap="round" /><path d={`M-46 ${-150 * k + 26}L-6 ${-150 * k - 28}L44 ${-150 * k + 18}`} fill="none" stroke={RED} strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" /></g>;
         })}
-        {SNAPS.map(({ at }) => <Burst key={at} f={f} at={at} x={540} y={960} r={610} color={INK} width={18} n={18} />)}
+        {SNAPS.map(({ at }) => <Burst key={at} f={f} at={at} x={540} y={960} r={430} color={INK} width={18} n={18} />)}
       </Draw>
       <Shade x={540} y={1330} w={760} color={INK} o={0.3} />
       {f < 218 ? <Item pose={{ x: 540, y: 960 - Math.abs(squeeze) * 40, s: 1150 * (1 + squeeze * 0.06) * (0.6 + 0.4 * bounce(f, 157, 13)), r: twist * 3 }} src={shot("gafas", "tuerce", clamp(Math.round(8 + twist * 8), 0, 16))} /> : null}
