@@ -89,7 +89,7 @@ export const Label: React.FC<{ x: number; y: number; text: string; k: number; bg
 );
 
 /** Rayitas de golpe que salen de un punto. */
-export const Burst: React.FC<{ f: number; at: number; x: number; y: number; r: number; color: string; n?: number; width?: number; len?: number; maxY?: number }> = ({ f, at, x, y, r, color, n = 10, width = 10, len = 14, maxY = Infinity }) => {
+export const Burst: React.FC<{ f: number; at: number; x: number; y: number; r: number; color: string; n?: number; width?: number; len?: number; minY?: number; maxY?: number }> = ({ f, at, x, y, r, color, n = 10, width = 10, len = 14, minY = -Infinity, maxY = Infinity }) => {
   if (f < at || f > at + len) return null;
   const a = go(f, at, len, OUT);
   const b = go(f, at + 2, len - 2, OUT);
@@ -97,7 +97,8 @@ export const Burst: React.FC<{ f: number; at: number; x: number; y: number; r: n
     <g stroke={color} strokeWidth={width * (1 - b * 0.7)} strokeLinecap="round">
       {Array.from({ length: n }, (_, i) => {
         const t = (i / n) * Math.PI * 2 + 0.2;
-        if (y + Math.sin(t) * r * 1.07 > maxY) return null;
+        const tip = y + Math.sin(t) * r * 1.07;
+        if (tip < minY || tip > maxY) return null;
         const [r1, r2] = [r * (0.45 + 0.55 * b), r * (0.45 + 0.62 * a)];
         return <line key={i} x1={x + Math.cos(t) * r1} y1={y + Math.sin(t) * r1} x2={x + Math.cos(t) * r2} y2={y + Math.sin(t) * r2} />;
       })}
