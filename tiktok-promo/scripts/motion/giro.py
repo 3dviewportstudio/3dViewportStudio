@@ -1,8 +1,8 @@
 """Secuencias 3D para la plantilla MotionPromo: giros, vaivén y planos de detalle de los productos de scripts/3d.
 
 No cambia los modelos: ejecuta su script y sustituye la foto final por una cámara animada.
-Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila> <fuente.ttf> <carpeta de salida> [secuencia...]
-Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza, con los contornos unidos.
+Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila|botella> <fuente.ttf> <carpeta de salida> [secuencia...]
+Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza y botella, con los contornos unidos.
 Salta las imágenes ya hechas. Después, scripts/motion/empaquetar.py las pasa a public/motion/.
 """
 import math
@@ -182,9 +182,28 @@ if name == "mochila":
 
     SEQ["bolsillo"] = bolsillo
     SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
+if name == "botella":
+    PIEZAS = {"tapon": 1.12, "junta": 1.12, "collar": 0.6, "correa": 0.6, "base": -0.62}
+    base = {o: o.location.z for o in sc.objects if o.name in PIEZAS}
+
+    def piezas():
+        """La botella se abre en piezas; al reves, se vuelve a montar. Encuadre 1,5 veces mayor que la foto."""
+        aim(height=photo["height"] * 1.5)
+        r.resolution_x = r.resolution_y = RES * 3 // 2
+        for i in range(16):
+            for o, z in base.items():
+                late = 0.12 if PIEZAS[o.name] == 0.6 else 0
+                o.location.z = z + PIEZAS[o.name] * smooth(clamp(i / 15 * 1.12 - late))
+            shot("piezas", i)
+        for o, z in base.items():
+            o.location.z = z
+        r.resolution_x = r.resolution_y = RES
+
+    SEQ["piezas"] = piezas
+    SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
 
 if "prueba" in wanted:  # una imagen suelta de cada secuencia, para mirar antes de lanzar todo
-    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0}
+    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "piezas": 15}
     globals()["shot"] = lambda seq, i, *a: real_shot(seq, i, *a) if i == keep[seq] else None
     wanted = list(SEQ)
 for seq in wanted or SEQ:

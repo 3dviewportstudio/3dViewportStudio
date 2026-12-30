@@ -64,5 +64,26 @@
       { "x": 0.5, "y": 0.29, "zoom": 1.55, "rotate": -4 }
     ],
     "exampleLabel": "EJEMPLO · Marca inventada"
+  },
+  {
+    "id": "ejemplo-sorbalia",
+    "motion": "botella",
+    "hookText": "Fresquita en verano,\ncalentita en invierno",
+    "name": "Botella térmica",
+    "brand": "Sorbalia",
+    "price": "22,90 €",
+    "ctaText": "¿Quieres un vídeo así\npara tu tienda?",
+    "accentColor": "#FF6B4A",
+    "backgroundColor": "#D3F5EC",
+    "stageColor": "#7FE0CC",
+    "imagePath": "products/ejemplo-sorbalia.png",
+    "musicPath": "audio/captain-glouglou.mp3",
+    "features": ["Se desmonta", "Se cuelga", "Ondas\nde agarre"],
+    "shots": [
+      { "x": 0.47, "y": 0.52, "zoom": 1.08, "rotate": -8 },
+      { "x": 0.5, "y": 0.2, "zoom": 1.55, "rotate": 4 },
+      { "x": 0.47, "y": 0.78, "zoom": 1.6, "rotate": -3 }
+    ],
+    "exampleLabel": "EJEMPLO · Marca inventada"
   }
 ]
