@@ -89,30 +89,30 @@ const FoamBack: React.FC<FilmProps> = ({ f }) => (
   </AbsoluteFill>
 );
 
-/** Beneficio 2: el aire sale por los agujeros de la punta. Posiciones medidas en la última imagen de "punta". */
+/** Beneficio 2: el aire sale por los agujeros de la punta. Las ondas del fondo se apagan antes de que salga. */
 const AirBack: React.FC<FilmProps> = ({ f }) => (
   <AbsoluteFill style={{ background: MINT }}>
     <Draw>
       <circle cx={600} cy={640} r={560 * bounce(f, 164, 15)} fill={mix(MINT, WHITE, 0.5)} />
       {Array.from({ length: 9 }, (_, i) => {
         const y = rnd(`vy${i}`, 230, 1130), x = ((f * rnd(`vv${i}`, 16, 30) + rnd(`vx${i}`, 0, 1700)) % 1700) - 400;
-        return <path key={i} d={`M${x} ${y}q70 -34 140 0t140 0t120 -8`} fill="none" stroke={WHITE} strokeWidth={12} strokeLinecap="round" />;
+        return <path key={i} d={`M${x} ${y}q70 -34 140 0t140 0t120 -8`} fill="none" stroke={WHITE} strokeWidth={12} strokeLinecap="round" opacity={1 - go(f, 168, 8)} />;
       })}
     </Draw>
   </AbsoluteFill>
 );
-const HOLES: [number, number][] = [[356, 436], [409, 385], [461, 352], [512, 339], [417, 425], [469, 383], [495, 371], [398, 486], [452, 435], [503, 395], [537, 391], [434, 497], [486, 451], [512, 433], [561, 410]]; // medidos en punta-017 (900 px)
+/** Cinco hilos de aire que nacen en el borde de la punta y se abren en abanico: nunca pisan la zapatilla ni se cruzan. */
+const JETS: [number, number, number][] = [[508, 296, -54], [549, 333, -48], [588, 361, -42], [621, 398, -36], [647, 438, -30]]; // borde medido en punta-019 (900 px) y ángulo
 const Puffs: React.FC<FilmProps & { s: number }> = ({ f, s }) => {
-  const k = go(f, 176, 6) * (1 - go(f, 210, 6));
+  const k = go(f, 176, 6) * (1 - go(f, 205, 7));
   if (k <= 0) return null;
   return (
-    <svg viewBox="0 0 1000 1000" style={{ position: "absolute", left: 0, top: 0, width: s, height: s, overflow: "visible", opacity: k }}>
-      {HOLES.filter((_, i) => i % 2 === 0).map(([hx, hy], i) => {
-        const t = ((f - 176 + rnd(`d${i}`, 0, 18)) % 18) / 18;
-        const [x, y] = [hx / 0.9, hy / 0.9];
-        const bend = Math.sin(f * 0.3 + i * 0.4) * 9;
-        const [a, b] = [t * 190, t * 190 + 78 * Math.sin(t * Math.PI)];
-        return <path key={i} d={`M${x + a * 0.5} ${y - a}q${bend + 14} ${-(b - a) / 2} ${(b - a) * 0.5} ${-(b - a)}`} fill="none" stroke={i % 3 ? WHITE : SUN} strokeWidth={13 * (1 - t * 0.5)} strokeLinecap="round" />;
+    <svg viewBox="0 0 900 900" style={{ position: "absolute", left: 0, top: 0, width: s, height: s, overflow: "visible", opacity: k }}>
+      {JETS.map(([x, y, angle], i) => {
+        const t = ((f - 176 + i * 7) % 20) / 20;
+        const from = 14 + t * 38;
+        const points = Array.from({ length: 13 }, (_, p) => { const u = from + p * 4; return `${u},${(Math.sin(u * 0.11) * 5).toFixed(2)}`; });
+        return <polyline key={i} points={points.join(" ")} transform={`translate(${x} ${y}) rotate(${angle})`} fill="none" stroke={i % 2 ? TOMATO : LAGOON} strokeWidth={8} strokeLinecap="round" strokeLinejoin="round" opacity={Math.sin(t * Math.PI)} />;
       })}
     </svg>
   );
@@ -173,7 +173,7 @@ export const Rebotunga: React.FC<FilmProps> = ({ f }) => {
         <Words f={f} y={268} out={81} accents={0.07} lines={[{ t: "¡Mejor", at: 36, color: TEAL, size: 185 }, { t: "rebotar!", at: 43, color: TOMATO, size: 235 }]} />
       </div>
       <Words f={f} y={1232} out={155} lines={[{ t: "Espuma", at: 98, color: WHITE, size: 185 }, { t: "blandita", at: 107, color: SUN, size: 200 }]} />
-      <Words f={f} y={1232} out={213} lines={[{ t: "La punta", at: 166, color: TEAL, size: 185 }, { t: "respira", at: 176, color: TOMATO, size: 215 }]} />
+      <Words f={f} y={1232} out={211} lines={[{ t: "La punta", at: 166, color: TEAL, size: 185 }, { t: "respira", at: 176, color: TOMATO, size: 215 }]} />
       <Words f={f} y={262} out={288} lines={[{ t: "Se agarra", at: 230, color: WHITE, size: 215 }, { t: "al suelo", at: 243, color: TEAL, size: 215 }]} />
     </AbsoluteFill>
   );

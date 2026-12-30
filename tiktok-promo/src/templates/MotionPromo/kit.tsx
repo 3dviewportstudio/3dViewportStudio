@@ -89,12 +89,12 @@ export const Label: React.FC<{ x: number; y: number; text: string; k: number; bg
 );
 
 /** Rayitas de golpe que salen de un punto. */
-export const Burst: React.FC<{ f: number; at: number; x: number; y: number; r: number; color: string; n?: number; width?: number; len?: number }> = ({ f, at, x, y, r, color, n = 10, width = 10, len = 14 }) => {
+export const Burst: React.FC<{ f: number; at: number; x: number; y: number; r: number; color: string; n?: number; width?: number; len?: number; fade?: boolean }> = ({ f, at, x, y, r, color, n = 10, width = 10, len = 14, fade }) => {
   if (f < at || f > at + len) return null;
   const a = go(f, at, len, OUT);
   const b = go(f, at + 2, len - 2, OUT);
   return (
-    <g stroke={color} strokeWidth={width * (1 - b * 0.7)} strokeLinecap="round">
+    <g stroke={color} strokeWidth={width * (1 - b * 0.7)} strokeLinecap="round" opacity={fade ? 1 - go(f, at + 3, 5) : undefined}>
       {Array.from({ length: n }, (_, i) => {
         const t = (i / n) * Math.PI * 2 + 0.2;
         const [r1, r2] = [r * (0.45 + 0.55 * b), r * (0.45 + 0.62 * a)];
