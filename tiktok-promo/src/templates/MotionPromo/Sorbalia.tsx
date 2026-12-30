@@ -170,7 +170,7 @@ export const Sorbalia: React.FC<FilmProps> = ({ f }) => {
   const open = 15 * go(f, SPLIT - 9, 10, OUT) * (1 - go(f, JOIN - 9, 9, Easing.in(Easing.quad)));
   const apart = f >= 95 && f < 160;
   const hit = wobble(f, SPLIT) * 0.02 + wobble(f, JOIN) * 0.04 + HITS.reduce((a, h) => a + wobble(f, h) * 0.008, 0);
-  const src = f < 32 ? shot("botella", "giro", Math.min(39, 8 + f)) : f < 95 ? shot("botella", "vaiven", sway(f - 32)) : apart ? shot("botella", "piezas", Math.round(open)) : f < 218 ? shot("botella", "piezas", 0) : undefined;
+  const src = f < 32 ? shot("botella", "giro", Math.min(39, 8 + f)) : f < 95 ? shot("botella", "vaiven", 45 - sway(f - 32)) : apart ? shot("botella", "piezas", Math.round(open)) : f < 218 ? shot("botella", "piezas", 0) : undefined;
   const big = f >= 95 && f < 218 ? 1.5 : 1;
   const x = lerp(pose.x, hang.x, hung), y = lerp(pose.y, hang.y, hung) + (open / 15) * 50;
   const s = pose.s * (1 + hit) * (1 - (open / 15) * 0.1);
