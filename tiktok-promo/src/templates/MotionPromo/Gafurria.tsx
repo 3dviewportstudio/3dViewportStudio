@@ -101,7 +101,7 @@ const Light: React.FC<FilmProps> = ({ f }) => {
   const fly = clamp((f - LAND - 2) / 16);
   const up = Easing.out(Easing.cubic)(fly);
   const glasses: Pose = fly > 0
-    ? { x: lerp(left.x + 64, 540, up), y: lerp(1110, 1035, up) + Math.sin(fly * Math.PI) * -60 + Math.sin((f - 138) * 0.17) * 20 * fly, s: lerp(700, 840 * AIR, up), r: lerp(-13, 0, up) + Math.sin((f - 130) * 0.15) * 8 * fly }
+    ? { x: lerp(left.x + 64, 540, up), y: lerp(1110, 1045, up) + Math.sin(fly * Math.PI) * -35 + Math.sin((f - 138) * 0.17) * 20 * fly, s: lerp(700, 840 * AIR, up), r: lerp(-13, 0, up) + Math.sin((f - 130) * 0.15) * 8 * fly }
     : { x: left.x + 70, y: left.y - 172 - (1 - bounce(f, 80, 13)) * 900, s: 700, r: tilt };
   const fall = clamp((f - 88) / (LAND - 88));
   const feather = fall < 1
@@ -157,7 +157,7 @@ const Bend: React.FC<FilmProps> = ({ f }) => {
       <Shade x={540} y={1330} w={760} color={INK} o={0.3} />
       {f < 218 ? <Item pose={{ x: 540, y: 960 - Math.abs(squeeze) * 40, s: 1150 * (1 + squeeze * 0.06) * (0.6 + 0.4 * bounce(f, 157, 13)), r: twist * 3 }} src={shot("gafas", "tuerce", clamp(Math.round(8 + twist * 8), 0, 16))} /> : null}
       <Words f={f} y={262} lines={[{ t: "Se doblan", at: 167, color: INK, size: 230 }]} />
-      <Words f={f} y={1290} lines={[{ t: "¡y vuelven", at: 185, color: INK, size: 190 }, { t: "solas!", at: 195, color: RED, size: 230 }]} />
+      <Words f={f} y={1255} lines={[{ t: "¡y vuelven", at: 185, color: INK, size: 190 }, { t: "solas!", at: 195, color: RED, size: 230 }]} />
     </AbsoluteFill>
   );
 };
@@ -191,7 +191,7 @@ const Swim: React.FC<FilmProps> = ({ f }) => {
     ? { x: 540, y: lerp(-520, 1130, falling ** 1.7), s: lerp(1400, 980, falling), r: lerp(-60, 8, falling) }
     : under
       ? { x: 540, y: 1130 + Math.sin(((f - SPLASH) / (POP - SPLASH)) * Math.PI) * 60, s: lerp(980, 700, Math.sin(((f - SPLASH) / (POP - SPLASH)) * Math.PI)), r: 8 }
-      : { x: 540 + Math.sin((f - POP) * 0.09) * 16, y: 1130 + Math.sin((f - POP) * 0.21) * 16, s: lerp(760, 960 * AIR, rise), r: Math.sin((f - POP) * 0.14) * 5 };
+      : { x: 540 + Math.sin((f - POP) * 0.09) * 16, y: 1130 + Math.sin((f - POP) * 0.21) * 16, s: lerp(760, 915 * AIR, rise), r: Math.sin((f - POP) * 0.14) * 5 };
   const deep = under ? fade(f, SPLASH - 1, SPLASH + 3, POP - 3, POP + 1) : 0;
   const push = go(f, SPLASH, 18, OUT);
   return (
