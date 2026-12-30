@@ -119,7 +119,7 @@ const Puffs: React.FC<FilmProps & { s: number }> = ({ f, s }) => {
 };
 
 /** Beneficio 3: los tacos dejan huella a cada golpe. */
-const STAMPS = [{ at: 232, x: 215, y: 1690, r: -14 }, { at: 240, x: 860, y: 1500, r: 12 }, { at: 248, x: 175, y: 1160, r: -10 }, { at: 255, x: 905, y: 960, r: 14 }, { at: 263, x: 210, y: 700, r: -12 }, { at: 270, x: 880, y: 440, r: 12 }];
+const STAMPS = [{ at: 232, x: 215, y: 1690, r: -14 }, { at: 240, x: 860, y: 1500, r: 12 }, { at: 248, x: 150, y: 1210, r: -10 }, { at: 255, x: 925, y: 1120, r: 14 }, { at: 263, x: 115, y: 830, r: -12 }, { at: 270, x: 965, y: 790, r: 12 }];
 const GripBack: React.FC<FilmProps> = ({ f }) => (
   <AbsoluteFill style={{ background: ORANGE }}>
     <Draw>
