@@ -64,5 +64,26 @@
       { "x": 0.5, "y": 0.29, "zoom": 1.55, "rotate": -4 }
     ],
     "exampleLabel": "EJEMPLO · Marca inventada"
+  },
+  {
+    "id": "ejemplo-brincora",
+    "motion": "zapatilla",
+    "hookText": "¿Andar?\n¡Mejor rebotar!",
+    "name": "Zapatilla deportiva",
+    "brand": "Brincora",
+    "price": "64,90 €",
+    "ctaText": "¿Quieres un vídeo así\npara tu tienda?",
+    "accentColor": "#FF5B2E",
+    "backgroundColor": "#FFF0D6",
+    "stageColor": "#BFE8DC",
+    "imagePath": "products/ejemplo-brincora.png",
+    "musicPath": "audio/shoe-shop.mp3",
+    "features": ["Espuma blandita", "Punta que respira", "Se agarra al suelo"],
+    "shots": [
+      { "x": 0.5, "y": 0.52, "zoom": 1.0, "rotate": -7 },
+      { "x": 0.45, "y": 0.72, "zoom": 1.5, "rotate": 4 },
+      { "x": 0.78, "y": 0.6, "zoom": 1.6, "rotate": -4 }
+    ],
+    "exampleLabel": "EJEMPLO · Marca inventada"
   }
 ]

@@ -6,7 +6,7 @@ import { Burst, Draw, type FilmProps, Item, Label, Shade, Words, bounce, clamp, 
 import { CLOSE } from "./timing";
 
 type Film = React.FC<FilmProps>;
-export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film] };
+export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film]; accents?: number };
 
 /** Vuelta entera del producto con precio, marca y sello de "inventada". */
 const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent }) => {
@@ -94,7 +94,8 @@ const Awning: React.FC<{ f: number; ink: string; accent: string }> = ({ f, ink, 
 };
 
 export const Close: React.FC<CloseProps> = (props) => {
-  const { f, ink, accent, cta, light, film: Film, others: [Left, Right] } = props;
+  const { f, ink, accent, cta, light, film: Film, others: [Left, Right], accents } = props;
+  // Con `accents` el texto se reparte de otra forma: "¡" y "¿" no quedan encima de la tilde de "vídeo".
   const pull = go(f, CLOSE.pull, 13);
   const shop = go(f, CLOSE.shop - 3, 13);
   const k = lerp(lerp(1, 0.4, pull), 0.31, shop);
@@ -121,8 +122,8 @@ export const Close: React.FC<CloseProps> = (props) => {
         <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />
       </Phone>
       {f > CLOSE.shop - 4 ? <Awning f={f} ink={ink} accent={accent} /> : null}
-      <Words f={f} y={262} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />
-      <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />
+      <Words f={f} y={262} accents={accents} out={CLOSE.shop - 7} lines={accents ? [{ t: "¡Pero el vídeo", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "no!", at: CLOSE.notVideo + 12, color: accent, size: 215 }] : [{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />
+      <Words f={f} y={262} accents={accents} lines={[...(accents ? [{ t: "¿Quieres un vídeo", at: CLOSE.cta, color: ink, size: 172 }, { t: "así para", at: CLOSE.cta + 11, color: ink, size: 172 }] : [{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }]), { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />
     </AbsoluteFill>
   );
 };

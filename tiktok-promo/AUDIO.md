@@ -10,6 +10,7 @@ Licencia comprobada en la página de cada canción el 23-12-2026: https://creati
 | `happy-dance.mp3` | Happy Dance (disco Power Pop!) | HoliznaCC0 | https://freemusicarchive.org/music/holiznacc0/power-pop/happy-dance-2/ | desde 2:00,53 |
 | `dance-robot.mp3` | Dance Robot ACTIVATE | Loyalty Freak Music | https://freemusicarchive.org/music/Loyalty_Freak_Music/ROLLER_DISCO_DANCE_DANCE/Loyalty_Freak_Music_-_ROLLER_DISCO_DANCE_DANCE_-_02_Dance_Robot_ACTIVATE/ | desde 2:02,55 |
 | `bright-tenement.mp3` | Bright Tenement Skyline | John Bartmann | https://freemusicarchive.org/music/John_Bartmann/happy-trappy-positive-urban-beats/bright-tenement-skyline/ | desde 0:11,45, frenada de 121 a 120 pulsos por minuto |
+| `shoe-shop.mp3` | Shoe shop (disco Helice Awesome Dance Adventure) | Komiku | https://freemusicarchive.org/music/Komiku/Helice_Awesome_Dance_Adventure_/shoe-shop/ | desde 1:04,28 (licencia comprobada el 30-12-2026) |
 
 Los trozos duran 15,3 s, empiezan en un golpe fuerte y van a 120 pulsos por minuto: un golpe cada 15 fotogramas,
 así los cambios de plano (`timing.ts`) caen con la música. Para otra canción, repite eso y apúntala en la tabla.
@@ -32,6 +33,7 @@ Voces sintéticas en español con zeta de España. No copian a ninguna persona c
   La primera grabación, `referencia.flac`, sirve de modelo para que todas las frases suenen a la misma persona.
 - **Grabaciones**: una por frase en `public/voz/mateo/`, con el nombre de `audio` en `data/voces.json`. Se pueden subir a git.
 - **Ajustes**: `language=es`, `num_step=10`, `effect_preset=raw`. Se graban varias tomas y se elige la que dice bien todas las palabras y la zeta.
+  Las frases `brincora-*` se grabaron con el mismo motor y la misma `referencia.flac`, pero llamando al paquete `voxcpm` 2 directamente, sin la aplicación Voice Studio.
 - **Aviso**: la ficha de VoxCPM2 pide señalar que el audio está hecho con IA. Al publicar, activa la etiqueta de contenido con IA de la red social.
 
 ### Voz `liam`

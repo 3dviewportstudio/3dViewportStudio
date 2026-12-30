@@ -1,8 +1,8 @@
 """Secuencias 3D para la plantilla MotionPromo: giros, vaivén y planos de detalle de los productos de scripts/3d.
 
 No cambia los modelos: ejecuta su script y sustituye la foto final por una cámara animada.
-Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila> <fuente.ttf> <carpeta de salida> [secuencia...]
-Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza, con los contornos unidos.
+Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila|zapatilla> <fuente.ttf> <carpeta de salida> [secuencia...]
+Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza y zapatilla, con los contornos unidos.
 Salta las imágenes ya hechas. Después, scripts/motion/empaquetar.py las pasa a public/motion/.
 """
 import math
@@ -183,8 +183,33 @@ if name == "mochila":
     SEQ["bolsillo"] = bolsillo
     SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
 
+if name == "zapatilla":
+    def punta():
+        """La cámara baja a la puntera para ver los agujeritos."""
+        base = photo["yaw"]
+        for i in range(20):
+            k = smooth(i / 19)
+            photo["yaw"] = base + 22 * k
+            c = Vector(photo["center"])
+            aim(c.lerp(Vector((0.98, 0, 0.62)), k), photo["height"] - 1.55 * k, photo["pitch"] + 30 * k)
+            shot("punta", i)
+        photo["yaw"] = base
+
+    def suela():
+        """La zapatilla se tumba hacia atrás y enseña los tacos."""
+        c = Vector(photo["center"])
+        for i in range(26):
+            k = smooth(i / 25)
+            pivot.rotation_euler.x = math.radians(-82 * k)
+            aim(pivot.location + pivot.rotation_euler.to_matrix() @ (c - pivot.location))
+            shot("suela", i, lambda j: -26 * smooth(clamp(j / 25)) * 0.8)
+        pivot.rotation_euler.x = 0
+
+    SEQ["punta"], SEQ["suela"] = punta, suela
+    SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
+
 if "prueba" in wanted:  # una imagen suelta de cada secuencia, para mirar antes de lanzar todo
-    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0}
+    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "punta": 19, "suela": 25}
     globals()["shot"] = lambda seq, i, *a: real_shot(seq, i, *a) if i == keep[seq] else None
     wanted = list(SEQ)
 for seq in wanted or SEQ:

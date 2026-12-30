@@ -103,14 +103,15 @@ def voice_track(lines: list[dict], speaker) -> tuple[np.ndarray, list[tuple[floa
     return track * gain(VOICE_LUFS - measure(track)[0]), spans
 
 
-def duck_curve(spans: list[tuple[float, float]]) -> np.ndarray:
-    """Volumen de la música: baja justo antes de cada frase y sube con suavidad después."""
+def duck_curve(spans: list[tuple[float, float]], rise: float = 0.4) -> np.ndarray:
+    """Volumen de la música: baja justo antes de cada frase y sube con suavidad después.
+    `rise`: segundos que tarda en volver tras la última frase."""
     points = [(0.0, 0.0)]
     for i, (start, end) in enumerate(spans):
         if i == 0 or start - spans[i - 1][1] > 0.7:  # si la pausa es corta, la música no sube
             points += [(max(start - 0.15, points[-1][0]), 0.0), (max(start, 0.01), DUCK_DB)]
         if i == len(spans) - 1 or spans[i + 1][0] - end > 0.7:
-            points += [(end + 0.05, DUCK_DB), (end + 0.4, 0.0)]
+            points += [(end + 0.05, DUCK_DB), (end + (rise if i == len(spans) - 1 else 0.4), 0.0)]
     t, db = zip(*points)
     return gain(np.interp(np.arange(int(SECONDS * RATE)) / RATE, t, db))[:, None]
 
@@ -121,7 +122,7 @@ def mix(lines: list[dict], speaker, music_path: Path) -> np.ndarray:
     music = filtered(data, rate, "anull")[: int(SECONDS * RATE)]
     if len(music) < int(SECONDS * RATE):
         raise SystemExit(f"{music_path.name} dura menos de {SECONDS:.0f} s")
-    music = music * gain(MUSIC_LUFS - measure(music)[0]) * duck_curve(spans)
+    music = music * gain(MUSIC_LUFS - measure(music)[0]) * duck_curve(spans, lines[-1].get("rise", 0.4))
     fade = int(0.4 * RATE)
     music[-fade:] *= np.linspace(1, 0, fade)[:, None] ** 2
     out = voice + music
