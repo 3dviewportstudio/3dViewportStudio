@@ -157,7 +157,7 @@ const Bend: React.FC<FilmProps> = ({ f }) => {
       <Shade x={540} y={1330} w={760} color={INK} o={0.3} />
       {f < 218 ? <Item pose={{ x: 540, y: 960 - Math.abs(squeeze) * 40, s: 1150 * (1 + squeeze * 0.06) * (0.6 + 0.4 * bounce(f, 157, 13)), r: twist * 3 }} src={shot("gafas", "tuerce", clamp(Math.round(8 + twist * 8), 0, 16))} /> : null}
       <Words f={f} y={262} lines={[{ t: "Se doblan", at: 167, color: INK, size: 230 }]} />
-      <Words f={f} y={1290} lines={[{ t: "¡y vuelven", at: 180, color: INK, size: 190 }, { t: "solas!", at: 187, color: RED, size: 230 }]} />
+      <Words f={f} y={1290} lines={[{ t: "¡y vuelven", at: 185, color: INK, size: 190 }, { t: "solas!", at: 195, color: RED, size: 230 }]} />
     </AbsoluteFill>
   );
 };
