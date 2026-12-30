@@ -4,7 +4,7 @@ import { Music } from "../../components/Music";
 import { Watermark } from "../../components/Watermark";
 import { useFontReady } from "../../theme/font";
 import type { PromoProps } from "../../types";
-import { Brincora } from "./Brincora";
+import { Rebotunga } from "./Rebotunga";
 import { Close } from "./Close";
 import { BounceWipe, LightWipe, WaveWipe, ZipWipe } from "./kit";
 import { Lumbrika } from "./Lumbrika";
@@ -17,7 +17,7 @@ const FILMS = {
   lampara: { film: Lumbrika, wipe: LightWipe, wipeColor: "#ffffff", spin: 46 },
   taza: { film: Tazuro, wipe: WaveWipe, wipeColor: "#5A321C", spin: 40 },
   mochila: { film: Mochilunga, wipe: ZipWipe, wipeColor: "#F2A624", spin: 40 },
-  zapatilla: { film: Brincora, wipe: BounceWipe, wipeColor: "#FF5B2E", spin: 40 },
+  zapatilla: { film: Rebotunga, wipe: BounceWipe, wipeColor: "#FF5B2E", spin: 40 },
 } as const;
 const COLORS = {
   lampara: { light: "#D3EAFF", ink: "#0A1738", accent: "#4DB2FF", cta: "#1467C4" },

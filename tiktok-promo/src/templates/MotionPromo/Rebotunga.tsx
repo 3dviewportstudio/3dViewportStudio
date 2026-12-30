@@ -95,7 +95,7 @@ const AirBack: React.FC<FilmProps> = ({ f }) => (
     <Draw>
       <circle cx={600} cy={640} r={560 * bounce(f, 164, 15)} fill={mix(MINT, WHITE, 0.5)} />
       {Array.from({ length: 9 }, (_, i) => {
-        const y = rnd(`vy${i}`, 230, 1560), x = ((f * rnd(`vv${i}`, 16, 30) + rnd(`vx${i}`, 0, 1700)) % 1700) - 400;
+        const y = rnd(`vy${i}`, 230, 1130), x = ((f * rnd(`vv${i}`, 16, 30) + rnd(`vx${i}`, 0, 1700)) % 1700) - 400;
         return <path key={i} d={`M${x} ${y}q70 -34 140 0t140 0t120 -8`} fill="none" stroke={WHITE} strokeWidth={12} strokeLinecap="round" />;
       })}
     </Draw>
@@ -107,10 +107,10 @@ const Puffs: React.FC<FilmProps & { s: number }> = ({ f, s }) => {
   if (k <= 0) return null;
   return (
     <svg viewBox="0 0 1000 1000" style={{ position: "absolute", left: 0, top: 0, width: s, height: s, overflow: "visible", opacity: k }}>
-      {HOLES.map(([hx, hy], i) => {
+      {HOLES.filter((_, i) => i % 2 === 0).map(([hx, hy], i) => {
         const t = ((f - 176 + rnd(`d${i}`, 0, 18)) % 18) / 18;
         const [x, y] = [hx / 0.9, hy / 0.9];
-        const bend = Math.sin(f * 0.3 + i) * 13;
+        const bend = Math.sin(f * 0.3 + i * 0.4) * 9;
         const [a, b] = [t * 190, t * 190 + 78 * Math.sin(t * Math.PI)];
         return <path key={i} d={`M${x + a * 0.5} ${y - a}q${bend + 14} ${-(b - a) / 2} ${(b - a) * 0.5} ${-(b - a)}`} fill="none" stroke={i % 3 ? WHITE : SUN} strokeWidth={13 * (1 - t * 0.5)} strokeLinecap="round" />;
       })}
@@ -138,7 +138,7 @@ const GripBack: React.FC<FilmProps> = ({ f }) => (
 );
 
 const TURN = 233;
-export const Brincora: React.FC<FilmProps> = ({ f }) => {
+export const Rebotunga: React.FC<FilmProps> = ({ f }) => {
   const pose = track(f, { x: 540, y: FLOOR - 0.3 * 880, s: 880 }, [
     { at: 82, len: 14, x: 505, y: 730, s: 1180 },
     { at: 159, len: 15, x: 560, y: 660, s: 1420 },
@@ -159,7 +159,7 @@ export const Brincora: React.FC<FilmProps> = ({ f }) => {
     <AbsoluteFill style={{ background: CREAM, overflow: "hidden" }}>
       <Backs f={f} wipe={BounceWipe} color={ORANGE} scenes={[<HookBack f={f} />, <FoamBack f={f} />, <AirBack f={f} />, <GripBack f={f} />]} />
       {f < 86 ? <Shade x={540} y={sheet(f, 540) + 8} w={640 - jump.up * 0.7} color={TEAL} o={0.6 - jump.up * 0.001} /> : null}
-      {f > 98 && f < 158 ? <Shade x={pose.x + 30} y={pose.y + 0.3 * pose.s} w={1080 - jump.up * 1.6} color="#000000" o={0.55 - jump.up * 0.0015} /> : null}
+      {f > 98 && f < 158 ? <Shade x={pose.x + 30} y={pose.y + 0.3 * pose.s} w={1080 - jump.up * 1.6} color="#000000" o={(0.55 - jump.up * 0.0015) * (1 - go(f, 151, 6))} /> : null}
       <Shoe
         pose={{ ...pose, y: pose.y - jump.up * calm + (f < 86 ? sag(f) * clamp(jump.press * 4) : 0) + thump * 10, s: pose.s * (1 + thump * 0.02) }}
         src={src}

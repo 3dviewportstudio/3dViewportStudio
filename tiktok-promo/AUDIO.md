@@ -33,7 +33,7 @@ Voces sintéticas en español con zeta de España. No copian a ninguna persona c
   La primera grabación, `referencia.flac`, sirve de modelo para que todas las frases suenen a la misma persona.
 - **Grabaciones**: una por frase en `public/voz/mateo/`, con el nombre de `audio` en `data/voces.json`. Se pueden subir a git.
 - **Ajustes**: `language=es`, `num_step=10`, `effect_preset=raw`. Se graban varias tomas y se elige la que dice bien todas las palabras y la zeta.
-  Las frases `brincora-*` se grabaron con el mismo motor y la misma `referencia.flac`, pero llamando al paquete `voxcpm` 2 directamente, sin la aplicación Voice Studio.
+  Las frases `rebotunga-*` se grabaron con el mismo motor y la misma `referencia.flac`, pero llamando al paquete `voxcpm` 2 directamente, sin la aplicación Voice Studio.
 - **Aviso**: la ficha de VoxCPM2 pide señalar que el audio está hecho con IA. Al publicar, activa la etiqueta de contenido con IA de la red social.
 
 ### Voz `liam`

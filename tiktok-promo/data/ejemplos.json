@@ -66,17 +66,17 @@
     "exampleLabel": "EJEMPLO · Marca inventada"
   },
   {
-    "id": "ejemplo-brincora",
+    "id": "ejemplo-rebotunga",
     "motion": "zapatilla",
     "hookText": "¿Andar?\n¡Mejor rebotar!",
     "name": "Zapatilla deportiva",
-    "brand": "Brincora",
+    "brand": "Rebotunga",
     "price": "64,90 €",
     "ctaText": "¿Quieres un vídeo así\npara tu tienda?",
     "accentColor": "#FF5B2E",
     "backgroundColor": "#FFF0D6",
     "stageColor": "#BFE8DC",
-    "imagePath": "products/ejemplo-brincora.png",
+    "imagePath": "products/ejemplo-rebotunga.png",
     "musicPath": "audio/shoe-shop.mp3",
     "features": ["Espuma blandita", "Punta que respira", "Se agarra al suelo"],
     "shots": [

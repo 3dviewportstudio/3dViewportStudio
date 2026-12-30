@@ -1,4 +1,4 @@
-"""Zapatilla inventada Brincora. El eje x va del talón (-) a la punta (+)."""
+"""Zapatilla inventada Rebotunga. El eje x va del talón (-) a la punta (+)."""
 import math, sys
 from kit import *
 
@@ -253,7 +253,7 @@ for s in (-1, 1):
     tube(f"herrete_{s}", pts[-12:], 0.026, rubber)
 tube("nudo", smooth([K + Vector(v) for v in ((-0.035, 0, -0.03), (-0.02, 0, 0.03), (0.03, 0, 0.045), (0.07, 0, 0.0))], 8), 0, lace, flat=(0.085, 0.04), across=(0, 1, 0))
 
-text("Brincora", font, 0.21, cream, lambda x, z, o: side(-0.43 + x, 0.70 + z, o + 0.004), depth=0.014)
+text("Rebotunga", font, 0.19, cream, lambda x, z, o: side(-0.35 + x, 0.70 + z, o + 0.004), depth=0.014)
 
 area((-3.2, -4.5, 4.6), (0, 0, 0.7), (2.4, 2.8), 260, "#FFF3E2")
 area((3.6, 2.6, 3.4), (0, 0, 0.8), (1.4, 3), 190)
