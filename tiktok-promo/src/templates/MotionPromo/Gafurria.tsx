@@ -152,7 +152,7 @@ const Bend: React.FC<FilmProps> = ({ f }) => {
           const up = Math.sign(twist || 1) * side;
           return <g key={side} transform={`translate(${540 + side * 440} 960) scale(${side} ${up})`} opacity={clamp(k * 2.4 - 0.5)}><path d={`M0 ${150 * k + 20}Q74 0 0 ${-150 * k - 20}`} fill="none" stroke={RED} strokeWidth={24} strokeLinecap="round" /><path d={`M-46 ${-150 * k + 26}L-6 ${-150 * k - 28}L44 ${-150 * k + 18}`} fill="none" stroke={RED} strokeWidth={24} strokeLinecap="round" strokeLinejoin="round" /></g>;
         })}
-        {SNAPS.map(({ at }) => <Burst key={at} f={f} at={at} x={540} y={960} r={430} color={INK} width={18} n={18} />)}
+        {SNAPS.map(({ at }) => <Burst key={at} f={f} at={at} x={540} y={960} r={430} color={INK} width={18} n={18} maxY={1220} />)}
       </Draw>
       <Shade x={540} y={1330} w={760} color={INK} o={0.3} />
       {f < 218 ? <Item pose={{ x: 540, y: 960 - Math.abs(squeeze) * 40, s: 1150 * (1 + squeeze * 0.06) * (0.6 + 0.4 * bounce(f, 157, 13)), r: twist * 3 }} src={shot("gafas", "tuerce", clamp(Math.round(8 + twist * 8), 0, 16))} /> : null}
@@ -185,12 +185,13 @@ const Float: React.FC<{ x: number; y: number; s: number; r: number }> = ({ x, y,
 const Swim: React.FC<FilmProps> = ({ f }) => {
   const falling = clamp((f - 226) / (SPLASH - 226));
   const under = f >= SPLASH && f < POP;
+  const dive = clamp((f - SPLASH) / (POP - SPLASH));
   const rise = bounce(f, POP, 9, 150);
   const afloat = f >= POP;
   const pose: Pose = f < SPLASH
     ? { x: 540, y: lerp(-520, 1130, falling ** 1.7), s: lerp(1400, 980, falling), r: lerp(-60, 8, falling) }
     : under
-      ? { x: 540, y: 1130 + Math.sin(((f - SPLASH) / (POP - SPLASH)) * Math.PI) * 60, s: lerp(980, 700, Math.sin(((f - SPLASH) / (POP - SPLASH)) * Math.PI)), r: 8 }
+      ? { x: 540, y: 1130 + Math.sin(dive * Math.PI) * 60, s: lerp(980, 760, dive) - Math.sin(dive * Math.PI) * 170, r: lerp(8, 0, dive) }
       : { x: 540 + Math.sin((f - POP) * 0.09) * 16, y: 1130 + Math.sin((f - POP) * 0.21) * 16, s: lerp(760, 915 * AIR, rise), r: Math.sin((f - POP) * 0.14) * 5 };
   const deep = under ? fade(f, SPLASH - 1, SPLASH + 3, POP - 3, POP + 1) : 0;
   const push = go(f, SPLASH, 18, OUT);
@@ -206,7 +207,7 @@ const Swim: React.FC<FilmProps> = ({ f }) => {
         {afloat ? <ellipse cx={pose.x} cy={pose.y + 60} rx={470 * clamp(rise)} ry={210 * clamp(rise)} fill={DEEP} opacity={0.42} /> : null}
         {f < SPLASH ? <ellipse cx={540} cy={1170} rx={400 * falling} ry={150 * falling} fill={DEEP} opacity={0.45 * falling} /> : null}
       </Draw>
-      {f >= 226 && f < 293 ? <Item pose={pose} src={shot("gafas", "flota", afloat ? pingPong(f - POP) : 0)} imgStyle={{ opacity: 1 - deep * 0.72, filter: deep ? `blur(${deep * 7}px)` : undefined }} /> : null}
+      {f >= 226 && f < 293 ? <Item pose={pose} src={shot("gafas", "flota", afloat ? pingPong(f - POP) : Math.round(dive * 12))} imgStyle={{ opacity: 1 - deep * 0.72, filter: deep ? `blur(${deep * 7}px)` : undefined }} /> : null}
       <Draw>
         {[{ at: SPLASH, n: 30, p: 1 }, { at: POP, n: 18, p: 0.6 }].flatMap(({ at, n, p }) => Array.from({ length: n }, (_, i) => {
           const t = f - at;
