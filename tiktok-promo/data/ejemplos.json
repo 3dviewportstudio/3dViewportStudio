@@ -64,5 +64,26 @@
       { "x": 0.5, "y": 0.29, "zoom": 1.55, "rotate": -4 }
     ],
     "exampleLabel": "EJEMPLO · Marca inventada"
+  },
+  {
+    "id": "ejemplo-gafurria",
+    "motion": "gafas",
+    "hookText": "¿Día gris?\n¡Ponte el verano!",
+    "name": "Gafas de sol",
+    "brand": "Gafurria",
+    "price": "24,90 €",
+    "ctaText": "¿Quieres un vídeo así\npara tu tienda?",
+    "accentColor": "#FFD23F",
+    "backgroundColor": "#1FC7C1",
+    "stageColor": "#BDF3EE",
+    "imagePath": "products/ejemplo-gafurria.png",
+    "musicPath": "audio/beach.mp3",
+    "features": ["Ligeras", "Se doblan y vuelven", "También flotan"],
+    "shots": [
+      { "x": 0.5, "y": 0.5, "zoom": 0.98, "rotate": -6 },
+      { "x": 0.36, "y": 0.5, "zoom": 1.4, "rotate": 5 },
+      { "x": 0.62, "y": 0.48, "zoom": 1.5, "rotate": -4 }
+    ],
+    "exampleLabel": "EJEMPLO · Marca inventada"
   }
 ]

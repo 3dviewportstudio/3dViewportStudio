@@ -1,8 +1,8 @@
 """Secuencias 3D para la plantilla MotionPromo: giros, vaivén y planos de detalle de los productos de scripts/3d.
 
 No cambia los modelos: ejecuta su script y sustituye la foto final por una cámara animada.
-Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila> <fuente.ttf> <carpeta de salida> [secuencia...]
-Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza, con los contornos unidos.
+Uso: TEXTURAS=<carpeta> python scripts/motion/giro.py <lampara|taza|mochila|gafas> <fuente.ttf> <carpeta de salida> [secuencia...]
+Fuente: Fredoka (OFL), peso 500 para lampara y mochila y 600 para taza y gafas, con los contornos unidos.
 Salta las imágenes ya hechas. Después, scripts/motion/empaquetar.py las pasa a public/motion/.
 """
 import math
@@ -183,8 +183,61 @@ if name == "mochila":
     SEQ["bolsillo"] = bolsillo
     SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
 
+if name == "gafas":
+    # De lado asoman las patillas: todo el giro va en un cuadro más ancho que la foto (AIR en Gafurria.tsx).
+    photo["height"] = 5.25
+
+    def frente():
+        """De frente y sin cristales ni patillas: por los huecos se ve el otro mundo."""
+        hidden = [o for o in sc.objects if o.type == "MESH" and not o.name.startswith(("montura", "rayo"))]
+        for o in hidden:
+            o.hide_render = True
+        yaw, lens, size = photo["yaw"], cam.lens, r.resolution_x
+        photo["yaw"], cam.lens, cam.clip_end = 0, 400, 1000
+        r.resolution_x = r.resolution_y = size * 2
+        aim((0, 0, 0.1), 3.7, 0)
+        shot("frente", 0)
+        photo["yaw"], cam.lens = yaw, lens
+        r.resolution_x = r.resolution_y = size
+        for o in hidden:
+            o.hide_render = False
+
+    def tuerce():
+        """La montura se retuerce como un trapo: de -1 a 1 en 17 imágenes (la 8 está recta)."""
+        import numpy as np
+        yaw = photo["yaw"]
+        photo["yaw"] = -16
+        aim((0, 0.6, 0.08), 4.9, 16)
+        obs = [o for o in sc.objects if o.type == "MESH"]
+        rest = []
+        for o in obs:
+            v = np.empty(len(o.data.vertices) * 3)
+            o.data.vertices.foreach_get("co", v)
+            rest.append(v.reshape(-1, 3))
+        for i in range(17):
+            for o, v in zip(obs, rest):
+                a = math.radians(27) * (i - 8) / 8 * v[:, 0]
+                y, z = v[:, 1], v[:, 2] - 0.08
+                q = np.stack([v[:, 0] * (1 - 0.04 * a * a), y * np.cos(a) - z * np.sin(a), y * np.sin(a) + z * np.cos(a) + 0.08], 1)
+                o.data.vertices.foreach_set("co", q.ravel())
+                o.data.update()
+            shot("tuerce", i)
+        for o, v in zip(obs, rest):
+            o.data.vertices.foreach_set("co", v.ravel())
+            o.data.update()
+        photo["yaw"] = yaw
+
+    def flota():
+        """Medio balanceo sobre el agua, vistas desde arriba."""
+        aim(None, None, 34)
+        for i in range(24):
+            shot("flota", i, lambda k: 24 - 13 * math.cos(math.pi * k / 23))
+
+    SEQ.update(frente=frente, tuerce=tuerce, flota=flota)
+    SEQ["giro"] = lambda: spin("giro", 40, lambda t: 1 - (1 - t) ** 3)
+
 if "prueba" in wanted:  # una imagen suelta de cada secuencia, para mirar antes de lanzar todo
-    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0}
+    real_shot, keep = shot, {"giro": 8, "vaiven": 45, "tapa": 19, "bolsillo": 27, "luces": 0, "frente": 0, "tuerce": 16, "flota": 0}
     globals()["shot"] = lambda seq, i, *a: real_shot(seq, i, *a) if i == keep[seq] else None
     wanted = list(SEQ)
 for seq in wanted or SEQ:

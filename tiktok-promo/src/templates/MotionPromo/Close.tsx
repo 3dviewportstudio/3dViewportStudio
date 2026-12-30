@@ -6,10 +6,10 @@ import { Burst, Draw, type FilmProps, Item, Label, Shade, Words, bounce, clamp, 
 import { CLOSE } from "./timing";
 
 type Film = React.FC<FilmProps>;
-export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film] };
+export type CloseProps = FilmProps & { product: Product; seq: string; spin: number; light: string; ink: string; accent: string; cta: string; film: Film; others: [Film, Film]; /** El giro está sacado con más aire alrededor que la foto. */ air?: number; /** Altura del sello, para que no pise la marca. */ stampY?: number; /** Sitio para las tildes (em); parte los títulos para que "¿" y "¡" no las pisen. */ accents?: number };
 
 /** Vuelta entera del producto con precio, marca y sello de "inventada". */
-const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent }) => {
+const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accent, air = 1, stampY = 540 }) => {
   const i = clamp((f - 299) * 1.05, 0, spin - 1);
   const stamp = go(f, CLOSE.stamp - 5, 5, Easing.in(Easing.quad));
   const hit = wobble(f, CLOSE.stamp, 1.1, 0.2);
@@ -23,10 +23,10 @@ const Reveal: React.FC<CloseProps> = ({ f, product, seq, spin, light, ink, accen
         <circle cx={540} cy={1010} r={bounce(f, 300, 14) * 525} fill="none" stroke={ink} strokeWidth={9} strokeDasharray="8 40" strokeLinecap="round" transform={`rotate(${f * 1.4} 540 1010)`} />
       </Draw>
       <Shade x={540} y={1412} w={560} color={ink} o={0.5} />
-      <Item pose={{ x: 540, y: 985, s: 900 }} src={shot(seq, "giro", i)} />
+      <Item pose={{ x: 540, y: 985, s: 900 * air }} src={shot(seq, "giro", i)} />
       <Words f={f} y={262} lines={[{ t: product.brand, at: 300, color: ink, size: 270 }]} />
       {f >= CLOSE.stamp - 5 ? (
-        <div style={{ position: "absolute", left: 540, top: 540, transform: `translate(-50%,-50%) rotate(-8deg) scale(${lerp(2.6, 1, stamp)})`, opacity: stamp, border: `11px solid ${ink}`, background: "#ffffff", color: ink, fontFamily: displayFamily, fontWeight: 900, fontSize: 118, lineHeight: 1, padding: "10px 32px 14px", borderRadius: 22 }}>INVENTADA</div>
+        <div style={{ position: "absolute", left: 540, top: stampY, transform: `translate(-50%,-50%) rotate(-8deg) scale(${lerp(2.6, 1, stamp)})`, opacity: stamp, border: `11px solid ${ink}`, background: "#ffffff", color: ink, fontFamily: displayFamily, fontWeight: 900, fontSize: 118, lineHeight: 1, padding: "10px 32px 14px", borderRadius: 22 }}>INVENTADA</div>
       ) : null}
       <Label x={540} y={1465} text={product.price} k={bounce(f, CLOSE.price, 9)} bg={ink} fg="#ffffff" size={104} r={wobble(f, CLOSE.price, 0.7) * 5 - 3} />
       <Draw><Burst f={f} at={CLOSE.price + 2} x={540} y={1465} r={400} color={ink} width={14} n={14} /></Draw>
@@ -94,7 +94,7 @@ const Awning: React.FC<{ f: number; ink: string; accent: string }> = ({ f, ink, 
 };
 
 export const Close: React.FC<CloseProps> = (props) => {
-  const { f, ink, accent, cta, light, film: Film, others: [Left, Right] } = props;
+  const { f, ink, accent, cta, light, film: Film, others: [Left, Right], accents = 0 } = props;
   const pull = go(f, CLOSE.pull, 13);
   const shop = go(f, CLOSE.shop - 3, 13);
   const k = lerp(lerp(1, 0.4, pull), 0.31, shop);
@@ -121,8 +121,17 @@ export const Close: React.FC<CloseProps> = (props) => {
         <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />
       </Phone>
       {f > CLOSE.shop - 4 ? <Awning f={f} ink={ink} accent={accent} /> : null}
-      <Words f={f} y={262} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />
-      <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />
+      {accents ? (
+        <>
+          <Words f={f} y={262} accents={accents} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el vídeo", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "no!", at: CLOSE.notVideo + 12, color: accent, size: 215 }]} />
+          <Words f={f} y={262} accents={accents} lines={[{ t: "¿Quieres un vídeo", at: CLOSE.cta, color: ink, size: 172 }, { t: "así para", at: CLOSE.cta + 11, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />
+        </>
+      ) : (
+        <>
+          <Words f={f} y={262} out={CLOSE.shop - 7} lines={[{ t: "¡Pero el", at: CLOSE.notVideo - 1, color: "#ffffff", size: 190 }, { t: "vídeo no!", at: CLOSE.notVideo + 8, color: accent, size: 215 }]} />
+          <Words f={f} y={262} lines={[{ t: "¿Quieres un", at: CLOSE.cta, color: ink, size: 172 }, { t: "vídeo así para", at: CLOSE.cta + 8, color: ink, size: 172 }, { t: "tu tienda?", at: CLOSE.cta + 19, color: cta, size: 200 }]} />
+        </>
+      )}
     </AbsoluteFill>
   );
 };

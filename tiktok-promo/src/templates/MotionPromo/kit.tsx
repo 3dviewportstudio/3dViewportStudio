@@ -59,8 +59,8 @@ export const Shade: React.FC<{ x: number; y: number; w: number; color?: string; 
 );
 
 export type Line = { t: string; at: number; color: string; size?: number };
-/** Titular cinético: las letras suben de una en una desde detrás de una línea y se van hacia arriba en `out`. */
-export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; w?: number; align?: "left" | "center" | "right"; out?: number; shadow?: string }> = ({ f, lines, y, x = 120, w = 840, align = "center", out = 1e6, shadow }) => {
+/** Titular cinético: las letras suben de una en una desde detrás de una línea y se van hacia arriba en `out`. `accents` (en em) deja sitio a las tildes. */
+export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; w?: number; align?: "left" | "center" | "right"; out?: number; shadow?: string; accents?: number }> = ({ f, lines, y, x = 120, w = 840, align = "center", out = 1e6, shadow, accents = 0 }) => {
   if (f < Math.min(...lines.map((l) => l.at)) || f > out + 12) return null;
   return (
     <div style={{ position: "absolute", left: x - 60, top: y, width: w + 120, padding: "0 60px", boxSizing: "border-box", display: "flex", flexDirection: "column", alignItems: align === "center" ? "center" : align === "left" ? "flex-start" : "flex-end" }}>
@@ -69,12 +69,12 @@ export const Words: React.FC<{ f: number; lines: Line[]; y: number; x?: number; 
         const { fontSize } = fitText({ text, maxWidth: w, maxHeight: 9999, maxFontSize: line.size ?? 260, maxLines: 1, weight: 900, family: displayFamily, lineHeight: 1, letterSpacing: 0 });
         const letters = [...text];
         return (
-          <div key={i} style={{ overflow: "hidden", whiteSpace: "pre", fontFamily: displayFamily, fontWeight: 900, fontSize, lineHeight: 1, height: "0.97em", marginBottom: "-0.13em", padding: "0 0.05em", color: line.color, filter: shadow ? `drop-shadow(0 6px 18px ${shadow})` : undefined }}>
+          <div key={i} style={{ overflow: "hidden", whiteSpace: "pre", fontFamily: displayFamily, fontWeight: 900, fontSize, lineHeight: 1, height: "0.97em", marginBottom: "-0.13em", padding: `${accents}em 0.05em 0`, ...(accents ? { boxSizing: "content-box", marginTop: i ? 0 : `${-accents}em` } : {}), color: line.color, filter: shadow ? `drop-shadow(0 6px 18px ${shadow})` : undefined }}>
             {letters.map((c, k) => {
               const inn = pop(f, VIDEO.fps, line.at + k * 0.7, { damping: 14, stiffness: 210, mass: 0.6 });
               const leave = go(f, out + k * 0.25 + i, 8, Easing.in(Easing.cubic));
               return (
-                <span key={k} style={{ display: "inline-block", transform: `translateY(${(1 - inn) * 105 - leave * 110}%) rotate(${(1 - inn) * 14}deg)`, transformOrigin: "0 100%" }}>{c}</span>
+                <span key={k} style={{ display: "inline-block", transform: `translateY(${(1 - inn) * 105 - leave * (110 + accents * 100)}%) rotate(${(1 - inn) * 14}deg)`, transformOrigin: "0 100%" }}>{c}</span>
               );
             })}
           </div>
@@ -104,7 +104,7 @@ export const Burst: React.FC<{ f: number; at: number; x: number; y: number; r: n
   );
 };
 
-type WipeProps = { f: number; at: number; color: string; children: ReactNode };
+export type WipeProps = { f: number; at: number; color: string; children: ReactNode };
 const poly = (points: Array<[number, number]>) => `polygon(${points.map(([a, b]) => `${a.toFixed(1)}px ${b.toFixed(1)}px`).join(",")})`;
 
 /** Lámpara: el fondo nuevo entra como un círculo de luz que crece. */
@@ -166,6 +166,45 @@ export const ZipWipe: React.FC<WipeProps> = ({ f, at, color, children }) => {
       )}
     </>
   );
+};
+
+/** Gafas de frente (`frente`, sin cristales), en unidades de la foto: contorno de los dos huecos. */
+const HOLE = { dx: 232, y: 527, r: 166, low: 597, corner: 36 };
+const holes = ({ x, y, s, r = 0 }: Pose) => {
+  const [cos, sin] = [Math.cos((r * Math.PI) / 180), Math.sin((r * Math.PI) / 180)];
+  const at = (u: number, v: number) => {
+    const [a, b] = [((u - 500) * s) / 1000, ((v - 500) * s) / 1000];
+    return `${(x + a * cos - b * sin).toFixed(1)} ${(y + a * sin + b * cos).toFixed(1)}`;
+  };
+  const one = (cx: number) => {
+    const arc = Array.from({ length: 41 }, (_, i) => at(cx - Math.cos((i / 40) * Math.PI) * HOLE.r, HOLE.y - Math.sin((i / 40) * Math.PI) * HOLE.r));
+    const [l, t, b, c] = [cx - HOLE.r, cx + HOLE.r, HOLE.low, HOLE.corner];
+    return `M${arc.join("L")}L${at(t, b - c)}Q${at(t, b)} ${at(t - c, b)}L${at(l + c, b)}Q${at(l, b)} ${at(l, b - c)}Z`;
+  };
+  return `path("${one(500 - HOLE.dx)}${one(500 + HOLE.dx)}")`;
+};
+/** Mira por las gafas: lo de dentro solo se ve por los cristales. */
+export const Lens: React.FC<{ pose: Pose; tint?: string; children: ReactNode }> = ({ pose, tint, children }) => (
+  <>
+    <AbsoluteFill style={{ clipPath: holes(pose) }}>{children}{tint ? <AbsoluteFill style={{ background: tint }} /> : null}</AbsoluteFill>
+    <Item pose={{ x: 540, y: 960, s: 1000 }} src={shot("gafas", "frente", 0)} style={{ transform: `translate(${pose.x - 540}px, ${pose.y - 960}px) rotate(${pose.r ?? 0}deg) scale(${pose.s / 1000})` }} />
+  </>
+);
+/** Las gafas vienen hacia la cámara hasta que el cristal derecho llena la pantalla. */
+export const LENS_IN = 14;
+export const lensDive = (f: number, at: number, from: Pose): Pose => {
+  const t = clamp((f - at) / LENS_IN);
+  const s = from.s * (11500 / from.s) ** (t ** 1.25);
+  const aim = go(f, at, 7, Easing.out(Easing.quad));
+  const r = lerp(from.r ?? 0, 0, aim);
+  return { x: lerp(from.x, 540 - 0.232 * s, aim), y: lerp(from.y, 960 + 0.012 * s, aim), s, r: r + Math.sin(t * Math.PI) * -5 };
+};
+/** Gafas: de dónde salen en cada corte (donde estaba el producto). */
+const LENS_FROM: Record<number, Pose> = { 83: { x: 540, y: 1150, s: 1080 }, 158: { x: 540, y: 1000, s: 1000, r: -6 }, 218: { x: 540, y: 960, s: 1080 }, 293: { x: 540, y: 1150, s: 960, r: 5 } };
+export const LensWipe: React.FC<WipeProps> = ({ f, at, color, children }) => {
+  if (f < at) return null;
+  if (f >= at + LENS_IN) return <AbsoluteFill>{children}</AbsoluteFill>;
+  return <Lens pose={lensDive(f, at, LENS_FROM[at] ?? { x: 540, y: 1000, s: 1000 })} tint={alpha(color, 0.45 * (1 - go(f, at, 9)))}>{children}</Lens>;
 };
 
 /** Pone los fondos uno sobre otro con la transición del producto en cada corte. */
