@@ -246,7 +246,7 @@ dialog { color: var(--text); border: 0; }
   body { grid-template-columns: minmax(0, 1fr); }
   #rail { display: none; }
   header { padding: 6px 10px 6px 8px; min-height: 64px; gap: 4px; background: var(--stage); color: var(--on-stage); --focus: light-dark(#2b0711, #ffb21e); --go: light-dark(#2b0711, #ff5436); --on-go: light-dark(#ffe9df, #22060c); }
-  header .brand { display: flex; align-items: center; margin-right: 8px; font: 850 25px/1 var(--display); letter-spacing: -.03em; color: var(--word); }
+  header .brand { display: flex; align-items: center; gap: 6px; margin-right: 8px; font: 850 25px/1 var(--display); letter-spacing: -.03em; color: var(--word); }
   header .brand canvas { width: 46px; height: 46px; }
   header .invite { display: inline-flex; min-height: 42px; padding: 0 16px; font-size: 15px; }
   header .invite svg, #status svg { display: none; }
@@ -745,7 +745,7 @@ if (!name) {
 }
 localStorage.setItem("name", name);
 const railNest = new Nest(...Array(2).fill(document.querySelector("#rail canvas")), { strands: 120, size: .47, center: .46 });
-const headNest = new Nest(...Array(2).fill(document.querySelector("header canvas")), { strands: 26, size: .5, center: .5, thick: .8 });
+const headNest = new Nest(...Array(2).fill(document.querySelector("header canvas")), { strands: 26, size: .38, center: .46, thick: .7 });
 const railWord = new Word(document.querySelector("#rail .word"));
 const nests = () => [railNest, headNest, emptyNest].filter(Boolean);
 let emptyNest = null;
