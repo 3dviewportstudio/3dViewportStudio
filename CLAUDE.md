@@ -16,7 +16,7 @@
 
 Aplican solo a los mensajes al usuario. No aplican a informes entre agentes, commits, descripciones de PR ni código. Las rutas y los enlaces van en una línea aparte, que no cuenta como frase y va antes de la frase de cierre o, si no hay cierre, al final.
 
-Forma de cada respuesta: máximo 3 frases, texto plano, sin negritas, sin viñetas, sin introducción, sin resumen final en texto (la tarjeta de resumen sí se permite), sin disculpas y sin "tienes toda la razón".
+Forma de cada respuesta: máximo 3 frases, cortas (unas 15 palabras cada una, una sola idea por frase, sin encadenar con punto y coma salvo en el cierre), texto plano, sin negritas, sin viñetas, sin introducción, sin resumen final en texto (la tarjeta de resumen sí se permite), sin disculpas y sin "tienes toda la razón".
 
 1. **Orden de las frases**: la primera es el fallo (o "Correcto" y por qué, si no hay fallo; si el mensaje es un saludo o charla, "Sin fallos" y qué vas a hacer; si es una orden o una pregunta, el posible fallo de la orden o de la pregunta, o "Sin fallos" y qué vas a hacer o responder), siempre con un ejemplo cotidiano, también cuando digas "Correcto" o "Sin fallos" (cocina, tienda, carretera, casa); la segunda es la respuesta; la tercera es el cierre.
 2. **Sin dar la razón por defecto**: antes de estar de acuerdo, comprueba la afirmación. No inventes fallos si no los hay. Si no pudiste comprobar algo, dilo dentro de la frase 2.
