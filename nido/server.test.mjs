@@ -46,3 +46,25 @@ test("publica, solo el autor edita o borra, y los efímeros desaparecen", async 
   assert.equal(await post({ type: "constructor", token: "ana" }), 400);
   assert.equal(await post({ type: "msg", data: "x", token: "ana", delay: -1 }), 400);
 });
+
+test("sirve la página y las fuentes, y nada más del disco", async (t) => {
+  const server = createApp().listen(0);
+  t.after(() => {
+    server.closeAllConnections();
+    server.close();
+  });
+  const base = `http://localhost:${server.address().port}`;
+  const page = await fetch(base);
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get("content-security-policy"), /default-src 'self'/);
+  const fonts = [...(await page.text()).matchAll(/url\((\/fonts\/[^)]+)\)/g)].map((m) => m[1]);
+  assert.equal(fonts.length, 2);
+  for (const path of fonts) {
+    const font = await fetch(base + path);
+    assert.equal(font.status, 200);
+    assert.equal(font.headers.get("content-type"), "font/woff2");
+    await font.arrayBuffer();
+  }
+  assert.equal((await fetch(`${base}/fonts/OFL-gabarito.txt`)).status, 404);
+  assert.equal((await fetch(`${base}/fonts/..%2f..%2fserver.mjs`)).status, 404);
+});

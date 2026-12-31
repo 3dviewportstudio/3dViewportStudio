@@ -8,6 +8,9 @@ const MAX_MESSAGES = 200;
 const MAX_ROOMS = 500;
 const MAX_DELAY = 7 * 24 * 3600 * 1000;
 
+// Only these files are served: no path from the request ever reaches the disk.
+const FONTS = new Set(["/fonts/gabarito.woff2", "/fonts/atkinson.woff2"]);
+
 const hash = (v) => createHash("sha256").update(v).digest("hex");
 const isText = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;
 
@@ -121,6 +124,11 @@ export function createApp() {
           "referrer-policy": "no-referrer",
         });
         return res.end(await readFile(new URL("./public/index.html", import.meta.url)));
+      }
+      if (req.method === "GET" && FONTS.has(url.pathname)) {
+        const font = await readFile(new URL(`./public${url.pathname}`, import.meta.url));
+        res.writeHead(200, { "content-type": "font/woff2", "cache-control": "public, max-age=604800" });
+        return res.end(font);
       }
       if (!match) return res.writeHead(404).end();
 

@@ -4,6 +4,6 @@
   "private": true,
   "description": "Mensajería cifrada sin número de teléfono. Sin dependencias.",
   "type": "module",
-  "scripts": { "start": "node server.mjs", "test": "node --test" },
+  "scripts": { "start": "node server.mjs", "test": "node --test", "e2e": "node e2e.mjs" },
   "engines": { "node": ">=20" }
 }
