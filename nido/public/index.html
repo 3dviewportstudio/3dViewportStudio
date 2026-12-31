@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nido</title>
+<style>
+:root { color-scheme: light dark; --bg: light-dark(#f3f1ec, #171716); --card: light-dark(#fff, #262624); --mine: light-dark(#dcefe4, #20453a); --text: light-dark(#1d1d1b, #eeece6); --soft: light-dark(#706e68, #a3a19a); --accent: #1f8a66; }
+* { box-sizing: border-box; }
+body { margin: 0; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, sans-serif; }
+header, form { display: flex; gap: 8px; align-items: center; padding: 10px 14px; background: var(--card); box-shadow: 0 1px 8px #0002; }
+header strong { font-size: 19px; }
+#status { color: var(--soft); font-size: 13px; flex: 1; }
+button, input, select, textarea { font: inherit; color: inherit; background: var(--bg); border: 1px solid #8884; border-radius: 10px; padding: 7px 11px; }
+button { cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+#list { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 9px; }
+.msg { max-width: min(78%, 520px); align-self: flex-start; background: var(--card); border-radius: 16px; padding: 9px 13px; box-shadow: 0 1px 6px #0001; overflow-wrap: anywhere; white-space: pre-wrap; }
+.msg.mine { align-self: flex-end; background: var(--mine); }
+.who { font-weight: 600; font-size: 13px; color: var(--accent); }
+.quote { border-left: 3px solid var(--accent); padding-left: 8px; color: var(--soft); font-size: 13px; }
+.msg img { display: block; max-width: 100%; border-radius: 10px; margin: 4px 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: 12px; color: var(--soft); margin-top: 4px; }
+.meta button { border: 0; background: none; padding: 2px 5px; font-size: 12px; }
+#context { padding: 6px 14px; font-size: 13px; color: var(--soft); background: var(--card); }
+form { flex-wrap: wrap; }
+textarea { flex: 1 1 200px; resize: none; }
+#empty { margin: auto; text-align: center; color: var(--soft); }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <strong>Nido</strong>
+  <span id="status">conectando…</span>
+  <input id="search" type="search" placeholder="Buscar" size="10">
+  <button id="invite" class="primary">Invitar</button>
+</header>
+<main id="list" aria-live="polite"></main>
+<div id="context" hidden><span></span> <button id="cancel">Cancelar</button></div>
+<form id="form">
+  <label><input id="file" type="file" accept="image/*" hidden><button type="button" id="attach" aria-label="Adjuntar foto">📷</button></label>
+  <textarea id="input" rows="1" placeholder="Escribe un mensaje" aria-label="Mensaje" maxlength="4000"></textarea>
+  <select id="ttl" aria-label="Autodestrucción"><option value="0">Se queda</option><option value="30">Borrar en 30 s</option><option value="3600">Borrar en 1 h</option><option value="86400">Borrar en 24 h</option></select>
+  <select id="delay" aria-label="Programar envío"><option value="0">Ahora</option><option value="60000">En 1 min</option><option value="3600000">En 1 h</option><option value="28800000">En 8 h</option></select>
+  <button class="primary">Enviar</button>
+</form>
+<script type="module">
+const $ = (id) => document.getElementById(id);
+const b64 = (bytes) => { let s = ""; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768)); return btoa(s).replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, ""); };
+const unb64 = (text) => Uint8Array.from(atob(text.replaceAll("-", "+").replaceAll("_", "/")), (c) => c.charCodeAt(0));
+const random = (n) => b64(crypto.getRandomValues(new Uint8Array(n)));
+
+let params = new URLSearchParams(location.hash.slice(1));
+if (!params.get("sala") || !params.get("k")) {
+  params = new URLSearchParams({ sala: random(18), k: random(32) });
+  history.replaceState(null, "", "#" + params);
+}
+addEventListener("hashchange", () => location.reload());
+
+const room = params.get("sala");
+const key = await crypto.subtle.importKey("raw", unb64(params.get("k")), "AES-GCM", false, ["encrypt", "decrypt"]);
+const aad = new TextEncoder().encode(room);
+async function seal(value) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: "AES-GCM", iv, additionalData: aad }, key, new TextEncoder().encode(JSON.stringify(value)));
+  return b64(iv) + "." + b64(new Uint8Array(data));
+}
+async function open(sealed) {
+  try {
+    const [iv, data] = sealed.split(".").map(unb64);
+    return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv, additionalData: aad }, key, data)));
+  } catch { return null; }
+}
+
+// One token per tab and room: it proves authorship when editing or deleting.
+const token = sessionStorage.getItem("t:" + room) || random(24);
+sessionStorage.setItem("t:" + room, token);
+const me = b64(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(token))));
+let name = localStorage.getItem("name") || (prompt("¿Cómo te llamas?") || "").trim().slice(0, 30) || "Anónimo";
+localStorage.setItem("name", name);
+
+const messages = new Map();
+let reply = null, editing = null, image = null;
+
+async function post(body) {
+  try {
+    const res = await fetch("/api/" + room, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token, ...body }) });
+    if (!res.ok) throw new Error(res.status === 413 ? "La foto pesa demasiado" : "No se pudo enviar (" + res.status + ")");
+    return true;
+  } catch (error) { alert(error.message); return false; }
+}
+
+async function decode(message) {
+  const content = await open(message.data);
+  const reactions = (await Promise.all(Object.values(message.reactions).map(open))).filter(Boolean);
+  return content && { ...message, ...content, reactions };
+}
+
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+}
+
+function setContext(text) {
+  $("context").hidden = !text;
+  $("context").firstElementChild.textContent = text || "";
+}
+function reset() { reply = editing = image = null; $("input").value = ""; $("file").value = ""; setContext(); }
+
+function render(stick = $("list").scrollHeight - $("list").scrollTop - $("list").clientHeight < 80) {
+  const query = $("search").value.toLowerCase();
+  const nodes = [...messages.values()]
+    .filter((m) => !query || `${m.name} ${m.text}`.toLowerCase().includes(query))
+    .sort((a, b) => a.time - b.time)
+    .map((m) => {
+      const mine = m.author === me;
+      const node = el("article", { className: "msg" + (mine ? " mine" : "") }, el("div", { className: "who", textContent: m.name }));
+      if (m.quote) node.append(el("div", { className: "quote", textContent: m.quote }));
+      if (m.image?.startsWith("data:image/jpeg;base64,")) node.append(el("img", { src: m.image, alt: "Foto" }));
+      node.append(el("div", { textContent: m.text }));
+      const meta = el("div", { className: "meta" }, el("span", { textContent: new Date(m.time).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + (m.edited ? " · editado" : "") + (m.expires ? " · ⏳" : "") }));
+      const counts = {};
+      for (const r of m.reactions) counts[r.emoji] = (counts[r.emoji] || 0) + 1;
+      for (const [emoji, count] of Object.entries(counts)) meta.append(el("span", { textContent: `${emoji} ${count}` }));
+      const action = (label, onclick) => meta.append(el("button", { type: "button", textContent: label, onclick }));
+      for (const emoji of ["👍", "❤️", "😂"]) action(emoji, async () => {
+        const had = m.reactions.some((r) => r.author === me && r.emoji === emoji);
+        post({ type: "react", id: m.id, data: had ? null : await seal({ emoji, author: me }) });
+      });
+      action("Responder", () => { reply = `${m.name}: ${m.text || "Foto"}`.slice(0, 120); editing = null; setContext("Respondiendo a " + reply); $("input").focus(); });
+      if (mine) {
+        action("Editar", () => { editing = m; reply = null; $("input").value = m.text; setContext("Editando tu mensaje"); $("input").focus(); });
+        action("Borrar", () => confirm("¿Borrar para todos?") && post({ type: "del", id: m.id }));
+      }
+      node.append(meta);
+      return node;
+    });
+  if (!nodes.length) nodes.push(el("p", { id: "empty", textContent: query ? "Sin resultados" : "Sala cifrada lista. Pulsa Invitar y comparte el enlace." }));
+  $("list").replaceChildren(...nodes);
+  if (stick) $("list").scrollTop = $("list").scrollHeight;
+}
+
+let online = 1, typingTimer;
+const showOnline = () => ($("status").textContent = `🔒 ${online} en la sala`);
+let queue = Promise.resolve();
+async function handle(event) {
+  if (event.type === "online") { online = event.count; return showOnline(); }
+  if (event.type === "typing") {
+    const who = await open(event.data);
+    if (!who || who.author === me) return;
+    $("status").textContent = `${who.name} está escribiendo…`;
+    clearTimeout(typingTimer);
+    typingTimer = setTimeout(showOnline, 2000);
+    return;
+  }
+  if (event.type === "del") messages.delete(event.id);
+  if (event.type === "all") messages.clear();
+  for (const raw of event.messages || (event.message ? [event.message] : [])) {
+    const m = await decode(raw);
+    if (m) messages.set(m.id, m);
+  }
+  render();
+}
+const source = new EventSource(`/api/${room}/events`);
+// Decryption is async: the queue keeps events in arrival order.
+source.onmessage = (e) => (queue = queue.then(() => handle(JSON.parse(e.data))).catch(console.error));
+source.onerror = () => ($("status").textContent = "reconectando…");
+
+$("form").onsubmit = async (e) => {
+  e.preventDefault();
+  const text = $("input").value.trim();
+  if (!text && !image && !editing?.image) return;
+  const ok = editing
+    ? await post({ type: "edit", id: editing.id, data: await seal({ name: editing.name, author: me, text, quote: editing.quote, image: editing.image }) })
+    : await post({ type: "msg", data: await seal({ name, author: me, text, quote: reply, image }), ttl: Number($("ttl").value), delay: Number($("delay").value) });
+  if (ok) { reset(); $("delay").value = "0"; }
+};
+let lastTyping = 0;
+$("input").oninput = async () => {
+  if (Date.now() - lastTyping < 1500) return;
+  lastTyping = Date.now();
+  post({ type: "typing", data: await seal({ name, author: me }) });
+};
+$("input").onkeydown = (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("form").requestSubmit(); } };
+$("attach").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  if (!file) return;
+  try {
+    const bitmap = await createImageBitmap(file);
+    const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
+    const canvas = el("canvas", { width: bitmap.width * scale, height: bitmap.height * scale });
+    canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    image = canvas.toDataURL("image/jpeg", 0.8);
+    editing = null;
+    setContext("Foto lista para enviar");
+  } catch { alert("No pude leer esa imagen"); }
+};
+$("cancel").onclick = reset;
+$("search").oninput = () => render(false);
+$("invite").onclick = async () => {
+  try { await navigator.clipboard.writeText(location.href); $("invite").textContent = "Enlace copiado"; setTimeout(() => ($("invite").textContent = "Invitar"), 1500); }
+  catch { prompt("Copia este enlace", location.href); }
+};
+render();
+</script>
+</body>
+</html>

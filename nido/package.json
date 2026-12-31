@@ -1,0 +1,9 @@
+{
+  "name": "nido",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mensajería cifrada sin número de teléfono. Sin dependencias.",
+  "type": "module",
+  "scripts": { "start": "node server.mjs", "test": "node --test" },
+  "engines": { "node": ">=20" }
+}
