@@ -9,7 +9,7 @@ const MAX_ROOMS = 500;
 const MAX_DELAY = 7 * 24 * 3600 * 1000;
 
 // Only these files are served: no path from the request ever reaches the disk.
-const FONTS = new Set(["/fonts/gabarito.woff2", "/fonts/atkinson.woff2"]);
+const FONTS = new Set(["/fonts/anybody.woff2", "/fonts/atkinson.woff2"]);
 
 const hash = (v) => createHash("sha256").update(v).digest("hex");
 const isText = (v, max) => typeof v === "string" && v.length > 0 && v.length <= max;

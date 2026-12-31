@@ -61,7 +61,7 @@ try {
   await write(ana, "¿Subimos el sábado por la mañana? Hay que airearla y ver cómo está el tejado.");
   await see(luis, "Subimos");
   assert.equal(await luis.locator(".who").count(), 1);
-  assert.equal(await luis.locator(".egg").count(), 1);
+  assert.equal(await luis.locator("#list .ball").count(), 1);
   assert.equal(await luis.locator(".day").innerText(), "Hoy");
 
   // Responder y reaccionar tocando el mensaje.

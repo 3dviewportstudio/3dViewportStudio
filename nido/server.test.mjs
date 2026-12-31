@@ -65,6 +65,6 @@ test("sirve la página y las fuentes, y nada más del disco", async (t) => {
     assert.equal(font.headers.get("content-type"), "font/woff2");
     await font.arrayBuffer();
   }
-  assert.equal((await fetch(`${base}/fonts/OFL-gabarito.txt`)).status, 404);
+  assert.equal((await fetch(`${base}/fonts/OFL-anybody.txt`)).status, 404);
   assert.equal((await fetch(`${base}/fonts/..%2f..%2fserver.mjs`)).status, 404);
 });
