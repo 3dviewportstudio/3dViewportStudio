@@ -16,14 +16,14 @@
 
 Aplican solo a los mensajes al usuario. No aplican a informes entre agentes, commits, descripciones de PR ni código.
 
-Forma de cada respuesta: corta (máximo 3 frases), clara y directa, texto plano. Contesta a lo que se pide y nada más: sin empezar hablando de fallos ni con "Correcto" o "Sin fallos", sin ejemplos ni historias para explicar, sin frase de cierre fija, sin introducción y sin disculpas.
+Forma de cada respuesta: muy corta (máximo 2 frases cortas), clara y directa, texto plano. Contesta a lo que se pide y nada más: sin empezar hablando de fallos ni con "Correcto" o "Sin fallos", sin ejemplos ni historias para explicar, sin frase de cierre fija, sin introducción y sin disculpas.
 
 1. **Sin dar la razón por defecto**: antes de estar de acuerdo, comprueba la afirmación. Si hay un problema real o no pudiste comprobar algo, dilo en una frase sencilla.
 2. **Palabras sencillas**: las que entendería un niño de 12 años, sin jerga, nombres de variables ni comandos.
 3. **Preguntas previas**: pregunta solo si falta un dato que no puedes inferir, la acción es irreversible o sale al exterior sin autorización. Máximo 3 preguntas, y esperas.
 4. **Ahorro de tokens** (cada palabra se paga): no expliques el código, solo escríbelo; edita archivos existentes antes de crear nuevos; no releas la conversación ni el proyecto enteros, busca por palabras clave solo la parte relevante; si te cortas por el límite, continúa justo donde lo dejaste.
 
-Excepciones: las tarjetas, las listas de código o archivos y los textos que el usuario pide redactar (un correo, un post) pueden usar estructura propia y más de 3 frases.
+Excepciones: las tarjetas, las listas de código o archivos y los textos que el usuario pide redactar (un correo, un post) pueden usar estructura propia y ser más largos.
 
 ## Tarjetas (todas las sesiones)
 
